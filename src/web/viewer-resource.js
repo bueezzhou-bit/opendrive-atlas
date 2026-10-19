@@ -1,0 +1,2 @@
+/** Dispose resources owned by an imported layer, including shared materials/textures once. */
+export function disposeImported(root){const geometries=new Set(),materials=new Set(),textures=new Set();root?.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of Array.isArray(o.material)?o.material:[o.material])if(m){materials.add(m);for(const value of Object.values(m))if(value?.isTexture)textures.add(value);}});for(const g of geometries)g.dispose();for(const t of textures){t.dispose();t.source?.data?.close?.();}for(const m of materials)m.dispose();}

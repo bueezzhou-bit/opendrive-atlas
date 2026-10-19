@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>交通设施模型与来源</title><style>body{max-width:950px;margin:48px auto;padding:24px;background:#12212e;color:#dce8ec;font:16px/1.7 system-ui}a{color:#65dbc6}table{border-collapse:collapse;width:100%}td,th{padding:12px;text-align:left;border-bottom:1px solid #38505d}small{color:#a6bac5}</style>
+<h1>交通设施模型与来源</h1><h2>当前交通灯与语义标志</h2><p>信号灯灯头使用 Needle 提供给 Khronos 的 Traffic Light，许可为 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。提取灯罩与三灯透镜，校准牌面朝向，保留来源贴图；<a href="traffic-realistic/SOURCE.md">查看来源、修改及文件哈希</a>。</p><p>限速、停车让行、减速让行、转向、停车场等标志按已识别的类型生成不同形状与牌面；数值来自源文件。未知编码保留为中性牌面并显示编码，不套用未经核实的国外意义。</p><h2>保留素材</h2><p>下列模型已在本地转换为 GLB，保留 PBR 法线和金属/粗糙度贴图。贴图上限 1024 像素，同一来源共享贴图。下载或迁移时请同时保留相邻的 <code>pbr/</code> 文件夹。</p>
+<table><thead><tr><th>模型</th><th>三角形</th><th>作者与许可</th><th>本地文件</th></tr></thead><tbody>
+<tr><td>三灯信号灯灯头</td><td>1,488</td><td>VR.Space · CC BY 4.0</td><td><a href="vrspace/traffic-light.glb">GLB</a></td></tr>
+<tr><td>美国 STOP 标志牌</td><td>28</td><td>VR.Space · CC BY 4.0</td><td><a href="vrspace/sign-stop.glb">GLB</a></td></tr>
+<tr><td>中性矩形牌面</td><td>60</td><td>基于 VR.Space · CC BY 4.0</td><td><a href="vrspace/sign-neutral.glb">GLB</a></td></tr>
+<tr><td>波形梁护栏分段</td><td>348</td><td>flavio · CC BY-SA 4.0</td><td><a href="opengameart/guardrail/guardrail.glb">GLB</a></td></tr>
+</tbody></table>
+<h2>署名与修改</h2><p>This work is based on <a href="https://sketchfab.com/3d-models/street-and-city-props-dumpster-traffic-light-27a6775c51e44bfda8e1ac8725eb3e9e">Street and City Props Dumpster Traffic Light</a> by <a href="https://sketchfab.com/vrspace01">VR.Space</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Downloaded from the attributed public <a href="https://github.com/luisalcab/AI-Simulation-Unity">AI-Simulation-Unity mirror</a>.</p>
+<p>修改：转换坐标、重排三角形朝向、提取灯头/牌面、移除重复灯杆、缩小贴图；通用牌面移除原街名底色，保留法线和金属/粗糙度。STOP 仅用于明确的 US/USA + STOP/R1-1 数据；不将国外标志自动套用到中国编码。灯头未启用发光相位。</p>
+<p><a href="https://opengameart.org/content/guardrail">Guardrail</a> by <a href="https://opengameart.org/users/flavio">flavio</a>, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Modified GLB and textures remain CC BY-SA 4.0. 修改：统一纵向轴、缩小贴图、双面薄板显示，按源路径和高程分段实例化。该资源不是 CC0，也不是 Poly Haven 模型。</p>
+<h2>显示范围</h2><p>沿用源 object/signal 的独立图层、安装偏移及朝向；源文件保持不变。护栏以最长 3 米一段铺设，支柱保持竖直。模型按视锥和距离剔除，并限制同类近景实例数量；超出预算的远处细节不绘制。未知目标物不生成占道方块。程序化杆件是显示辅助，不能替代实测构件或法规认证。</p>
+<p><a href="traffic-assets.manifest.json">完整来源、下载版本、修改说明与 SHA-256 清单</a></p><p><a href="/viewer.html">返回 OpenDRIVE Atlas</a></p></html>
+

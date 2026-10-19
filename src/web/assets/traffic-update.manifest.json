@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-06",
+  "coneSource": "https://3dmodelscc0.itch.io/city-environment-pack",
+  "coneLicense": "CC0",
+  "poleSource": "Locally authored: scripts/prepare-furniture-update.py",
+  "signalSource": "traffic-assets.manifest.json: VR.Space CC-BY-4.0, source SHA256 verified before resizing",
+  "files": [
+    {
+      "path": "community/furniture/support-pole.glb",
+      "bytes": 29276,
+      "sha256": "2ab156906e256abb16505b37fbe3224a90151c274af7cf51f30dcf817ff31213"
+    },
+    {
+      "path": "community/furniture/traffic-cone.glb",
+      "bytes": 1858528,
+      "sha256": "bc4823f24286705eef43c6972d6746f8768d9c8775f1366403f1a631df152b89"
+    },
+    {
+      "path": "vrspace/traffic-light-2k.glb",
+      "bytes": 59068,
+      "sha256": "53ca5d357b4f0d6eb7a507eb0e9890248fbfce718b8549bdb9e58f121357278c"
+    },
+    {
+      "path": "vrspace/sign-neutral-2k.glb",
+      "bytes": 4584,
+      "sha256": "a10623fad25acc62d53420ac9544ddb8d92308d084bfe905bbd23f93e6e48858"
+    },
+    {
+      "path": "vrspace/sign-stop-2k.glb",
+      "bytes": 3232,
+      "sha256": "06769a91c479bd4b02290bdcb4a1c99f955999c0a1354eac24d4a316d64bccdc"
+    },
+    {
+      "path": "vrspace/pbr-2k/metal_street_props_baseColor_0.png",
+      "bytes": 4234969,
+      "sha256": "942199fb67647e87b7143d5d03545213d0fb0e9827b51e940e516b0ddd027e2f"
+    },
+    {
+      "path": "vrspace/pbr-2k/metal_street_props_metallicRoughness_1.png",
+      "bytes": 3374347,
+      "sha256": "1a1808d34757de7de58e995ea476af9e5775170a4ebb88bf14fb977a44297b4e"
+    },
+    {
+      "path": "vrspace/pbr-2k/metal_street_props_normal_3.png",
+      "bytes": 4294939,
+      "sha256": "ea6f20c109032dd87ec399a364ebc1f321312054f46fd1e249d3890a05c9a55e"
+    }
+  ]
+}

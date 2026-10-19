@@ -1,0 +1,33 @@
+{
+  "files": [
+    {
+      "file": "asam-t/map.xodr",
+      "bytes": 14125,
+      "sha256": "94b3daac63a11398761994256ea6733963320381aca7fbb212aef8bf0dbb003c"
+    },
+    {
+      "file": "asam-t/scene.xosc",
+      "bytes": 10733,
+      "sha256": "c773b0b0aafb8b2368abbb55eb6829ccb2133cd708808074f47f43c350e3ab85"
+    },
+    {
+      "file": "cut-in/map.xodr",
+      "bytes": 7080,
+      "sha256": "785c6a095e0feaa85232556051a6713112c08d32c5550876e97cf6e3416be99b"
+    },
+    {
+      "file": "cut-in/scene.xosc",
+      "bytes": 8918,
+      "sha256": "45cb13f59c338394e504ad22cabccda118e5ec65d39bf588b08663be2e3fe863"
+    },
+    {
+      "file": "cut-in/VehicleCatalog.xosc",
+      "bytes": 39810,
+      "sha256": "28fcbabcaabd7216a23d9a2e4affa23364f6d902aae4a81e471793334651cc3a"
+    }
+  ],
+  "sources": {
+    "asam-t": "https://github.com/asam-ev/ASAM-OpenX-Examples",
+    "cut-in": "https://github.com/esmini/esmini/tree/v3.9.0/resources"
+  }
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "kind": "suv",
+    "name": "Sage five-door crossover SUV",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/sage-five-door-crossover-suv-1db314ad",
+    "download": "https://www.innerscene.com/api/library/sage-five-door-crossover-suv-1db314ad/download",
+    "file": "suv-source.glb",
+    "license": "CC0-1.0",
+    "author": "Innerscene",
+    "bytes": 5034660,
+    "sha256": "d8de49cef044f82816f9c1cb99597cb6fb6090aa90bee1ab182c64856fe210d5"
+  },
+  {
+    "kind": "truck",
+    "name": "7.5 t box truck",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/7-5-t-class-box-truck-with-roll-up-door-12baea66",
+    "download": "https://www.innerscene.com/api/library/7-5-t-class-box-truck-with-roll-up-door-12baea66/download",
+    "file": "truck-source.glb",
+    "license": "CC0-1.0",
+    "author": "Innerscene",
+    "bytes": 6063184,
+    "sha256": "2ad07a090e66c58c637599df23cb6b71fc6cae3ba58d37460b942f9ce8b93a27"
+  },
+  {
+    "kind": "bus",
+    "name": "12 m city bus",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/12-m-low-floor-city-bus-8e3c7229",
+    "download": "https://www.innerscene.com/api/library/12-m-low-floor-city-bus-8e3c7229/download",
+    "file": "bus-source.glb",
+    "license": "CC0-1.0",
+    "author": "Innerscene",
+    "bytes": 6367556,
+    "sha256": "70a14915779ce5438c78ecea1c9a55af3412fd5bb9c83735c90a698779791f3a"
+  },
+  {
+    "kind": "bicycle",
+    "name": "City bicycle",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/city-bicycle-58a2a324",
+    "download": "https://www.innerscene.com/api/library/city-bicycle-58a2a324/download",
+    "file": "bicycle-source.glb",
+    "license": "CC0-1.0",
+    "author": "Innerscene",
+    "bytes": 429940,
+    "sha256": "1c9f5b5f95a869b273c4e2023c37392d22872286efe8e0cd7f640146611ce802"
+  },
+  {
+    "kind": "motorcycle",
+    "name": "Sport motorcycle",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/sport-motorcycle-e21e8303",
+    "download": "https://www.innerscene.com/api/library/sport-motorcycle-e21e8303/download",
+    "file": "motorcycle-source.glb",
+    "license": "CC0-1.0",
+    "author": "Innerscene",
+    "bytes": 7497844,
+    "sha256": "d6d5312ad553dae2ee3064f99a52439d790336bed0063398d625012f407418df"
+  },
+  {
+    "kind": "pedestrian",
+    "name": "Jordan animated walk",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/relaxed-walk-jordan-3d-person-animated-7ab9479d",
+    "download": "https://www.innerscene.com/api/library/relaxed-walk-jordan-3d-person-animated-7ab9479d/download",
+    "file": "pedestrian-source.glb",
+    "license": "CC0-1.0",
+    "author": "Innerscene / MakeHuman CC0",
+    "bytes": 23570712,
+    "sha256": "3f4f8dfc9afcb4d197250f73b0200c19d5f8a6b559d758f95d1cb112b5ec59ca"
+  },
+  {
+    "kind": "pedestrian-locomotion",
+    "name": "Sam locomotion collection",
+    "source": "https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f",
+    "download": "https://www.innerscene.com/api/library/locomotion-collection-sam-3d-person-animated-dc23800f/download",
+    "file": "pedestrian-sam-source.glb",
+    "author": "Innerscene / MakeHuman CC0",
+    "license": "CC0-1.0",
+    "bytes": 21871980,
+    "sha256": "288af86ec0581d78bb8dc495e036736adfc35f8c7c11dc6a0d6b538ad2c0d7b7"
+  },
+  {
+    "kind": "pedestrian-head-morph",
+    "name": "MakeHuman Asian young male macro",
+    "source": "https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/targets/macrodetails/asian-male-young.target",
+    "file": "makehuman-sources/asian-male-young.target",
+    "author": "MakeHuman Community",
+    "license": "CC0-1.0",
+    "bytes": 421040,
+    "sha256": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc"
+  },
+  {
+    "kind": "pedestrian-head-morph-reference",
+    "name": "MakeHuman Caucasian young male macro",
+    "source": "https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/targets/macrodetails/caucasian-male-young.target",
+    "file": "makehuman-sources/caucasian-male-young.target",
+    "author": "MakeHuman Community",
+    "license": "CC0-1.0",
+    "bytes": 396479,
+    "sha256": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5"
+  },
+  {
+    "kind": "pedestrian-morph-base",
+    "name": "MakeHuman hm08 base mesh",
+    "source": "https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj",
+    "file": "makehuman-sources/base.obj",
+    "author": "MakeHuman Community",
+    "license": "CC0-1.0",
+    "bytes": 1749303,
+    "sha256": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+  },
+  {
+    "kind": "pedestrian-skin",
+    "name": "MakeHuman young_asian_male UV skin",
+    "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+    "download": "https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+    "file": "makehuman-sources/young_lightskinned_male_diffuse3.png",
+    "author": "MakeHuman Community",
+    "license": "CC0-1.0",
+    "bytes": 3593099,
+    "sha256": "f50016a5507fc687dc8df06599c8ea48de950cd185de33a71cafc1319ddab4d5"
+  },
+  {
+    "kind": "pedestrian-skin-material",
+    "name": "MakeHuman young_asian_male material and source CC0 notice",
+    "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+    "file": "makehuman-sources/young_asian_male.mhmat",
+    "author": "MakeHuman Community",
+    "license": "CC0-1.0",
+    "bytes": 1452,
+    "sha256": "9fdfc9863cd15d1359311435f2da7de3906f81d6eea549fba6bf14cd82ceb6a0"
+  },
+  {
+    "kind": "pedestrian-animation",
+    "name": "Universal Animation Library Standard v3.0",
+    "author": "Quaternius",
+    "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+    "downloadPage": "https://quaternius.itch.io/universal-animation-library",
+    "license": "CC0-1.0",
+    "licenseFile": "quaternius-sources/License.txt",
+    "file": "quaternius-sources/UAL1_Standard.glb",
+    "bytes": 7618436,
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997"
+  }
+]

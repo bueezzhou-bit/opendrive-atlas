@@ -1,0 +1,2 @@
+/** Format downloads off the UI thread without changing the active working document. */
+export function formattedXmlFile(file){return new Promise((resolve,reject)=>{const worker=new Worker('/viewer-export-worker.js',{type:'module'});worker.onmessage=({data})=>{worker.terminate();data.error?reject(Error(data.error)):resolve(data.file);};worker.onerror=()=>{worker.terminate();reject(Error('XML 排版失败，请重试'));};worker.postMessage({file});});}

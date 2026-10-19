@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "day",
+    "file": "day.hdr",
+    "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_48d_partly_cloudy_puresky_2k.hdr",
+    "sha256": "5244534e9cf5b606f2ff513aa00ddb161b0a4826ffd88a0d3bd03ac29247d198",
+    "bytes": 5451493,
+    "license": "CC0-1.0"
+  },
+  {
+    "mode": "dawn",
+    "file": "dawn-4k.hdr",
+    "source": "https://polyhaven.com/a/qwantani_dawn_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/qwantani_dawn_puresky_4k.hdr",
+    "sha256": "62f7763a04916700972069a34ebc1f966e3ed26e5c7a96008749497b37d2ba1d",
+    "bytes": 16973138,
+    "license": "CC0-1.0",
+    "processing": "Original photographic HDR; display exposure set in viewer shader"
+  },
+  {
+    "mode": "sunset",
+    "file": "sunset-4k.hdr",
+    "source": "https://polyhaven.com/a/qwantani_sunset_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/qwantani_sunset_puresky_4k.hdr",
+    "sha256": "10ac5a0327925511e17fb0b6d903899265ffbb2b4a5ebdc9c66abec38778eddb",
+    "bytes": 16890545,
+    "license": "CC0-1.0",
+    "processing": "Original photographic HDR; display exposure set in viewer shader"
+  },
+  {
+    "mode": "night",
+    "file": "night-clouds-4k.hdr",
+    "source": "https://polyhaven.com/a/qwantani_dusk_2_puresky",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/qwantani_dusk_2_puresky_4k.hdr",
+    "sha256": "dbe5f750e4753f51ef8d178553318ad8550035cac0ce5cfab058e76cf8f021d2",
+    "bytes": 17976514,
+    "license": "CC0-1.0",
+    "processing": "Dusk cloud photography, cool dark grading in viewer shader; not original night capture"
+  }
+]

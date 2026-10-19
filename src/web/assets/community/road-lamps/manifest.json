@@ -1,0 +1,20 @@
+[
+  {
+    "file": "highway.glb",
+    "bytes": 174700,
+    "sha256": "5dc04b81c19d632ea8b0a749e2df4d6173f7c852f1541a1b185c450801232b37",
+    "source": "Locally authored by scripts/build-road-lamps.py; not downloaded"
+  },
+  {
+    "file": "residential.glb",
+    "bytes": 104436,
+    "sha256": "66a31d21662d4b605a921063d9f039d568ebadb6bd565494fd8921f9ae428e7c",
+    "source": "Locally authored by scripts/build-road-lamps.py; not downloaded"
+  },
+  {
+    "file": "urban.glb",
+    "bytes": 104424,
+    "sha256": "b3726a9bf07bf4efd74461e95bfcc246a849639526281682d0452306da64d29a",
+    "source": "Locally authored by scripts/build-road-lamps.py; not downloaded"
+  }
+]

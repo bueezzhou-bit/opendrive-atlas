@@ -1,0 +1,6 @@
+# Included OpenSCENARIO examples
+
+- **ASAM official signalized T intersection**: original `ASAM_OpenSCENARIO_XML/Signalized_T_Intersection.xosc` and `ASAM_OpenDRIVE/Signalized_T_Intersection.xodr` from [ASAM-OpenX-Examples](https://github.com/asam-ev/ASAM-OpenX-Examples). The original XML 1.4 example is preserved. ASAM's public [OpenSCENARIO user guide](https://www.asam.net/fileadmin/Standards/OpenSCENARIO/ASAM_OpenSCENARIO_BS-1-2_User-Guide_V1-2-0.html) includes the unrestricted distribution license for supplied examples. Atlas resolves the source stopline reference and bridges the signal phases in an isolated execution copy.
+- **esmini cut-in and braking example**: `resources/xosc/cut-in_simple.xosc`, `resources/xodr/straight_500m.xodr` and `resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc` from [esmini v3.9.0](https://github.com/esmini/esmini/tree/v3.9.0/resources). The XOSC header identifies SimS as its author. This is an esmini example, not an ASAM-authored example. esmini is distributed under [MPL-2.0](https://github.com/esmini/esmini/blob/v3.9.0/LICENSE).
+
+Files are retained unchanged under each example folder, with hashes in `manifest.json`. Selecting an example loads its original map only into the local execution service; it does not replace the edited Atlas map. The exported adapted replay references the current edited map by filename.

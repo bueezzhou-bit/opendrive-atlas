@@ -1,0 +1,13 @@
+{
+  "version": "3.9.0",
+  "source": "https://github.com/esmini/esmini/tree/v3.9.0",
+  "release": "https://github.com/esmini/esmini/releases/download/v3.9.0/esmini-bin_Windows.zip",
+  "license": "MPL-2.0",
+  "dll": {
+    "file": "esmini-3.9.0/esmini/bin/esminiLib.dll",
+    "bytes": 30686208,
+    "sha256": "8ceee4603072cc46a9867c662f5fb9f3f77ad4df42ac1ccd2aa022b6b4b24ec2"
+  },
+  "archiveSha256": "896d2169d4669f851aadd43cf6789f20dbdf39792f6c31ea54810b8a17b20fdd",
+  "archiveFile": "D:/Atlas-runtime/downloads/esmini-bin_Windows-v3.9.0.zip"
+}

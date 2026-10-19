@@ -1,0 +1,17 @@
+import * as THREE from 'three';
+export function shapeHandles(scene,camera,renderer,controls){
+ const group=new THREE.Group();scene.add(group);let points=[],change=null,mode='xy',drag=null,active=-1;
+ const arrow=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(),1,0xffdc70);arrow.visible=false;scene.add(arrow);
+ const ray=new THREE.Raycaster(),plane=new THREE.Plane();
+ function paint(){for(const o of group.children)o.material.color.setHex(o.userData.index===active?0xffe2a0:o.userData.locked?0x89959e:0xc87825);}
+ function cast(e){const r=renderer.domElement.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),camera);}
+ function clear(){active=-1;arrow.visible=false;drag=null;controls.enabled=true;for(const o of group.children){o.geometry.dispose();o.material.dispose();}group.clear();points=[];}
+ function show(data,axis,callback){clear();points=data.map(p=>new THREE.Vector3(p[0],p[1],p[2]));mode=axis;change=callback;for(let i=0;i<points.length;i++){const locked=data[i][3]??(i===0);const mesh=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),new THREE.MeshBasicMaterial({color:locked?0x89959e:0xffad46,depthTest:false}));mesh.position.copy(points[i]);mesh.userData.index=i;mesh.userData.locked=locked;mesh.renderOrder=100;group.add(mesh);}update();}
+ function update(){const height=Math.max(1,renderer.domElement.clientHeight);for(const mesh of group.children)mesh.scale.setScalar(Math.max(.01,camera.position.distanceTo(mesh.position)*Math.tan(camera.fov*Math.PI/360)*10/height));}
+ const canvas=renderer.domElement;
+ canvas.addEventListener('pointerdown',e=>{if(e.button!==0||!points.length)return;cast(e);const hit=ray.intersectObjects(group.children)[0];if(!hit){active=-1;paint();return;}active=hit.object.userData.index;paint();e.stopImmediatePropagation();e.preventDefault();controls.enabled=false;drag={locked:hit.object.userData.locked,index:hit.object.userData.index,startY:e.clientY,base:hit.object.position.clone()};plane.setFromNormalAndCoplanarPoint(new THREE.Vector3(0,1,0),drag.base);canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);},true);
+ canvas.addEventListener('pointermove',e=>{if(!drag)return;e.stopImmediatePropagation();if(drag.locked)return;const p=points[drag.index];if(mode==='z'){const r=canvas.getBoundingClientRect();p.y=drag.base.y+(drag.startY-e.clientY)*camera.position.distanceTo(drag.base)*Math.tan(camera.fov*Math.PI/360)*2/r.height;}else{cast(e);ray.ray.intersectPlane(plane,p);}group.children[drag.index].position.copy(p);const delta=p.clone().sub(drag.base),length=delta.length();arrow.visible=length>.02;if(arrow.visible){arrow.position.copy(drag.base);arrow.setDirection(delta.normalize());arrow.setLength(length,Math.min(length*.25,2),Math.min(length*.12,1));}},true);
+ canvas.addEventListener('pointerup',e=>{if(!drag)return;e.stopImmediatePropagation();arrow.visible=false;const moved=points[drag.index].distanceTo(drag.base)>.001;drag=null;controls.enabled=true;canvas.releasePointerCapture(e.pointerId);if(moved)change?.(points.map(p=>p.toArray()));},true);
+ canvas.addEventListener('pointercancel',()=>{arrow.visible=false;if(drag){points[drag.index].copy(drag.base);group.children[drag.index].position.copy(drag.base);}drag=null;controls.enabled=true;},true);
+ return {show,clear,update,setMode:axis=>{mode=axis;},selectedPoint:()=>active>=0?points[active].toArray():null};
+}

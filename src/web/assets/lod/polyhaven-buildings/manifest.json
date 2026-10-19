@@ -1,0 +1,62 @@
+{
+  "source": "https://polyhaven.com/a/modular_factory_facade",
+  "license": "CC0-1.0",
+  "assembly": "Local generic brick buildings assembled from original facade modules; not surveyed schools or hospitals",
+  "generator": "scripts/assemble-polyhaven-environment.mjs",
+  "files": [
+    {
+      "file": "brick-campus-far.glb",
+      "bytes": 255680,
+      "triangles": 53434,
+      "sha256": "858ef727c0426f521b8cb2c9a78195ff455d7b4e522191720d2b562491887a81"
+    },
+    {
+      "file": "brick-campus-mid.glb",
+      "bytes": 653820,
+      "triangles": 58015,
+      "sha256": "ae18ecf89718771359955eeac004bdbfaf8d28fdcebbfce54b439e98c775834b"
+    },
+    {
+      "file": "brick-campus-near.glb",
+      "bytes": 2131684,
+      "triangles": 106758,
+      "sha256": "fdcc382188091ba3ffc995b515c94c81a8bd53ce8e4cf4d8ed99d52b777402fa"
+    },
+    {
+      "file": "brick-offices-far.glb",
+      "bytes": 260520,
+      "triangles": 63168,
+      "sha256": "657ba1349a5c17c7b8ca3df99e619a9e025a66afa4b73ee8146c9e69b5f1c6a9"
+    },
+    {
+      "file": "brick-offices-mid.glb",
+      "bytes": 658664,
+      "triangles": 68001,
+      "sha256": "dd77fe218b2aac5f817338e355e78822b8462c5ae3b78569136a12b38463bff7"
+    },
+    {
+      "file": "brick-offices-near.glb",
+      "bytes": 2136528,
+      "triangles": 122478,
+      "sha256": "8248b28a17751d607edea984841e336adf65e3286a3ec5d1362a255a9c0d0a46"
+    },
+    {
+      "file": "factory-hall-far.glb",
+      "bytes": 255284,
+      "triangles": 39047,
+      "sha256": "ff244d4e94a8e6cb4438d797d03c32c799b31909a7afe42ca1ffebd3755f6099"
+    },
+    {
+      "file": "factory-hall-mid.glb",
+      "bytes": 652324,
+      "triangles": 43617,
+      "sha256": "365e3aac02c7a9be1ba4725cfd74dbfebeafdb5244a35ebe9bf9bf19170646c9"
+    },
+    {
+      "file": "factory-hall-near.glb",
+      "bytes": 2187588,
+      "triangles": 86006,
+      "sha256": "e7b49b15bd4d2fcd6b703568d1e814a109011a8beeeca95352ece69f378aafd7"
+    }
+  ]
+}

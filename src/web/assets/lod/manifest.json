@@ -1,0 +1,90 @@
+{
+  "license": "CC0-1.0",
+  "generator": "gltf-transform meshoptimizer, weld and attribute-preserving simplification",
+  "models": [
+    {
+      "source": "modular_urban_apartments_facade/apartment-2",
+      "level": "near",
+      "before": 270045,
+      "after": 4615,
+      "bytes": 2035796
+    },
+    {
+      "source": "modular_urban_apartments_facade/apartment-2",
+      "level": "mid",
+      "before": 270045,
+      "after": 2572,
+      "bytes": 637956
+    },
+    {
+      "source": "modular_urban_apartments_facade/apartment-2",
+      "level": "far",
+      "before": 270045,
+      "after": 2051,
+      "bytes": 281144
+    },
+    {
+      "source": "modular_urban_apartments_facade/apartment-4",
+      "level": "near",
+      "before": 270045,
+      "after": 4615,
+      "bytes": 2041140
+    },
+    {
+      "source": "modular_urban_apartments_facade/apartment-4",
+      "level": "mid",
+      "before": 270045,
+      "after": 2572,
+      "bytes": 643300
+    },
+    {
+      "source": "modular_urban_apartments_facade/apartment-4",
+      "level": "far",
+      "before": 270045,
+      "after": 2051,
+      "bytes": 286488
+    },
+    {
+      "source": "tree_small_02/tree_small_02_1k",
+      "level": "near",
+      "before": 2062487,
+      "after": 51272,
+      "bytes": 4182348
+    },
+    {
+      "source": "tree_small_02/tree_small_02_1k",
+      "level": "mid",
+      "before": 2062487,
+      "after": 16543,
+      "bytes": 1401688
+    },
+    {
+      "source": "tree_small_02/tree_small_02_1k",
+      "level": "far",
+      "before": 2062487,
+      "after": 4808,
+      "bytes": 461428
+    },
+    {
+      "source": "shrub_02/shrub_02_1k",
+      "level": "near",
+      "before": 27254,
+      "after": 7328,
+      "bytes": 591172
+    },
+    {
+      "source": "shrub_02/shrub_02_1k",
+      "level": "mid",
+      "before": 27254,
+      "after": 1590,
+      "bytes": 199828
+    },
+    {
+      "source": "shrub_02/shrub_02_1k",
+      "level": "far",
+      "before": 27254,
+      "after": 406,
+      "bytes": 71304
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "reviewed": "2026-10-05",
+  "models": [
+    {
+      "id": "residential-block",
+      "title": "Residential building lowpoly apartment block",
+      "source": "https://opengameart.org/content/residential-building-lowpoly-apartment-block",
+      "author": "Mixazzz",
+      "environment": "residential",
+      "license": "CC0, explicit asset-page declaration",
+      "original": {
+        "file": "output/residential-building.zip",
+        "bytes": 15761198,
+        "sha256": "1cbb7fb9407025a885246a4a014dfebd12c38b63bcc873583633f9a66ef67e2e"
+      },
+      "lods": [
+        {
+          "level": "near",
+          "file": "src/web/assets/lod/community/residential-block-near.glb",
+          "bytes": 3386380,
+          "sha256": "62d2c7e4cb76f195b413c7a404b23bc4c7e98e98f8f942a762538e4ba33a426e",
+          "triangles": 1647,
+          "materials": 20
+        },
+        {
+          "level": "mid",
+          "file": "src/web/assets/lod/community/residential-block-mid.glb",
+          "bytes": 1021552,
+          "sha256": "5c7b65472daac195b96c69b23a6b486f2814ecb3fbf9a2bc0e435a8fad3ad0b9",
+          "triangles": 1157,
+          "materials": 20
+        },
+        {
+          "level": "far",
+          "file": "src/web/assets/lod/community/residential-block-far.glb",
+          "bytes": 303592,
+          "sha256": "b1169525079ae362a800383f3e3902ce984f0430ed2e914fa6a38d247b1c8b6f",
+          "triangles": 1058,
+          "materials": 20
+        }
+      ]
+    },
+    {
+      "id": "chinese-house",
+      "title": "Old Chinese Roof House",
+      "source": "https://freepoly.org/library",
+      "author": "Freepoly",
+      "environment": "traditional",
+      "license": "CC0, publisher library declaration; no separate per-file license found",
+      "original": {
+        "file": "output/asset-review/freepoly/chinese-house.blend",
+        "bytes": 24763808,
+        "sha256": "2a65b7c77e2b70c7aa52b5edcc781cfbb193cef8fb03758f4d8c3ce25286221e"
+      },
+      "lods": [
+        {
+          "level": "near",
+          "file": "src/web/assets/lod/community/chinese-house-near.glb",
+          "bytes": 13425456,
+          "sha256": "5dc18368d71ed2748cecc24da95443120b17d179fa19ae2654556723fa32db1c",
+          "triangles": 150000,
+          "materials": 5
+        },
+        {
+          "level": "mid",
+          "file": "src/web/assets/lod/community/chinese-house-mid.glb",
+          "bytes": 7756916,
+          "sha256": "4cb72a6ca757e746fc00627bf4137453fdd0dc882680e753f3e246c75cda6cf3",
+          "triangles": 90000,
+          "materials": 5
+        },
+        {
+          "level": "far",
+          "file": "src/web/assets/lod/community/chinese-house-far.glb",
+          "bytes": 4267164,
+          "sha256": "73185ea0358335af251da8ffdb3d741f8ed40cd71dc42c1ff2b7f82375bfc51e",
+          "triangles": 50000,
+          "materials": 5
+        }
+      ]
+    },
+    {
+      "id": "chinese-store",
+      "title": "Chinese Wood Building Store",
+      "source": "https://freepoly.org/library",
+      "author": "Freepoly",
+      "environment": "traditional",
+      "license": "CC0, publisher library declaration; no separate per-file license found",
+      "original": {
+        "file": "output/asset-review/freepoly/chinese-store.blend",
+        "bytes": 30335944,
+        "sha256": "de1b3e638c3b4465359875aa67007b4ad8d74a7b25dc6b5f946eb2b23663794f"
+      },
+      "lods": [
+        {
+          "level": "near",
+          "file": "src/web/assets/lod/community/chinese-store-near.glb",
+          "bytes": 10995816,
+          "sha256": "6817fdc7e6987377c6b4df580a717612b4b298d4ba0aeb41c6bdc577dfb5af68",
+          "triangles": 150000,
+          "materials": 8
+        },
+        {
+          "level": "mid",
+          "file": "src/web/assets/lod/community/chinese-store-mid.glb",
+          "bytes": 5421344,
+          "sha256": "cd7af520064b962d932bf6a3d92c026df518c6c59338c593ab6ff10a385692f3",
+          "triangles": 90000,
+          "materials": 8
+        },
+        {
+          "level": "far",
+          "file": "src/web/assets/lod/community/chinese-store-far.glb",
+          "bytes": 2959676,
+          "sha256": "5dd722a25a969107ee6ff77fa3e4031666564f1a5f907a782c8091b0b706b572",
+          "triangles": 50000,
+          "materials": 8
+        }
+      ]
+    },
+    {
+      "id": "chinese-restaurant",
+      "title": "Old Chinese Restaurant",
+      "source": "https://freepoly.org/library",
+      "author": "Freepoly",
+      "environment": "traditional",
+      "license": "CC0, publisher library declaration; no separate per-file license found",
+      "original": {
+        "file": "output/asset-review/freepoly/chinese-restaurant.blend",
+        "bytes": 27913693,
+        "sha256": "1d8e597eb2563aef99072e102dfadc4d8a6051a9eba05b1973317069ae155e53"
+      },
+      "lods": [
+        {
+          "level": "near",
+          "file": "src/web/assets/lod/community/chinese-restaurant-near.glb",
+          "bytes": 11568248,
+          "sha256": "32e34df174aff681c74e8e46c2d449445d44ce20cc22073b03de788721fce72b",
+          "triangles": 150000,
+          "materials": 4
+        },
+        {
+          "level": "mid",
+          "file": "src/web/assets/lod/community/chinese-restaurant-mid.glb",
+          "bytes": 6840104,
+          "sha256": "e23e34567c98c0c741dae57f6af927fa128da64c86bd6e7caf19d06f517c7012",
+          "triangles": 90000,
+          "materials": 4
+        },
+        {
+          "level": "far",
+          "file": "src/web/assets/lod/community/chinese-restaurant-far.glb",
+          "bytes": 4101040,
+          "sha256": "1778a738bd61a0146f081ba4249964cbc32234745b6e73b5dbe8d245b85c2320",
+          "triangles": 50000,
+          "materials": 4
+        }
+      ]
+    },
+    {
+      "id": "pavilion",
+      "title": "Chinese four corner pavilion",
+      "source": "https://vvaytoyek.itch.io/chinese-four-corner-pavilion-free",
+      "author": "VVayToyek",
+      "environment": "park",
+      "license": "CC0, explicit asset-page declaration",
+      "original": {
+        "file": "output/chinese-pavilion.zip",
+        "bytes": 2777866,
+        "sha256": "008fb5c4508ce57c4203e5763fd01a177ded16ca94fd5de34ea26c422b483efa"
+      },
+      "lods": [
+        {
+          "level": "near",
+          "file": "src/web/assets/lod/community/pavilion-near.glb",
+          "bytes": 3707144,
+          "sha256": "db4acf3c3c61c1751d667f89c7a4869a83e191387ee048650ebbaacb97e010cf",
+          "triangles": 76926,
+          "materials": 5
+        },
+        {
+          "level": "mid",
+          "file": "src/web/assets/lod/community/pavilion-mid.glb",
+          "bytes": 2498244,
+          "sha256": "cad328bf49840262189db3997785e49f59cea50d6c0a818c976a1016f87506a8",
+          "triangles": 34634,
+          "materials": 5
+        },
+        {
+          "level": "far",
+          "file": "src/web/assets/lod/community/pavilion-far.glb",
+          "bytes": 832084,
+          "sha256": "8bad40324f863d461d325126b61b4ac19f97d895f435a3c7050f13d11ef08ca3",
+          "triangles": 11493,
+          "materials": 5
+        }
+      ]
+    }
+  ]
+}

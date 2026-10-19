@@ -1,0 +1,178 @@
+import {markStripes,markIntervals} from './road-mark-presets.js';
+import {laneArrowDirections,appendLaneArrow} from './lane-arrows.js';
+import { parseXml, child, children } from './xml-lite.js';
+import { pointOnRoad } from './geometry.js';
+import { repeatFurniture, outlineFurniture, furnitureKind } from './road-furniture.js';
+import { createSurfaceSampler, nearestReference } from './furniture-ground.js';
+import {readTrafficMetadata} from './junction-traffic.js';
+
+const supported = new Set(['line','arc','spiral','poly3','paramPoly3']);
+const numbers = (a) => Object.fromEntries(Object.entries(a).map(([k,v])=>[k, /^[-+]?\d/.test(v) && Number.isFinite(Number(v)) ? Number(v):v]));
+const records = (node,name) => children(node,name).map(n=>numbers(n.attributes));
+const links = node => ['predecessor','successor'].flatMap(type=>children(child(node,'link'),type).map(n=>({type,...n.attributes})));
+const sourceElements = (node,name) => children(node,name).map(n=>({...n.attributes,...readTrafficMetadata(n),kind:name,validity:records(n,'validity'),repeats:records(n,'repeat'),localOutlines:[...children(n,'outline'),...children(child(n,'outlines'),'outline')].map(outline=>records(outline,'cornerLocal')),complex:Boolean(child(n,'outlines')||child(n,'outline')||child(n,'repeat'))}));
+const poly = (p,t) => ((Number(p?.d??0)*t+Number(p?.c??0))*t+Number(p?.b??0))*t+Number(p?.a??0);
+export function profileValue(records,s,key='s') {
+  const r=records.findLast(p=>Number(p[key])<=s);
+  return r?poly(r,s-Number(r[key])):0;
+}
+
+/** Parse one road at a time so source XML memory does not scale with file size. */
+export async function readMapStream(chunks,onRoad,onProgress=()=>{},onHeader=()=>{},onJunction=null,onController=null) {
+  let buffer='',roadText='',capturing=false,captureName='',bytes=0,rootSeen=false,closed=false,count=0,headerSeen=false;
+  const stack=[];
+  for await (const chunk of chunks) {
+    bytes+=chunk.length;buffer+=chunk;
+    while(buffer.length) {
+      const begin=buffer.indexOf('<');
+      if(begin<0){if(!stack.length&&buffer.trim())throw new Error('Unexpected XML text');if(capturing)roadText+=buffer;buffer='';break;}
+      if(!stack.length&&buffer.slice(0,begin).trim())throw new Error('Unexpected XML text');
+      if(begin){if(capturing)roadText+=buffer.slice(0,begin);buffer=buffer.slice(begin);}
+      let end;
+      if(buffer.startsWith('<!--')) {end=buffer.indexOf('-->');if(end<0)break;end+=3;}
+      else if(buffer.startsWith('<![CDATA[')){end=buffer.indexOf(']]>');if(end<0)break;end+=3;}
+      else {const match=/^<(?:[^>"']|"[^"]*"|'[^']*')*>/.exec(buffer);if(!match)break;end=match[0].length;}
+      const token=buffer.slice(0,end);buffer=buffer.slice(end);
+      if(/^<!DOCTYPE|^<!ENTITY/i.test(token))throw new Error('DTD and entities are not supported');
+      if(token.startsWith('<?')||token.startsWith('<!')){if(capturing)roadText+=token;continue;}
+      const closing=token.startsWith('</'),name=token.match(/^<\/?([^\s/>]+)/)?.[1];
+      const selfClosing=/\/\s*>$/.test(token);
+      if(closing){if(stack.pop()!==name)throw new Error(`Malformed XML: ${name}`);}
+      else {
+        if(!rootSeen){if(name!=='OpenDRIVE')throw new Error('Expected OpenDRIVE root');rootSeen=true;}
+        else if(!stack.length)throw new Error('Multiple XML roots');
+        if((name==='road'||name==='header'||(name==='junction'&&onJunction)||(name==='controller'&&onController))&&stack.length===1){capturing=true;captureName=name;roadText='';}
+        if(!selfClosing)stack.push(name);
+      }
+      if(capturing)roadText+=token;
+      if(roadText.length>32*1024*1024)throw new Error('Single road exceeds 32 MiB limit');
+      if(capturing&&name===captureName&&(closing||selfClosing)){
+        const node=parseXml(roadText);
+        if(name==='road'){const pending=onRoad(parseViewerRoad(node));if(pending?.then)await pending;count++;}
+        else if(name==='junction'){onJunction(node);}else if(name==='controller'){onController(node);}else {headerSeen=true;onHeader({georeference:child(node,'geoReference')?.text?.trim()??'',offset:numbers(child(node,'offset')?.attributes??{}),name:node.attributes.name??''});}
+        capturing=false;roadText='';
+      }
+      if(closing&&name==='OpenDRIVE')closed=true;
+    }
+    if(buffer.length>32*1024*1024)throw new Error('XML token exceeds limit');
+    onProgress(bytes,count);
+  }
+  if(buffer.trim()||stack.length||!closed||!count&&!headerSeen)throw new Error('Incomplete OpenDRIVE document');
+  return count;
+}
+
+export function parseViewerRoad(node) {
+  const a=node.attributes;
+  const road={id:a.id,name:a.name||'',length:Number(a.length),junction:a.junction??'-1',rule:a.rule??'RHT'};
+  road.roundaboutId=children(node,'userData').find(n=>n.attributes.code==='atlas.roundabout')?.attributes.value||null;
+  road.templateId=children(node,'userData').find(n=>n.attributes.code==='atlas.template')?.attributes.value||null;
+  road.templateName=children(node,'userData').find(n=>n.attributes.code==='atlas.template.name')?.attributes.value||null;
+  const center=children(node,'userData').find(n=>n.attributes.code==='atlas.roundabout.center')?.attributes.value?.split(',').map(Number);
+  road.roundaboutCenter=center?.length===3&&center.every(Number.isFinite)?center:null;
+  road.environmentType=child(node,'type')?.attributes.type??'';
+  road.types=children(node,'type').map(n=>({...numbers(n.attributes),speed:child(n,'speed')?numbers(child(n,'speed').attributes):null}));
+  const provenance=children(node,'userData').find(n=>n.attributes.code==='osm-provenance');
+  if(provenance){try{road.environmentType=JSON.parse(provenance.attributes.value).tags?.highway??road.environmentType;}catch{ /* Optional display metadata. */ }}
+  if(!road.id||!Number.isFinite(road.length)||road.length<=0||road.length>100000)throw new Error('Invalid road ID or length');
+  road.geometrySegments=children(child(node,'planView'),'geometry').map(g=>{
+    const shape=g.children[0];
+    if(!shape||!supported.has(shape.name))throw new Error(`Road ${road.id}: unsupported geometry ${shape?.name}`);
+    return {...numbers(g.attributes),...numbers(shape.attributes),type:shape.name};
+  });
+  if(!road.geometrySegments.length)throw new Error(`Road ${road.id}: no geometry`);
+  road.elevation=records(child(node,'elevationProfile'),'elevation');
+  road.bank=records(child(node,'lateralProfile'),'superelevation');
+  const lanes=child(node,'lanes');road.offsets=records(lanes,'laneOffset');
+  road.sections=children(lanes,'laneSection').map(section=>({s:Number(section.attributes.s),lanes:['left','center','right'].flatMap(side=>children(child(section,side),'lane')).map(l=>({id:Number(l.attributes.id),type:l.attributes.type,direction:l.attributes.direction,widths:records(l,'width'),borders:records(l,'border'),marks:records(l,'roadMark'),heights:records(l,'height'),speeds:records(l,'speed')}))}));
+  road.links=links(node);
+  children(lanes,'laneSection').forEach((section,i)=>['left','center','right'].flatMap(side=>children(child(section,side),'lane')).forEach((lane,j)=>{road.sections[i].lanes[j].links=links(lane);}));
+  road.objects=sourceElements(child(node,'objects'),'object');
+  road.signals=sourceElements(child(node,'signals'),'signal');
+  road.signalReferences=sourceElements(child(node,'signals'),'signalReference');
+  return road;
+}
+
+/** Road-space to world-space, including elevation and superelevation. */
+export function surfacePoint(road,s,t) {
+  const bank=profileValue(road.bank,s),p=pointOnRoad(road,s,t*Math.cos(bank));
+  return [p.x,profileValue(road.elevation,s)+t*Math.sin(bank),-p.y];
+}
+
+export function sampleViewerRoad(road,step=3,origin=[0,0,0]) {
+  const positions=[],colors=[],white=[],yellow=[],edges=[],centers=[],anchors=[];
+  const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
+  const add=(p)=>{if(!p.every(Number.isFinite))throw new Error(`Road ${road.id}: nonfinite coordinates`);for(let i=0;i<3;i++){bounds[i]=Math.min(bounds[i],p[i]);bounds[i+3]=Math.max(bounds[i+3],p[i]);}};
+  const point=(s,t)=>{const p=surfacePoint(road,s,t).map((v,i)=>v-origin[i]);add(p);return p;};
+  const triangle=(a,b,c,color)=>{positions.push(...a,...b,...c);for(let i=0;i<3;i++)colors.push(...color);};
+  for(let sectionIndex=0;sectionIndex<road.sections.length;sectionIndex++) {
+    const section=road.sections[sectionIndex],end=road.sections[sectionIndex+1]?.s??road.length;
+    const breaks=new Set([section.s,end]);
+    for(const g of road.geometrySegments)if(g.s>section.s&&g.s<end)breaks.add(g.s);
+    for(const lane of section.lanes)for(const r of [...lane.widths,...lane.borders,...lane.marks,...(lane.heights||[])]){const s=section.s+Number(r.sOffset);if(s>section.s&&s<end)breaks.add(s);}
+    const sorted=[...breaks].sort((a,b)=>a-b),samples=[];
+    for(let i=0;i<sorted.length-1;i++){const n=Math.max(1,Math.ceil((sorted[i+1]-sorted[i])/step));for(let j=0;j<n;j++)samples.push(sorted[i]+(sorted[i+1]-sorted[i])*j/n);}samples.push(end);
+    if(samples.length>100000)throw new Error(`Road ${road.id}: excessive sampling`);
+    const rows=samples.map(s=>{
+      const offset=profileValue(road.offsets,s),row=new Map([[0,[offset,offset]]]);
+      for(const sign of [1,-1]){let t=offset;for(const lane of section.lanes.filter(l=>Math.sign(l.id)===sign).sort((a,b)=>Math.abs(a.id)-Math.abs(b.id))){
+        const width=lane.widths.length?Math.max(0,profileValue(lane.widths,s-section.s,'sOffset')):Math.max(0,Math.abs(profileValue(lane.borders,s-section.s,'sOffset'))-Math.abs(t-offset));
+        if(!Number.isFinite(width)||width>100)throw new Error(`Road ${road.id}: invalid lane width`);
+        row.set(lane.id,[t,t+sign*width]);t+=sign*width;
+      }}return row;
+    });
+    for(const lane of section.lanes){const color=lane.type==='median'?[.25,.32,.22]:lane.type==='curb'?[.48,.48,.43]:lane.type==='shoulder'?[.22,.24,.25]:lane.type==='sidewalk'?[.38,.42,.40]:lane.type==='biking'?[.10,.24,.17]:[.055,.07,.085];
+      const raised=(s,t,f,track=true)=>{const p=surfacePoint(road,s,t).map((v,i)=>v-origin[i]),h=lane.heights?.findLast(h=>Number(h.sOffset)<=s-section.s);let height=h?Number(h.inner||0)*(1-f)+Number(h.outer||0)*f:0;if(lane.id===0){for(const sign of [1,-1]){const near=section.lanes.filter(l=>l.id*sign>0).sort((a,b)=>Math.abs(a.id)-Math.abs(b.id))[0],inner=near?.heights?.findLast(h=>Number(h.sOffset)<=s-section.s);height=Math.max(height,Number(inner?.inner||0));}}p[1]+=height;if(track)add(p);return p;};
+      for(let i=0;i<samples.length-1;i++){
+        const s=samples[i],next=samples[i+1],a=rows[i].get(lane.id),b=rows[i+1].get(lane.id);
+        if(lane.id!==0){const p=raised(s,a[0],0),q=raised(s,a[1],1),r=raised(next,b[0],0),t=raised(next,b[1],1);triangle(p,q,r,color);triangle(q,t,r,color);if(lane.heights?.some(h=>Number(h.inner)||Number(h.outer))){const shade=color.map(v=>v*.72);for(const [u,v,lat,latNext]of [[p,r,a[0],b[0]],[q,t,a[1],b[1]]]){const low=point(s,lat),lowNext=point(next,latNext);triangle(u,low,v,shade);triangle(low,lowNext,v,shade);}}}
+        if(lane.id!==0){const p=raised(s,(a[0]+a[1])/2,.5),q=raised(next,(b[0]+b[1])/2,.5);p[1]+=.10;q[1]+=.10;centers.push(...p,...q);
+          const spacing=24,first=section.s+Math.min(12,(end-section.s)/2),station=first+Math.max(0,Math.ceil((s-first)/spacing))*spacing;
+          if(station>=s&&station<next)for(const direction of laneArrowDirections(road.rule,lane))appendLaneArrow(centers,p,q,(station-s)/(next-s),direction,Math.abs(a[1]-a[0]));
+        }
+        if(lane.id===0&&(!section.lanes.some(l=>l.id>0)||!section.lanes.some(l=>l.id<0))){const p=raised(s,a[1],1),q=raised(next,b[1],1);p[1]+=.10;q[1]+=.10;edges.push(...p,...q);}
+        if(lane.id!==0&&!section.lanes.some(l=>Math.sign(l.id)===Math.sign(lane.id)&&Math.abs(l.id)>Math.abs(lane.id))){const p=raised(s,a[1],1),q=raised(next,b[1],1);p[1]+=.10;q[1]+=.10;edges.push(...p,...q);}
+        const mark=lane.marks.findLast(m=>Number(m.sOffset)<=s-section.s);
+        if(mark&&mark.type!=='none')for(const stripe of markStripes(mark,lane.id)){
+          const {width,shift}=stripe;if(!Number.isFinite(width)||width<=0||width>2)continue;
+          for(const [from,to]of markIntervals(stripe.type,s,next,section.s+Number(mark.sOffset))){
+            const lateral=station=>a[1]+(b[1]-a[1])*(station-s)/(next-s),edge=(station,offset)=>raised(station,lateral(station)+shift+offset,1,false),half=width/2,p=edge(from,-half),q=edge(from,half),r=edge(to,-half),t=edge(to,half);
+            for(const v of [p,q,r,t])v[1]+=.06;(mark.color==='yellow'?yellow:white).push(...p,...q,...r,...q,...t,...r);
+          }
+        }
+      }
+    }
+    if(road.junction==='-1')for(let i=0;i<samples.length;i+=Math.max(1,Math.ceil(24/step))){const values=[...rows[i].values()].flat();anchors.push({roadId:road.id,p:surfacePoint(road,samples[i],Math.max(...values)+4).map((v,j)=>v-origin[j]),heading:pointOnRoad(road,samples[i]).heading,width:Math.max(...values)-Math.min(...values),environmentType:road.environmentType});}
+  }
+  if(!positions.length)throw new Error(`Road ${road.id}: no lane surfaces`);
+  // Source elements have their own s/t frame, independent of road banking.
+  const place=o=>{const s=Number(o.s??0),p=pointOnRoad(road,s,Number(o.t??0));return {...o,roadId:road.id,p:[p.x,profileValue(road.elevation,s),-p.y].map((v,i)=>v-origin[i]),heading:p.heading+(o.kind==='signal'?Number(o.hOffset??0)+(o.orientation==='+'?Math.PI:0):Number(o.hdg??0))};};
+  const objects=road.objects.map(place),signals=road.signals.map(place);
+  let repeatBudget=4000;
+  for(const o of objects){
+    const budget=Math.min(512,repeatBudget);
+    if(o.repeats.length)o.renderRepeat=repeatFurniture(o,road.length,place,budget);
+    else if(o.localOutlines.length&&['guardrail','barrier'].includes(furnitureKind(o)))o.renderRepeat=outlineFurniture(o,budget);
+    if(o.renderRepeat)repeatBudget-=o.renderRepeat.placements.length;
+    delete o.localOutlines;
+  }
+  // Display correction is separate from the standard's source reference-line frame.
+  const surface=objects.length||signals.length?createSurfaceSampler(positions):null,reference=[];
+  const count=Math.max(1,Math.ceil(road.length/5));
+  if(objects.some(o=>o.renderRepeat&&!o.repeats.length))for(let i=0;i<=count;i++){const s=road.length*i/count,p=pointOnRoad(road,s);reference.push({s,p:[p.x-origin[0],0,-p.y-origin[2]]});}
+  function ground(o,outline=false){
+    let height=surface(o.p[0],o.p[2]);
+    if(height===null){
+      const closest=outline?nearestReference(o.p[0],o.p[2],reference):{s:Number(o.s??0),outside:false,distance:Math.abs(Number(o.t??0))};
+      if(!closest||closest.outside||closest.distance>30)return;
+      const center=pointOnRoad(road,closest.s),dx=o.p[0]+origin[0]-center.x,dy=-(o.p[2]+origin[2])-center.y;
+      const lateral=-dx*Math.sin(center.heading)+dy*Math.cos(center.heading),bank=profileValue(road.bank,closest.s);
+      height=profileValue(road.elevation,closest.s)+lateral*Math.tan(bank)-origin[1];
+    }
+    if(Number.isFinite(height))o.groundY=height;
+  }
+  for(const o of [...objects,...signals]){
+    ground(o);
+    for(const item of o.renderRepeat?.placements??[]){ground(item,!o.repeats.length);if(item.end)ground(item.end,!o.repeats.length);}
+  }
+  return {id:road.id,name:road.name,length:road.length,environmentType:road.environmentType,junction:road.junction,templateId:road.templateId,templateName:road.templateName,roundaboutId:road.roundaboutId,roundaboutCenter:road.roundaboutCenter,links:road.links,signalReferences:road.signalReferences,sections:road.sections.length,lanes:Math.max(...road.sections.map(s=>s.lanes.filter(l=>l.id!==0).length)),geometry:[...new Set(road.geometrySegments.map(g=>g.type))].join(', '),bounds,positions:new Float32Array(positions),colors:new Float32Array(colors),white:new Float32Array(white),yellow:new Float32Array(yellow),edges:new Float32Array(edges),centers:new Float32Array(centers),anchors,objects,signals};
+}

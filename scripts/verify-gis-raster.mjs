@@ -1,0 +1,16 @@
+import {pathToFileURL} from 'node:url';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {parseXml,children,child} from '../src/domain/xml-lite.js';
+const {chromium}=await import(pathToFileURL(process.env.CODEX_PLAYWRIGHT_PATH));
+const browser=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const page=await browser.newPage({viewport:{width:1400,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:3100/');await page.locator('#file').setInputFiles('tests/fixtures/viewer-osm.osm');await page.waitForFunction(()=>document.querySelector('#roadcount').textContent==='13');await page.locator('#openGIS').click();
+ await page.addScriptTag({url:'/vendor/geotiff.js'});
+ const bytes=await page.evaluate(()=>Array.from(new Uint8Array(GeoTIFF.writeArrayBuffer(Array.from({length:16},(_,i)=>10+i),{width:4,height:4,ModelPixelScale:[0.001,0.001,0],ModelTiepoint:[0,0,0,106.439,29.592,0],GeographicTypeGeoKey:4326}))));
+ await page.locator('#gisManualImport summary').click();await page.locator('#rasterKind').selectOption('height');await page.locator('#rasterFile').setInputFiles({name:'test-dem.tif',mimeType:'image/tiff',buffer:Buffer.from(bytes)});await page.waitForFunction(()=>document.querySelector('#geoLayerStatus').textContent.includes('已匹配'));await page.locator('#gisVisibility summary').click();await page.locator('#terrainVisible').uncheck();await page.locator('#terrainVisible').check();
+ await page.locator('#gisTab-acquire').click();await page.locator('#rasterKind').selectOption('image');await page.locator('#rasterFile').setInputFiles({name:'test-dom.tif',mimeType:'image/tiff',buffer:Buffer.from(bytes)});await page.waitForFunction(()=>document.querySelector('#geoLayerStatus').textContent.includes('test-dom.tif 已匹配'));await page.locator('#imageryVisible').uncheck();await page.locator('#imageryVisible').check();await page.locator('#roadTerrain').check();
+ const geo={type:'FeatureCollection',features:[{type:'Feature',id:'test-building',properties:{height:12},geometry:{type:'Polygon',coordinates:[[[106.441,29.5902],[106.4412,29.5902],[106.4412,29.5904],[106.441,29.5904],[106.441,29.5902]]]}}]};
+ await page.locator('#gisTab-models').click();await page.locator('#gisModelsPage > details > summary').click();await page.locator('#gisFile').setInputFiles({name:'buildings.geojson',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(geo))});await page.waitForFunction(()=>!document.querySelector('#gisClear').disabled);await page.locator('#refreshFeatures').click();await page.locator('#modelFeature').selectOption('test-building');await page.locator('#featureModel').setInputFiles('src/web/assets/vrspace/sign-stop.glb');await page.waitForFunction(()=>document.querySelector('#geoLayerStatus').textContent.includes('模型已替换'));await page.locator('#modelsVisible').uncheck();await page.locator('#modelsVisible').check();await page.locator('#modelsClear').click();
+ await page.screenshot({path:'output/gis-raster.png'});assert.deepEqual(errors,[]);console.log('PASS GeoTIFF DEM/DOM import, projection, toggles and road terrain; no page errors');
+}finally{await browser.close();}

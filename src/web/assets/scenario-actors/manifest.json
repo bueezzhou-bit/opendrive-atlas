@@ -1,0 +1,211 @@
+{
+  "prepared": "2026-10-17",
+  "models": [
+    {
+      "kind": "suv",
+      "file": "suv.glb",
+      "bytes": 5180072,
+      "sha256": "5b222a465e50727a3c1ca9aa5bc5fc11a74d3c4963ba4fa68a70e1d49416712b",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/sage-five-door-crossover-suv-1db314ad"
+      ]
+    },
+    {
+      "kind": "truck",
+      "file": "truck.glb",
+      "bytes": 6346660,
+      "sha256": "b86685b91692ffe73ed543aeedf50699ecbec8c32a841df4ec0b63f14dc96f92",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/7-5-t-class-box-truck-with-roll-up-door-12baea66"
+      ]
+    },
+    {
+      "kind": "bus",
+      "file": "bus.glb",
+      "bytes": 6665692,
+      "sha256": "1bd5c8ed55b6a445bfa729b485aaa2dfd8ceece312709cf343c719dd52a6e83c",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/12-m-low-floor-city-bus-8e3c7229"
+      ]
+    },
+    {
+      "kind": "bicycle",
+      "file": "bicycle.glb",
+      "bytes": 432200,
+      "sha256": "e2a380754cbb24aaccb0c40d6ab80f2e947d21692a9bef110d8f4d23b3910958",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/city-bicycle-58a2a324"
+      ]
+    },
+    {
+      "kind": "motorcycle",
+      "file": "motorcycle.glb",
+      "bytes": 3714592,
+      "sha256": "c6d822cc4873bef5fad0b1c614cdda6f0b116177c6da5d19f0ff3668f779ca5b",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/sport-motorcycle-e21e8303"
+      ]
+    },
+    {
+      "kind": "pedestrian",
+      "file": "pedestrian-v3.glb",
+      "bytes": 10745968,
+      "sha256": "2996f6df249853b8742707e1566270eb9b8968f2c12ac090260a3ca42405ac89",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f",
+        "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+        "https://quaternius.com/packs/universalanimationlibrary.html"
+      ],
+      "up": "+Y",
+      "groundOrigin": "actual soles",
+      "legacyDerivative": {
+        "file": "pedestrian.glb",
+        "bytes": 12271680,
+        "sha256": "da5bc287e50bd3a38c4679ccd46e9476133e5f9b0f2063cc4a1953bc8686a9ae"
+      },
+      "clips": [
+        {
+          "name": "Idle",
+          "durationSeconds": 6
+        },
+        {
+          "name": "Run",
+          "durationSeconds": 0.8,
+          "cycleCount": 1,
+          "referencePlaybackRate": 1,
+          "runtimeGaitPeriodSeconds": 0.8
+        },
+        {
+          "name": "Walk",
+          "durationSeconds": 1.2,
+          "cycleCount": 1,
+          "referencePlaybackRate": 1,
+          "runtimeGaitPeriodSeconds": 1.2
+        }
+      ],
+      "feet": [
+        "foot_l",
+        "foot_r",
+        "ball_l",
+        "ball_r"
+      ],
+      "displayReferenceSpeedsMps": {
+        "Walk": 1.3,
+        "Run": 3.2
+      },
+      "cadenceBasis": "Atlas retimed engineering display settings; not measured biomechanics",
+      "previousDerivative": {
+        "file": "pedestrian-v2.glb",
+        "bytes": 10595496,
+        "sha256": "370e319da33bc68d788d4409a24086f6f221ae2d9f4a5c1ff79907c442baa4e6"
+      },
+      "derivation": "Atlas world-direction retarget from Quaternius Walk/Jog; actual sole stance normalization"
+    },
+    {
+      "kind": "cyclist",
+      "file": "cyclist-v3.glb",
+      "bytes": 9570436,
+      "sha256": "24b0a97c7933a1748835aeced2f6d3cbc42380b16951048fd375847c413fe6d5",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f",
+        "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+        "https://www.innerscene.com/tools/library/3d-parts/city-bicycle-58a2a324"
+      ],
+      "up": "+Y",
+      "groundOrigin": "tyre contact plane",
+      "legacyDerivative": {
+        "file": "cyclist.glb",
+        "bytes": 12579784,
+        "sha256": "b9c551ab902cc5db82de3a205e47db28399a4936a429acf3e4bc72bf7709fea1"
+      },
+      "clips": [
+        {
+          "name": "Ride",
+          "durationSeconds": 1.2
+        }
+      ],
+      "feet": [
+        "foot_l",
+        "foot_r",
+        "ball_l",
+        "ball_r"
+      ],
+      "wheels": [
+        "WheelFrontL",
+        "WheelRearL"
+      ],
+      "previousDerivative": {
+        "file": "cyclist-v2.glb",
+        "bytes": 10931364,
+        "sha256": "fc69eafa3271cbe56de64d741a6571b708517e9bce14f085a8b070e8b1186f30"
+      },
+      "derivation": "Atlas analytic limb bend planes, palm-basis grasp and hip hinge; retained licensed Sam and vehicle geometry"
+    },
+    {
+      "kind": "motorcyclist",
+      "file": "motorcyclist-v3.glb",
+      "bytes": 13864120,
+      "sha256": "cc8f8da3e1c6c3d9c35407c5a433c1f1181c5895da2b4d74ada1d9a1e7ca5562",
+      "forward": "+Z",
+      "units": "m",
+      "license": "CC0-1.0",
+      "sources": [
+        "https://www.innerscene.com/tools/library/3d-parts/locomotion-collection-sam-3d-person-animated-dc23800f",
+        "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+        "https://www.innerscene.com/tools/library/3d-parts/sport-motorcycle-e21e8303"
+      ],
+      "up": "+Y",
+      "groundOrigin": "tyre contact plane",
+      "legacyDerivative": {
+        "file": "motorcyclist.glb",
+        "bytes": 10787644,
+        "sha256": "11a8e2c6153972f184881f119bbab76d58b2cc7bcb9383ae9e0305afc70a5e77"
+      },
+      "clips": [
+        {
+          "name": "Ride",
+          "durationSeconds": 0.03333333333333333
+        }
+      ],
+      "feet": [
+        "foot_l",
+        "foot_r",
+        "ball_l",
+        "ball_r"
+      ],
+      "wheels": [
+        "WheelFrontL",
+        "WheelRearL"
+      ],
+      "previousDerivative": {
+        "file": "motorcyclist-v2.glb",
+        "bytes": 15263976,
+        "sha256": "0792d302fbcd7e87ce73caa579b30ccba9eb397ba90caa1bf2026288835ecfda"
+      },
+      "derivation": "Atlas analytic limb bend planes, palm-basis grasp and hip hinge; retained licensed Sam and vehicle geometry"
+    }
+  ],
+  "sourceManifest": "sources.json",
+  "preparation": "scripts/prepare-scenario-actors-v3.py (pedestrian/riders, reuses v2 source helpers); scripts/prepare-scenario-actors.py (other vehicles)"
+}

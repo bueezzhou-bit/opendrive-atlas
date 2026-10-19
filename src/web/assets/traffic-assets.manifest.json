@@ -1,0 +1,221 @@
+{
+  "retrievedAt": "2026-09-15T07:12:38.949Z",
+  "sources": [
+    {
+      "author": "VR.Space",
+      "license": "CC-BY-4.0",
+      "source": "https://sketchfab.com/3d-models/street-and-city-props-dumpster-traffic-light-27a6775c51e44bfda8e1ac8725eb3e9e",
+      "mirror": "https://github.com/luisalcab/AI-Simulation-Unity",
+      "commit": "228ee076e193a5b90a4ef22461ebb2388ebd7ab1",
+      "retrievedAt": "2026-09-15T07:02:34.070Z",
+      "files": [
+        {
+          "name": "license.txt",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/license.txt",
+          "bytes": 798,
+          "sha256": "28f01aee043d9f9f5e0c81f30e5545ae91e28ac2b44254b8780999b600094bdd"
+        },
+        {
+          "name": "meshes/metal street props low poly.001_metal street props_0_3_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.001_metal%20street%20props_0_3_0.asset",
+          "bytes": 275891,
+          "sha256": "5758c027958e889251efd23e1266115d636b721a8083358796ef82e00415082d"
+        },
+        {
+          "name": "meshes/metal street props low poly.002_metal street props_0_4_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.002_metal%20street%20props_0_4_0.asset",
+          "bytes": 635535,
+          "sha256": "30acabb668a9bbd54dff7b4af5b0a52491e63f9d91f45094db5eff2ddebcda77"
+        },
+        {
+          "name": "meshes/metal street props low poly.003_metal street props_0_5_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.003_metal%20street%20props_0_5_0.asset",
+          "bytes": 635535,
+          "sha256": "7e0b37f6aa9c4958544db6d74906984c5cea6d879183d8cfdfedbb193cc917ef"
+        },
+        {
+          "name": "meshes/metal street props low poly.005_metal street props_0_6_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.005_metal%20street%20props_0_6_0.asset",
+          "bytes": 65928,
+          "sha256": "c72e69be003c4b2a0fc134bb99b90e98ba61a4b7fc3fab18ec1c3b6963b261fb"
+        },
+        {
+          "name": "meshes/metal street props low poly.006_metal street props_0_1_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.006_metal%20street%20props_0_1_0.asset",
+          "bytes": 298719,
+          "sha256": "2c8451b02f5daa2be4d4c90317bfe7e847e910cb9f5eb6860bd597f6712093f1"
+        },
+        {
+          "name": "meshes/metal street props low poly.007_metal street props_0_2_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.007_metal%20street%20props_0_2_0.asset",
+          "bytes": 55864,
+          "sha256": "68482e0e1fa8351fa39c93689a86db0f84e4c0bbaea278c8914d452ebee562f6"
+        },
+        {
+          "name": "meshes/metal street props low poly.008_metal street props_0_9_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.008_metal%20street%20props_0_9_0.asset",
+          "bytes": 110694,
+          "sha256": "119c738afeb6aa537d328d64360257aea3ecc2434fbecc5a2a30e228286fa6d2"
+        },
+        {
+          "name": "meshes/metal street props low poly.011_metal street props_0_7_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.011_metal%20street%20props_0_7_0.asset",
+          "bytes": 295115,
+          "sha256": "3b49dfa6785718457f8a9e6ca3ee82df8c9f3bcc100c467b65d3670256ba0a51"
+        },
+        {
+          "name": "meshes/metal street props low poly.012_metal street props_0_8_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly.012_metal%20street%20props_0_8_0.asset",
+          "bytes": 129306,
+          "sha256": "9239b8669458da9157ce09ed274dc3fdfd85c693c0b4a80f0bf4fbe16f49ac63"
+        },
+        {
+          "name": "meshes/metal street props low poly_metal street props_0_0_0.asset",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/meshes/metal%20street%20props%20low%20poly_metal%20street%20props_0_0_0.asset",
+          "bytes": 304439,
+          "sha256": "74968f41af667276a74997b9ce1f60a030e649c9d337afc222332c455ee99a28"
+        },
+        {
+          "name": "textures/metal_street_props_baseColor_0.png",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/textures/metal_street_props_baseColor_0.png",
+          "bytes": 4777198,
+          "sha256": "6f1bba36a5a894171ce78e76532b18b20bdf324f00947349e8066a8b1429bcc7"
+        },
+        {
+          "name": "textures/metal_street_props_metallicRoughness_1.png",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/textures/metal_street_props_metallicRoughness_1.png",
+          "bytes": 3894293,
+          "sha256": "5f3dc8a33989a8ae1929af0413ca5f0ed40094525896a271e63d937f059e5516"
+        },
+        {
+          "name": "textures/metal_street_props_normal_3.png",
+          "url": "https://raw.githubusercontent.com/luisalcab/AI-Simulation-Unity/228ee076e193a5b90a4ef22461ebb2388ebd7ab1/CarSimulation/Assets/Models/Street/Street_and_City_Props_Dumpster_Traffic_Light/textures/metal_street_props_normal_3.png",
+          "bytes": 4920226,
+          "sha256": "41660aba136f47e8ae8f85e03d66e335f0091a4dd20e5876aa4b61f1372fb388"
+        }
+      ]
+    },
+    {
+      "author": "flavio",
+      "source": "https://opengameart.org/content/guardrail",
+      "download": "https://opengameart.org/sites/default/files/guardrail.zip",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "sourceArchiveSha256": "8faa537ce795d19f2b7a7dd5b6b554a4257ee1fc82a724cec9aba2e163013284",
+      "modifiedAssetLicense": "CC-BY-SA-4.0"
+    }
+  ],
+  "models": [
+    {
+      "file": "vrspace/traffic-light.glb",
+      "triangles": 1488,
+      "bytes": 59060,
+      "sha256": "0e98668f211575b53e1b205ce41af088901fe3e10df72b54b4429ed2f64fb0ae",
+      "size": [
+        0.4584822356700897,
+        0.8423714637756348,
+        0.4800974130630493
+      ],
+      "description": "Three-lens signal head with visors and mounting brackets; source pole removed; no simulated phase."
+    },
+    {
+      "file": "vrspace/sign-stop.glb",
+      "triangles": 28,
+      "bytes": 3224,
+      "sha256": "b0b675442efd23a413b0ff2147ba3cab9299578534b11e7bd8b310a0a1cc96d3",
+      "size": [
+        0.0067917630076408525,
+        0.7687101364135742,
+        0.7687101364135742
+      ],
+      "description": "US STOP sign panel; source pole removed; only used for explicit US STOP metadata."
+    },
+    {
+      "file": "vrspace/sign-neutral.glb",
+      "triangles": 60,
+      "bytes": 4576,
+      "sha256": "30807d78ed3fc2d4d1ab5659379640b0ff605c9815492bd1426bb668268557bd",
+      "size": [
+        0.018644606228917886,
+        0.2143878936767578,
+        0.8566380739212036
+      ],
+      "description": "Rectangular sign panel; invented street name removed by replacing base color with neutral blue. Original normal and metallic/roughness retained."
+    },
+    {
+      "file": "opengameart/guardrail/guardrail.glb",
+      "triangles": 348,
+      "bytes": 14216,
+      "sha256": "b15f8d8a79f0da8896b7b01f32a969f319bb6a80db52e924646d8ae9f1719b03",
+      "size": [
+        3.000000238418579,
+        1.4209460020065308,
+        0.30465548485517513
+      ],
+      "description": "PBR corrugated W-beam guardrail, oriented along +X; original geometry retained."
+    }
+  ],
+  "files": [
+    {
+      "path": "vrspace/sign-neutral.glb",
+      "bytes": 4576,
+      "sha256": "30807d78ed3fc2d4d1ab5659379640b0ff605c9815492bd1426bb668268557bd"
+    },
+    {
+      "path": "vrspace/sign-stop.glb",
+      "bytes": 3224,
+      "sha256": "b0b675442efd23a413b0ff2147ba3cab9299578534b11e7bd8b310a0a1cc96d3"
+    },
+    {
+      "path": "vrspace/traffic-light.glb",
+      "bytes": 59060,
+      "sha256": "0e98668f211575b53e1b205ce41af088901fe3e10df72b54b4429ed2f64fb0ae"
+    },
+    {
+      "path": "vrspace/pbr/metal_street_props_baseColor_0.png",
+      "bytes": 1683098,
+      "sha256": "866cb6e3f56e29cafa576909245585460d9489d8ff499ddb1762d3610b9e3654"
+    },
+    {
+      "path": "vrspace/pbr/metal_street_props_metallicRoughness_1.png",
+      "bytes": 1337003,
+      "sha256": "35834d25f22a2be40cf36237e51bd74044f1407d540eebb792b13c28b855a26b"
+    },
+    {
+      "path": "vrspace/pbr/metal_street_props_normal_3.png",
+      "bytes": 1537771,
+      "sha256": "8e14126e341ea2ed29984d922d4cd59299352b85544eb82c56467f0512778361"
+    },
+    {
+      "path": "opengameart/guardrail/guardrail.glb",
+      "bytes": 14216,
+      "sha256": "b15f8d8a79f0da8896b7b01f32a969f319bb6a80db52e924646d8ae9f1719b03"
+    },
+    {
+      "path": "opengameart/guardrail/pbr/guardrail_base.png",
+      "bytes": 424817,
+      "sha256": "8d2e6e368bfca2831c5093a05924a2c6a46ae01698aebc344a388fafd2b29716"
+    },
+    {
+      "path": "opengameart/guardrail/pbr/guardrail_metal.png",
+      "bytes": 479887,
+      "sha256": "c2a3658681e8d878beedb6228d816c7bee2492a8c2beabeda0766924f2fc9525"
+    },
+    {
+      "path": "opengameart/guardrail/pbr/guardrail_normal.png",
+      "bytes": 832915,
+      "sha256": "779fa92738b2d8e1619974181e63b1749eea56840968fe2c0f507545668d38f3"
+    }
+  ],
+  "renderPolicy": {
+    "maxTextureEdge": 1024,
+    "sharedTextures": true,
+    "trafficHeadingAxis": "+X",
+    "guardrailLengthAxis": "+X",
+    "maximumSegmentLength": 3,
+    "guardrailVisibleRange": 350,
+    "guardrailInstanceBudget": 768,
+    "trafficInstanceBudgetPerModel": 256,
+    "sourceFilesModified": false
+  }
+}
