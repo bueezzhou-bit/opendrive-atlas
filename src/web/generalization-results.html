@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>泛化结果详情 · OpenDRIVE Atlas</title>
+ <link rel="stylesheet" href="./generalization-results.css">
+ <link rel="stylesheet" href="./braking-risk.css">
+ <link rel="stylesheet" href="./atlas-header.css">
+<link rel="stylesheet" href="/atlas-controls.css"></head>
+<body class="atlas-analysis">
+ <header class="page-header atlas-header">
+  <a class="brand atlas-brand" href="/" target="_blank" rel="noopener" aria-label="打开 OpenDRIVE Atlas 主页面"><b aria-hidden="true">◈</b><span>OpenDRIVE <strong>ATLAS</strong></span></a>
+  <h1 id="pageTitle" class="atlas-page-title">泛化结果详情</h1>
+  <span class="atlas-header-status">● 本地分析 · 不上传云端</span>
+  <nav class="atlas-header-actions" aria-label="分析页面操作"><button id="analysisRefresh" class="atlas-header-button" type="button" disabled><span aria-hidden="true">↻</span> 刷新分析快照</button></nav>
+ </header>
+ <main><p id="analysisBusy" class="analysis-busy" role="status" hidden>正在后台统计，当前图表保留上一份完整结果…</p>
+  <section class="page-intro" aria-label="分析快照信息"><p id="analysisSnapshotInfo" class="muted">请从主页面的“结果详情”打开当前结果快照。</p></section>
+  <section id="archiveLoadPanel" class="archive-load-panel" hidden aria-label="归档载入范围"><form id="archiveLoadForm"><label>载入批次<select id="archiveLoadBatch"><option value="">全部批次</option></select></label><label>场景类型<select id="archiveLoadKind"><option value="all">全部类型</option><option value="nominal">标称</option><option value="danger">危险</option><option value="edge">边缘</option></select></label><label>起始生成日期<input id="archiveLoadFrom" type="date"></label><label>结束生成日期<input id="archiveLoadTo" type="date"></label><button type="submit">载入所选范围</button></form><p id="archiveCatalogInfo">正在读取模板归档批次目录…</p><p id="archiveLoadedScope">每次最多载入 10000 项。超过时请先限定批次、类型或日期；不会截断场景。</p></section>
+  <div id="analysisUpdate" class="update-banner" role="status" hidden><span>主页面结果已变化。当前分析仍保留原快照。</span><button id="analysisUpdateRefresh" type="button">载入新结果</button></div>
+  <p id="analysisError" class="error-banner" role="alert" hidden></p>
+  <section id="analysisEmpty" class="empty-state"><span aria-hidden="true">▦</span><h2>从一份结果快照开始</h2><p>在主页面“最终泛化结果”旁点击“结果详情”。<br>这里展示实际保留的场景；不会自动生成示例或执行场景。</p></section>
+  <div id="analysisWorkspace" hidden>
+   <nav id="analysisTabs" class="view-tabs" aria-label="场景分类" role="tablist"><button id="analysisTabAll" role="tab" aria-selected="true" data-kind="all" type="button">总体结果 <span></span></button><button id="analysisTabNominal" role="tab" aria-selected="false" data-kind="nominal" tabindex="-1" type="button">标称场景 <span></span></button><button id="analysisTabDanger" role="tab" aria-selected="false" data-kind="danger" tabindex="-1" type="button">危险场景 <span></span></button><button id="analysisTabEdge" role="tab" aria-selected="false" data-kind="edge" tabindex="-1" type="button">边缘场景 <span></span></button></nav>
+   <section class="filter-bar" aria-label="分析范围"><label>分析组<select id="analysisGroup"><option value="all">全部分析组</option></select></label><label>泛化批次<select id="analysisBatch"><option value="all">全部批次</option></select></label><label>适配状态<select id="analysisStatus"><option value="all">全部状态</option><option value="adapted">已适配</option><option value="pending">待适配</option><option value="failed">失败 / 已取消</option><option value="stale">版本已失效</option></select></label><label>收录方式<select id="analysisInclusion"><option value="all">全部最终结果</option><option value="automatic-qualified">自动达标</option><option value="manual-unqualified">人工收录 · 未达标</option><option value="nominal">标称结果</option></select></label><label>每维分箱<select id="analysisBins"><option value="3">3 箱</option><option value="4">4 箱</option><option value="5" selected>5 箱</option><option value="6">6 箱</option><option value="8">8 箱</option><option value="10">10 箱</option><option value="12">12 箱</option></select></label></section>
+   <p id="analysisScope" class="scope-note"></p>
+   <section id="analysisMetrics" class="metric-grid" aria-label="结果概览"></section>
+   <section id="analysisWarnings" class="analysis-warnings" aria-label="统计说明"></section>
+   <section id="analysisKindOverview" class="card kind-overview" hidden></section>
+   <div class="distribution-grid">
+    <section class="card coverage-card" aria-labelledby="coverageTitle"><div class="card-heading"><div><span class="section-index">01</span><h2 id="coverageTitle">参数覆盖</h2></div><span class="card-subtitle">点击参数查看分布</span></div><div id="analysisCoverage"></div><p class="chart-footnote">分箱与边界均基于设定区间。缺失值、区间外取值单独计数。</p></section>
+    <section class="card" aria-labelledby="histogramTitle"><div class="card-heading"><div><span class="section-index">02</span><h2 id="histogramTitle">单参数分布</h2></div><label class="compact-label"><span class="sr-only">分布参数</span><select id="analysisHistogramParameter" aria-label="单参数分布参数"></select></label></div><div id="analysisHistogram"></div><div id="analysisStatistics" class="statistics-grid"></div><p class="chart-footnote">柱高表示当前结果的观测频数，点击柱子筛选对应场景。</p></section>
+   </div>
+   <section class="card joint-card" aria-labelledby="jointTitle"><div class="card-heading"><div><span class="section-index">03</span><h2 id="jointTitle">联合分布与组合覆盖</h2></div><span id="analysisJointSummary" class="card-subtitle"></span></div>
+    <form id="analysisJointControls" class="joint-controls"><label>联合维度<select id="analysisJointMode"><option value="2">两个参数</option><option value="3">三个参数 · 分层展示</option></select></label><label>颜色含义<select id="analysisColor"><option value="risk">双制动结果（提前 2 s）</option><option value="kind">场景类型</option><option value="inclusion">收录方式</option></select></label><label>边界带宽<select id="analysisBoundary"><option value="0.01">区间宽度的 1%</option><option value="0.05" selected>区间宽度的 5%</option><option value="0.1">区间宽度的 10%</option></select></label><details id="analysisRangeDetails" class="analysis-range-details"><summary><span id="analysisRangeSummary">分析参数与范围</span><span class="range-toggle">编辑范围</span></summary><div id="analysisAxisFields" class="axis-fields"></div><div class="range-actions"><button id="analysisApplyRanges" type="submit">应用分析区间</button><button id="analysisResetRanges" type="button">恢复设定区间</button><span>仅影响统计，不修改场景参数。</span></div><p id="analysisRangeError" class="range-error" role="alert" hidden></p></details></form>
+    <div id="analysisJointLegend" class="chart-legend"></div><div id="analysisJoint"></div><p class="chart-footnote">联合覆盖展示设定范围内的原始网格占用率。约束可能使部分网格不可行，空网格不等于应补齐的有效场景。三参数按第三参数区间分面展示。</p>
+   </section>
+   <section class="card results-card" aria-labelledby="resultsTitle"><div class="card-heading"><div><span class="section-index">04</span><h2 id="resultsTitle">场景列表 <span id="analysisResultCount"></span></h2></div><label class="search-label"><span class="sr-only">搜索场景</span><input id="analysisSearch" type="search" placeholder="搜索名称、批次或参数"></label></div><div id="analysisSelection" class="selection-banner" hidden><span></span><button id="analysisClearSelection" type="button">清除图表筛选</button></div><div class="table-scroll"><table id="analysisTable"><thead></thead><tbody></tbody></table></div><nav class="analysis-pagination" aria-label="场景列表分页"><button id="analysisTablePrevious" type="button">上一页</button><output id="analysisTablePage"></output><button id="analysisTableNext" type="button">下一页</button></nav><p id="analysisTableEmpty" class="table-empty" hidden>当前筛选下没有场景。请调整筛选条件。</p></section>
+   <footer class="analysis-footer"><span>参数覆盖不等于行为、事故或真实系统覆盖。危险等级仅在记录的运动学模型中成立。</span><span id="analysisFooterSnapshot"></span></footer>
+  </div>
+ </main>
+ <dialog id="analysisDrawer" class="detail-drawer" aria-labelledby="analysisDrawerTitle"><div class="drawer-heading"><div><p class="eyebrow">SCENARIO DETAIL</p><h2 id="analysisDrawerTitle"></h2></div><button id="analysisDrawerClose" type="button" aria-label="关闭场景详情">×</button></div><div id="analysisDrawerContent"></div><p class="drawer-note">此页只读展示结果记录，不执行适配或修改主页面场景。</p></dialog>
+ <div id="analysisTooltip" class="chart-tooltip" role="tooltip" hidden></div>
+ <script type="module" src="./generalization-results.js"></script>
+<script type="module" src="/atlas-runtime-status.js"></script>
+</body>
+</html>

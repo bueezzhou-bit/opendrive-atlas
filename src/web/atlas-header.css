@@ -1,0 +1,14 @@
+.atlas-header{box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:18px;flex:none;height:62px;min-height:62px;padding:0 18px 0 26px;border-bottom:1px solid #29394b;background:#111e2b;font-family:"Segoe UI","Microsoft YaHei",sans-serif;color:#dce8f3}
+.atlas-header .atlas-brand{display:flex;flex:none;align-items:center;gap:14px;margin:0;color:#dce8f3;font-size:20px;font-weight:400;letter-spacing:.5px;white-space:nowrap;text-decoration:none}
+.atlas-header .atlas-brand>b{margin:0;color:#55dece;font-size:32px;line-height:1;font-weight:700}
+.atlas-header .atlas-brand strong{margin:0;color:#69dfce;font-size:12px;font-weight:700}
+.atlas-header .atlas-page-title{display:block;flex:0 1 auto;min-width:0;max-width:38vw;margin:0;padding-left:18px;border-left:1px solid #304051;color:#dce8f3;font-size:16px;font-weight:600;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0}
+.atlas-header .atlas-header-status{flex:none;color:#70d7ba;font-size:11px;white-space:nowrap}
+.atlas-header .atlas-header-actions{display:flex;flex:none;align-items:center;gap:10px;margin-left:auto}
+.atlas-header .atlas-header-button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;height:32px;padding:5px 11px;margin:0;border:1px solid #3a5064;border-radius:6px;background:#1b2d3e;color:#dce8f3;font-family:inherit;font-size:12px;font-weight:400;line-height:1.4;white-space:nowrap;text-decoration:none;cursor:pointer;box-shadow:none}
+.atlas-header .atlas-header-button:hover:not(:disabled){color:#7ee9d7;border-color:#60dfc5;background:#244353}
+.atlas-header .atlas-header-button:focus-visible{outline:2px solid #70efcf;outline-offset:2px}
+.atlas-header .atlas-header-button:disabled{opacity:.4;cursor:default}
+.atlas-header .atlas-edition{color:#98adbf;font-size:12px;white-space:nowrap}
+@media(max-width:1000px){.atlas-header .atlas-header-status{display:none}.atlas-header .atlas-page-title{max-width:44vw}.atlas-header .atlas-edition{display:none}}
+@media(max-width:650px){.atlas-header{gap:10px;padding:0 12px}.atlas-header .atlas-brand{gap:0}.atlas-header .atlas-brand>div,.atlas-header .atlas-brand>span{display:none}.atlas-header .atlas-page-title{max-width:none;flex:1;padding-left:10px;font-size:14px}.atlas-header .atlas-header-actions{gap:6px}.atlas-header .atlas-header-button{padding:5px 8px;font-size:11px}}

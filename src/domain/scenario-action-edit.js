@@ -1,5 +1,5 @@
 import {inspectScenario} from './scenario-import.js';
-import {child,children,descendants,parseXml,xmlEscape} from './xml-lite.js';
+import {child,children,descendants,parseXml,xmlEscape,lexXmlTokens,qualifiedNameOf} from './xml-lite.js';
 
 const shapes=['step','linear','cubic','sinusoidal'],dimensions=['rate','time','distance'];
 const leaves=['SpeedAction','LaneChangeAction','LaneOffsetAction','TeleportAction','FollowTrajectoryAction'];
@@ -10,9 +10,9 @@ function sourceRevision(xml,catalogs){return fingerprint(JSON.stringify([xml,cat
 function catalogTree(xml){if(typeof xml!=='string'||xml.length>8*1024*1024||/<!DOCTYPE|<!ENTITY|<include\b/i.test(xml))throw Error('目录需要不含 DTD、外部实体或 include 的 XOSC XML');const root=parseXml(xml);if(root.name!=='OpenSCENARIO'||!child(root,'Catalog'))throw Error('需要 OpenSCENARIO Catalog 文件');return root;}
 function openingTags(xml,root){
  const nodes=[];function visit(node,path){nodes.push({node,path});node.children.forEach((item,index)=>visit(item,[...path,index]));}visit(root,[]);
- const tags=[...xml.matchAll(/<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<(?:"[^"]*"|'[^']*'|[^'">])*>/g)].filter(match=>!/^<[!?/]/.test(match[0]));
+ const tags=[...lexXmlTokens(xml)].filter(token=>token.kind==='tag'&&!token.closing);
  if(tags.length!==nodes.length)throw Error('无法安全定位 XML 动作属性');const result=new Map();
- nodes.forEach(({node,path},index)=>{const tag=tags[index],name=tag[0].match(/^<([^\s/>]+)/)?.[1].split(':').at(-1);if(name!==node.name)throw Error('XML 动作索引与源文件不一致');result.set(pathKey(path),{start:tag.index,end:tag.index+tag[0].length,text:tag[0]});});return result;
+ nodes.forEach(({node,path},index)=>{const tag=tags[index];if(tag.qualifiedName!==qualifiedNameOf(node))throw Error('XML 动作索引与源文件不一致');result.set(pathKey(path),{start:tag.start,end:tag.end,text:tag.raw});});return result;
 }
 function scopes(node,inherited){return {...inherited,...Object.fromEntries(children(child(node,'ParameterDeclarations'),'ParameterDeclaration').map(p=>[p.attributes.name,p.attributes.value]))};}
 function simpleTrigger(event){
@@ -34,8 +34,15 @@ export function inspectScenarioActions(xml,{catalogs=[],parameters={}}={}){
   const type=definition?.name??rawTypes[0]??node.children[0]?.name??node.name,event=[...ancestors].reverse().find(n=>n.name==='Event'),trigger=simpleTrigger(event),owner=[...ancestors].reverse().find(n=>n.name==='Private'),group=[...ancestors].reverse().find(n=>n.name==='ManeuverGroup'),groupActors=child(group,'Actors');
   const actor=owner?.attributes.entityRef??(groupActors?.attributes.selectTriggeringEntities==='true'?'触发实体（运行时）':children(groupActors,'EntityRef').map(n=>n.attributes.entityRef).join('、'))??'';
   const action={id:source.id+':'+pathKey(path),revision,nodePath:[...path],source:source.name,sourceKind:source.kind,name:node.attributes.name??`${initial?'Init':'目录'} · ${actor||'全局'} · ${type}`,path:ancestors.concat(node).map((n,index)=>n.name+`[${index?path[index-1]:0}]`+(n.attributes.name?`(${n.attributes.name})`:'')).join(' / '),actor:actor||'全局／目录调用绑定',initial,type,typeLabel:labelByType[type]??type,trigger:initial?'Init：场景开始执行，无 Event 触发':trigger.summary,fields:[],readonlyReason:forcedReason,parameterNames:Object.keys(scope)};
-  const add=(target,attribute,label,{kind='number',unit='',options,min,exclusiveMin=false,integer=false,optional=false}={})=>{if(!target)return;const targetPath=paths.get(target);if(!targetPath)return;action.fields.push({key:pathKey(targetPath)+'@'+attribute,nodePath:[...targetPath],attribute,label,kind,unit,options, min,exclusiveMin,integer,optional,value:target.attributes[attribute]??'',present:Object.hasOwn(target.attributes,attribute)});};
-  const dynamics=(target,name,unit)=>{add(target,'dynamicsShape','动态形状',{kind:'enum',options:shapes});add(target,'dynamicsDimension','动态维度',{kind:'enum',options:dimensions});add(target,'value',name,{unit,min:0});};
+  const add=(target,attribute,label,{kind='number',unit='',options,min,max,rateConvention,exclusiveMin=false,integer=false,optional=false}={})=>{if(!target)return;const targetPath=paths.get(target);if(!targetPath)return;action.fields.push({key:pathKey(targetPath)+'@'+attribute,nodePath:[...targetPath],attribute,label,kind,unit,options,min,max,rateConvention,exclusiveMin,integer,optional,value:target.attributes[attribute]??'',present:Object.hasOwn(target.attributes,attribute)});};
+  const scoped=value=>{const seen=new Set();for(;;){const ref=String(value??'').trim().match(/^\$([A-Za-z_]\w*)$/);if(!ref)return value;if(seen.has(ref[1]))return undefined;seen.add(ref[1]);value=scope[ref[1]];}};
+  const dynamics=(target,name,unit)=>{
+   // esmini's bundled cut-in explicitly encodes braking with a negative rate.
+   // Preserve that source convention without permitting negative time/distance
+   // or silently converting ordinary nonnegative-rate scenarios to this mode.
+   const negative=target?.name==='SpeedActionDynamics'&&scoped(target.attributes.dynamicsDimension)==='rate'&&Number(scoped(target.attributes.value))<0;
+   add(target,'dynamicsShape','动态形状',{kind:'enum',options:shapes});add(target,'dynamicsDimension','动态维度',{kind:'enum',options:dimensions});add(target,'value',name,{unit,...(negative?{max:0,rateConvention:'source-negative-speed-rate-v1'}:{min:0})});
+  };
   const entityRef=target=>add(target,'entityRef','参照参与者',{kind:'enum',options:actors});
   if(!forcedReason&&(!definition||known.length!==1))action.readonlyReason='此动作类型或组合结构尚未提供安全字段编辑；保留源定义。';
   if(!action.readonlyReason){
@@ -88,7 +95,7 @@ function validateValue(value,field,action){
  if(field.kind==='enum'){if(!field.options?.includes(text))throw Error(`${field.label} 不在允许选项中`);return text;}
  if(field.kind==='text')return text;
  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text)||field.integer&&!/^[+-]?\d+$/.test(text))throw Error(`${field.label} 需要${field.integer?'整数':'有限数值'}；已有表达式可原样保留，不执行 JavaScript`);
- const number=Number(text);if(!Number.isFinite(number)||field.min!==undefined&&(field.exclusiveMin?number<=field.min:number<field.min))throw Error(`${field.label} 超出允许范围`);return text;
+ const number=Number(text);if(!Number.isFinite(number)||field.min!==undefined&&(field.exclusiveMin?number<=field.min:number<field.min)||field.max!==undefined&&number>field.max)throw Error(`${field.label} 超出允许范围`);return text;
 }
 function patchAttribute(tag,name,value){
  const matches=[...tag.matchAll(/([^\s=<>/]+)\s*=\s*("[^"]*"|'[^']*')/g)].filter(match=>match[1]===name);

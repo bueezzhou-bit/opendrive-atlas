@@ -1,6 +1,11 @@
 """Measure complete junction approaches; do not promote arbitrary road slices to templates."""
-import collections, hashlib, json, math, pathlib, xml.etree.ElementTree as E
-source=pathlib.Path('chongqing_10km_repaired.xodr')
+import argparse, collections, hashlib, json, math, pathlib, xml.etree.ElementTree as E
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--source',default='chongqing_10km_repaired.xodr')
+parser.add_argument('--output',default='src/web/templates/feature-analysis.json')
+parser.add_argument('--all',action='store_true',help='Retain every measured junction instead of only display examples.')
+args=parser.parse_args()
+source=pathlib.Path(args.source)
 roads={};junctions={}
 def endpoint(g,end=False):
  a=g.attrib;h=float(a['hdg']);length=float(a['length']);x=float(a['x']);y=float(a['y']);shape=list(g)[0];p=shape.attrib
@@ -53,5 +58,7 @@ for jid,connections in junctions.items():
  if extent>160 or not ids:family='other'
  features.append({'junctionId':jid,'family':family,'approachCount':len(bearings),'gapsDegrees':[round(g,1) for g in gaps],'extentMeters':round(extent,1),'roadIds':sorted(set(ids)|{r for r,_,_ in ends}),'status':'geometry-inferred; not a source-copy template'})
 report={'source':source.name,'sha256':hashlib.file_digest(source.open('rb'),'sha256').hexdigest(),'counts':dict(collections.Counter(f['family'] for f in features)),'explicitBridgeRoads':sum(r['bridge'] for r in roads.values()),'examples':{k:[f for f in features if f['family']==k][:12] for k in ['t','y','cross','x']},'unclassifiedCount':sum(f['family']=='other' for f in features),'limits':'Approach headings identify planar features only. Interchanges and roundabouts require a complete multi-junction assembly; do not label individual bridge roads as complete interchanges. Standard presets derive from the supplied reference images, not exact source road copies.'}
-pathlib.Path('src/web/templates/feature-analysis.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
-print(json.dumps({k:v for k,v in report.items() if k not in ['examples','limits']},ensure_ascii=False))
+if args.all:report['features']=features
+destination=pathlib.Path(args.output);destination.parent.mkdir(parents=True,exist_ok=True)
+destination.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+print(json.dumps({k:v for k,v in report.items() if k not in ['examples','limits','features']},ensure_ascii=False))

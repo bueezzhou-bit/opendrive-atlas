@@ -12,10 +12,15 @@
 
 `.gitignore` 排除 `auth.json`、`config.toml`、`.env`、`runtime-config.json` 等认证或本机配置，以及 `Debug/`、`Release/`、`node_modules/`、构建缓存、`output/`、本机工作记录和根目录导入地图。排除只影响提交，不删除本地文件。地图示例、实际运行所需的前端库与模型资源及其许可证仍随源码保存。
 
+可先执行 `git config core.hooksPath .githooks` 启用提交前审计；暂存后运行 `npm.cmd run audit:repo`。超过 10 MiB 的资源必须匹配审核清单，达到 100 MiB 拒绝提交。
+
 提交前运行 `git status --short` 检查范围。不要用 `git add -f` 提交认证文件、私钥、含令牌的配置或本机运行数据。
 
 ## 文档
 
+- [场景库与归档](docs/scenario-library.md)、[场景泛化](docs/scenario-generalization.md)、[结果分析](docs/generalization-results.md)、[项目版本与持久任务](docs/project-versions-and-tasks.md)。
+
+- [跨设备部署手册](docs/deployment-windows.md)：GitHub 克隆、依赖校验、Windows 原生执行、启动、更新及数据迁移。
 - [产品手册](docs/product-manual.md)：操作流程、平台架构、业务规则、数据保存和限制。
 - 本机审计、浏览器截图和阶段验证记录留在本地，不作为仓库随附文件；可复用验证以 `tests/` 和当前测试命令为准。
 - 专题：[模板](docs/structure-templates.md)、[路径规划](docs/route-planning.md)、[动态场景](docs/dynamic-scenarios.md)、[依赖自动读取](docs/scenario-dependency-import.md)、[大地图加载](docs/large-map-loading.md)。

@@ -1,8 +1,14 @@
-import json,xml.etree.ElementTree as E,pathlib,collections,hashlib
-out=pathlib.Path('src/web/templates');catalog=json.loads((out/'source-catalog.json').read_text(encoding='utf8'))
+import argparse,json,xml.etree.ElementTree as E,pathlib,collections,hashlib
+parser=argparse.ArgumentParser(description='Verify source-faithful template content and closed road/junction references.')
+parser.add_argument('--source',default='chongqing_10km_repaired.xodr')
+parser.add_argument('--out',default='src/web/templates')
+parser.add_argument('--report',default='output/template-review/source-audit.json')
+args=parser.parse_args()
+out=pathlib.Path(args.out);catalog=json.loads((out/'source-catalog.json').read_text(encoding='utf8'))
+assert hashlib.file_digest(pathlib.Path(args.source).open('rb'),'sha256').hexdigest()==catalog['sha256'],'Source hash differs from catalog'
 local=[t for t in catalog['templates'] if t.get('source')==catalog['source']]
 sourceRoads={};sourceJunctions={};wanted=set(r for t in local for r in t['roadIds']);wantedJ=set(j for t in local for j in t['junctionIds'])
-for _,e in E.iterparse('chongqing_10km_repaired.xodr',events=['end']):
+for _,e in E.iterparse(args.source,events=['end']):
  if e.tag=='road':
   if e.get('id') in wanted:sourceRoads[e.get('id')]=E.tostring(e,encoding='unicode')
   e.clear()
@@ -42,5 +48,6 @@ for entry in catalog['templates']:
    for key in ['incomingRoad','connectingRoad','linkedRoad']:
     if c.get(key):assert c.get(key) in roads
  external.append(dict(id=t['id'],sourceSha256=t['sourceSha256'],roads=len(roads),junctions=len(js),sourceMatch=True))
-pathlib.Path('output/template-review/source-audit.json').write_text(json.dumps({'sourceSha256':catalog['sha256'],'templates':report,'externalTemplates':external},indent=2))
+destination=pathlib.Path(args.report);destination.parent.mkdir(parents=True,exist_ok=True)
+destination.write_text(json.dumps({'sourceSha256':catalog['sha256'],'templates':report,'externalTemplates':external},indent=2))
 print('PASS',len(report),'local templates;',len(sourceRoads),'distinct original roads;',len(sourceJunctions),'distinct original junctions;',len(external),'complete external maps')

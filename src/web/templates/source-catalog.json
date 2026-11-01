@@ -2,7 +2,7 @@
   "source": "chongqing_10km_repaired.xodr",
   "sha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
   "counts": {
-    "junction": 12,
+    "junction": 38,
     "other": 13,
     "elevated": 18,
     "roundabout": 2
@@ -43,7 +43,10 @@
         "239332"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239332.svg"
+      "thumbnail": "/templates/source-j239332.svg",
+      "tags": [
+        "junction-t"
+      ]
     },
     {
       "id": "source-j239347",
@@ -73,7 +76,10 @@
         "239347"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239347.svg"
+      "thumbnail": "/templates/source-j239347.svg",
+      "tags": [
+        "junction-t"
+      ]
     },
     {
       "id": "source-j239355",
@@ -98,7 +104,10 @@
         "239355"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239355.svg"
+      "thumbnail": "/templates/source-j239355.svg",
+      "tags": [
+        "junction-t"
+      ]
     },
     {
       "id": "source-j239439",
@@ -140,7 +149,10 @@
         "239439"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239439.svg"
+      "thumbnail": "/templates/source-j239439.svg",
+      "tags": [
+        "junction-y"
+      ]
     },
     {
       "id": "source-j239809",
@@ -179,7 +191,10 @@
         "239809"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239809.svg"
+      "thumbnail": "/templates/source-j239809.svg",
+      "tags": [
+        "junction-y"
+      ]
     },
     {
       "id": "source-j239878",
@@ -206,7 +221,10 @@
         "239878"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239878.svg"
+      "thumbnail": "/templates/source-j239878.svg",
+      "tags": [
+        "junction-y"
+      ]
     },
     {
       "id": "source-j239507",
@@ -250,7 +268,10 @@
         "239507"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239507.svg"
+      "thumbnail": "/templates/source-j239507.svg",
+      "tags": [
+        "junction-cross"
+      ]
     },
     {
       "id": "source-j239518",
@@ -284,7 +305,10 @@
         "239518"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239518.svg"
+      "thumbnail": "/templates/source-j239518.svg",
+      "tags": [
+        "junction-cross"
+      ]
     },
     {
       "id": "source-j239641",
@@ -350,7 +374,10 @@
         "239641"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239641.svg"
+      "thumbnail": "/templates/source-j239641.svg",
+      "tags": [
+        "junction-cross"
+      ]
     },
     {
       "id": "source-j239394",
@@ -378,7 +405,10 @@
         "239394"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239394.svg"
+      "thumbnail": "/templates/source-j239394.svg",
+      "tags": [
+        "junction-skew"
+      ]
     },
     {
       "id": "source-j239722",
@@ -432,7 +462,10 @@
         "239722"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239722.svg"
+      "thumbnail": "/templates/source-j239722.svg",
+      "tags": [
+        "junction-skew"
+      ]
     },
     {
       "id": "source-j239855",
@@ -487,7 +520,10 @@
         "239855"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-j239855.svg"
+      "thumbnail": "/templates/source-j239855.svg",
+      "tags": [
+        "junction-skew"
+      ]
     },
     {
       "id": "source-c221464",
@@ -699,7 +735,10 @@
         "247126"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c221464.svg"
+      "thumbnail": "/templates/source-c221464.svg",
+      "tags": [
+        "other-network"
+      ]
     },
     {
       "id": "source-c224164",
@@ -832,7 +871,10 @@
         "247489"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c224164.svg"
+      "thumbnail": "/templates/source-c224164.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c225716",
@@ -1003,7 +1045,10 @@
         "247638"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c225716.svg"
+      "thumbnail": "/templates/source-c225716.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c230512",
@@ -1146,7 +1191,10 @@
         "246742"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c230512.svg"
+      "thumbnail": "/templates/source-c230512.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c249665",
@@ -1307,7 +1355,10 @@
         "247717"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c249665.svg"
+      "thumbnail": "/templates/source-c249665.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c250176",
@@ -1715,7 +1766,10 @@
         "247697"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c250176.svg"
+      "thumbnail": "/templates/source-c250176.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c250206",
@@ -2157,7 +2211,10 @@
         "247591"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c250206.svg"
+      "thumbnail": "/templates/source-c250206.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c250269",
@@ -2232,7 +2289,10 @@
         "245992"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c250269.svg"
+      "thumbnail": "/templates/source-c250269.svg",
+      "tags": [
+        "other-network"
+      ]
     },
     {
       "id": "source-c250293",
@@ -2342,7 +2402,10 @@
         "247006"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c250293.svg"
+      "thumbnail": "/templates/source-c250293.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c250416",
@@ -2453,7 +2516,10 @@
         "247683"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c250416.svg"
+      "thumbnail": "/templates/source-c250416.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c251519",
@@ -2663,7 +2729,10 @@
         "245959"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c251519.svg"
+      "thumbnail": "/templates/source-c251519.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c257986",
@@ -2816,7 +2885,10 @@
         "247018"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c257986.svg"
+      "thumbnail": "/templates/source-c257986.svg",
+      "tags": [
+        "other-network"
+      ]
     },
     {
       "id": "source-c258160",
@@ -2988,7 +3060,10 @@
         "245984"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c258160.svg"
+      "thumbnail": "/templates/source-c258160.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c258911",
@@ -3089,7 +3164,10 @@
         "247109"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c258911.svg"
+      "thumbnail": "/templates/source-c258911.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c259576",
@@ -3435,7 +3513,10 @@
         "247589"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c259576.svg"
+      "thumbnail": "/templates/source-c259576.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c270177",
@@ -3592,7 +3673,10 @@
         "247341"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c270177.svg"
+      "thumbnail": "/templates/source-c270177.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c271046",
@@ -3665,7 +3749,10 @@
         "247155"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c271046.svg"
+      "thumbnail": "/templates/source-c271046.svg",
+      "tags": [
+        "other-network"
+      ]
     },
     {
       "id": "source-c272445",
@@ -3886,7 +3973,10 @@
         "247057"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c272445.svg"
+      "thumbnail": "/templates/source-c272445.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c273022",
@@ -4109,7 +4199,10 @@
         "245806"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c273022.svg"
+      "thumbnail": "/templates/source-c273022.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c273779",
@@ -4339,7 +4432,10 @@
         "247699"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c273779.svg"
+      "thumbnail": "/templates/source-c273779.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c274274",
@@ -4512,7 +4608,10 @@
         "247679"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c274274.svg"
+      "thumbnail": "/templates/source-c274274.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-c274687",
@@ -4624,7 +4723,10 @@
         "247707"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-c274687.svg"
+      "thumbnail": "/templates/source-c274687.svg",
+      "tags": [
+        "other-network"
+      ]
     },
     {
       "id": "source-r248276",
@@ -4807,7 +4909,10 @@
         "246729"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-r248276.svg"
+      "thumbnail": "/templates/source-r248276.svg",
+      "tags": [
+        "elevated-interchange"
+      ]
     },
     {
       "id": "source-r248796",
@@ -4892,7 +4997,10 @@
         "239702"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-r248796.svg"
+      "thumbnail": "/templates/source-r248796.svg",
+      "tags": [
+        "other-network"
+      ]
     },
     {
       "id": "source-r251155",
@@ -5031,7 +5139,10 @@
         "246147"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-r251155.svg"
+      "thumbnail": "/templates/source-r251155.svg",
+      "tags": [
+        "roundabout-underpass"
+      ]
     },
     {
       "id": "source-r253193",
@@ -5146,7 +5257,10 @@
         "242535"
       ],
       "evidence": "源道路、全部车道段、路口连接与高程原样保留；仅移除已列明的模板外围连接。",
-      "thumbnail": "/templates/source-r253193.svg"
+      "thumbnail": "/templates/source-r253193.svg",
+      "tags": [
+        "roundabout-underpass"
+      ]
     },
     {
       "id": "source-carla-town01",
@@ -5279,7 +5393,10 @@
         "195"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town01.svg"
+      "thumbnail": "/templates/source-carla-town01.svg",
+      "tags": [
+        "source-carla"
+      ]
     },
     {
       "id": "source-carla-town02",
@@ -5378,7 +5495,10 @@
         "265"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town02.svg"
+      "thumbnail": "/templates/source-carla-town02.svg",
+      "tags": [
+        "source-carla"
+      ]
     },
     {
       "id": "source-carla-town03",
@@ -5714,7 +5834,10 @@
         "831"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town03.svg"
+      "thumbnail": "/templates/source-carla-town03.svg",
+      "tags": [
+        "source-carla"
+      ]
     },
     {
       "id": "source-carla-town04",
@@ -6006,7 +6129,10 @@
         "1012"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town04.svg"
+      "thumbnail": "/templates/source-carla-town04.svg",
+      "tags": [
+        "source-carla"
+      ]
     },
     {
       "id": "source-carla-town05",
@@ -6309,7 +6435,10 @@
         "1260"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town05.svg"
+      "thumbnail": "/templates/source-carla-town05.svg",
+      "tags": [
+        "source-carla"
+      ]
     },
     {
       "id": "source-carla-town06",
@@ -6523,7 +6652,10 @@
         "704"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town06.svg"
+      "thumbnail": "/templates/source-carla-town06.svg",
+      "tags": [
+        "source-carla"
+      ]
     },
     {
       "id": "source-carla-town07",
@@ -6811,7 +6943,1843 @@
         "803"
       ],
       "evidence": "CARLA 官方解析器测试资源（2019 固定版本）；完整地图 XML、所有道路、车道段、连接与高程原样保留；无边界裁切。不是当前 CARLA 发布包的新版地图；源文件未包含交通信号灯与三维场景资产。",
-      "thumbnail": "/templates/source-carla-town07.svg"
+      "thumbnail": "/templates/source-carla-town07.svg",
+      "tags": [
+        "source-carla"
+      ]
+    },
+    {
+      "id": "source-j243396",
+      "name": "T 字路口 · 源路口 243396",
+      "category": "junction",
+      "tags": [
+        "junction-t"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 4302.490461148187,
+        "y": 9264.301972376592,
+        "z": 292.08264999999994
+      },
+      "roadIds": [
+        "1762",
+        "1763",
+        "1764",
+        "1765",
+        "1766",
+        "1767",
+        "1768",
+        "1769",
+        "1770",
+        "1803",
+        "1804",
+        "258417",
+        "258418",
+        "258963",
+        "258964",
+        "258967",
+        "258988",
+        "261123",
+        "261125",
+        "264817",
+        "264818",
+        "264819",
+        "264820",
+        "264823",
+        "264824",
+        "264825",
+        "264826",
+        "264876",
+        "271195"
+      ],
+      "junctionIds": [
+        "243396"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243396",
+        "approachCount": 3,
+        "gapsDegrees": [
+          179.8,
+          107.4,
+          72.8
+        ],
+        "extentMeters": 60.6,
+        "approachDrivingLaneCounts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          5,
+          5,
+          6,
+          6
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 29,
+          "openCount": 22
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243396.svg"
+    },
+    {
+      "id": "source-j245826",
+      "name": "T 字路口 · 源路口 245826",
+      "category": "junction",
+      "tags": [
+        "junction-t"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 6251.872532718331,
+        "y": -8734.203526490506,
+        "z": 222.60274916525418
+      },
+      "roadIds": [
+        "249008",
+        "250066",
+        "250069",
+        "250772",
+        "250782",
+        "250784"
+      ],
+      "junctionIds": [
+        "245826"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "245826",
+        "approachCount": 3,
+        "gapsDegrees": [
+          179.9,
+          99.7,
+          80.4
+        ],
+        "extentMeters": 21.7,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 6,
+          "openCount": 6
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j245826.svg"
+    },
+    {
+      "id": "source-j244344",
+      "name": "T 字路口 · 源路口 244344",
+      "category": "junction",
+      "tags": [
+        "junction-t"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 8344.757275939042,
+        "y": -1635.87004604,
+        "z": 389.4461378662407
+      },
+      "roadIds": [
+        "253469",
+        "253677",
+        "256603",
+        "261439",
+        "261440",
+        "261455",
+        "269631",
+        "269637",
+        "269638",
+        "4716",
+        "4717"
+      ],
+      "junctionIds": [
+        "244344"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "244344",
+        "approachCount": 3,
+        "gapsDegrees": [
+          88.9,
+          91.5,
+          179.6
+        ],
+        "extentMeters": 48.8,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          2,
+          4,
+          5,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 11,
+          "openCount": 12
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j244344.svg"
+    },
+    {
+      "id": "source-j242217",
+      "name": "T 字路口 · 源路口 242217",
+      "category": "junction",
+      "tags": [
+        "junction-t"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 3030.2402942189765,
+        "y": 1640.3613904551912,
+        "z": 253.45918012805691
+      },
+      "roadIds": [
+        "223772",
+        "223784",
+        "253551",
+        "253574",
+        "271997"
+      ],
+      "junctionIds": [
+        "242217"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "242217",
+        "approachCount": 3,
+        "gapsDegrees": [
+          181.8,
+          50.0,
+          128.3
+        ],
+        "extentMeters": 12.7,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 5,
+          "openCount": 6
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j242217.svg"
+    },
+    {
+      "id": "source-j244332",
+      "name": "Y 形路口 · 源路口 244332",
+      "category": "junction",
+      "tags": [
+        "junction-y"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 8348.831868558493,
+        "y": -1271.3044341548007,
+        "z": 385.9013076370028
+      },
+      "roadIds": [
+        "256114",
+        "258423",
+        "268631",
+        "268701",
+        "268704",
+        "269067",
+        "270460",
+        "4235",
+        "4277",
+        "4280",
+        "4281"
+      ],
+      "junctionIds": [
+        "244332"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "244332",
+        "approachCount": 3,
+        "gapsDegrees": [
+          116.1,
+          133.0,
+          110.8
+        ],
+        "extentMeters": 19.4,
+        "approachDrivingLaneCounts": [
+          1,
+          1,
+          2,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 11,
+          "openCount": 7
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j244332.svg"
+    },
+    {
+      "id": "source-j239896",
+      "name": "Y 形路口 · 源路口 239896",
+      "category": "junction",
+      "tags": [
+        "junction-y"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 4562.891976347348,
+        "y": -7989.7357060304585,
+        "z": 247.23395977943744
+      },
+      "roadIds": [
+        "248175",
+        "248176",
+        "251854",
+        "252037",
+        "272345",
+        "272348",
+        "274357",
+        "275858",
+        "5026",
+        "5027"
+      ],
+      "junctionIds": [
+        "239896"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "239896",
+        "approachCount": 3,
+        "gapsDegrees": [
+          118.5,
+          119.8,
+          121.6
+        ],
+        "extentMeters": 43.8,
+        "approachDrivingLaneCounts": [
+          2,
+          3,
+          3,
+          3,
+          4
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 10,
+          "openCount": 12
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j239896.svg"
+    },
+    {
+      "id": "source-j243770",
+      "name": "Y 形路口 · 源路口 243770",
+      "category": "junction",
+      "tags": [
+        "junction-y"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 9590.777605342135,
+        "y": -9781.51178994901,
+        "z": 255.21505780042904
+      },
+      "roadIds": [
+        "254963",
+        "255872",
+        "268320",
+        "268321",
+        "268322",
+        "268323",
+        "268329",
+        "268630",
+        "268646",
+        "269020",
+        "269023",
+        "273615",
+        "275109",
+        "275384",
+        "275619",
+        "275620",
+        "275716",
+        "4243"
+      ],
+      "junctionIds": [
+        "243770"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243770",
+        "approachCount": 3,
+        "gapsDegrees": [
+          112.8,
+          147.7,
+          99.5
+        ],
+        "extentMeters": 64.0,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 18,
+          "openCount": 14
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243770.svg"
+    },
+    {
+      "id": "source-j242935",
+      "name": "Y 形路口 · 源路口 242935",
+      "category": "junction",
+      "tags": [
+        "junction-y"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 1476.8356523799998,
+        "y": 7428.0367598256535,
+        "z": 225.293456976978
+      },
+      "roadIds": [
+        "1616",
+        "259101",
+        "264495",
+        "264545",
+        "264546",
+        "264550",
+        "274147"
+      ],
+      "junctionIds": [
+        "242935"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "242935",
+        "approachCount": 3,
+        "gapsDegrees": [
+          85.5,
+          129.1,
+          145.4
+        ],
+        "extentMeters": 33.8,
+        "approachDrivingLaneCounts": [
+          2,
+          2,
+          3,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 7,
+          "openCount": 7
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j242935.svg"
+    },
+    {
+      "id": "source-j241862",
+      "name": "十字路口 · 源路口 241862",
+      "category": "junction",
+      "tags": [
+        "junction-cross"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 5931.867154725,
+        "y": -4964.42752372,
+        "z": 246.55141411828322
+      },
+      "roadIds": [
+        "227790",
+        "228330",
+        "248564",
+        "248587",
+        "251677",
+        "251746",
+        "251751",
+        "251752",
+        "251753",
+        "251754",
+        "251755",
+        "251764",
+        "251767",
+        "251782",
+        "251807",
+        "251808",
+        "251810",
+        "251811",
+        "251826",
+        "251827",
+        "251833",
+        "251840",
+        "251846",
+        "252026",
+        "252036",
+        "258626",
+        "262",
+        "263",
+        "264",
+        "270",
+        "279",
+        "280",
+        "281",
+        "282",
+        "283",
+        "288",
+        "289",
+        "290",
+        "291",
+        "343",
+        "347"
+      ],
+      "junctionIds": [
+        "241862"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "241862",
+        "approachCount": 4,
+        "gapsDegrees": [
+          95.7,
+          85.8,
+          89.2,
+          89.4
+        ],
+        "extentMeters": 64.1,
+        "approachDrivingLaneCounts": [
+          2,
+          2,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 41,
+          "openCount": 29
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j241862.svg"
+    },
+    {
+      "id": "source-j243384",
+      "name": "十字路口 · 源路口 243384",
+      "category": "junction",
+      "tags": [
+        "junction-cross"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 4738.2895134499995,
+        "y": 8603.455775940001,
+        "z": 286.6920117835874
+      },
+      "roadIds": [
+        "1438",
+        "1439",
+        "1440",
+        "1441",
+        "1444",
+        "1445",
+        "1446",
+        "1447",
+        "1448",
+        "1449",
+        "1450",
+        "1451",
+        "1456",
+        "1457",
+        "1458",
+        "1459",
+        "1460",
+        "1461",
+        "253501",
+        "253502",
+        "253520",
+        "254059",
+        "256631",
+        "259511",
+        "259513",
+        "259518",
+        "262095",
+        "262194",
+        "264268",
+        "264269",
+        "264270",
+        "264274",
+        "264275",
+        "264276",
+        "264277",
+        "264278",
+        "264279",
+        "264280",
+        "264281",
+        "264288",
+        "264289",
+        "264290",
+        "264291",
+        "264292",
+        "270662",
+        "272167"
+      ],
+      "junctionIds": [
+        "243384"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243384",
+        "approachCount": 4,
+        "gapsDegrees": [
+          89.9,
+          89.6,
+          90.2,
+          90.3
+        ],
+        "extentMeters": 51.4,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 46,
+          "openCount": 26
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243384.svg"
+    },
+    {
+      "id": "source-j243559",
+      "name": "十字路口 · 源路口 243559",
+      "category": "junction",
+      "tags": [
+        "junction-cross"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 9394.938363091995,
+        "y": -8704.053947795,
+        "z": 269.5465733563937
+      },
+      "roadIds": [
+        "261867",
+        "264647",
+        "264690",
+        "264691",
+        "269652",
+        "269788",
+        "269789",
+        "269790",
+        "269791",
+        "269792",
+        "269793",
+        "273922",
+        "275498",
+        "275650",
+        "275681",
+        "4804",
+        "4805",
+        "4806",
+        "4807",
+        "4808",
+        "4809",
+        "4810",
+        "4811",
+        "4812"
+      ],
+      "junctionIds": [
+        "243559"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243559",
+        "approachCount": 4,
+        "gapsDegrees": [
+          87.1,
+          90.3,
+          88.9,
+          93.7
+        ],
+        "extentMeters": 50.7,
+        "approachDrivingLaneCounts": [
+          1,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 24,
+          "openCount": 14
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243559.svg"
+    },
+    {
+      "id": "source-j244877",
+      "name": "十字路口 · 源路口 244877",
+      "category": "junction",
+      "tags": [
+        "junction-cross"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 9059.912791185001,
+        "y": 4845.71473812,
+        "z": 236.15055
+      },
+      "roadIds": [
+        "1062",
+        "1063",
+        "1064",
+        "1065",
+        "1066",
+        "1067",
+        "1068",
+        "1069",
+        "1070",
+        "1071",
+        "1072",
+        "1073",
+        "1074",
+        "1075",
+        "1076",
+        "1077",
+        "1078",
+        "1079",
+        "1080",
+        "1081",
+        "255483",
+        "255502",
+        "255506",
+        "260780",
+        "260923",
+        "260929",
+        "260939",
+        "261004",
+        "261500",
+        "263532",
+        "263533",
+        "263534",
+        "263535",
+        "263536",
+        "263537",
+        "263538",
+        "263539",
+        "263540",
+        "263541",
+        "263542",
+        "263543",
+        "263544",
+        "263545",
+        "263546",
+        "263547",
+        "269880",
+        "270852",
+        "274858"
+      ],
+      "junctionIds": [
+        "244877"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "244877",
+        "approachCount": 4,
+        "gapsDegrees": [
+          90.8,
+          87.8,
+          91.5,
+          89.8
+        ],
+        "extentMeters": 57.8,
+        "approachDrivingLaneCounts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 48,
+          "openCount": 30
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j244877.svg"
+    },
+    {
+      "id": "source-j244263",
+      "name": "X 形斜交路口 · 源路口 244263",
+      "category": "junction",
+      "tags": [
+        "junction-skew"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 8284.294060929262,
+        "y": -4557.473802647555,
+        "z": 300.8980592402686
+      },
+      "roadIds": [
+        "237416",
+        "253360",
+        "259553",
+        "262246",
+        "268958",
+        "268959",
+        "268960",
+        "268961",
+        "268962",
+        "268963",
+        "268964",
+        "268965",
+        "268966",
+        "268967",
+        "272044",
+        "273643",
+        "273994",
+        "274363",
+        "4416",
+        "4417",
+        "4418",
+        "4419",
+        "4420",
+        "4421",
+        "4422",
+        "4423",
+        "4424",
+        "4425"
+      ],
+      "junctionIds": [
+        "244263"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "244263",
+        "approachCount": 4,
+        "gapsDegrees": [
+          114.5,
+          69.9,
+          111.9,
+          63.8
+        ],
+        "extentMeters": 53.1,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 28,
+          "openCount": 19
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j244263.svg"
+    },
+    {
+      "id": "source-j243165",
+      "name": "X 形斜交路口 · 源路口 243165",
+      "category": "junction",
+      "tags": [
+        "junction-skew"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 4954.536738736492,
+        "y": 5374.596639397773,
+        "z": 304.67714101156264
+      },
+      "roadIds": [
+        "1123",
+        "1124",
+        "1125",
+        "1126",
+        "1127",
+        "1128",
+        "1129",
+        "1130",
+        "1131",
+        "1132",
+        "1133",
+        "1134",
+        "1135",
+        "1136",
+        "1137",
+        "1138",
+        "1139",
+        "1140",
+        "1141",
+        "252404",
+        "252431",
+        "252579",
+        "252581",
+        "252599",
+        "252726",
+        "252753",
+        "256165",
+        "256167",
+        "256212",
+        "263602",
+        "263603",
+        "263604",
+        "263605",
+        "263606",
+        "263607",
+        "263608",
+        "263609",
+        "263610",
+        "263611",
+        "263612",
+        "263613",
+        "263614",
+        "263615",
+        "263616",
+        "263617",
+        "272022",
+        "275218"
+      ],
+      "junctionIds": [
+        "243165"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243165",
+        "approachCount": 4,
+        "gapsDegrees": [
+          76.0,
+          112.5,
+          79.4,
+          92.1
+        ],
+        "extentMeters": 79.7,
+        "approachDrivingLaneCounts": [
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6,
+          6
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 47,
+          "openCount": 31
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243165.svg"
+    },
+    {
+      "id": "source-j243598",
+      "name": "X 形斜交路口 · 源路口 243598",
+      "category": "junction",
+      "tags": [
+        "junction-skew"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 8840.957915205,
+        "y": -9717.464237951339,
+        "z": 233.77395
+      },
+      "roadIds": [
+        "218330",
+        "232136",
+        "256409",
+        "262766",
+        "268652",
+        "270560",
+        "270561",
+        "271459",
+        "274016",
+        "676"
+      ],
+      "junctionIds": [
+        "243598"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243598",
+        "approachCount": 4,
+        "gapsDegrees": [
+          126.5,
+          53.7,
+          136.8,
+          43.0
+        ],
+        "extentMeters": 20.9,
+        "approachDrivingLaneCounts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 10,
+          "openCount": 8
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243598.svg"
+    },
+    {
+      "id": "source-j242681",
+      "name": "X 形斜交路口 · 源路口 242681",
+      "category": "junction",
+      "tags": [
+        "junction-skew"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 5861.45013152426,
+        "y": 857.3775354218828,
+        "z": 305.8216214880514
+      },
+      "roadIds": [
+        "258577",
+        "258580",
+        "263710",
+        "263792",
+        "267818",
+        "267819",
+        "267820",
+        "267821",
+        "267822",
+        "267828",
+        "267829",
+        "267830",
+        "267831",
+        "270101",
+        "270516",
+        "270605",
+        "272157",
+        "274333",
+        "274733",
+        "3720"
+      ],
+      "junctionIds": [
+        "242681"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "242681",
+        "approachCount": 4,
+        "gapsDegrees": [
+          133.5,
+          43.2,
+          122.4,
+          61.0
+        ],
+        "extentMeters": 52.4,
+        "approachDrivingLaneCounts": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 20,
+          "openCount": 13
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j242681.svg"
+    },
+    {
+      "id": "source-j244368",
+      "name": "5 进口路口 · 源路口 244368",
+      "category": "junction",
+      "tags": [
+        "junction-multi"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 9750.662946482993,
+        "y": -2422.4671320081984,
+        "z": 381.3286104021623
+      },
+      "roadIds": [
+        "208208",
+        "229054",
+        "229098",
+        "234404",
+        "237832",
+        "248630",
+        "248631",
+        "248632",
+        "248633",
+        "248666",
+        "251960",
+        "252017",
+        "252020",
+        "252021",
+        "252022",
+        "252029",
+        "272876",
+        "272879",
+        "273158",
+        "339",
+        "34",
+        "340",
+        "35",
+        "44"
+      ],
+      "junctionIds": [
+        "244368"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "244368",
+        "approachCount": 5,
+        "gapsDegrees": [
+          53.3,
+          48.3,
+          71.9,
+          109.0,
+          77.4
+        ],
+        "extentMeters": 63.2,
+        "approachDrivingLaneCounts": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 24,
+          "openCount": 22
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j244368.svg"
+    },
+    {
+      "id": "source-j241408",
+      "name": "5 进口路口 · 源路口 241408",
+      "category": "junction",
+      "tags": [
+        "junction-multi"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 5850.15215935,
+        "y": -5991.646350733792,
+        "z": 242.5237192986873
+      },
+      "roadIds": [
+        "217324",
+        "225220",
+        "225240",
+        "227976",
+        "248767",
+        "248768",
+        "250605",
+        "250630",
+        "252119",
+        "252130",
+        "252131",
+        "252132",
+        "252133",
+        "252134",
+        "252135",
+        "252449",
+        "269888",
+        "269889",
+        "272295",
+        "272813",
+        "4862",
+        "51"
+      ],
+      "junctionIds": [
+        "241408"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "241408",
+        "approachCount": 5,
+        "gapsDegrees": [
+          40.3,
+          57.4,
+          81.2,
+          99.8,
+          81.3
+        ],
+        "extentMeters": 51.0,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          4,
+          4
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 22,
+          "openCount": 22
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j241408.svg"
+    },
+    {
+      "id": "source-j239479",
+      "name": "5 进口路口 · 源路口 239479",
+      "category": "junction",
+      "tags": [
+        "junction-multi"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 776.2894249593024,
+        "y": -9127.438349075,
+        "z": 152.20901254678733
+      },
+      "roadIds": [
+        "216804",
+        "216816",
+        "216824",
+        "234556",
+        "236256",
+        "236272",
+        "2569",
+        "2570",
+        "2571",
+        "2572",
+        "2574",
+        "2575",
+        "2576",
+        "2577",
+        "260722",
+        "262371",
+        "265972",
+        "265973",
+        "265974",
+        "265975",
+        "265976",
+        "265978",
+        "265979",
+        "265980",
+        "265981",
+        "266696",
+        "266698",
+        "266815",
+        "266816",
+        "270269",
+        "270639",
+        "271510",
+        "275287",
+        "3056",
+        "3119",
+        "4950"
+      ],
+      "junctionIds": [
+        "239479"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "239479",
+        "approachCount": 5,
+        "gapsDegrees": [
+          63.0,
+          41.3,
+          106.0,
+          65.7,
+          84.0
+        ],
+        "extentMeters": 57.5,
+        "approachDrivingLaneCounts": [
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 36,
+          "openCount": 21
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j239479.svg"
+    },
+    {
+      "id": "source-j241889",
+      "name": "5 进口路口 · 源路口 241889",
+      "category": "junction",
+      "tags": [
+        "junction-multi"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 4469.12969321618,
+        "y": -1428.2417482757528,
+        "z": 234.46017221021685
+      },
+      "roadIds": [
+        "1881",
+        "1882",
+        "1883",
+        "1884",
+        "1885",
+        "1886",
+        "1887",
+        "1888",
+        "1889",
+        "1890",
+        "1891",
+        "1892",
+        "2114",
+        "2115",
+        "234764",
+        "236464",
+        "255428",
+        "257515",
+        "258431",
+        "258466",
+        "259696",
+        "259697",
+        "261295",
+        "261314",
+        "261448",
+        "264972",
+        "264973",
+        "264974",
+        "264975",
+        "264976",
+        "264977",
+        "264978",
+        "264980",
+        "264981",
+        "264982",
+        "264983",
+        "264984",
+        "264985",
+        "265308",
+        "271218"
+      ],
+      "junctionIds": [
+        "241889"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "241889",
+        "approachCount": 5,
+        "gapsDegrees": [
+          94.2,
+          43.0,
+          42.6,
+          91.3,
+          88.8
+        ],
+        "extentMeters": 60.5,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          5,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 40,
+          "openCount": 25
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j241889.svg"
+    },
+    {
+      "id": "source-j246078",
+      "name": "分合流与锐角接入 · 源路口 246078",
+      "category": "junction",
+      "tags": [
+        "junction-merge"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 7389.03745223531,
+        "y": -4279.474850404948,
+        "z": 270.27826143722336
+      },
+      "roadIds": [
+        "207598",
+        "231408",
+        "251254",
+        "251255",
+        "273459",
+        "275864"
+      ],
+      "junctionIds": [
+        "246078"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "246078",
+        "approachCount": 3,
+        "gapsDegrees": [
+          180.1,
+          141.5,
+          38.4
+        ],
+        "extentMeters": 17.3,
+        "approachDrivingLaneCounts": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 6,
+          "openCount": 10
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j246078.svg"
+    },
+    {
+      "id": "source-j246413",
+      "name": "分合流与锐角接入 · 源路口 246413",
+      "category": "junction",
+      "tags": [
+        "junction-merge"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 9756.733587459119,
+        "y": 7185.944317492066,
+        "z": 228.28568777435555
+      },
+      "roadIds": [
+        "213134",
+        "213142",
+        "234684",
+        "253996",
+        "253998"
+      ],
+      "junctionIds": [
+        "246413"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "246413",
+        "approachCount": 3,
+        "gapsDegrees": [
+          166.2,
+          33.2,
+          160.5
+        ],
+        "extentMeters": 11.3,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 5,
+          "openCount": 6
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j246413.svg"
+    },
+    {
+      "id": "source-j246145",
+      "name": "分合流与锐角接入 · 源路口 246145",
+      "category": "junction",
+      "tags": [
+        "junction-merge"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 2071.86762461093,
+        "y": -8123.15133004934,
+        "z": 203.9237596832
+      },
+      "roadIds": [
+        "207186",
+        "225404",
+        "251712",
+        "251713",
+        "252822",
+        "272341"
+      ],
+      "junctionIds": [
+        "246145"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "246145",
+        "approachCount": 3,
+        "gapsDegrees": [
+          27.9,
+          180.0,
+          152.1
+        ],
+        "extentMeters": 11.7,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 6,
+          "openCount": 6
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j246145.svg"
+    },
+    {
+      "id": "source-j246374",
+      "name": "分合流与锐角接入 · 源路口 246374",
+      "category": "junction",
+      "tags": [
+        "junction-merge"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 1482.1783839190157,
+        "y": 2440.112602213276,
+        "z": 198.9693
+      },
+      "roadIds": [
+        "236496",
+        "253003",
+        "253033",
+        "272130",
+        "272140"
+      ],
+      "junctionIds": [
+        "246374"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "246374",
+        "approachCount": 3,
+        "gapsDegrees": [
+          181.3,
+          39.7,
+          138.9
+        ],
+        "extentMeters": 9.7,
+        "approachDrivingLaneCounts": [
+          1,
+          2,
+          3
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 5,
+          "openCount": 6
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j246374.svg"
+    },
+    {
+      "id": "source-j243601",
+      "name": "分合流与锐角接入 · 源路口 243601",
+      "category": "junction",
+      "tags": [
+        "junction-merge"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 8684.22086449,
+        "y": -9721.472913575319,
+        "z": 230.34230000000002
+      },
+      "roadIds": [
+        "218362",
+        "218378",
+        "232136",
+        "232148",
+        "270027"
+      ],
+      "junctionIds": [
+        "243601"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "243601",
+        "approachCount": 3,
+        "gapsDegrees": [
+          178.2,
+          29.1,
+          152.7
+        ],
+        "extentMeters": 13.0,
+        "approachDrivingLaneCounts": [
+          2,
+          3,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 5,
+          "openCount": 10
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j243601.svg"
+    },
+    {
+      "id": "source-j246946",
+      "name": "分合流与锐角接入 · 源路口 246946",
+      "category": "junction",
+      "tags": [
+        "junction-merge"
+      ],
+      "source": "chongqing_10km_repaired.xodr",
+      "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+      "center": {
+        "x": 6330.653521415015,
+        "y": 673.5981372457868,
+        "z": 326.2346910319458
+      },
+      "roadIds": [
+        "218050",
+        "257302",
+        "257342",
+        "257343",
+        "270521",
+        "275328"
+      ],
+      "junctionIds": [
+        "246946"
+      ],
+      "classificationEvidence": {
+        "method": "approach-heading-and-connectivity",
+        "inferred": true,
+        "sourceJunctionId": "246946",
+        "approachCount": 3,
+        "gapsDegrees": [
+          156.4,
+          23.6,
+          180.0
+        ],
+        "extentMeters": 11.5,
+        "approachDrivingLaneCounts": [
+          2,
+          3,
+          5,
+          5
+        ],
+        "completeJunction": true,
+        "connectivity": {
+          "issueCount": 0,
+          "routableComponents": 1,
+          "routableRoads": 6,
+          "openCount": 10
+        }
+      },
+      "evidence": "几何分型为推断；源道路、全部车道段、路口连接与高程原样保留，仅移除已列明的外围连接。",
+      "thumbnail": "/templates/source-j246946.svg"
     }
   ],
   "sources": [
@@ -6866,5 +8834,126 @@
         }
       ]
     }
-  ]
+  ],
+  "categoryDefinitions": [
+    {
+      "id": "junction-t",
+      "label": "T 字路口",
+      "parent": "junction"
+    },
+    {
+      "id": "junction-y",
+      "label": "Y 形路口",
+      "parent": "junction"
+    },
+    {
+      "id": "junction-cross",
+      "label": "十字路口",
+      "parent": "junction"
+    },
+    {
+      "id": "junction-skew",
+      "label": "X 形斜交路口",
+      "parent": "junction"
+    },
+    {
+      "id": "junction-multi",
+      "label": "五进口及以上",
+      "parent": "junction"
+    },
+    {
+      "id": "junction-merge",
+      "label": "分合流与锐角接入",
+      "parent": "junction"
+    },
+    {
+      "id": "roundabout-underpass",
+      "label": "环岛与下穿组合",
+      "parent": "roundabout"
+    },
+    {
+      "id": "elevated-interchange",
+      "label": "完整立交与匝道群",
+      "parent": "elevated"
+    },
+    {
+      "id": "other-network",
+      "label": "复合道路与环形连接",
+      "parent": "other"
+    },
+    {
+      "id": "source-carla",
+      "label": "CARLA 完整城镇",
+      "parent": "other"
+    }
+  ],
+  "expansionAnalysis": {
+    "sourceSha256": "3330baefe2607ed35c2753345ce8b93ca4c228c9edcfa63e296e561c640c283b",
+    "sourceBytes": 325106716,
+    "totalRoads": 35570,
+    "totalJunctions": 2833,
+    "familyCounts": {
+      "other": 1777,
+      "t": 854,
+      "x": 49,
+      "y": 23,
+      "cross": 130
+    },
+    "approachCounts": {
+      "2": 1712,
+      "3": 889,
+      "5": 20,
+      "4": 195,
+      "6": 9,
+      "1": 6,
+      "7": 1,
+      "9": 1
+    },
+    "eligibleCounts": {
+      "t": 279,
+      "multi": 5,
+      "merge": 138,
+      "cross": 90,
+      "y": 10,
+      "x": 19
+    },
+    "selectionCounts": {
+      "junction-t": 4,
+      "junction-y": 4,
+      "junction-cross": 4,
+      "junction-skew": 4,
+      "junction-multi": 4,
+      "junction-merge": 6
+    },
+    "estimatedXmlBytes": 4037751,
+    "method": "Complete-source junction scan; full-road and touched-junction closure; zero lane-graph errors and one weak component of routable roads; diverse lane, angle and location sampling; geometric classifications are inferred, not surveyed.",
+    "addedTemplateIds": [
+      "source-j243396",
+      "source-j245826",
+      "source-j244344",
+      "source-j242217",
+      "source-j244332",
+      "source-j239896",
+      "source-j243770",
+      "source-j242935",
+      "source-j241862",
+      "source-j243384",
+      "source-j243559",
+      "source-j244877",
+      "source-j244263",
+      "source-j243165",
+      "source-j243598",
+      "source-j242681",
+      "source-j244368",
+      "source-j241408",
+      "source-j239479",
+      "source-j241889",
+      "source-j246078",
+      "source-j246413",
+      "source-j246145",
+      "source-j246374",
+      "source-j243601",
+      "source-j246946"
+    ]
+  }
 }

@@ -1,0 +1,6 @@
+# Resource manifests hash original bytes; never normalize bundled third-party assets.
+src/web/assets/** -text
+src/web/templates/** -text
+vendor/** -text
+.githooks/* text eol=lf
+*.cmd text eol=crlf

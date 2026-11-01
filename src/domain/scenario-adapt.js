@@ -9,7 +9,7 @@ function routeFrame(route,station){
 }
 
 /** Spatial projection retains time, longitudinal metres and lateral offsets, not absolute world curvature. */
-export function adaptScenario(run,route,{ego,mode='route',fit=false,models={},sourceRoads=[],targetRoads=[]}={}){
+export function adaptScenario(run,route,{ego,mode='route',fit=false,models={},sourceRoads=[],targetRoads=[],sourceJunctions=[],targetJunctions=[]}={}){
  if(!route?.dense?.length||route.dense.length<2)throw Error('请先规划当前地图的主车路线');if(!run?.frames?.length||run.frames.length>4000)throw Error('场景采样数据无效或过长');fit=fit&&mode==='route';ego??=run.entities.find(e=>!e.referenceOnly)?.name;route={...route,dense:route.dense.filter((p,i,all)=>!i||p.distance>all[i-1].distance+1e-8)};
  const source=sourcePath(run,ego),start=source[0],targetStart=routeFrame(route,0),length=Math.max(...source.map(p=>p.distance)),scale=fit&&length>0?route.distance/length:1,rotation=targetStart.h-start.heading,cos=Math.cos(rotation),sin=Math.sin(rotation),diagnostics=[...(run.diagnostics??[])],escaped=new Set();
  if(mode==='route'&&!fit&&length>route.distance+.1)throw Error(`场景主车需要 ${length.toFixed(1)} m，所选路线仅 ${route.distance.toFixed(1)} m。请延长路线、缩短时长，或选择“缩放至路线全长”。`);
@@ -37,7 +37,7 @@ export function adaptScenario(run,route,{ego,mode='route',fit=false,models={},so
  // stations to the exact lane fitter would overwrite the user's edited curve.
  const referenceOnlyRoute=route.geometryEdited===true&&route.provenanceMode==='reference-only';
  const reason='路线已自由编辑，道路和车道站点仅为原规划参考；保留沿新路线的相对映射，未进行精确车道适配';
- const roadFit=mode==='route'?(referenceOnlyRoute?{frames,diagnostics:[reason+'，请核对参与者道路覆盖。'],roadFit:{fitted:[],unresolved:run.entities.filter(entity=>entity.name!==ego&&!entity.referenceOnly).map(entity=>({actor:entity.name,reasons:[reason]})),skipped:'reference-only-route'}}:fitScenarioVehicles(run,frames,route,{ego,fit,scale,sourceRoads,targetRoads})):null;if(roadFit){frames=roadFit.frames;diagnostics.push(...roadFit.diagnostics);}
+ const roadFit=mode==='route'?(referenceOnlyRoute?{frames,diagnostics:[reason+'，请核对参与者道路覆盖。'],roadFit:{fitted:[],unresolved:run.entities.filter(entity=>entity.name!==ego&&!entity.referenceOnly).map(entity=>({actor:entity.name,reasons:[reason]})),skipped:'reference-only-route'}}:fitScenarioVehicles(run,frames,route,{ego,fit,scale,sourceRoads,targetRoads,sourceJunctions,targetJunctions})):null;if(roadFit){frames=roadFit.frames;diagnostics.push(...roadFit.diagnostics);}
  if(roadFit)for(const fitted of roadFit.roadFit.fitted)if(!roadFit.roadFit.unresolved.some(item=>item.actor===fitted.actor))escaped.delete(fitted.actor);
  if(escaped.size)diagnostics.push('以下参与者超出所选路线覆盖，端点附近沿切线延伸：'+[...escaped].join('、'));
  const egoStates=localEgoStates(frames,ego);if(mode==='route')for(let i=0;i<egoStates.length;i++){const a=egoStates[Math.max(0,i-1)],b=egoStates[Math.min(egoStates.length-1,i+1)],s=egoStates[i];if((s.localSteering||a.localSteering||b.localSteering)&&distance(a.position,b.position)>.001)s.heading=Math.atan2(-(b.position[2]-a.position[2]),b.position[0]-a.position[0])+(s.speed<0?Math.PI:0);const frame=frames.find(f=>f.time===s.time),live=frame.states.find(p=>p.name===ego);live.heading=s.heading;}const maxOffset=Math.max(0,...egoStates.map(s=>Math.abs(s.localLateral??0)));if(mode==='route'&&maxOffset>.05)diagnostics.push('已保留主车局部横向动作；全局路线不变，请核对目标道路车道及边界。');

@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "thresholdMiB": 10,
+  "description": "Only these fingerprinted runtime/source assets may exceed 10 MiB; 100 MiB is always rejected. Preserve source attribution alongside assets.",
+  "assets": {
+    "src/web/assets/lod/community/chinese-house-near.glb": {
+      "bytes": 13425456,
+      "sha256": "5dc18368d71ed2748cecc24da95443120b17d179fa19ae2654556723fa32db1c",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/lod/community/chinese-restaurant-near.glb": {
+      "bytes": 11568248,
+      "sha256": "32e34df174aff681c74e8e46c2d449445d44ce20cc22073b03de788721fce72b",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/lod/community/chinese-store-near.glb": {
+      "bytes": 10995816,
+      "sha256": "6817fdc7e6987377c6b4df580a717612b4b298d4ba0aeb41c6bdc577dfb5af68",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/route-car/model3-source.glb": {
+      "bytes": 22671680,
+      "sha256": "d6d78c9bd1bd9c7ca87a07509a2e7b6585995fcbdec054f297167ba7c15cd878",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/scenario-actors/motorcyclist-v3.glb": {
+      "bytes": 13864120,
+      "sha256": "cc8f8da3e1c6c3d9c35407c5a433c1f1181c5895da2b4d74ada1d9a1e7ca5562",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/scenario-actors/pedestrian-sam-source.glb": {
+      "bytes": 21871980,
+      "sha256": "288af86ec0581d78bb8dc495e036736adfc35f8c7c11dc6a0d6b538ad2c0d7b7",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/scenario-actors/pedestrian-source.glb": {
+      "bytes": 23570712,
+      "sha256": "3f4f8dfc9afcb4d197250f73b0200c19d5f8a6b559d758f95d1cb112b5ec59ca",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/scenario-actors/pedestrian-v3.glb": {
+      "bytes": 10745968,
+      "sha256": "2996f6df249853b8742707e1566270eb9b8968f2c12ac090260a3ca42405ac89",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/skies/dawn-4k.hdr": {
+      "bytes": 16973138,
+      "sha256": "62f7763a04916700972069a34ebc1f966e3ed26e5c7a96008749497b37d2ba1d",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/skies/night-clouds-4k.hdr": {
+      "bytes": 17976514,
+      "sha256": "dbe5f750e4753f51ef8d178553318ad8550035cac0ce5cfab058e76cf8f021d2",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "src/web/assets/skies/sunset-4k.hdr": {
+      "bytes": 16890545,
+      "sha256": "10ac5a0327925511e17fb0b6d903899265ffbb2b4a5ebdc9c66abec38778eddb",
+      "purpose": "Bundled licensed model/source or environment texture"
+    },
+    "vendor/scenario/esmini-3.9.0/esmini/bin/esminiLib.dll": {
+      "bytes": 30686208,
+      "sha256": "8ceee4603072cc46a9867c662f5fb9f3f77ad4df42ac1ccd2aa022b6b4b24ec2",
+      "purpose": "Pinned native engine"
+    }
+  },
+  "syntheticExceptions": [
+    {
+      "path": "tests/scenario-origin.test.js",
+      "rule": "credential-url",
+      "digest": "a28b8176f57374f4f478f28ad1530d57fff8e37cdb58a74e5146350154124e29",
+      "reason": "Existing negative origin-validation fixture containing dummy URL authentication."
+    }
+  ]
+}

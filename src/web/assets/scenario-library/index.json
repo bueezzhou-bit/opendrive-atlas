@@ -1,0 +1,3619 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "asam-t",
+      "title": "信控 T 路口",
+      "description": "两辆轿车在信控 T 字路口交互：一车沿来向行驶，另一车在指定绿灯相位触发后启动，路口信号按设定时序切换。可用于观察通行行为与相位触发关系。",
+      "file": "Signalized_T_Intersection.xosc",
+      "scenario": "/assets/scenarios/asam-t/scene.xosc",
+      "map": "/assets/scenarios/asam-t/map.xodr",
+      "catalogs": [],
+      "actors": [
+        {
+          "name": "Vehicle 1",
+          "type": "车辆",
+          "category": "car"
+        },
+        {
+          "name": "Vehicle 2",
+          "type": "车辆",
+          "category": "car"
+        },
+        {
+          "name": "ApproachedStopline",
+          "type": "地物"
+        }
+      ],
+      "actions": [
+        "调速",
+        "信号切换"
+      ],
+      "group": "行人与信控",
+      "version": "1.4",
+      "parameters": 2,
+      "road": "Signalized_T_Intersection.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "ASAM OpenX Examples",
+      "validation": "待运行验证",
+      "environment": "含路口路网",
+      "preview": "previews/asam-t.json",
+      "facets": {
+        "road": [
+          "信控 T 字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车调整车速"
+        ],
+        "other": [
+          "信号灯：按源时序控制"
+        ]
+      },
+      "tags": [
+        "信控 T 字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车调整车速",
+        "信号灯：按源时序控制"
+      ],
+      "ego": "Vehicle 1"
+    },
+    {
+      "id": "esmini-bicycle_fall_over",
+      "title": "自行车侧倒",
+      "description": "直线路网场景，包含1个交通参与者；主车初始行驶、主车沿设定轨迹行驶。",
+      "sourceDescription": "Bicycle suddenly falls over",
+      "file": "bicycle_fall_over.xosc",
+      "scenario": "resources/xosc/bicycle_fall_over.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/bicycle_fall_over.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Cyclist",
+          "type": "车辆",
+          "reference": "bicycle",
+          "catalog": "VehicleCatalog",
+          "category": "bicycle"
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.3",
+      "parameters": 0,
+      "road": "straight_500m.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：自行车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定轨迹行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：自行车",
+        "主车初始行驶",
+        "主车沿设定轨迹行驶"
+      ],
+      "ego": "Cyclist"
+    },
+    {
+      "id": "esmini-cut-in",
+      "title": "基础切入",
+      "description": "曲线路网场景，包含2个交通参与者；主车行为以源场景配置为准；目标轿车减速停车、目标轿车变换车道。",
+      "sourceDescription": "Basic cut-in",
+      "file": "cut-in.xosc",
+      "scenario": "resources/xosc/cut-in.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/cut-in.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "OverTaker",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.1",
+      "parameters": 7,
+      "road": "e6mini.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [],
+        "target": [
+          "目标轿车减速停车",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标轿车减速停车",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-cut-in_simple",
+      "title": "切入后制动",
+      "description": "主车在直线路段行驶，邻车从相邻车道切入并随后制动，形成切入后跟驰减速的交互场景。",
+      "sourceDescription": "Another variant of cut-in",
+      "file": "cut-in_simple.xosc",
+      "scenario": "resources/xosc/cut-in_simple.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/cut-in_simple.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "OverTaker",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 4,
+      "road": "straight_500m.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车减速停车",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始行驶",
+        "目标轿车减速停车",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-cut-in_visibility",
+      "title": "切入可见性",
+      "description": "曲线路网场景，包含2个交通参与者；主车初始行驶；目标轿车减速停车、目标轿车变换车道。",
+      "sourceDescription": "Basic cut-in with interactive controller",
+      "file": "cut-in_visibility.xosc",
+      "scenario": "resources/xosc/cut-in_visibility.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/cut-in_visibility.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "OverTaker",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 5,
+      "road": "e6mini.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车减速停车",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车减速停车",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-drop-bike",
+      "title": "自行车掉落",
+      "description": "直线路网场景，包含3个交通参与者；主车初始行驶；目标轿车初始行驶、目标轿车调整车速、目标自行车保持纵向间距、目标自行车减速停车。",
+      "sourceDescription": "Lead vehicle drops a bike",
+      "file": "drop-bike.xosc",
+      "scenario": "resources/xosc/drop-bike.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/drop-bike.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "car_blue",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "bike",
+          "type": "车辆",
+          "reference": "bicycle",
+          "catalog": "VehicleCatalog",
+          "category": "bicycle"
+        },
+        {
+          "name": "Box",
+          "type": "地物",
+          "reference": "",
+          "catalog": ""
+        }
+      ],
+      "actions": [
+        "调速",
+        "距离保持"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 1,
+      "road": "straight_500m.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：自行车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车调整车速",
+          "目标自行车保持纵向间距",
+          "目标自行车减速停车"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：自行车",
+        "主车初始行驶",
+        "目标轿车初始行驶",
+        "目标轿车调整车速",
+        "目标自行车保持纵向间距",
+        "目标自行车减速停车"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-highway_merge",
+      "title": "道路汇入",
+      "description": "曲线路网场景，包含6个交通参与者；主车初始行驶、主车变换车道；目标轿车初始行驶、目标轿车初始静止、目标轿车保持纵向间距、目标轿车初始静止、目标轿车保持纵向间距、目标摩托车初始行驶、目标客车初始静止。",
+      "sourceDescription": "A basic lane merge scenario",
+      "file": "highway_merge.xosc",
+      "scenario": "resources/xosc/highway_merge.xosc",
+      "map": "resources/xodr/soderleden.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/highway_merge.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A1",
+          "type": "车辆",
+          "reference": "car_police",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A2",
+          "type": "车辆",
+          "reference": "car_blue",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A3",
+          "type": "车辆",
+          "reference": "car_yellow",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A4",
+          "type": "车辆",
+          "reference": "scooter",
+          "catalog": "VehicleCatalog",
+          "category": "motorbike"
+        },
+        {
+          "name": "A5",
+          "type": "车辆",
+          "reference": "bus_blue",
+          "catalog": "VehicleCatalog",
+          "category": "bus"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道",
+        "距离保持"
+      ],
+      "group": "道路汇入",
+      "version": "1.0",
+      "parameters": 5,
+      "road": "soderleden.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：摩托车",
+          "目标：客车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车变换车道"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车初始静止",
+          "目标轿车保持纵向间距",
+          "目标摩托车初始行驶",
+          "目标客车初始静止"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：摩托车",
+        "目标：客车",
+        "主车初始行驶",
+        "主车变换车道",
+        "目标轿车初始行驶",
+        "目标轿车初始静止",
+        "目标轿车保持纵向间距",
+        "目标摩托车初始行驶",
+        "目标客车初始静止"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-lane-change_clothoid_based_trajectory",
+      "title": "缓和曲线换道",
+      "description": "直线路网场景，包含1个交通参与者；主车沿设定轨迹行驶。",
+      "sourceDescription": "Lane change with clothoid trajectories",
+      "file": "lane-change_clothoid_based_trajectory.xosc",
+      "scenario": "resources/xosc/lane-change_clothoid_based_trajectory.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/lane-change_clothoid_based_trajectory.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Car",
+          "type": "车辆",
+          "reference": "$CarVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 5,
+      "road": "straight_500m.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车沿设定轨迹行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "主车沿设定轨迹行驶"
+      ],
+      "ego": "Car"
+    },
+    {
+      "id": "esmini-lane_change",
+      "title": "车辆换道",
+      "description": "曲线路网场景，包含2个交通参与者；主车初始行驶、主车变换车道、主车车道内横向移动；目标货车初始行驶、目标货车变换车道。",
+      "sourceDescription": "Cut-in",
+      "file": "lane_change.xosc",
+      "scenario": "resources/xosc/lane_change.xosc",
+      "map": "resources/xodr/jolengatan.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/lane_change.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Truck",
+          "type": "车辆",
+          "reference": "semi_truck_with_extra_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "truck"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道",
+        "车道偏移"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 6,
+      "road": "jolengatan.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：货车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车变换车道",
+          "主车车道内横向移动"
+        ],
+        "target": [
+          "目标货车初始行驶",
+          "目标货车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：货车",
+        "主车初始行驶",
+        "主车变换车道",
+        "主车车道内横向移动",
+        "目标货车初始行驶",
+        "目标货车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-lane_change_crest",
+      "title": "坡顶换道",
+      "description": "曲线路网场景，包含3个交通参与者；主车初始行驶；目标轿车初始行驶、目标轿车初始静止、目标轿车变换车道。",
+      "sourceDescription": "Critical situation at crest",
+      "file": "lane_change_crest.xosc",
+      "scenario": "resources/xosc/lane_change_crest.xosc",
+      "map": "resources/xodr/crest-curve.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/lane_change_crest.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$EgoVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target1",
+          "type": "车辆",
+          "reference": "$TargetVehicle1",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target2",
+          "type": "车辆",
+          "reference": "$TargetVehicle2",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 4,
+      "road": "crest-curve.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车初始静止",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始行驶",
+        "目标轿车初始静止",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-lane_change_simple",
+      "title": "基础换道",
+      "description": "曲线路网场景，包含1个交通参与者；主车初始行驶、主车调整车速、主车变换车道。",
+      "sourceDescription": "Basic lane change repeated after reaching end-of-road",
+      "file": "lane_change_simple.xosc",
+      "scenario": "resources/xosc/lane_change_simple.xosc",
+      "map": "resources/xodr/curve_r100.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/lane_change_simple.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$EgoVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 1,
+      "road": "curve_r100.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车调整车速",
+          "主车变换车道"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "主车初始行驶",
+        "主车调整车速",
+        "主车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-light_state",
+      "title": "车辆灯态",
+      "description": "曲线路网场景，包含4个交通参与者；主车初始静止、主车调整车速、主车减速停车、主车减速行驶、主车变换车道；目标车辆初始静止。",
+      "sourceDescription": "Scenario with different lights on, off and flash mode",
+      "file": "light_state.xosc",
+      "scenario": "resources/xosc/light_state.xosc",
+      "map": "resources/xodr/circle_300m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/MiscObjects/MiscObjectCatalog.xosc"
+      ],
+      "preview": "previews/light_state.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Car1",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Car2",
+          "type": "车辆",
+          "reference": "van_red",
+          "catalog": "VehicleCatalog",
+          "category": "van"
+        },
+        {
+          "name": "Cone1",
+          "type": "目录实体",
+          "reference": "cone-100",
+          "catalog": "MiscObjectCatalog"
+        },
+        {
+          "name": "Cone2",
+          "type": "目录实体",
+          "reference": "cone-100",
+          "catalog": "MiscObjectCatalog"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道",
+        "车辆灯光"
+      ],
+      "group": "换道与切入",
+      "version": "1.3",
+      "parameters": 0,
+      "road": "circle_300m.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：车辆",
+          "目标：目录实体"
+        ],
+        "ego": [
+          "主车初始静止",
+          "主车调整车速",
+          "主车减速停车",
+          "主车减速行驶",
+          "主车变换车道"
+        ],
+        "target": [
+          "目标车辆初始静止"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：车辆",
+        "目标：目录实体",
+        "主车初始静止",
+        "主车调整车速",
+        "主车减速停车",
+        "主车减速行驶",
+        "主车变换车道",
+        "目标车辆初始静止"
+      ],
+      "ego": "Car1"
+    },
+    {
+      "id": "esmini-parking_demo",
+      "title": "停车场交互",
+      "description": "含路口路网场景，包含14个交通参与者；主车行为以源场景配置为准；目标轿车减速停车、目标轿车沿设定轨迹行驶、目标轿车减速停车、目标轿车沿设定轨迹行驶、目标轿车沿设定路线行驶、目标轿车调整车速、目标轿车减速停车、目标轿车沿设定轨迹行驶、目标轿车调整车速、目标轿车沿设定轨迹行驶、目标轿车调整车速、目标轿车沿设定轨迹行驶、目标行人减速停车、目标行人沿设定轨迹行驶。",
+      "sourceDescription": "demo scenario for road object parking and markings modeling",
+      "file": "parking_demo.xosc",
+      "scenario": "resources/xosc/parking_demo.xosc",
+      "map": "resources/xodr/parking_demo.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Pedestrians/PedestrianCatalog.xosc",
+        "resources/xosc/Catalogs/Maneuvers/HWManeuvers.xosc",
+        "resources/xosc/Catalogs/Maneuvers/LightStateManeuvers.xosc"
+      ],
+      "preview": "previews/parking_demo.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Target0",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "$BlueCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target1",
+          "type": "车辆",
+          "reference": "$RedCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target2",
+          "type": "车辆",
+          "reference": "$BlueCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target3",
+          "type": "车辆",
+          "reference": "$RedCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target4",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target5",
+          "type": "车辆",
+          "reference": "$BlueCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target6",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target7",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target8",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target9",
+          "type": "车辆",
+          "reference": "$BlueCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target10",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target11",
+          "type": "车辆",
+          "reference": "$WhiteCar",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Man1",
+          "type": "行人",
+          "reference": "$Man",
+          "catalog": "PedestrianCatalog",
+          "category": "pedestrian"
+        },
+        {
+          "name": "Camera",
+          "type": "地物",
+          "reference": "",
+          "catalog": ""
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随",
+        "路线跟随",
+        "车辆灯光"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.3",
+      "parameters": 6,
+      "road": "parking_demo.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：行人"
+        ],
+        "ego": [],
+        "target": [
+          "目标轿车减速停车",
+          "目标轿车沿设定轨迹行驶",
+          "目标轿车沿设定路线行驶",
+          "目标轿车调整车速",
+          "目标行人减速停车",
+          "目标行人沿设定轨迹行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：行人",
+        "目标轿车减速停车",
+        "目标轿车沿设定轨迹行驶",
+        "目标轿车沿设定路线行驶",
+        "目标轿车调整车速",
+        "目标行人减速停车",
+        "目标行人沿设定轨迹行驶"
+      ],
+      "ego": "Target0"
+    },
+    {
+      "id": "esmini-pedestrian",
+      "title": "行人交互",
+      "description": "含路口路网场景，包含2个交通参与者；主车初始行驶、主车沿设定路线行驶、主车减速停车；目标行人调整车速、目标行人沿设定轨迹行驶。",
+      "sourceDescription": "Pedestrian involved in a critical situation",
+      "file": "pedestrian.xosc",
+      "scenario": "resources/xosc/pedestrian.xosc",
+      "map": "resources/xodr/fabriksgatan.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Routes/RoutesAtFabriksgatan.xosc",
+        "resources/xosc/Catalogs/Routes/RoutesAtMultiIntersections.xosc",
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/pedestrian.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "pedestrian_adult",
+          "type": "行人",
+          "reference": "",
+          "catalog": ""
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随",
+        "路线跟随"
+      ],
+      "group": "行人与信控",
+      "version": "1.1",
+      "parameters": 3,
+      "road": "fabriksgatan.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定路线行驶",
+          "主车减速停车"
+        ],
+        "target": [
+          "目标行人调整车速",
+          "目标行人沿设定轨迹行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：行人",
+        "主车初始行驶",
+        "主车沿设定路线行驶",
+        "主车减速停车",
+        "目标行人调整车速",
+        "目标行人沿设定轨迹行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-pedestrian_collision",
+      "title": "行人碰撞示例",
+      "description": "含路口路网场景，包含2个交通参与者；主车初始行驶、主车沿设定路线行驶；目标行人调整车速、目标行人减速停车、目标行人沿设定轨迹行驶。",
+      "sourceDescription": "Pedestrian involved in a critical situation. Car fails to brake.",
+      "file": "pedestrian_collision.xosc",
+      "scenario": "resources/xosc/pedestrian_collision.xosc",
+      "map": "resources/xodr/fabriksgatan.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Routes/RoutesAtFabriksgatan.xosc",
+        "resources/xosc/Catalogs/Routes/RoutesAtMultiIntersections.xosc",
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Pedestrians/PedestrianCatalog.xosc"
+      ],
+      "preview": "previews/pedestrian_collision.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "pedestrian_adult",
+          "type": "行人",
+          "reference": "pedestrian_adult",
+          "catalog": "PedestrianCatalog",
+          "category": "pedestrian"
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随",
+        "路线跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.0",
+      "parameters": 3,
+      "road": "fabriksgatan.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定路线行驶"
+        ],
+        "target": [
+          "目标行人调整车速",
+          "目标行人减速停车",
+          "目标行人沿设定轨迹行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：行人",
+        "主车初始行驶",
+        "主车沿设定路线行驶",
+        "目标行人调整车速",
+        "目标行人减速停车",
+        "目标行人沿设定轨迹行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-routing-test",
+      "title": "路径跟随",
+      "description": "含路口路网场景，包含1个交通参与者；主车初始行驶、主车沿设定路线行驶、主车减速停车。",
+      "sourceDescription": "Synchronize with SteadyState provocing critical situation incl car and bike",
+      "file": "routing-test.xosc",
+      "scenario": "resources/xosc/routing-test.xosc",
+      "map": "resources/xodr/multi_intersections.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Routes/RoutesAtFabriksgatan.xosc",
+        "resources/xosc/Catalogs/Routes/RoutesAtMultiIntersections.xosc",
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/routing-test.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "路线跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.0",
+      "parameters": 0,
+      "road": "multi_intersections.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定路线行驶",
+          "主车减速停车"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "主车初始行驶",
+        "主车沿设定路线行驶",
+        "主车减速停车"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-slow-lead-vehicle",
+      "title": "前方慢车",
+      "description": "主车接近前方慢行车辆，场景通过不同车速构成纵向跟驰交互。",
+      "sourceDescription": "Slow vehicle ahead",
+      "file": "slow-lead-vehicle.xosc",
+      "scenario": "resources/xosc/slow-lead-vehicle.xosc",
+      "map": "resources/xodr/straight_500m_signs.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/slow-lead-vehicle.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$EgoVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Lead",
+          "type": "车辆",
+          "reference": "$LeadVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.0",
+      "parameters": 2,
+      "road": "straight_500m_signs.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车减速停车"
+        ],
+        "target": [
+          "目标轿车初始行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "主车减速停车",
+        "目标轿车初始行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-speed-profile",
+      "title": "速度曲线",
+      "description": "直线路网场景，包含2个交通参与者；主车初始静止；目标轿车初始静止。",
+      "sourceDescription": "Demonstrate OSC 1.2 speedProfileAction",
+      "file": "speed-profile.xosc",
+      "scenario": "resources/xosc/speed-profile.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/speed-profile.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Car1",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Car2",
+          "type": "车辆",
+          "reference": "car_red",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.2",
+      "parameters": 1,
+      "road": "straight_500m.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始静止"
+        ],
+        "target": [
+          "目标轿车初始静止"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始静止",
+        "目标轿车初始静止"
+      ],
+      "ego": "Car1"
+    },
+    {
+      "id": "esmini-synch_with_steady_state",
+      "title": "稳态同步",
+      "description": "含路口路网场景，包含2个交通参与者；主车初始行驶、主车沿设定路线行驶；目标自行车初始静止、目标自行车沿设定路线行驶、目标自行车调整车速。",
+      "sourceDescription": "Synchronize with SteadyState provocing critical situation incl car and bike",
+      "file": "synch_with_steady_state.xosc",
+      "scenario": "resources/xosc/synch_with_steady_state.xosc",
+      "map": "resources/xodr/multi_intersections.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Routes/RoutesAtFabriksgatan.xosc",
+        "resources/xosc/Catalogs/Routes/RoutesAtMultiIntersections.xosc",
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/synch_with_steady_state.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "bicycle"
+        }
+      ],
+      "actions": [
+        "调速",
+        "路线跟随",
+        "同步到达"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 7,
+      "road": "multi_intersections.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：自行车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定路线行驶"
+        ],
+        "target": [
+          "目标自行车初始静止",
+          "目标自行车沿设定路线行驶",
+          "目标自行车调整车速"
+        ],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：自行车",
+        "主车初始行驶",
+        "主车沿设定路线行驶",
+        "目标自行车初始静止",
+        "目标自行车沿设定路线行驶",
+        "目标自行车调整车速"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-traffic_lights",
+      "title": "信号灯交互",
+      "description": "含路口路网场景，包含3个交通参与者；主车初始行驶、主车沿设定路线行驶、主车减速停车、主车调整车速；目标行人初始静止、目标行人调整车速、目标行人沿设定轨迹行驶、目标行人初始静止、目标行人调整车速、目标行人沿设定轨迹行驶；车辆动作与信号相位条件共同构成路口交互。",
+      "sourceDescription": "dummy",
+      "file": "traffic_lights.xosc",
+      "scenario": "resources/xosc/traffic_lights.xosc",
+      "map": "resources/xodr/fabriksgatan_traffic_lights.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Pedestrians/PedestrianCatalog.xosc"
+      ],
+      "preview": "previews/traffic_lights.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Pedestrian_1",
+          "type": "行人",
+          "reference": "pedestrian_adult",
+          "catalog": "PedestrianCatalog",
+          "category": "pedestrian"
+        },
+        {
+          "name": "Pedestrian_2",
+          "type": "行人",
+          "reference": "pedestrian_adult",
+          "catalog": "PedestrianCatalog",
+          "category": "pedestrian"
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随",
+        "路线跟随",
+        "信号切换"
+      ],
+      "group": "行人与信控",
+      "version": "1.3",
+      "parameters": 6,
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定路线行驶",
+          "主车减速停车",
+          "主车调整车速"
+        ],
+        "target": [
+          "目标行人初始静止",
+          "目标行人调整车速",
+          "目标行人沿设定轨迹行驶"
+        ],
+        "other": [
+          "信号灯：按源时序控制"
+        ]
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：行人",
+        "主车初始行驶",
+        "主车沿设定路线行驶",
+        "主车减速停车",
+        "主车调整车速",
+        "目标行人初始静止",
+        "目标行人调整车速",
+        "目标行人沿设定轨迹行驶",
+        "信号灯：按源时序控制"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-trailers",
+      "title": "多挂车",
+      "description": "含路口路网场景，包含7个交通参与者；主车行为以源场景配置为准。",
+      "sourceDescription": "Trailer demo",
+      "file": "trailers.xosc",
+      "scenario": "resources/xosc/trailers.xosc",
+      "map": "resources/xodr/multi_intersections.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/trailers.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white_with_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Semi_truck",
+          "type": "车辆",
+          "reference": "semi_truck",
+          "catalog": "VehicleCatalog",
+          "category": "truck"
+        },
+        {
+          "name": "Semi_truck_with_extra_trailer",
+          "type": "车辆",
+          "reference": "semi_truck_with_extra_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "truck"
+        },
+        {
+          "name": "Truck_trailer2",
+          "type": "车辆",
+          "reference": "truck_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "trailer"
+        },
+        {
+          "name": "Truck_trailer1",
+          "type": "车辆",
+          "reference": "truck_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "trailer"
+        },
+        {
+          "name": "Semi_trailer",
+          "type": "车辆",
+          "reference": "semi_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "trailer"
+        },
+        {
+          "name": "Semi_tractor",
+          "type": "车辆",
+          "reference": "semi_tractor",
+          "catalog": "VehicleCatalog",
+          "category": "truck"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 1,
+      "road": "multi_intersections.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：货车",
+          "目标：车辆"
+        ],
+        "ego": [],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：货车",
+        "目标：车辆"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-trajectory-test",
+      "title": "轨迹跟随示例",
+      "description": "曲线路网场景，包含2个交通参与者；主车初始行驶；目标车辆初始行驶、目标车辆沿设定轨迹行驶。",
+      "sourceDescription": "myscenario",
+      "file": "trajectory-test.xosc",
+      "scenario": "resources/xosc/trajectory-test.xosc",
+      "map": "resources/xodr/curves_elevation.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/trajectory-test.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "",
+          "catalog": ""
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "",
+          "catalog": ""
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.0",
+      "parameters": 2,
+      "road": "curves_elevation.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：车辆",
+          "目标：车辆"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标车辆初始行驶",
+          "目标车辆沿设定轨迹行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：车辆",
+        "目标：车辆",
+        "主车初始行驶",
+        "目标车辆初始行驶",
+        "目标车辆沿设定轨迹行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-tunnels",
+      "title": "隧道通行",
+      "description": "曲线路网场景，包含5个交通参与者；主车行为以源场景配置为准。",
+      "sourceDescription": "",
+      "file": "tunnels.xosc",
+      "scenario": "resources/xosc/tunnels.xosc",
+      "map": "resources/xodr/tunnels.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/tunnels.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Car1",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Car2",
+          "type": "车辆",
+          "reference": "car_red",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Car3",
+          "type": "车辆",
+          "reference": "car_yellow",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Car4",
+          "type": "车辆",
+          "reference": "car_blue",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Car5",
+          "type": "车辆",
+          "reference": "van_red",
+          "catalog": "VehicleCatalog",
+          "category": "van"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.3",
+      "parameters": 0,
+      "road": "tunnels.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：车辆"
+        ],
+        "ego": [],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：车辆"
+      ],
+      "ego": "Car1"
+    },
+    {
+      "id": "esmini-two_plus_one_road",
+      "title": "二加一道路",
+      "description": "直线路网场景，包含2个交通参与者；主车初始行驶；目标轿车初始行驶、目标轿车调整车速、目标轿车变换车道。",
+      "sourceDescription": "",
+      "file": "two_plus_one_road.xosc",
+      "scenario": "resources/xosc/two_plus_one_road.xosc",
+      "map": "resources/xodr/two_plus_one.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/two_plus_one_road.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "car_red",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.2",
+      "parameters": 2,
+      "road": "two_plus_one.xodr",
+      "issues": [],
+      "importable": true,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车调整车速",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始行驶",
+        "目标轿车调整车速",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-acc-test",
+      "title": "自适应巡航控制器",
+      "description": "直线路网场景，包含2个交通参与者；主车调整车速；目标轿车减速停车、目标轿车调整车速、目标轿车减速行驶、目标轿车变换车道。",
+      "sourceDescription": "Demonstrate ACC controller",
+      "file": "acc-test.xosc",
+      "scenario": "resources/xosc/acc-test.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/acc-test.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.1",
+      "parameters": 11,
+      "road": "straight_500m.xodr",
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车调整车速"
+        ],
+        "target": [
+          "目标轿车减速停车",
+          "目标轿车调整车速",
+          "目标轿车减速行驶",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车调整车速",
+        "目标轿车减速停车",
+        "目标轿车调整车速",
+        "目标轿车减速行驶",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-alks-test",
+      "title": "自动车道保持控制器",
+      "description": "曲线路网场景，包含2个交通参与者；主车行为以源场景配置为准；目标轿车减速停车、目标轿车调整车速、目标轿车减速行驶、目标轿车变换车道。",
+      "sourceDescription": "Demonstrate ALKS controller",
+      "file": "alks-test.xosc",
+      "scenario": "resources/xosc/alks-test.xosc",
+      "map": "resources/xodr/curve_r100.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/alks-test.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.3",
+      "parameters": 11,
+      "road": "curve_r100.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [],
+        "target": [
+          "目标轿车减速停车",
+          "目标轿车调整车速",
+          "目标轿车减速行驶",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标轿车减速停车",
+        "目标轿车调整车速",
+        "目标轿车减速行驶",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-alks_r157_cut_in_quick_brake",
+      "title": "切入后急制动",
+      "description": "直线路网场景，包含2个交通参与者；主车初始行驶；目标轿车初始行驶、目标轿车减速停车、目标轿车变换车道。",
+      "sourceDescription": "Demonstrate safety models of ALKS controller",
+      "file": "alks_r157_cut_in_quick_brake.xosc",
+      "scenario": "resources/xosc/alks_r157_cut_in_quick_brake.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/alks_r157_cut_in_quick_brake.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Target",
+          "type": "车辆",
+          "reference": "car_red",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.1",
+      "parameters": 6,
+      "road": "straight_500m.xodr",
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车减速停车",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始行驶",
+        "目标轿车减速停车",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-controller_test",
+      "title": "控制器示例",
+      "description": "曲线路网场景，包含1个交通参与者；主车初始行驶。",
+      "sourceDescription": "Demonstrate controller concept",
+      "file": "controller_test.xosc",
+      "scenario": "resources/xosc/controller_test.xosc",
+      "map": "resources/xodr/curve_r100.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/controller_test.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$EgoVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 1,
+      "road": "curve_r100.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "主车初始行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-cut-in_interactive",
+      "title": "交互式切入",
+      "description": "曲线路网场景，包含2个交通参与者；主车初始行驶；目标车辆减速停车、目标车辆变换车道。",
+      "sourceDescription": "Basic cut-in with interactive controller",
+      "file": "cut-in_interactive.xosc",
+      "scenario": "resources/xosc/cut-in_interactive.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/cut-in_interactive.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "OverTaker",
+          "type": "车辆",
+          "reference": "",
+          "catalog": ""
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.1",
+      "parameters": 5,
+      "road": "e6mini.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：车辆"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标车辆减速停车",
+          "目标车辆变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：车辆",
+        "主车初始行驶",
+        "目标车辆减速停车",
+        "目标车辆变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-cut-in_parameter_set",
+      "title": "切入参数集合",
+      "description": "地图未声明场景，包含0个交通参与者；主车行为以源场景配置为准。",
+      "sourceDescription": "Parameter values for scenario",
+      "file": "cut-in_parameter_set.xosc",
+      "scenario": "resources/xosc/cut-in_parameter_set.xosc",
+      "map": null,
+      "catalogs": [],
+      "preview": null,
+      "environment": "地图未声明",
+      "actors": [],
+      "actions": [],
+      "group": "其他示例",
+      "version": "1.2",
+      "parameters": 0,
+      "road": "未声明地图",
+      "issues": [
+        "未声明来源地图",
+        "动态场景需要 1–64 个参与者"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "地图未声明"
+        ],
+        "participants": [],
+        "ego": [],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "地图未声明"
+      ]
+    },
+    {
+      "id": "esmini-cut-in_sumo",
+      "title": "交通流切入",
+      "description": "曲线路网场景，包含3个交通参与者；主车初始行驶、主车调整车速；目标轿车初始行驶、目标轿车调整车速、目标轿车变换车道。",
+      "sourceDescription": "adaptspeed_example",
+      "file": "cut-in_sumo.xosc",
+      "scenario": "resources/xosc/cut-in_sumo.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/cut-in_sumo.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "",
+          "catalog": ""
+        },
+        {
+          "name": "Target1",
+          "type": "车辆",
+          "reference": "car_red",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "SumoVehicles",
+          "type": "车辆",
+          "reference": "car_yellow",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 0,
+      "road": "e6mini.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：车辆",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车调整车速"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车调整车速",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：车辆",
+        "目标：轿车",
+        "主车初始行驶",
+        "主车调整车速",
+        "目标轿车初始行驶",
+        "目标轿车调整车速",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-distance_test",
+      "title": "距离控制",
+      "description": "直线路网场景，包含2个交通参与者；主车初始行驶；目标轿车初始行驶、目标轿车保持纵向间距。",
+      "sourceDescription": "Keep distance",
+      "file": "distance_test.xosc",
+      "scenario": "resources/xosc/distance_test.xosc",
+      "map": "resources/xodr/straight_500m_signs.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/distance_test.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "Dummy",
+          "type": "车辆",
+          "reference": "car_red",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "距离保持"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 4,
+      "road": "straight_500m_signs.xodr",
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车保持纵向间距"
+        ],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始行驶",
+        "目标轿车保持纵向间距"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-follow_ghost",
+      "title": "影子轨迹跟随",
+      "description": "曲线路网场景，包含1个交通参与者；主车初始静止、主车调整车速、主车减速停车、主车变换车道。",
+      "sourceDescription": "basic demonstration of the ghost concept",
+      "file": "follow_ghost.xosc",
+      "scenario": "resources/xosc/follow_ghost.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/follow_ghost.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.1",
+      "parameters": 2,
+      "road": "e6mini.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车初始静止",
+          "主车调整车速",
+          "主车减速停车",
+          "主车变换车道"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "主车初始静止",
+        "主车调整车速",
+        "主车减速停车",
+        "主车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-follow_reference",
+      "title": "参考路径跟随",
+      "description": "直线路网场景，包含1个交通参与者；主车变换车道、主车调整车速、主车减速停车。",
+      "sourceDescription": "Follow reference along a few actions",
+      "file": "follow_reference.xosc",
+      "scenario": "resources/xosc/follow_reference.xosc",
+      "map": "resources/xodr/straight_500m.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/follow_reference.json",
+      "environment": "直线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.3",
+      "parameters": 5,
+      "road": "straight_500m.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "直线路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车变换车道",
+          "主车调整车速",
+          "主车减速停车"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "直线路网",
+        "主车：轿车",
+        "主车变换车道",
+        "主车调整车速",
+        "主车减速停车"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-highway_merge_advanced",
+      "title": "多车汇入",
+      "description": "曲线路网场景，包含6个交通参与者；主车初始行驶、主车变换车道；目标轿车初始行驶、目标轿车初始行驶、目标轿车初始静止、目标轿车保持纵向间距、目标摩托车初始行驶、目标客车初始静止。",
+      "sourceDescription": "Advanced Highway Merge with disrespectful driver",
+      "file": "highway_merge_advanced.xosc",
+      "scenario": "resources/xosc/highway_merge_advanced.xosc",
+      "map": "resources/xodr/soderleden.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/highway_merge_advanced.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A1",
+          "type": "车辆",
+          "reference": "car_police",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A2",
+          "type": "车辆",
+          "reference": "car_blue",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A3",
+          "type": "车辆",
+          "reference": "car_yellow",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "A4",
+          "type": "车辆",
+          "reference": "scooter",
+          "catalog": "VehicleCatalog",
+          "category": "motorbike"
+        },
+        {
+          "name": "A5",
+          "type": "车辆",
+          "reference": "bus_blue",
+          "catalog": "VehicleCatalog",
+          "category": "bus"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道",
+        "距离保持"
+      ],
+      "group": "道路汇入",
+      "version": "1.0",
+      "parameters": 8,
+      "road": "soderleden.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：摩托车",
+          "目标：客车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车变换车道"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车初始静止",
+          "目标轿车保持纵向间距",
+          "目标摩托车初始行驶",
+          "目标客车初始静止"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：摩托车",
+        "目标：客车",
+        "主车初始行驶",
+        "主车变换车道",
+        "目标轿车初始行驶",
+        "目标轿车初始静止",
+        "目标轿车保持纵向间距",
+        "目标摩托车初始行驶",
+        "目标客车初始静止"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-left-hand-traffic_by_heading",
+      "title": "左侧通行 · 朝向",
+      "description": "曲线路网场景，包含2个交通参与者；主车初始行驶；目标轿车初始静止、目标轿车变换车道。",
+      "sourceDescription": "Cut-in",
+      "file": "left-hand-traffic_by_heading.xosc",
+      "scenario": "resources/xosc/left-hand-traffic_by_heading.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/left-hand-traffic_by_heading.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "OverTaker",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 3,
+      "road": "e6mini.xodr",
+      "issues": [
+        "目录缺失：../xosc/Catalogs/DriverCatalog",
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始静止",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始静止",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-left-hand-traffic_using_road_rule",
+      "title": "左侧通行 · 道路规则",
+      "description": "曲线路网场景，包含2个交通参与者；主车初始行驶；目标轿车初始静止、目标轿车变换车道。",
+      "sourceDescription": "Cut-in",
+      "file": "left-hand-traffic_using_road_rule.xosc",
+      "scenario": "resources/xosc/left-hand-traffic_using_road_rule.xosc",
+      "map": "resources/xodr/e6mini-lht.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": "previews/left-hand-traffic_using_road_rule.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "OverTaker",
+          "type": "车辆",
+          "reference": "$TargetVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "换道"
+      ],
+      "group": "换道与切入",
+      "version": "1.0",
+      "parameters": 3,
+      "road": "e6mini-lht.xodr",
+      "issues": [
+        "目录缺失：../xosc/Catalogs/DriverCatalog",
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [
+          "目标轿车初始静止",
+          "目标轿车变换车道"
+        ],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "目标轿车初始静止",
+        "目标轿车变换车道"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-ltap-od",
+      "title": "对向左转交互",
+      "description": "含路口路网场景，包含2个交通参与者；主车初始行驶、主车沿设定路线行驶；目标轿车初始行驶、目标轿车沿设定路线行驶。",
+      "sourceDescription": "LTAP-OD variant where target vehicle intercepts Ego path",
+      "file": "ltap-od.xosc",
+      "scenario": "resources/xosc/ltap-od.xosc",
+      "map": "resources/xodr/fabriksgatan.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Routes/RoutesAtFabriksgatan.xosc",
+        "resources/xosc/Catalogs/Routes/RoutesAtMultiIntersections.xosc",
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/ltap-od.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$HostVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "NPC",
+          "type": "车辆",
+          "reference": "$NPCVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "路线跟随",
+        "同步到达"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 8,
+      "road": "fabriksgatan.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定路线行驶"
+        ],
+        "target": [
+          "目标轿车初始行驶",
+          "目标轿车沿设定路线行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶",
+        "主车沿设定路线行驶",
+        "目标轿车初始行驶",
+        "目标轿车沿设定路线行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-parking_lot",
+      "title": "停车场",
+      "description": "地图未声明场景，包含1个交通参与者；主车行为以源场景配置为准。",
+      "sourceDescription": "Single truck vehicle, interactive control and no maneuvers",
+      "file": "parking_lot.xosc",
+      "scenario": "resources/xosc/parking_lot.xosc",
+      "map": null,
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": null,
+      "environment": "地图未声明",
+      "actors": [
+        {
+          "name": "Truck",
+          "type": "车辆",
+          "reference": "semi_truck_with_extra_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "truck"
+        }
+      ],
+      "actions": [],
+      "group": "其他示例",
+      "version": "1.1",
+      "parameters": 0,
+      "road": "未声明地图",
+      "issues": [
+        "未声明来源地图",
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "地图未声明"
+        ],
+        "participants": [
+          "主车：货车"
+        ],
+        "ego": [],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "地图未声明",
+        "主车：货车"
+      ],
+      "ego": "Truck"
+    },
+    {
+      "id": "esmini-sumo-test",
+      "title": "交通流控制器",
+      "description": "含路口路网场景，包含2个交通参与者；主车初始行驶。",
+      "sourceDescription": "adaptspeed_example",
+      "file": "sumo-test.xosc",
+      "scenario": "resources/xosc/sumo-test.xosc",
+      "map": "resources/xodr/multi_intersections.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/sumo-test.json",
+      "environment": "含路口路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "SumoVehicles",
+          "type": "车辆",
+          "reference": "car_yellow",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.3",
+      "parameters": 0,
+      "road": "multi_intersections.xodr",
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "含路口路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "含路口路网",
+        "主车：轿车",
+        "目标：轿车",
+        "主车初始行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-swarm",
+      "title": "群体交通流",
+      "description": "曲线路网场景，包含1个交通参与者；主车初始行驶。",
+      "sourceDescription": "Cut-in",
+      "file": "swarm.xosc",
+      "scenario": "resources/xosc/swarm.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/swarm.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$EgoVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.3",
+      "parameters": 1,
+      "road": "e6mini.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "主车初始行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-synchronize",
+      "title": "到达同步",
+      "description": "曲线路网场景，包含7个交通参与者；主车初始行驶。",
+      "sourceDescription": "Enforce box-in situation using Synchronize action",
+      "file": "synchronize.xosc",
+      "scenario": "resources/xosc/synchronize.xosc",
+      "map": "resources/xodr/e6mini.xodr",
+      "catalogs": [
+        "resources/xosc/Catalogs/Maneuvers/HWManeuvers.xosc",
+        "resources/xosc/Catalogs/Maneuvers/LightStateManeuvers.xosc",
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": "previews/synchronize.json",
+      "environment": "曲线路网",
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "车辆",
+          "reference": "$EgoVehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "NPC1",
+          "type": "车辆",
+          "reference": "$NPC1Vehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "NPC2",
+          "type": "车辆",
+          "reference": "$NPC2Vehicle",
+          "catalog": "VehicleCatalog",
+          "category": "van"
+        },
+        {
+          "name": "NPC3",
+          "type": "车辆",
+          "reference": "$NPC3Vehicle",
+          "catalog": "VehicleCatalog",
+          "category": "bus"
+        },
+        {
+          "name": "NPC4",
+          "type": "车辆",
+          "reference": "$NPC4Vehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "MS1",
+          "type": "车辆",
+          "reference": "$MS1Vehicle",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        },
+        {
+          "name": "MS2",
+          "type": "车辆",
+          "reference": "$MS2Vehicle",
+          "catalog": "VehicleCatalog",
+          "category": "van"
+        }
+      ],
+      "actions": [
+        "调速"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 29,
+      "road": "e6mini.xodr",
+      "issues": [
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "曲线路网"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：车辆",
+          "目标：客车"
+        ],
+        "ego": [
+          "主车初始行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "曲线路网",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：车辆",
+        "目标：客车",
+        "主车初始行驶"
+      ],
+      "ego": "Ego"
+    },
+    {
+      "id": "esmini-trailer_connect",
+      "title": "挂车连接",
+      "description": "地图未声明场景，包含2个交通参与者；主车行为以源场景配置为准；目标轿车调整车速、目标轿车沿设定轨迹行驶。",
+      "sourceDescription": "Demonstrate prototype OSC ConnectTrailerAction",
+      "file": "trailer_connect.xosc",
+      "scenario": "resources/xosc/trailer_connect.xosc",
+      "map": null,
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+      ],
+      "preview": null,
+      "environment": "地图未声明",
+      "actors": [
+        {
+          "name": "Trailer",
+          "type": "车辆",
+          "reference": "car_trailer",
+          "catalog": "VehicleCatalog",
+          "category": "trailer"
+        },
+        {
+          "name": "Car",
+          "type": "车辆",
+          "reference": "car_white",
+          "catalog": "VehicleCatalog",
+          "category": "car"
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.3",
+      "parameters": 4,
+      "road": "未声明地图",
+      "issues": [
+        "未声明来源地图",
+        "不加载外部控制器目录"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "地图未声明"
+        ],
+        "participants": [
+          "主车：车辆",
+          "目标：轿车"
+        ],
+        "ego": [],
+        "target": [
+          "目标轿车调整车速",
+          "目标轿车沿设定轨迹行驶"
+        ],
+        "other": []
+      },
+      "tags": [
+        "地图未声明",
+        "主车：车辆",
+        "目标：轿车",
+        "目标轿车调整车速",
+        "目标轿车沿设定轨迹行驶"
+      ],
+      "ego": "Trailer"
+    },
+    {
+      "id": "esmini-truck_with_rotating_axle",
+      "title": "转向车轴货车",
+      "description": "地图未声明场景，包含1个交通参与者；主车初始行驶、主车沿设定轨迹行驶。",
+      "sourceDescription": "Single truck vehicle, following trajectory",
+      "file": "truck_with_rotating_axle.xosc",
+      "scenario": "resources/xosc/truck_with_rotating_axle.xosc",
+      "map": null,
+      "catalogs": [
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
+      ],
+      "preview": null,
+      "environment": "地图未声明",
+      "actors": [
+        {
+          "name": "Truck",
+          "type": "车辆",
+          "reference": "semi_truck_with_extra_trailer_rotating_axle",
+          "catalog": "VehicleCatalog",
+          "category": "truck"
+        }
+      ],
+      "actions": [
+        "调速",
+        "轨迹跟随"
+      ],
+      "group": "跟驰与调速",
+      "version": "1.1",
+      "parameters": 0,
+      "road": "未声明地图",
+      "issues": [
+        "未声明来源地图"
+      ],
+      "importable": false,
+      "source": "esmini v3.3.1",
+      "validation": "待运行验证",
+      "facets": {
+        "road": [
+          "地图未声明"
+        ],
+        "participants": [
+          "主车：货车"
+        ],
+        "ego": [
+          "主车初始行驶",
+          "主车沿设定轨迹行驶"
+        ],
+        "target": [],
+        "other": []
+      },
+      "tags": [
+        "地图未声明",
+        "主车：货车",
+        "主车初始行驶",
+        "主车沿设定轨迹行驶"
+      ],
+      "ego": "Truck"
+    }
+  ],
+  "files": [
+    {
+      "file": "resources/xosc/acc-test.xosc",
+      "bytes": 15687,
+      "sha256": "e0590eba8a302c138fa788898de7aa55019224236d37cc0abe53dbd50ca8e870"
+    },
+    {
+      "file": "resources/xodr/straight_500m.xodr",
+      "bytes": 7247,
+      "sha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
+      "bytes": 40487,
+      "sha256": "8d4e05bb649add101ab072de0c1f5f589417932ed4ad352cea9bcbefa390b9da"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
+      "bytes": 23306,
+      "sha256": "52d63ea3e1414b5c272c7d390d3aed7ffc101094610fcc95f0b877474cb0b625"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc",
+      "bytes": 10223,
+      "sha256": "b3f8ab0e4469ca87475a5ebaea0bb663243d4ba2c2cfe92537e2a479d266698e"
+    },
+    {
+      "file": "resources/xosc/alks-test.xosc",
+      "bytes": 12914,
+      "sha256": "0c60a56b328d758e233817a9d98d377a07d4aa1ab012877a64daefc7ea4cb45d"
+    },
+    {
+      "file": "resources/xodr/curve_r100.xodr",
+      "bytes": 7323,
+      "sha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f"
+    },
+    {
+      "file": "resources/xosc/alks_r157_cut_in_quick_brake.xosc",
+      "bytes": 9746,
+      "sha256": "fe0f1df8e09ce46dc89c8df75e2d3a00e676d94fe375cbf5278366ceb18d2107"
+    },
+    {
+      "file": "resources/xosc/bicycle_fall_over.xosc",
+      "bytes": 4557,
+      "sha256": "416af690732a6d8201791ef3c1f163cb380b44680d35bd07be79a615ca3ef3ca"
+    },
+    {
+      "file": "resources/xosc/controller_test.xosc",
+      "bytes": 13397,
+      "sha256": "5a0bdb7c224a779c08554a58b3e667533d4db49c95a905c40be234796da2c12e"
+    },
+    {
+      "file": "resources/xosc/cut-in.xosc",
+      "bytes": 10508,
+      "sha256": "e35efebe252038f5b56c6e1b34602c165da3b7e98ca879c78f7ff291dc0a3237"
+    },
+    {
+      "file": "resources/xodr/e6mini.xodr",
+      "bytes": 30056,
+      "sha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412"
+    },
+    {
+      "file": "resources/xosc/cut-in_interactive.xosc",
+      "bytes": 11482,
+      "sha256": "b7fd6f196389ac60f25425f3e272c9a20b9dec060e878376b64f4234d13e221a"
+    },
+    {
+      "file": "resources/xosc/cut-in_parameter_set.xosc",
+      "bytes": 1735,
+      "sha256": "ecdf7f8ed356ddca236be2d818ea130c61d4b2f991613112469c585516a8e00a"
+    },
+    {
+      "file": "resources/xosc/cut-in_simple.xosc",
+      "bytes": 9105,
+      "sha256": "1f33d89b9d87b59ba31e592a7349ce7a54c1fc4582b81e656f241930730227b7"
+    },
+    {
+      "file": "resources/xosc/cut-in_sumo.xosc",
+      "bytes": 11031,
+      "sha256": "f57270ad0b7694809023f88c3867dd6036281864f4372f8d0cc77f01bb9adecc"
+    },
+    {
+      "file": "resources/xosc/cut-in_visibility.xosc",
+      "bytes": 13662,
+      "sha256": "a244a9ba1fa1a9703e01a0b57c4f21e3d19162562010355e9cf72994605d67bf"
+    },
+    {
+      "file": "resources/xosc/distance_test.xosc",
+      "bytes": 8289,
+      "sha256": "00743303396d9474fac560c91d6605a69eaab4f4a55a488b321e7331a6d0f66f"
+    },
+    {
+      "file": "resources/xodr/straight_500m_signs.xodr",
+      "bytes": 11831,
+      "sha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    {
+      "file": "resources/xosc/drop-bike.xosc",
+      "bytes": 10637,
+      "sha256": "81e273eeb67690d236b1cd2e615589f0cec75440c4a9ed0400ee0c64ebf9ebe2"
+    },
+    {
+      "file": "resources/xosc/follow_ghost.xosc",
+      "bytes": 11472,
+      "sha256": "d04f761d513003dc5a38bbef8e2f43e5f3321f8ad13f7befeec3c34acc9e1e44"
+    },
+    {
+      "file": "resources/xosc/follow_reference.xosc",
+      "bytes": 12394,
+      "sha256": "b34d508b38a0157cfd96f792655fd388dc3e9aad4761c8dde50a9a4a774b2e54"
+    },
+    {
+      "file": "resources/xosc/highway_merge.xosc",
+      "bytes": 14863,
+      "sha256": "5f4ae9688e5ff136b2a16f133f9e6e782079577e59c92f616a4b806bbb36e8b1"
+    },
+    {
+      "file": "resources/xodr/soderleden.xodr",
+      "bytes": 44733,
+      "sha256": "10b6b525ee644b2437ff2283c09cfd234baa50fabc44f00b42a252865c440631"
+    },
+    {
+      "file": "resources/xosc/highway_merge_advanced.xosc",
+      "bytes": 18704,
+      "sha256": "5eaa06581b7ab7f1e8611bbb811ec4889ae462e9eed033df8dc336c4ce62c1c8"
+    },
+    {
+      "file": "resources/xosc/lane-change_clothoid_based_trajectory.xosc",
+      "bytes": 10511,
+      "sha256": "4f239ccb5a85a9be2daf7415470bd7bd30f0644ffc1b6f873ee95c536619e1ad"
+    },
+    {
+      "file": "resources/xosc/lane_change.xosc",
+      "bytes": 13079,
+      "sha256": "20f48d204960df7c9e106ce7ba83785a1822f00f5c1abfd330908501b48e10ce"
+    },
+    {
+      "file": "resources/xodr/jolengatan.xodr",
+      "bytes": 15542,
+      "sha256": "670db59ae7db461674f8e8ab47f404a876b2ed1d7cbf8d1b0a0d4c15e781c4be"
+    },
+    {
+      "file": "resources/xosc/lane_change_crest.xosc",
+      "bytes": 8042,
+      "sha256": "03aeee4cae09e410b7b0b0f09865975d1e1afe3e7af4f25b7a0061b22e7ce3c9"
+    },
+    {
+      "file": "resources/xodr/crest-curve.xodr",
+      "bytes": 6617,
+      "sha256": "bc3a9a53974c89d5ce0fbe113264e4c18b8c6faed42972ab7ad50a56c344e280"
+    },
+    {
+      "file": "resources/xosc/lane_change_simple.xosc",
+      "bytes": 14861,
+      "sha256": "3906d4859a7122648b1b82e359b0bb64ffc1bbc44f0ded7fcfcf21fb5b72e25f"
+    },
+    {
+      "file": "resources/xosc/left-hand-traffic_by_heading.xosc",
+      "bytes": 6822,
+      "sha256": "4aca7c962a660737f7b6f6d993b6ffa6a7a5b706069e51e4da03c07efc7382b6"
+    },
+    {
+      "file": "resources/xosc/left-hand-traffic_using_road_rule.xosc",
+      "bytes": 6716,
+      "sha256": "ea391992cf8d02fcb67ebd2b307d03660cf66aa8c67441a3140e6c3a99180da3"
+    },
+    {
+      "file": "resources/xodr/e6mini-lht.xodr",
+      "bytes": 28122,
+      "sha256": "15f8d38e6de04efb18968d13ff70415eb6dfb33a131bd64d747d1b4cbc3942c7"
+    },
+    {
+      "file": "resources/xosc/light_state.xosc",
+      "bytes": 39312,
+      "sha256": "2b306a94975700cc6274b11136c10448b1ca57fbd101974555593004150d1346"
+    },
+    {
+      "file": "resources/xodr/circle_300m.xodr",
+      "bytes": 8149,
+      "sha256": "d47d29762bfc07401eb74513b1555ce46a7d0686a623d9972ac03129b9d36925"
+    },
+    {
+      "file": "resources/xosc/Catalogs/MiscObjects/MiscObjectCatalog.xosc",
+      "bytes": 1931,
+      "sha256": "8fe0baa725edd11a9d3e248d2540c72b0b4dfd1d3bc9f4f1a31af8e28ab251c2"
+    },
+    {
+      "file": "resources/xosc/ltap-od.xosc",
+      "bytes": 10387,
+      "sha256": "64e92c03226b29274ef5e916bf5ea469988ade7d84bf94de5858edba16510377"
+    },
+    {
+      "file": "resources/xodr/fabriksgatan.xodr",
+      "bytes": 66456,
+      "sha256": "6f7386cfb103cb18b7a0db880b0930651266708c4348d7b920c602e600704645"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Routes/RoutesAtFabriksgatan.xosc",
+      "bytes": 2106,
+      "sha256": "72b28765dc00cbd3484f4d869d11e490bee8e045b970cd5c7b4c44d19b58d358"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Routes/RoutesAtMultiIntersections.xosc",
+      "bytes": 2053,
+      "sha256": "cbb866012ee2c5efb866d608c67ba0f213de2e3fe44133d50c4aec82cf7026e6"
+    },
+    {
+      "file": "resources/xosc/parking_demo.xosc",
+      "bytes": 68836,
+      "sha256": "089436299ac4eae35ac713dd780e82d1887c64d4946cefc794b25796f8bfda98"
+    },
+    {
+      "file": "resources/xodr/parking_demo.xodr",
+      "bytes": 46584,
+      "sha256": "e519651115aff3abe2e725356b1da52b87555d4a87547c92d7fa986f6c8c5bc2"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Pedestrians/PedestrianCatalog.xosc",
+      "bytes": 1955,
+      "sha256": "4bf1402d6d79adb7dd90275765bffd52dfa9778f44ba8b11ee64a76796f8ab53"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Maneuvers/HWManeuvers.xosc",
+      "bytes": 5575,
+      "sha256": "e09e7599a2a516753189061e63c3b5ce5936984bab075658c75798c1330eef92"
+    },
+    {
+      "file": "resources/xosc/Catalogs/Maneuvers/LightStateManeuvers.xosc",
+      "bytes": 13037,
+      "sha256": "bd40a3936e7aa0089bd41147247c857130a09544cdf6bf1cbe35d05b964f3698"
+    },
+    {
+      "file": "resources/xosc/parking_lot.xosc",
+      "bytes": 3182,
+      "sha256": "23a4b6e65f2f79503338a42cafbddebac2b20dcd4491fea0b32537df9689c487"
+    },
+    {
+      "file": "resources/xosc/pedestrian.xosc",
+      "bytes": 14769,
+      "sha256": "56aacdf22ec2310cbc728cf7247cb42c57c1f3f2dcb0c65c78bb259088d20e62"
+    },
+    {
+      "file": "resources/xosc/pedestrian_collision.xosc",
+      "bytes": 15882,
+      "sha256": "67543266e1b21e673f67a6339c325f145171a853bda1f4d92388c1419866991c"
+    },
+    {
+      "file": "resources/xosc/routing-test.xosc",
+      "bytes": 7588,
+      "sha256": "ee0dbacd3f5786abfe39e8fe5a453cc32cc85295d545c6ca925fd930e417d99b"
+    },
+    {
+      "file": "resources/xodr/multi_intersections.xodr",
+      "bytes": 508857,
+      "sha256": "bd582d950b9b4a14bb7acd508a3530b87ac03a45706b2f10fd2655cb185f1b09"
+    },
+    {
+      "file": "resources/xosc/slow-lead-vehicle.xosc",
+      "bytes": 6690,
+      "sha256": "32a9c66919398af6e59a1168d736930dea7a43d945c327c2545ea3358ce671e5"
+    },
+    {
+      "file": "resources/xosc/speed-profile.xosc",
+      "bytes": 8357,
+      "sha256": "4c6ed78c2540c8a12bc524fe5c765b799d33da84aa7e60cc44cdc85a8b572325"
+    },
+    {
+      "file": "resources/xosc/sumo-test.xosc",
+      "bytes": 3185,
+      "sha256": "a392c8cd83d2d8689abe7440228d01d45a6399f8f6a80de16ab59c4f82c1793d"
+    },
+    {
+      "file": "resources/xosc/swarm.xosc",
+      "bytes": 3796,
+      "sha256": "2383719c8c1e8e96c21b9d2c22f9259f467067262d01f352116b641cb060d4c5"
+    },
+    {
+      "file": "resources/xosc/synch_with_steady_state.xosc",
+      "bytes": 11793,
+      "sha256": "33bfd367fe5432c38396f6f1af33758b10ff6148346b2c5b4bd490880f4d5997"
+    },
+    {
+      "file": "resources/xosc/synchronize.xosc",
+      "bytes": 14579,
+      "sha256": "a55617715e1b95978221a92ef586938191f397d7faacb3dcde7d537dcab87fe9"
+    },
+    {
+      "file": "resources/xosc/traffic_lights.xosc",
+      "bytes": 26066,
+      "sha256": "9e83637fdec592ede7c13e87d10f2a3f0b7b0c09834cb60059f709a8d76ef8b6"
+    },
+    {
+      "file": "resources/xodr/fabriksgatan_traffic_lights.xodr",
+      "bytes": 67619,
+      "sha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    {
+      "file": "resources/xosc/trailer_connect.xosc",
+      "bytes": 12457,
+      "sha256": "c5331ec7dd0788320c31b6343558cd65ea6a411329f3b560178e74b4aa97a371"
+    },
+    {
+      "file": "resources/xosc/trailers.xosc",
+      "bytes": 10825,
+      "sha256": "6c7a8de45d7da14383c3e1f2c7ddfadfcac6d75315022f431bb34d355d9e1b52"
+    },
+    {
+      "file": "resources/xosc/trajectory-test.xosc",
+      "bytes": 20073,
+      "sha256": "d16d9b2955efe2dd6f000b8355970304d54f6bee99196c24fd8354187c738b2f"
+    },
+    {
+      "file": "resources/xodr/curves_elevation.xodr",
+      "bytes": 12696,
+      "sha256": "ef603f34dea746abfd8cb2629aa4374ff3fb50791bf033a403b4c4ebcb4f7cc7"
+    },
+    {
+      "file": "resources/xosc/truck_with_rotating_axle.xosc",
+      "bytes": 5757,
+      "sha256": "e093de5e847a18143cbc9f84b2808f0a3c570e970e0c2ea1af2ef7ba1a6b0e39"
+    },
+    {
+      "file": "resources/xosc/tunnels.xosc",
+      "bytes": 6161,
+      "sha256": "dcaca45975f8e448372d0840a7cac683ed61d384c0b9edb8ad926472103eb800"
+    },
+    {
+      "file": "resources/xodr/tunnels.xodr",
+      "bytes": 12280,
+      "sha256": "d5112d757d1f70bd9c203d12a3cc977cb2610f1987c763ec4bcb6ffc93c31dea"
+    },
+    {
+      "file": "resources/xosc/two_plus_one_road.xosc",
+      "bytes": 9900,
+      "sha256": "2d8dbfc6a4e3cbeec53e845725dc201ea19a4843dd8a64d591011b9dcf4a9cf4"
+    },
+    {
+      "file": "resources/xodr/two_plus_one.xodr",
+      "bytes": 9794,
+      "sha256": "fab464b6983238e3e0cae92427f3120fa5947485de2b02ecb4def0f71a9393ca"
+    }
+  ]
+}

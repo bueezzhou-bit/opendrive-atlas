@@ -1,0 +1,38 @@
+/* Form tokens are scoped to Atlas workspaces; canvas tools and replay diagnostics keep their own density. */
+:is(.atlas-editor,.atlas-library,.atlas-dashboard,.atlas-analysis){--atlas-control-height:28px;--atlas-compact-height:26px;--atlas-form-gap:8px;--atlas-section-gap:16px;--atlas-label-size:11px;--atlas-body-leading:1.5}
+.atlas-library .tools :is(input,select,button),.atlas-dashboard .asset-toolbar :is(input,select,button),.atlas-analysis :is(.filter-bar,.joint-controls) :is(input,select),.atlas-analysis .range-actions button{height:var(--atlas-control-height);min-height:var(--atlas-control-height);padding:4px 8px;font-size:12px;line-height:1.3}
+.atlas-library .tools,.atlas-dashboard .asset-toolbar{gap:var(--atlas-form-gap)}
+.atlas-library :is(#details,#addTemplateDialog) :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:var(--atlas-control-height);font-size:12px;padding:4px 8px;line-height:1.3}
+.atlas-library :is(#details,#addTemplateDialog) :is(label,p){line-height:var(--atlas-body-leading)}
+.atlas-editor .left :is(button,select,input[type=search]),.atlas-editor .floating-body>button,.atlas-editor .floating-body>label :is(input:not([type=checkbox]),select){min-height:var(--atlas-control-height);font-size:12px}
+.atlas-editor .floating-body>label{min-height:var(--atlas-compact-height)}
+.atlas-editor .floating-body{font-size:12px;line-height:var(--atlas-body-leading)}
+.atlas-editor .floating-body>h2{font-size:14px;margin-block:var(--atlas-section-gap) var(--atlas-form-gap)}
+.atlas-editor .floating-body>h2:first-child{margin-top:0}
+@media(max-width:760px){
+ :is(.atlas-library,.atlas-dashboard,.atlas-analysis){--atlas-control-height:30px}
+ .atlas-library .tools :is(input,select,button),.atlas-dashboard .asset-toolbar :is(input,select,button),.atlas-analysis :is(.filter-bar,.joint-controls) :is(input,select),.atlas-analysis .range-actions button{height:30px;min-height:30px}
+ .atlas-library :is(#details,#addTemplateDialog) :is(input:not([type=checkbox]):not([type=range]),select,button){min-height:30px}
+ .atlas-library :is(#details,#addTemplateDialog) .replay-controls button{min-width:32px}
+ .atlas-library>header :is(#libraryDashboard,#back){min-height:32px;height:32px;display:inline-flex;align-items:center;justify-content:center}
+ .atlas-library #categories>button,.atlas-library .category-add,.atlas-library .card-bottom>button,.atlas-library .pagination>button,.atlas-library>footer>button{min-height:32px}
+ .atlas-dashboard #assetTable button{min-height:32px}
+ .atlas-editor .left :is(button,select,input[type=search]),.atlas-editor .floating-body>button,.atlas-editor .floating-body>label :is(input:not([type=checkbox]),select){min-height:32px}
+ .atlas-editor .left label:has(input[type=checkbox]){min-height:32px}
+ .atlas-editor #routePlannerPanel :is(.route-pick-actions,.route-play-actions) button,.atlas-editor #routePlannerPanel .route-section>button,.atlas-editor #routePlannerPanel #routeCheck{min-height:32px}
+ :is(.atlas-editor,.atlas-library,.atlas-dashboard,.atlas-analysis) .atlas-header .atlas-header-button{min-height:32px;height:32px}
+ .atlas-editor .atlas-header .icon-button{min-height:32px;height:32px;width:32px}
+}
+
+/* Dense form fields share one compact row height; multiline text and range/check controls keep their own sizing. */
+.atlas-editor :is(#scenarioConfig,#scenarioBoundarySettings) :is(input:not([type=checkbox]):not([type=range]),select),.atlas-library :is(#details,#addTemplateDialog) :is(input:not([type=checkbox]):not([type=range]),select){height:var(--atlas-control-height);min-height:var(--atlas-control-height);padding:4px 8px;font-size:12px;line-height:1.3}
+.atlas-analysis :is(.filter-bar,.joint-controls) label{gap:4px;font-size:11px}
+.atlas-analysis .filter-bar{gap:8px}
+.atlas-analysis .joint-controls{gap:8px;padding:10px}
+.atlas-analysis .axis-fields{gap:8px}
+.atlas-analysis .axis-field{gap:6px;padding-top:8px}
+.atlas-analysis .axis-range{gap:6px}
+.atlas-analysis .range-actions{gap:6px}
+@media(max-width:760px){.atlas-editor{--atlas-control-height:30px}.atlas-analysis .joint-controls{gap:8px;padding:10px}.atlas-analysis .axis-field{gap:6px}.atlas-analysis .axis-range :is(input,select){height:30px;min-height:30px}}
+button[data-atlas-close],button[data-close-panel],button[aria-label^="关闭"]{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px;box-sizing:border-box;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;font-size:20px!important;line-height:1!important;font-weight:400;cursor:pointer}
+button[data-atlas-close]:focus-visible,button[data-close-panel]:focus-visible{outline:2px solid #70efcf;outline-offset:2px}

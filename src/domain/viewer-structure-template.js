@@ -1,6 +1,6 @@
-import {parseXml,children,child,xmlEscape as escape} from './xml-lite.js';
+import {parseXml,children,child,serializeXml} from './xml-lite.js';
 import {spans} from './viewer-delete.js';
-export function serializeTemplateNode(n){return `<${n.name}${Object.entries(n.attributes).map(([k,v])=>` ${k}="${escape(v)}"`).join('')}>${escape(n.text||'')}${n.children.map(serializeTemplateNode).join('')}</${n.name}>`;}
+export function serializeTemplateNode(n){return serializeXml(n,{emptyElements:false});}
 /** Import a closed subnetwork with a unique namespace, without modifying its source file. */
 export function importStructureTemplate(xml,template,placement={}){
  const {x=0,y=0,z=0,rotation=0}=placement;
@@ -10,9 +10,9 @@ export function importStructureTemplate(xml,template,placement={}){
  if(!roads.length)throw Error('模板不含道路');
  let serial=1;while(xml.includes(`atlas_tpl_${serial}_`))serial++;const prefix=`atlas_tpl_${serial}_`,group=prefix+'group';
  const ids=new Map();
- function collect(n){if(n.attributes.id!==undefined&&['road','junction','signal','object','controller','bridge','tunnel'].includes(n.name))ids.set(n.name+':'+n.attributes.id,prefix+n.name+'_'+n.attributes.id);n.children.forEach(collect);}collect(root);
+ function collect(n){if(n.name.includes(':'))return;if(n.attributes.id!==undefined&&['road','junction','signal','object','controller','bridge','tunnel'].includes(n.name))ids.set(n.name+':'+n.attributes.id,prefix+n.name+'_'+n.attributes.id);n.children.forEach(collect);}collect(root);
  const center=template.center||{x:0,y:0,z:0},angle=rotation*Math.PI/180,c=Math.cos(angle),s=Math.sin(angle);
- function visit(n,parent){const a=n.attributes;
+ function visit(n,parent){if(n.name.includes(':'))return;const a=n.attributes;
   if(ids.has(n.name+':'+a.id))a.id=ids.get(n.name+':'+a.id);
   if(n.name==='road')a.junction=ids.get('junction:'+a.junction)||'-1';
   for(const k of ['incomingRoad','connectingRoad','linkedRoad','roadId'])if(a[k]!==undefined){if(!ids.has('road:'+a[k]))throw Error('模板存在外部道路引用 '+a[k]);a[k]=ids.get('road:'+a[k]);}

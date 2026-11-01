@@ -81,3 +81,40 @@ Thumbs.db
 Desktop.ini
 *.swp
 *.swo
+
+# Python environments and package/auth configuration.
+venv/
+.venv/
+virtualenv/
+.virtualenv/
+env/
+ENV/
+.npmrc
+.pypirc
+.netrc
+.git-credentials
+.aws/
+.azure/
+.gnupg/
+*.jks
+*.kdbx
+*.keychain
+
+# Local persistent projects/tasks, databases and smoke-tool outputs.
+/atlas-data/
+/runtime-data/
+/data/
+/exports/
+/logs/
+log/
+playwright-report/
+test-results/
+*.sqlite
+*.sqlite3
+*.db
+*.dmp
+
+# Internal planning/audit notes remain local; product/deployment docs are tracked.
+/docs/optimization-plan-*.md
+/docs/optimization-cycle-*.md
+/docs/optimization-implementation-*.md

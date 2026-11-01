@@ -1,3 +1,5 @@
+import {setupLaneProperties} from './viewer-lane-properties-ui.js';
+import {createIndexedMapWorker} from './viewer-indexed-worker.js';
 import {setupTemplateCards} from './viewer-template-ui.js';
 import {markOptions} from '/domain/road-mark-presets.js';
 import {roadAccessories} from '/domain/viewer-design.js';
@@ -30,8 +32,9 @@ export function setupRoadDesignForm(context,{drawing=false}={}){
  row();$('designTemplate').closest('label').remove();setupTemplateCards({anchor:$('useRoadTemplate'),read:design,apply:applyDesign});
  $('addDesignSection').onclick=()=>{const prev=design().sections.at(-1);row({...prev,s:(prev?.s||0)+20});};
  $('applyRoadDesign').onclick=()=>{if(!context.selection())return status('请先选择道路');context.stage('configureRoad',{design:design()});};
- $('readRoadDesign').onclick=()=>{const file=context.file(),road=context.selection();if(!file||!road)return status('请先选择道路');const task=new Worker('/viewer-connect-worker.js',{type:'module'});task.onmessage=({data})=>{task.terminate();if(data.type==='error')return status(data.message);if(context.file()!==file||context.selection()?.id!==road.id)return;const c=data.design;applyDesign(c);const differs=Object.values(c.accessoryDifferences||{}).some(Boolean);status(`已读取 ${data.length.toFixed(2)} m 道路及各侧设施宽高。${differs?'非对称设施已分别保留。':''}未修改的设施侧保留原有宽高曲线。`);};task.onerror=()=>{task.terminate();status('读取配置失败');};task.postMessage({action:'designOptions',file,roadId:road.id});};
+ $('readRoadDesign').onclick=()=>{const file=context.file(),road=context.selection();if(!file||!road)return status('请先选择道路');const task=createIndexedMapWorker('/viewer-connect-worker.js',{type:'module'});task.onmessage=({data})=>{task.terminate();if(data.type==='error')return status(data.message);if(context.file()!==file||context.selection()?.id!==road.id)return;const c=data.design;applyDesign(c);const differs=Object.values(c.accessoryDifferences||{}).some(Boolean);status(`已读取 ${data.length.toFixed(2)} m 道路及各侧设施宽高。${differs?'非对称设施已分别保留。':''}未修改的设施侧保留原有宽高曲线。`);};task.onerror=()=>{task.terminate();status('读取配置失败');};task.postMessage({action:'designOptions',file,roadId:road.id});};
  const templateLibrary=host.querySelector('.template-library');host.querySelector('h3').after(templateLibrary);templateLibrary.after($('readRoadDesign'));$('readRoadDesign').after($('designType').closest('label'));
  if(drawing){host.querySelector('h3').textContent='新建道路配置';$('readRoadDesign').remove();$('applyRoadDesign').remove();for(const node of host.querySelectorAll('[id]'))node.id='draw'+node.id[0].toUpperCase()+node.id.slice(1);}
+ if(!drawing)setupLaneProperties(context,host);
  return {element:host,read:design};
 }

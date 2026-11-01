@@ -55,7 +55,7 @@ export function setupRoadDesign(context){
  const templateBody=$('templatePanel').querySelector('.template-body'),templateScroll=document.createElement('div');templateScroll.className='road-tools-scroll';templateBody.append(templateScroll);templateScroll.append(roundabout.element);
  const commit=content.querySelector('.editor-commit');if(commit)body.append(commit);
  const toolCommit=document.createElement('div');toolCommit.className='editor-pair editor-commit';toolCommit.innerHTML='<button id="toolDiscardDraft" type="button">放弃草稿</button><button id="toolApplyDraft" type="button" class="primary">更新地图</button>';toolBody.append(toolCommit);
-  const stageIds=['applyRoadDesign','finishRoadDraw','finishRoadMove','shapeStop','shapeExtend','connectRoads','assignJunction','connectJunction','saveLaneRows','generateJunctionMovements','optimizeJunction','createRoundabout','importStructureTemplate'];
+  const stageIds=['applyRoadDesign','finishRoadDraw','finishRoadMove','shapeStop','connectRoads','assignJunction','connectJunction','saveLaneRows','generateJunctionMovements','optimizeJunction','createRoundabout','importStructureTemplate'];
   $('deleteRoad').classList.add('danger');$('deleteRoad').textContent='删除选中道路（加入草稿）';$('optimizeRoad').textContent='生成自动过渡（加入草稿）';
   
   function makeStageBar(footer){const button=document.createElement('button');button.type='button';button.className='primary editor-stage-button';button.textContent='加入草稿';button.setAttribute('aria-label','将当前编辑加入草稿');footer.prepend(button);const state={footer,button,active:true,action:footer===commit?'applyRoadDesign':'finishRoadDraw'};button.onclick=()=>{const source=$(state.action);if(source&&!source.disabled)source.click();};return state;}
@@ -66,7 +66,7 @@ export function setupRoadDesign(context){
   function syncStageBar(state){state.button.disabled=!state.active||!$(state.action)||$(state.action).disabled;}
   function refreshStageActions(){
    const editorAllowed=editorWorkflow==='junction'?[({multi:'generateJunctionMovements',manual:'saveLaneRows',repair:'optimizeJunction'}[$('connectionPanel').dataset.junctionTask]||'saveLaneRows')]:roadTab==='connections'?['connectRoads','deleteRoad','optimizeRoad']:['applyRoadDesign'];
-   const toolAllowed=toolWorkflow==='shape'?['shapeStop','shapeExtend']:toolWorkflow==='move'?['finishRoadMove']:['finishRoadDraw'];
+   const toolAllowed=toolWorkflow==='shape'?['shapeStop']:toolWorkflow==='move'?['finishRoadMove']:['finishRoadDraw'];
    for(const [state,allowed] of [[editorStage,editorAllowed],[toolStage,toolAllowed],[templateStage,[roundabout.action()]]]){if(!allowed.includes(state.action))state.action=allowed[0];state.button.textContent=state===editorStage&&editorWorkflow==='junction'?({generateJunctionMovements:'生成连接并加入草稿',saveLaneRows:'车道映射加入草稿',optimizeJunction:'检查并加入草稿'}[state.action]||'加入草稿'):'加入草稿';state.button.title=$(state.action)?.textContent.trim()||'请先选择编辑操作';syncStageBar(state);}
   }
   for(const id of stageIds){const source=$(id);if(source){source.classList.add('editor-stage-source');new MutationObserver(()=>[editorStage,toolStage,templateStage].forEach(syncStageBar)).observe(source,{attributes:true,attributeFilter:['disabled','hidden']});}}

@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generalizationContextIdentity,prepareGeneralizationRestore,validateGeneralizationCheckpoint,GENERALIZATION_EVIDENCE_VERSION} from '../src/web/viewer-generalization-storage.js';
+const model={deceleration:8,reactionTime:0,comparisonDeceleration:3,comparisonModel:'dual-braking-v1',baselineModel:'unbraked-route-v1'},identity={source:'a'.repeat(64),map:'b'.repeat(64),route:'c'.repeat(64)};
+const checkpoint=()=>({schemaVersion:1,evidenceVersion:GENERALIZATION_EVIDENCE_VERSION,identity,entries:['nominal','danger','edge'].map(kind=>({id:kind,kind,xml:'<OpenSCENARIO/>',adaptedXml:'<adapted/>',status:'adapted',adaptationStatus:'adapted',revision:{source:1,map:2,route:3},riskOptions:model,risk:{status:'evaluated'},admission:{accepted:true},targetMatched:true,selected:true})),runs:['nominal','danger','edge'].map(id=>[id,{frames:[],entities:[]}])});
+test('content identity survives object order and File metadata, detects source/map/route/settings changes',async()=>{
+ const state={xml:'source',targetMap:new Blob(['map']),sourceMap:new Blob(['source map']),catalogs:[],parameters:{a:1,b:2},route:{points:[1,2]},persistenceSettings:{mode:'route'}};
+ const a=await generalizationContextIdentity(state),b=await generalizationContextIdentity({...state,parameters:{b:2,a:1},targetMap:new File(['map'],'different-name.xodr')});assert.deepEqual(a,b);
+ for(const [key,value,part]of [['xml','changed','source'],['targetMap',new Blob(['different']),'map'],['route',{points:[2,1]},'route'],['persistenceSettings',{mode:'rigid'},'route']]){const next=await generalizationContextIdentity({...state,[key]:value});assert.notEqual(next[part],a[part]);}
+});
+test('exact restore rebinds transient revisions, retains runs and never silently renews human approvals',()=>{
+ const input=checkpoint();input.entries[1].manualReview={reason:'reviewed'};const saved=structuredClone(input),r=prepareGeneralizationRestore(input,{identity,revision:{source:10,map:20,route:30},model});assert.equal(r.reusable,3);assert.equal(r.runs.length,3);assert.equal(r.entries[0].revision.source,10);assert.equal(r.entries[1].manualReview,undefined);assert.equal(r.entries[1].historicalManualReview.reason,'reviewed');assert.deepEqual(input,saved);
+});
+test('changed model, route, source or evidence version never reuses old risk or automatic admission',()=>{
+ for(const change of ['model','route','source','version']){const input=checkpoint(),ctx={identity,revision:{source:4,map:5,route:6},model};if(change==='model')ctx.model={...model,reactionTime:.5};if(change==='route'||change==='source')ctx.identity={...identity,[change]:'f'.repeat(64)};if(change==='version')input.evidenceVersion='old';const r=prepareGeneralizationRestore(input,ctx);assert.equal(r.reusable,0);assert.equal(r.stale,3);assert.equal(r.runs.length,0);for(const e of r.entries){assert.equal(e.risk,undefined);assert.equal(e.adaptedXml,undefined);assert.equal(e.admission.accepted,false);assert.equal(e.historicalRisk.status,'evaluated');assert.equal(e.sourceStale,change==='source');}}
+});
+test('storage rejects incompatible schema and duplicate records before replacing an existing checkpoint',()=>{const input=checkpoint();assert.equal(validateGeneralizationCheckpoint(input),input);input.entries.push(input.entries[0]);assert.throws(()=>validateGeneralizationCheckpoint(input));assert.throws(()=>validateGeneralizationCheckpoint({...checkpoint(),schemaVersion:2}));});

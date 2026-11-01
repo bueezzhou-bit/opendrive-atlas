@@ -1,3 +1,4 @@
+import {createIndexedMapWorker} from './viewer-indexed-worker.js';
 export function setupJunctionWorkspace(context){
  const $=id=>document.getElementById(id),tools=$('junctionTools'),pair=$('roadPairingControls'),panel=$('connectionPanel');
  const lane=$('laneEditor'),optimize=$('optimizeJunction'),assign=$('assignJunction'),connect=$('connectJunction');
@@ -29,7 +30,7 @@ export function setupJunctionWorkspace(context){
  function loadScope(){
   stop();context.resetPair();const id=$('junctionId').value.trim(),file=context.file();loadedId=id;$('junctionArms').replaceChildren();context.refresh();
   if(!id||!file){$('junctionContextStatus').textContent='载入地图后，输入已有或新建路口 ID。';return;}
-  const token=serial;reader=new Worker('/viewer-connect-worker.js',{type:'module'});$('junctionContextStatus').textContent='正在读取路口道路与端点…';
+  const token=serial;reader=createIndexedMapWorker('/viewer-connect-worker.js',{type:'module'});$('junctionContextStatus').textContent='正在读取路口道路与端点…';
   reader.onmessage=({data})=>{if(token!==serial||file!==context.file()||id!==$('junctionId').value.trim())return;stop();if(data.type==='error'){$('junctionContextStatus').textContent='读取失败：'+data.message;return;}
    for(const arm of data.arms)context.addArm(arm);
    $('junctionContextStatus').textContent=data.exists?`路口 ${id}：${data.arms.length} 个外部道路端点，${data.connectorIds.length} 条已有连接道路。${data.warnings.join('；')}`:`新建路口 ${id}：在地图点选道路，再点击“添加选中道路端点”。`;

@@ -4,3 +4,9 @@
 - **esmini cut-in and braking example**: `resources/xosc/cut-in_simple.xosc`, `resources/xodr/straight_500m.xodr` and `resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc` from [esmini v3.9.0](https://github.com/esmini/esmini/tree/v3.9.0/resources). The XOSC header identifies SimS as its author. This is an esmini example, not an ASAM-authored example. esmini is distributed under [MPL-2.0](https://github.com/esmini/esmini/blob/v3.9.0/LICENSE).
 
 Files are retained unchanged under each example folder, with hashes in `manifest.json`. Selecting an example loads its original map only into the local execution service; it does not replace the edited Atlas map. The exported adapted replay references the current edited map by filename.
+
+## Local scenario library
+
+The card library adds the 43 top-level OpenSCENARIO files from the supplied local **esmini v3.3.1** distribution (`ESMINI_GIT_REV v3.3.1-0-8bd4f22b`). This is a separate resource snapshot from the older two-example bundle above. Original scenario XML and declared XODR/catalog dependencies are preserved byte-for-byte under `/assets/scenario-library/resources/`. The library `index.json` records their SHA-256 hashes and sizes. The esmini MPL-2.0 license is retained as `/assets/scenario-library/ESMINI-LICENSE`.
+
+Rebuild with `node scripts/import-scenario-library.mjs <esmini resources directory>`. This explicit local import does not fetch external resources. Library availability means XML/dependencies can be read by Atlas, not that esmini or a downstream simulator successfully executed the scenario. Unsupported controllers and missing dependencies remain visible with an explanation and disabled import. Generated map thumbnails use the existing Atlas OpenDRIVE geometry/road-mark sampler and explicit initial placements, without claiming event-time trajectories. Unresolved initial positions remain identified.

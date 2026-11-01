@@ -1,8 +1,16 @@
 # Source structure templates
 
-The independent right-toolbar template panel reads `source-catalog.json`: 12 planar junctions, 18 interchanges, two ring/underpass assemblies and 13 other structures. These 45 templates comprise the original 38 Chongqing networks and seven complete CARLA Town01–Town07 parser-test maps added on 2026-10-17. Both older catalogs and their retired generators/data were removed from the active tree during the 2026-10-15 cleanup; a verified backup is retained under D:/Atlas-runtime/cleanup-2026-10-15. Ordinary three-/four-arm roundabouts remain in the custom editor without duplicate library presets.
+The template panel reads `source-catalog.json`: 38 planar junctions, 18 elevated/interchange networks, two ring/underpass assemblies and 13 other structures. The 71 templates comprise 64 Chongqing networks and seven complete CARLA Town01–Town07 parser-test maps. The 2026-10-20 expansion adds 26 source junctions while retaining all 45 earlier template payloads and thumbnails unchanged. Ordinary three-/four-arm roundabouts remain in the custom editor without duplicate library presets.
 
-Cards show source-geometry thumbnails and names. Top-right delete stores hidden IDs under `atlas.sourceTemplates.hidden.v1` in localStorage. Restore brings them back. Card deletion never removes source files or imported instances. Other templates are importable. Choose placement, stage, apply and export. After applying, select any member road before Move to transform the whole instance.
+Cards show source-geometry thumbnails and names. Hovering or keyboard-focusing a card opens a floating enlarged preview; it does not change the selected template or consume parameter-panel space. The popup stays within the viewport, avoids the card on narrow windows, and dismisses on Escape, scrolling, outside interaction or panel deactivation. Top-right delete stores hidden IDs under `atlas.sourceTemplates.hidden.v1` in localStorage. Restore brings them back. Card deletion never removes source files or imported instances. Choose placement, stage, apply and export. After applying, select any member road before Move to transform the whole instance.
+
+## Expanded classification
+
+The full Chongqing scan contains 35,570 roads and 2,833 junction records. Source approach headings infer 854 T, 23 Y, 130 orthogonal four-arm and 49 skew four-arm junction candidates; the remaining 1,777 are not assigned to those four families. These counts describe geometric classification, not certified intersection engineering or driving permissions.
+
+Six planar filters distinguish T, Y, cross, skew, five-or-more approaches, and merge/acute access structures. The added representatives comprise four examples of each of the first five types and six merge/acute access examples. Filtering also separates existing ring/underpass assemblies, elevated/interchange networks, other Chongqing networks and CARLA source maps. `categoryDefinitions` supplies the menu labels/parents, and template `tags` supplies filter membership. Canonical `category` remains unchanged for parameterization and import compatibility; the seven CARLA records retain their independent provenance and license.
+
+Each new template records its source junction ID, complete member roads, the source SHA256, classification evidence and individually listed outer boundary cuts. The source file is read only. Selection audits all 876 eligible candidates with the actual lane route graph: each accepted example has no error diagnostics and one weakly connected component of routable roads. Open outer ports are allowed. The resulting pools contain 279 T, 10 Y, 90 cross, 19 skew, five multi-approach and 138 merge/acute-access examples; diversity, overlap and size checks select the 26 library additions. This does not establish every permitted turn, vehicle clearance or simulator acceptance.
 
 ## Source fidelity
 
@@ -12,7 +20,7 @@ Extraction clusters actual looping ramps and complete junctions, adds all member
 
 Default templates preserve all original road geometry, lane sections/counts/widths/links, elevations, objects and signals. Included junction records remain unchanged. Only outward road/junction links and corresponding lane endpoint links are removed, recorded individually in `boundaryPorts`. Ports do not connect automatically on placement. Source IDs/audit hashes accompany templates. Import namespaces IDs and writes file/template/road provenance to `atlas.template.source` userData.
 
-The audit compares complete road XML trees with the original after replaying only listed boundary cuts, and checks every included junction unchanged: 3,983 distinct roads and 431 distinct junctions. Existing source imperfections are retained rather than silently redesigned.
+The current audit compares complete road XML trees with the original after replaying only listed boundary cuts, and checks every included junction unchanged: 4,498 distinct Chongqing roads and 457 distinct junctions. Existing source imperfections in the earlier templates are retained rather than silently redesigned; the additions reject candidates with route-graph errors or disconnected routable roads.
 
 ## Junction parameters
 
@@ -25,14 +33,21 @@ Width is a baseline: the median positive source driving-lane width. Width variat
 Run from the project directory:
 
 ```powershell
-node scripts/index-source-features.mjs
-python -X utf8 scripts/find-source-circles.py
-python -X utf8 scripts/extract-source-templates.py
-python -X utf8 scripts/audit-source-templates.py
+$review = 'output/template-review'
+node scripts/index-source-features.mjs chongqing_10km_repaired.xodr "$review/source-index.json"
+python -X utf8 scripts/analyze-template-features.py --all --output "$review/full-feature-analysis.json"
+python -X utf8 scripts/expand-source-templates.py --work "$review" --candidate-report "$review/all-candidates.json"
+node scripts/audit-source-template-candidates.mjs chongqing_10km_repaired.xodr "$review/all-candidates.json" "$review/candidate-quality.json"
+python -X utf8 scripts/expand-source-templates.py --work "$review" --quality "$review/candidate-quality.json" --write
+python -X utf8 scripts/audit-source-templates.py --report "$review/source-audit.json"
 npm.cmd test
 ```
 
+Choose a review directory on a volume with enough free space. Normal expansion is append-only and idempotent: an already expanded catalog is left unchanged and a different source hash is rejected. To reproduce candidate selection for an already expanded catalog, add `--replace-expansion` to the quality-checked write command; replacement is limited to the explicitly registered additions and protects the original 45 template payloads. `extract-source-templates.py` is the historical baseline generator; do not run it as an update command for the expanded library because it rebuilds the older selection.
+
 `output/template-review/source-audit.json` records source correspondence. Tests cover reference closure, lane counts/mappings after parameter changes, coherent XY/elevation transformation, import and real-interchange group movement. `output/template-review/browser-check.mjs` checks local deletion persistence/restoration, parameters, import/apply/export/move and wide/narrow layouts; evidence is saved beside it. Software-rendered browser checks are not XSD/simulator acceptance or hardware performance measurements.
+
+The 2026-10-20 expansion uses a separate review directory at `output/template-expansion-20261020` (a local junction to D drive). Its candidate-quality/source-audit JSON, browser evidence and final tests are described in the local `test-report-2026-10-20-template-expansion.md`. The original 45 JSON payloads and SVG thumbnails are hash-pinned by a regression fixture.
 
 Verification on 2026-10-08: 101 tests passed; the final import/group metadata changes passed five focused regression tests. The isolated browser workflow passed at 1280 x 850 and 728 x 676, including download of a 12-road parameterized/moved template and import of the 137-road source cloverleaf. The export retains all 12 group and source provenance markers. Source audit passed for all 38 templates.
 
@@ -64,6 +79,6 @@ node --test tests/carla-templates.test.js tests/source-templates.test.js tests/s
 python -X utf8 scripts/audit-source-templates.py
 ```
 
-导入脚本锁定提交与七个文件哈希，重复执行替换同 ID，不累加卡片。可用 `--source-dir DIRECTORY` 复用已下载的 `Town01.xodr`–`Town07.xodr` 与 `CARLA-LICENSE.txt`；哈希校验相同。重庆提取脚本重建时保留独立外部资源条目；审计分别核对 38 个重庆源结构与七个完整外部源文件。
+导入脚本锁定提交与七个文件哈希，重复执行替换同 ID，不累加卡片。可用 `--source-dir DIRECTORY` 复用已下载的 `Town01.xodr`–`Town07.xodr` 与 `CARLA-LICENSE.txt`；哈希校验相同。重庆扩充脚本保留独立外部资源条目；当前审计分别核对 64 个重庆源结构与七个完整外部源文件。
 
 本次验证：六项聚焦测试通过；源审计通过；实际 `127.0.0.1:3100` 的独立 Edge 会话验证七张卡片与缩略图、Town05 的加入草稿/更新地图/渲染/导出、259 条道路的 MIT 声明，以及 1440×940、728×676 布局，无页面脚本错误。只验证 Town05 完整 UI 导入，其余六张卡片的完整导入和引用闭合由结果测试验证。证据在 `D:/Atlas-runtime/template-resources-2026-10-17/`；未刷新或修改用户正在编辑的页面。

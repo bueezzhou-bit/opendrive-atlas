@@ -63,3 +63,15 @@ test('catalog actions are listed with source provenance and an explicit read-onl
  const inline=listed.actions.find(a=>a.sourceKind==='scenario'&&a.type==='SpeedAction');assert.throws(()=>applyScenarioActionEdit(xml,inline,{catalogs:[{...catalogs[0],xml:catalogs[0].xml+'\n'}],values:{}}),/源文件已变化/);assert.equal(applyScenarioActionEdit(xml,inline,{catalogs,values:{}}).catalogs,catalogs);assert.throws(()=>inspectScenarioActions(xml,{catalogs:[{name:'unsafe',xml:'<!DOCTYPE OpenSCENARIO>'+catalogs[0].xml}]}),/DTD/);
  const referenced=xml.replace('<Maneuver name="M">','<CatalogReference catalogName="ManeuverCatalog" entryName="CatalogCutIn"/><Maneuver name="M">'),reference=inspectScenarioActions(referenced).actions.find(a=>a.type==='CatalogReference');assert.ok(reference);assert.match(reference.readonlyReason,/目录调用只读/);assert.equal(reference.fields.length,0,'A source catalog call is explicit even before its file is loaded');
 });
+
+
+test('negative speed-rate convention stays source scoped while time remains nonnegative',()=>{
+ const base=scenario();
+ const xml=base.replace('value="1" dynamicsDimension="rate"','value="-5" dynamicsDimension="rate"');
+ const a=action(xml,'RelativeSpeed'),f=a.fields.find(f=>f.attribute==='value'&&f.rateConvention);
+ assert(f);assert.equal(f.max,0);assert.equal(f.min,undefined);
+ const original=action(base,'RelativeSpeed').fields.find(f=>f.attribute==='value'&&f.label.includes('动态'));
+ assert.equal(original.min,0);assert.equal(original.max,undefined);
+ const timed=inspectScenarioActions(xml).actions.flatMap(a=>a.fields).filter(f=>f.attribute==='value'&&f.unit==='秒');
+ assert(timed.length);assert(timed.every(f=>f.min===0));
+});

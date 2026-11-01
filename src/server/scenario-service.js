@@ -17,11 +17,12 @@ import {resolveLocalScenarioResources} from './scenario-resources.js';
 import {validateScenarioInitialMap} from '../domain/scenario-map-validation.js';
 import {parseXml} from '../domain/xml-lite.js';
 import {assertScenarioOrigin} from './scenario-origin.js';
+import {runScenarioChild} from './scenario-child.js';
 const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const failure=(message,statusCode=400)=>Object.assign(new Error(message),{statusCode});
 export function createScenarioService({publicOrigin=''}={}){
  const sameOrigin=req=>assertScenarioOrigin(req,{publicOrigin});
- const maps=new Map();let active=false;
+ const maps=new Map();let active=0;const maxConcurrency=Math.max(1,Math.min(4,Math.floor((os.availableParallelism?.()??os.cpus().length)/2),Math.floor(os.freemem()/(512*1024*1024))));
  const configuration=readFile(path.join(project,'runtime-config.json'),'utf8').then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return {};throw error;});
  const rootPromise=(async()=>{const config=await configuration,temporary=process.env.ATLAS_SCENARIO_TEMP_DIR??(process.platform==='win32'?config.scenarioTemporaryDirectory:null)??os.tmpdir();await mkdir(temporary,{recursive:true});return mkdtemp(path.join(temporary,'atlas-scenarios-'));})();
  async function removeOwned(directory){const root=await rootPromise,resolved=path.resolve(directory);if(!resolved.startsWith(root+path.sep))throw Error('Invalid scenario cleanup path');await rm(resolved,{recursive:true,force:true});}
@@ -39,21 +40,17 @@ export function createScenarioService({publicOrigin=''}={}){
   }catch(error){await rm(file,{force:true});throw error;}
  }
  async function compile(req,res){
-  sameOrigin(req);if(active)throw failure('另一场景正在计算，请稍后再试',409);let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>12*1024*1024)throw failure('场景与目录请求超过 12 MiB',413);chunks.push(chunk);}
+  sameOrigin(req);if(active>=maxConcurrency)throw failure('场景并行任务已满，请稍后再试',409);let size=0;const chunks=[];for await(const chunk of req){size+=chunk.length;if(size>12*1024*1024)throw failure('场景与目录请求超过 12 MiB',413);chunks.push(chunk);}
   const data=JSON.parse(Buffer.concat(chunks).toString('utf8')),map=maps.get(data.mapToken);if(!map)throw failure('来源地图副本已失效，请重新导入或重试');const duration=Number(data.duration??30);if(!Number.isFinite(duration)||duration<.1||duration>180)throw failure('场景预览时长需要 0.1–180 秒');if(!Array.isArray(data.catalogs??[])||(data.catalogs?.length??0)>16)throw failure('目录文件最多 16 个');
   const prepared=prepareScenario(data.xml,map.file,data.catalogs??[],data.parameters??{},map.metadata,data.signalColors??{});validateScenarioInitialMap(parseXml(prepared.xml),map.metadata.roads);const library=path.join(project,'vendor/scenario/esmini-3.9.0/esmini/bin/esminiLib.dll');if(process.platform!=='win32'||!(await stat(library).catch(()=>null)))throw failure('当前运行环境缺少已配置的 esmini Windows 内核',503);
-  if(active)throw failure('另一场景正在计算，请稍后再试',409);active=true;let job;
+  if(active>=maxConcurrency)throw failure('场景并行任务已满，请稍后再试',409);active++;let job;
   try{
    job=await mkdtemp(path.join(await rootPromise,'job-'));await mkdir(path.join(job,'catalogs'));await writeFile(path.join(job,'scenario.xosc'),prepared.xml);for(const c of prepared.catalogFiles)await writeFile(path.join(job,'catalogs',c.name+'.xosc'),c.xml);await writeFile(path.join(job,'config.json'),JSON.stringify({library,duration,signals:prepared.signals,referenceNames:prepared.referenceNames,motionActions:prepared.motionActions}));
-   await new Promise((resolve,reject)=>{
-    const child=spawn(process.env.ATLAS_SCENARIO_PYTHON??'python',[path.join(project,'scripts/scenario-runtime/run-scenario.py'),job],{cwd:job,windowsHide:true,env:{...process.env,PYTHONUTF8:'1'}});let stderr='';
-    const timer=setTimeout(()=>{child.kill();reject(failure('场景计算超过 150 秒，请缩短时长或使用来源地图分区',408));},150000),abort=()=>{if(!res?.writableEnded){child.kill();reject(failure('场景计算已取消',499));}},cleanup=()=>{clearTimeout(timer);req.off('aborted',abort);res?.off('close',abort);};
-    req.on('aborted',abort);res?.on('close',abort);child.stderr.on('data',chunk=>{stderr=(stderr+chunk.toString()).slice(-4000);});child.stdout.resume();child.on('error',error=>{cleanup();reject(failure('无法启动场景内核：'+error.message,503));});child.on('exit',code=>{cleanup();code===0?resolve():reject(failure(stderr.trim()||'场景内核执行失败'));});
-   });
+   await runScenarioChild({request:req,response:res,spawnChild:()=>spawn(process.env.ATLAS_SCENARIO_PYTHON??'python',[path.join(project,'scripts/scenario-runtime/run-scenario.py'),job],{cwd:job,windowsHide:true,env:{...process.env,PYTHONUTF8:'1'}})});
    const logs=await readFile(path.join(job,'engine.log'),'utf8').catch(()=>''),{errors,diagnostics}=scenarioLogDiagnostics(logs),redact=line=>line.replaceAll(job,'[场景副本]').replaceAll(map.file,'[来源地图]');if(errors.length)throw failure('场景存在无法执行的定义：'+errors.slice(0,5).map(redact).join(' '));
    const result=JSON.parse(await readFile(path.join(job,'result.json'),'utf8'));return {...result,signalProgram:prepared.signals,sourceSignals:map.metadata.signals,sourceControllers:map.metadata.controllers,source:prepared.info,diagnostics:diagnostics.map(redact)};
-  }finally{active=false;if(job)await removeOwned(job);}
+  }finally{active--;if(job)await removeOwned(job);}
  }
  async function dependencies(req){sameOrigin(req);let bytes=0;const chunks=[];for await(const chunk of req){bytes+=chunk.length;if(bytes>12*1024*1024)throw failure('场景请求超过 12 MiB',413);chunks.push(chunk);}const data=JSON.parse(Buffer.concat(chunks).toString('utf8'));return resolveLocalScenarioResources((await configuration).scenarioResourceDirectory,data.xml,data.name,data.parameters??{});}
- return {upload,compile,dependencies,async close(){const root=await rootPromise;for(const file of maps.values())await rm(file.file,{force:true});maps.clear();await rmdir(root).catch(()=>{});}};
+ return {capacity:()=>({maxConcurrency,active}),upload,compile,dependencies,async close(){const root=await rootPromise;for(const file of maps.values())await rm(file.file,{force:true});maps.clear();await rmdir(root).catch(()=>{});}};
 }

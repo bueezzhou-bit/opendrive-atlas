@@ -106,23 +106,28 @@ export function setupScenarioTrajectoryEditor({scene,camera,controls,canvas,road
  }
  function finishDrawGesture(){if(!drawing?.gesture)return;const ended=drawing.gesture;drawing.gesture=null;controls.enabled=ended.controlsEnabled;if(canvas.hasPointerCapture?.(ended.pointerId))canvas.releasePointerCapture(ended.pointerId);}
  function paintDraw(){
-  if(!drawing)return;const data=drawing.points;
+  if(!drawing)return;if(drawing.mode==='add'){update();return;}const data=drawing.points;
   drawing.line.geometry.dispose();drawing.line.geometry=new THREE.BufferGeometry().setFromPoints(data.map(point=>new THREE.Vector3(...toLocal(point))));drawing.line.computeLineDistances();drawing.markers.clear();
   for(const position of drawing.points){const mesh=new THREE.Mesh(drawing.geometry,coverage(position)==='outside'?drawing.outsideMaterial:drawing.material);mesh.position.fromArray(toLocal(position));mesh.renderOrder=97;drawing.markers.add(mesh);}update();
  }
- function startDraw({segment,points:input=[],height,onChange:change,onCancel:cancel,onMiss:miss}={}){
-  if(!entity||!route||!segment||!Array.isArray(input)||input.some(point=>!validPosition(point)))return false;
+ function startDraw({mode='redraw',segment,points:input=[],height,onAdd:add,onChange:change,onCancel:cancel,onMiss:miss}={}){
+  if(!['redraw','add'].includes(mode)||!entity||!route||!segment||!Array.isArray(input)||input.some(point=>!validPosition(point)))return false;
   const {startFrameIndex:a,endFrameIndex:b}=segment;if(!Number.isInteger(a)||!Number.isInteger(b)||a>b||!visibleFrames[a]||!visibleFrames[b]||segments[a]!==segments[b])return false;
   const start=points.find(point=>point.frameIndex===a)?.position,end=points.find(point=>point.frameIndex===b)?.position;if(!start||!end)return false;
   if(height!==undefined&&!Number.isFinite(height))return false;cancelDrag(true);finishBox({cancel:true});stopDraw();
   const group=new THREE.Group(),markers=new THREE.Group(),geometry=new THREE.SphereGeometry(1,10,8),material=new THREE.MeshBasicMaterial({color,depthTest:false,depthWrite:false}),lineMaterial=new THREE.LineDashedMaterial({color,depthTest:false,depthWrite:false,dashSize:.7,gapSize:.45}),line=new THREE.Line(new THREE.BufferGeometry(),lineMaterial);group.name='PendingTrajectoryDraw';line.renderOrder=96;group.add(line,markers);root.add(group);
-  const outsideMaterial=new THREE.MeshBasicMaterial({color:'#ff3c4f',depthTest:false,depthWrite:false});drawing={segment:{startFrameIndex:a,endFrameIndex:b},points:input.map(point=>[...point]),height:height??start[1],group,markers,geometry,material,outsideMaterial,line,lineMaterial,change,cancel,miss,gesture:null};replaceRouteGeometry(drawing.segment);paintOutsideSamples(drawing.segment);handles.visible=halos.visible=false;polygon.visible=false;if(reference)reference.visible=false;setCursor('crosshair');canvas.focus({preventScroll:true});paintDraw();return true;
+  const outsideMaterial=new THREE.MeshBasicMaterial({color:'#ff3c4f',depthTest:false,depthWrite:false});drawing={mode,segment:{startFrameIndex:a,endFrameIndex:b},points:input.map(point=>[...point]),height:height??start[1],group,markers,geometry,material,outsideMaterial,line,lineMaterial,add,change,cancel,miss,gesture:null};if(mode==='redraw'){replaceRouteGeometry(drawing.segment);paintOutsideSamples(drawing.segment);handles.visible=halos.visible=false;polygon.visible=false;if(reference)reference.visible=false;}setCursor('crosshair');canvas.focus({preventScroll:true});paintDraw();return true;
  }
  function stopDraw({cancel=false}={}){
   if(!drawing)return [];finishDrawGesture();const ended=drawing,result=ended.points.map(point=>[...point]);drawing=null;ended.line.geometry.dispose();ended.lineMaterial.dispose();ended.geometry.dispose();ended.material.dispose();ended.outsideMaterial.dispose();ended.group.removeFromParent();replaceRouteGeometry();paintOutsideSamples();handles.visible=halos.visible=enabled;polygon&&(polygon.visible=enabled&&!reference);if(reference)reference.visible=true;restoreCursor();if(cancel)ended.cancel?.();return result;
  }
- function drawUndo(){if(!drawing?.points.length)return false;drawing.points.pop();paintDraw();drawing.change?.(drawing.points.map(point=>[...point]));return true;}
+ function drawUndo(){if(!drawing?.points.length||drawing.mode==='add')return false;drawing.points.pop();paintDraw();drawing.change?.(drawing.points.map(point=>[...point]));return true;}
  function drawOnRoad(active,event){
+  if(active.mode==='add'){
+   const hit=pickRoad?.(event);if(!hit||!validPosition(hit.position)){active.miss?.('请点击道路边界内的可见路面');return;}
+   const point=hit.position.map((value,index)=>value+origin[index]);if(roadSurface?.(point,origin)?.status!=='inside'){active.miss?.('该位置不在可确认的当前层路面内');return;}
+   active.add?.(point);return;
+  }
   if(active.points.length>=65){active.miss?.('最多绘制 65 个点');return;}
   const hit=pickRoad?.(event);if(!hit||!validPosition(hit.position)){active.miss?.('请点击道路边界内的可见路面');return;}
   const point=hit.position.map((value,index)=>value+origin[index]),previous=active.points.at(-1);
@@ -189,10 +194,10 @@ export function setupScenarioTrajectoryEditor({scene,camera,controls,canvas,road
  function inspect(){
   if(!entity)return null;const bounds=new THREE.Box3();
   const attribute=route?.geometry.getAttribute('position');if(attribute?.count)bounds.setFromBufferAttribute(attribute);
-  for(const point of points)if(visibleFrames[point.frameIndex]&&(!drawing||point.frameIndex<drawing.segment.startFrameIndex||point.frameIndex>drawing.segment.endFrameIndex))bounds.expandByPoint(new THREE.Vector3(...toLocal(point.position)));
+  for(const point of points)if(visibleFrames[point.frameIndex]&&(!drawing||drawing.mode==='add'||point.frameIndex<drawing.segment.startFrameIndex||point.frameIndex>drawing.segment.endFrameIndex))bounds.expandByPoint(new THREE.Vector3(...toLocal(point.position)));
   if(drawing)for(const point of drawing.points)bounds.expandByPoint(new THREE.Vector3(...toLocal(point)));
-  const selectedVisible=!drawing&&selectedIndex>=0&&Boolean(visibleFrames[points[selectedIndex].frameIndex]);
-  return {entity,color,paths:paths.map(path=>({...path,segments:path.entity===entity?(attribute?.count??0)/2:path.segments})),enabled,dragging:Boolean(drag),selecting:Boolean(box),referenceSegments:reference?(reference.geometry.getAttribute('position')?.count??0)/2:0,outsideSamples:outsideSamples.map(sample=>({entity:sample.entity,frameIndex:sample.frameIndex})),outsideControls:handles.children.filter(mesh=>mesh.userData.coverage==='outside').map(mesh=>mesh.userData.index),selectedHalos:halos.children.filter(mesh=>mesh.visible).length,drawing:drawing?{segment:{...drawing.segment},points:drawing.points.map(point=>[...point]),height:drawing.height}:null,selectedIndex,selectedIndices:[...selectedIndices],selectedVisible,selectedPoint:selectedVisible?toLocal(points[selectedIndex].position):null,controls:copyPoints(),segments:(attribute?.count??0)/2,bounds:bounds.isEmpty()?null:[...bounds.min.toArray(),...bounds.max.toArray()]};
+  const selectedVisible=(!drawing||drawing.mode==='add')&&selectedIndex>=0&&Boolean(visibleFrames[points[selectedIndex].frameIndex]);
+  return {entity,color,paths:paths.map(path=>({...path,segments:path.entity===entity?(attribute?.count??0)/2:path.segments})),enabled,dragging:Boolean(drag),selecting:Boolean(box),referenceSegments:reference?(reference.geometry.getAttribute('position')?.count??0)/2:0,outsideSamples:outsideSamples.map(sample=>({entity:sample.entity,frameIndex:sample.frameIndex})),outsideControls:handles.children.filter(mesh=>mesh.userData.coverage==='outside').map(mesh=>mesh.userData.index),selectedHalos:halos.children.filter(mesh=>mesh.visible).length,drawing:drawing?{mode:drawing.mode,segment:{...drawing.segment},points:drawing.points.map(point=>[...point]),height:drawing.height}:null,selectedIndex,selectedIndices:[...selectedIndices],selectedVisible,selectedPoint:selectedVisible?toLocal(points[selectedIndex].position):null,controls:copyPoints(),segments:(attribute?.count??0)/2,bounds:bounds.isEmpty()?null:[...bounds.min.toArray(),...bounds.max.toArray()]};
  }
  return {show,clear,setEnabled,select,setSelection,startDraw,stopDraw,drawUndo,update,inspect};
 }

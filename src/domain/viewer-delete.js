@@ -1,18 +1,19 @@
-import { parseXml, child, children } from './xml-lite.js';
+import { parseXml, child, children, lexXmlTokens } from './xml-lite.js';
 
 /** Collect selected XML spans without reserializing or interpreting comments/CDATA. */
 export function spans(xml,predicate) {
-  const stack=[],result=[];
-  for(const token of xml.matchAll(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<(?:[^>"']|"[^"]*"|'[^']*')*>/g)){
-    const text=token[0];if(text.startsWith('<!')||text.startsWith('<?'))continue;
-    const closing=text.startsWith('</'),name=text.match(/^<\/?([^\s/>]+)/)?.[1],empty=/\/\s*>$/.test(text);
-    if(closing){const node=stack.pop();if(node?.keep)result.push({...node,end:token.index+text.length});continue;}
-    const attributes=parseXml(empty?text:text.replace(/>$/,'/>')).attributes;
-    const node={name,attributes,start:token.index,path:[...stack.map(n=>n.name),name],parents:stack};
+  const stack=[],result=[];let primaryNamespace=null;
+  for(const token of lexXmlTokens(xml)){
+    if(token.kind!=='tag')continue;const text=token.raw,name=token.qualifiedName,empty=token.empty;
+    if(token.closing){const node=stack.pop();if(node?.qualifiedName!==name)throw Error('Malformed XML: unexpected closing tag '+name);if(node.keep)result.push({...node,end:token.end});continue;}
+    const namespaces={...stack.at(-1)?.namespaces},parsed=parseXml(empty?text:text.replace(/>$/,'/>'),{fragment:true,namespaces}),attributes=parsed.attributes,namespaceURI=parsed.namespaceURI??'';if(primaryNamespace===null)primaryNamespace=namespaceURI;
+    const foreign=Boolean(stack.at(-1)?.foreign)||namespaceURI!==primaryNamespace,semanticName=foreign&&!name.includes(':')?'#foreign:'+name:name;
+    for(const [key,value]of Object.entries(attributes))if(key==='xmlns'||key.startsWith('xmlns:'))namespaces[key==='xmlns'?'':key.slice(6)]=value;
+    const node={name:semanticName,qualifiedName:name,namespaceURI,foreign,attributes,namespaces,start:token.start,path:[...stack.map(n=>n.name),semanticName],parents:stack};
     node.keep=predicate(node);delete node.parents;
-    if(empty){if(node.keep)result.push({...node,end:token.index+text.length});}else stack.push(node);
+    if(empty){if(node.keep)result.push({...node,end:token.end});}else stack.push(node);
   }
-  return result;
+  if(stack.length)throw Error('Malformed XML: unclosed tag');return result;
 }
 function remove(xml,ranges){const merged=[];for(const r of ranges.sort((a,b)=>a.start-b.start||b.end-a.end)){if(merged.at(-1)?.end>=r.end)continue;merged.push(r);}for(const r of merged.reverse())xml=xml.slice(0,r.start)+xml.slice(r.end);return xml;}
 const top=xml=>spans(xml,n=>n.path.length===2);
@@ -23,7 +24,7 @@ export function deleteViewerRoad(xml,id,{allowEmpty=false}={}) {
   if(!ids.size||targets.length!==ids.size)throw new Error('草稿中找不到该道路，可能已被删除');
   if(roads.length<=ids.size&&!allowEmpty)throw new Error('不能删除最后一条道路');
   const targetSet=new Set(targets);
-  const nodes=targets.map(t=>parseXml(xml.slice(t.start,t.end))),signals=new Set(nodes.flatMap(n=>[...definitionIds(n,'signals','signal')])),objects=new Set(nodes.flatMap(n=>[...definitionIds(n,'objects','object')]));
+  const nodes=targets.map(t=>parseXml(xml.slice(t.start,t.end),{namespaces:t.namespaces})),signals=new Set(nodes.flatMap(n=>[...definitionIds(n,'signals','signal')])),objects=new Set(nodes.flatMap(n=>[...definitionIds(n,'objects','object')]));
   const emptyJunctions=new Set(),emptyControllers=new Set(),edits=[];
   // First clean junction/controller records so road links to newly empty junctions can be removed.
   for(const element of elements.filter(n=>['junction','controller'].includes(n.name))){
@@ -35,7 +36,7 @@ export function deleteViewerRoad(xml,id,{allowEmpty=false}={}) {
       return n.path.join('/')==='controller/control'&&signals.has(a.signalId);
     });
     if(!ranges.length)continue;
-    let after=remove(before,ranges),parsed=parseXml(after);
+    let after=remove(before,ranges),parsed=parseXml(after,{namespaces:element.namespaces});
     if(!children(parsed,element.name==='junction'?'connection':'control').length){(element.name==='junction'?emptyJunctions:emptyControllers).add(element.attributes.id);after='';}
     edits.push({...element,text:after});
   }
@@ -65,7 +66,7 @@ export function deleteViewerRoad(xml,id,{allowEmpty=false}={}) {
     if(element.name==='junction')after=remove(after,spans(after,n=>n.path.join('/')==='junction/controller'&&emptyControllers.has(n.attributes.id)));
     if(element.name==='junctionGroup'){
       after=remove(after,spans(after,n=>n.path.join('/')==='junctionGroup/junctionReference'&&emptyJunctions.has(n.attributes.junction)));
-      if(after!==before&&!children(parseXml(after),'junctionReference').length)after='';
+      if(after!==before&&!children(parseXml(after,{namespaces:element.namespaces}),'junctionReference').length)after='';
     }
     if(after!==before){const index=edits.findIndex(e=>e.start===element.start);if(index>=0)edits[index].text=after;else edits.push({...element,text:after});}
   }
@@ -93,7 +94,7 @@ export function deleteViewerJunction(xml,id){
    }));
   }else if(element.name==='junctionGroup'){
    after=remove(before,spans(before,n=>n.path.join('/')==='junctionGroup/junctionReference'&&n.attributes.junction===id));
-   if(after!==before&&!children(parseXml(after),'junctionReference').length)after='';
+   if(after!==before&&!children(parseXml(after,{namespaces:element.namespaces}),'junctionReference').length)after='';
   }
   if(after!==before)edits.push({...element,text:after});
  }

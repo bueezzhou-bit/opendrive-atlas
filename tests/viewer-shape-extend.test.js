@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseXml,child,children,descendants} from '../src/domain/xml-lite.js';
+import {parseViewerRoad,profileValue,surfacePoint,sampleViewerRoad} from '../src/domain/viewer-map.js';
+import {pointOnRoad} from '../src/domain/geometry.js';
+import {extendRoadShape} from '../src/domain/viewer-shape.js';
+
+const close=(a,b,tolerance=1e-8)=>assert(Math.abs(a-b)<tolerance,`${a} != ${b}`),angle=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
+const endX=10+(Math.sin(.7)-Math.sin(.4))/.005,endY=20+(Math.cos(.4)-Math.cos(.7))/.005;
+const lane=(id,initial,links='')=>`<lane id="${id}" type="driving"><link>${links}</link><width sOffset="0" a="${initial}" b="0.002" c="0.0001" d="0.0000002"/><width sOffset="30" a="4.2" b="0.001" c="0" d="0"/><roadMark sOffset="0" type="broken" width="0.12"><type name="dash" width="0.12"><line sOffset="2" tOffset="0" length="3" space="6"/></type></roadMark><roadMark sOffset="40" type="solid" width="0.12"/><height sOffset="0" inner="0.1" outer="0.2"/><speed sOffset="5" max="13.8" unit="m/s"/><material sOffset="0" surface="asphalt" friction="0.9"/><userData code="lane-meta" value="keep"/></lane>`;
+const road=`<road id="a" name="Extension fixture" length="120" junction="-1"><link/><type s="0" type="town"><speed max="50" unit="km/h"/></type><type s="90" type="rural"/><planView><geometry s="0" x="10" y="20" hdg="0.4" length="60"><arc curvature="0.005"/></geometry><geometry s="60" x="${endX}" y="${endY}" hdg="0.7" length="60"><line/></geometry></planView><elevationProfile><elevation s="0" a="10" b="0.02" c="0.0001" d="0.000001"/><elevation s="60" a="12" b="0.03" c="0" d="0"/></elevationProfile><lateralProfile><superelevation s="0" a="0.05" b="0.0001" c="0.000001" d="0"/><superelevation s="80" a="0.08" b="0" c="0" d="0"/><crossfall s="0" side="both" a="0.02" b="0.00001" c="0" d="0"/></lateralProfile><lanes><laneOffset s="0" a="0.3" b="0.002" c="0.00001" d="0"/><laneOffset s="90" a="0.5" b="0" c="0" d="0"/><laneSection s="0"><left>${lane(1,3,'<successor id="1"/>')}</left><center><lane id="0" type="none"/></center><right>${lane(-1,3.5,'<successor id="-1"/>')}</right></laneSection><laneSection s="80"><left>${lane(1,3.8,'<predecessor id="1"/>')}</left><center><lane id="0" type="none"/></center><right>${lane(-1,4,'<predecessor id="-1"/>')}</right></laneSection></lanes><objects><object id="lamp" name="lamp" type="pole" s="15" t="-5" validLength="12" length="1" width="1" height="5"><repeat s="15" length="60" distance="5" tStart="-5" tEnd="-5" widthStart="1" widthEnd="1" heightStart="5" heightEnd="5" zOffsetStart="0" zOffsetEnd="0"/></object><object id="outline" type="obstacle" s="25" t="0" length="20" width="5" height="1"><outlines><outline id="0" closed="false"><cornerRoad id="0" s="25" t="0" dz="0" height="1"/><cornerRoad id="1" s="30" t="1" dz="0" height="1"/></outline></outlines></object><object id="local" type="obstacle" s="40" t="1" length="4" width="4" height="1"><outline id="0"><cornerLocal id="0" u="1" v="2" z="0" height="1"/><cornerLocal id="1" u="2" v="1" z="0" height="1"/></outline></object><objectReference id="lamp" s="50" t="-5" zOffset="0" validLength="15"/><tunnel id="tunnel" s="10" length="20" type="standard"/><bridge id="bridge" s="60" length="15" type="concrete"/></objects><signals><signal id="S" s="35" t="-2" validLength="10" zOffset="2" hOffset="0.2" dynamic="no" orientation="+" country="OpenDRIVE" type="1000001" subtype="-1"/><signalReference id="S" s="50" t="-2" orientation="+"><validity fromLane="-1" toLane="-1"/></signalReference></signals><userData code="road-meta" value="opaque"/></road>`;
+const unrelated='<road id="b" length="100" junction="-1"><planView><geometry s="0" x="1000" y="0" hdg="0" length="100"><line/></geometry></planView><lanes><laneSection s="0"><center><lane id="0" type="none"/></center><right><lane id="-1" type="driving"><width sOffset="0" a="3.5" b="0" c="0" d="0"/></lane></right></laneSection></lanes></road>';
+const wrap=(a=road,b=unrelated)=>'<OpenDRIVE><header revMajor="1" revMinor="6"/>'+a+b+'</OpenDRIVE>',node=xml=>children(parseXml(xml),'road')[0],parsed=xml=>parseViewerRoad(node(xml)),derivative=(record,u)=>Number(record.attributes.b)+2*Number(record.attributes.c)*u+3*Number(record.attributes.d)*u*u;
+
+test('start extension prepends the reverse tangent and keeps every original world-space geometry, elevation and bank sample',()=>{
+ const source=wrap(),before=parsed(source),result=extendRoadShape(source,'a',20,'start'),after=parsed(result.xml),original=pointOnRoad(before,0),start=pointOnRoad(after,0);assert.equal(after.length,140);close(start.x,original.x-20*Math.cos(original.heading));close(start.y,original.y-20*Math.sin(original.heading));close(angle(start.heading,original.heading),0);assert(result.xml.includes(unrelated));assert.deepEqual(result.affected,['a']);assert(result.optimized);assert.equal(result.catalog[0].id,'a');
+ for(const station of [0,.01,20,59.99,60,80,119.9,120]){const a=pointOnRoad(before,station),b=pointOnRoad(after,station+20);close(a.x,b.x);close(a.y,b.y);close(angle(a.heading,b.heading),0);close(profileValue(before.elevation,station),profileValue(after.elevation,station+20));close(profileValue(before.bank,station),profileValue(after.bank,station+20));for(const t of [-3.5,0,3]){const p=surfacePoint(before,station,t),q=surfacePoint(after,station+20,t);assert(Math.hypot(...p.map((value,index)=>value-q[index]))<1e-8);}}
+ const oldGeometry=children(child(node(source),'planView'),'geometry'),newGeometry=children(child(node(result.xml),'planView'),'geometry');assert.equal(newGeometry.length,oldGeometry.length+1);assert.equal(newGeometry[0].children[0].name,'line');for(const [index,g]of oldGeometry.entries()){assert.deepEqual(newGeometry[index+1],{...g,attributes:{...g.attributes,s:String(Number(g.attributes.s)+20)}});}
+ assert(sampleViewerRoad(after,2).positions.every(Number.isFinite));assert.equal(source,wrap());
+});
+
+test('new prefix profiles and lane cross-sections meet the original seam without changing any original local sOffset',()=>{
+ const source=wrap(),result=extendRoadShape(source,'a',20,'start'),before=node(source),after=node(result.xml),oldSections=children(child(before,'lanes'),'laneSection'),newSections=children(child(after,'lanes'),'laneSection');assert.deepEqual(newSections.map(section=>Number(section.attributes.s)),[0,20,100]);
+ for(const [index,section]of oldSections.entries())for(const side of ['left','center','right']){
+  const oldLanes=children(child(section,side),'lane'),newLanes=children(child(newSections[index+1],side),'lane');assert.equal(newLanes.length,oldLanes.length);
+  for(const [laneIndex,lane]of oldLanes.entries()){for(const record of lane.children.filter(record=>record.name!=='link'))assert(newLanes[laneIndex].children.some(current=>JSON.stringify(current)===JSON.stringify(record)));}
+ }
+ for(const side of ['left','right']){
+  const oldLane=child(child(oldSections[0],side),'lane'),prefixLane=child(child(newSections[0],side),'lane'),shiftedLane=child(child(newSections[1],side),'lane'),oldWidth=child(oldLane,'width'),prefixWidth=child(prefixLane,'width');close(Number(prefixWidth.attributes.a)+Number(prefixWidth.attributes.b)*20+Number(prefixWidth.attributes.c)*400+Number(prefixWidth.attributes.d)*8000,Number(oldWidth.attributes.a));close(derivative(prefixWidth,20),derivative(oldWidth,0));
+  assert.equal(children(prefixLane,'width').length,1);assert.equal(children(prefixLane,'roadMark').length,1);assert.equal(children(prefixLane,'speed').length,0);assert.equal(child(child(prefixLane,'link'),'successor').attributes.id,oldLane.attributes.id);assert.equal(child(child(shiftedLane,'link'),'predecessor').attributes.id,oldLane.attributes.id);assert.equal(child(child(shiftedLane,'link'),'successor').attributes.id,oldLane.attributes.id);
+  assert.equal(descendants(shiftedLane,'line')[0].attributes.sOffset,'2');assert.equal(descendants(shiftedLane,'line')[0].attributes.length,'3');assert.equal(descendants(shiftedLane,'line')[0].attributes.space,'6');
+ }
+ for(const [container,name]of [['elevationProfile','elevation'],['lateralProfile','superelevation'],['lateralProfile','crossfall'],['lanes','laneOffset']]){const oldProfile=children(child(before,container),name),newProfile=children(child(after,container),name);assert.equal(newProfile.length,oldProfile.length+1);for(const [index,record]of oldProfile.entries())assert.deepEqual(newProfile[index+1],{...record,attributes:{...record.attributes,s:String(Number(record.attributes.s)+20)}});close(derivative(newProfile[0],20),derivative(oldProfile[0],0));}
+ assert.deepEqual(children(after,'type').map(type=>Number(type.attributes.s)),[0,20,110]);assert.deepEqual(child(children(after,'type')[0],'speed'),child(children(before,'type')[0],'speed'));
+});
+
+test('absolute object, repeat, road-corner and signal stations move exactly once while local coordinates and lengths stay unchanged',()=>{
+ const source=wrap(),before=node(source),after=node(extendRoadShape(source,'a',20,'start').xml);
+ for(const name of ['object','objectReference','repeat','cornerRoad','tunnel','bridge','signal','signalReference']){const old=descendants(before,name),current=descendants(after,name);assert.equal(current.length,old.length);for(const [index,record]of old.entries())assert.deepEqual(current[index].attributes,{...record.attributes,s:String(Number(record.attributes.s)+20)});}
+ assert.deepEqual(descendants(after,'cornerLocal'),descendants(before,'cornerLocal'));for(const name of ['object','objectReference','signal'])for(const [index,record]of descendants(before,name).entries())assert.equal(descendants(after,name)[index].attributes.validLength,record.attributes.validLength);
+ assert.equal(descendants(after,'repeat')[0].attributes.distance,'5');assert.equal(descendants(after,'repeat')[0].attributes.length,'60');assert.deepEqual(children(after,'userData'),children(before,'userData'));
+});
+
+test('default and explicit end extension append the current end tangent without shifting source metadata',()=>{
+ const source=wrap(),legacy=extendRoadShape(source,'a',20),result=extendRoadShape(source,'a',20,'end'),before=parsed(source),after=parsed(result.xml),original=pointOnRoad(before,before.length),end=pointOnRoad(after,after.length);assert.equal(result.xml,legacy.xml);assert.equal(after.length,140);close(end.x,original.x+20*Math.cos(original.heading));close(end.y,original.y+20*Math.sin(original.heading));close(angle(end.heading,original.heading),0);for(const name of ['object','signal','repeat','laneSection'])assert.deepEqual(descendants(node(result.xml),name),descendants(node(source),name));
+ const originalElevation=children(child(node(source),'elevationProfile'),'elevation'),currentElevation=children(child(node(result.xml),'elevationProfile'),'elevation');assert.deepEqual(currentElevation.slice(0,-1),originalElevation);close(profileValue(after.elevation,120),profileValue(before.elevation,120));close(profileValue(after.elevation,140)-profileValue(after.elevation,120),.03*20);assert(result.xml.includes(unrelated));
+});
+
+test('selected-end occupancy checks include direct, reverse-only and junction references while the other connected end can remain intact',()=>{
+ const direct=wrap(road.replace('<link/>','<link><predecessor elementType="road" elementId="b" contactPoint="end"/></link>'));assert.throws(()=>extendRoadShape(direct,'a',20,'start'),/起点已连接/);assert.doesNotThrow(()=>extendRoadShape(direct,'a',20,'end'));
+ const reverse=wrap(road,unrelated.replace('<planView>','<link><successor elementType="road" elementId="a" contactPoint="start"/></link><planView>'));assert.throws(()=>extendRoadShape(reverse,'a',20,'start'),/起点已连接/);
+ const junction=wrap().replace('</OpenDRIVE>','<junction id="j"><connection id="0" incomingRoad="missing" connectingRoad="a" contactPoint="start"/></junction></OpenDRIVE>');assert.throws(()=>extendRoadShape(junction,'a',20,'start'),/起点已连接/);
+ const end=wrap(road.replace('<link/>','<link><successor elementType="road" elementId="b" contactPoint="start"/></link>'));assert.throws(()=>extendRoadShape(end,'a',20),/末端已连接/);assert.doesNotThrow(()=>extendRoadShape(end,'a',20,'start'));
+ const reverseEnd=wrap(road,unrelated.replace('<planView>','<link><predecessor elementType="road" elementId="a" contactPoint="end"/></link><planView>'));assert.throws(()=>extendRoadShape(reverseEnd,'a',20,'end'),/末端已连接/);
+});
+
+test('prefix border-defined lanes retain seam widths and malformed or negative extrapolations reject atomically',()=>{
+ const borders=road.replaceAll('<width sOffset="0" a="3" b="0.002" c="0.0001" d="0.0000002"/><width sOffset="30" a="4.2" b="0.001" c="0" d="0"/>','<border sOffset="0" a="3" b="0.001" c="0" d="0"/>').replaceAll('<width sOffset="0" a="3.5" b="0.002" c="0.0001" d="0.0000002"/><width sOffset="30" a="4.2" b="0.001" c="0" d="0"/>','<border sOffset="0" a="-3.5" b="-0.001" c="0" d="0"/>');assert.doesNotThrow(()=>extendRoadShape(wrap(borders),'a',20,'start'));
+ const source=wrap(),negative=source.replace('a="3.5" b="0.002" c="0.0001" d="0.0000002"','a="0.5" b="0.1" c="0" d="0"');assert.throws(()=>extendRoadShape(negative,'a',20,'start'),/宽度为负/);assert.throws(()=>extendRoadShape(source.replace('a="0.05" b="0.0001"','a="0.05" b="0.1"'),'a',20,'start'),/超高达到竖直/);assert.throws(()=>extendRoadShape(source.replace('<laneSection s="0">','<laneSection s="0" singleSide="true">'),'a',20,'start'),/singleSide/);assert.equal(source,wrap());
+});
+
+test('unsupported cross-road station meanings are explicit start-mode rejections rather than silent coordinate corruption',()=>{
+ for(const insertion of ['<surface><CRG file="fixture.crg" sStart="0" sEnd="120"/></surface>','<railroad/>','<lateralProfile><shape s="0" t="0" a="0" b="0" c="0" d="0"/></lateralProfile>','<userData><custom s="5"/></userData>']){const source=wrap(road.replace('</road>',insertion+'</road>'));assert.throws(()=>extendRoadShape(source,'a',20,'start'),/暂不支持|未支持/);}
+ const external=wrap(road,unrelated.replace('</road>','<signals><signal id="external" s="1" t="0"><positionRoad roadId="a" s="20" t="0"/></signal></signals></road>'));assert.throws(()=>extendRoadShape(external,'a',20,'start'),/引用了该道路的里程/);
+ for(const endpoint of ['START','finish','',null,0,{},undefined]){if(endpoint===undefined)continue;assert.throws(()=>extendRoadShape(wrap(),'a',20,endpoint),/start 或 end/);}for(const distance of [0,.9,1001,NaN,Infinity])assert.throws(()=>extendRoadShape(wrap(),'a',distance,'start'),/延长距离/);
+});
+
+const tailRoad=(section,lateral='')=>`<road id="a" length="50" junction="-1"><planView><geometry s="0" x="0" y="0" hdg="0" length="50"><line/></geometry></planView>${lateral}<lanes><laneSection s="0"><center><lane id="0" type="none"/></center><right>${section}</right></laneSection></lanes></road>`;
+const tailLane=profile=>`<lane id="-1" type="driving">${profile}</lane>`;
+test('end extension rejects negative widths, crossing borders and vertical or non-finite lateral profiles only in the added interval',()=>{
+ const cases=[
+  [tailLane('<width sOffset="0" a="1" b="-0.01" c="0" d="0"/>'),'',/宽度为负/],
+  [tailLane('<width sOffset="0" a="3.5" b="-0.08" c="0.0004" d="0"/>'),'',/宽度为负/],
+  [tailLane('<border sOffset="0" a="-1" b="0.01" c="0" d="0"/>'),'',/边界越过参考线/],
+  [tailLane('<width sOffset="0" a="3.5" b="0" c="0" d="0"/>'),'<lateralProfile><superelevation s="0" a="0.1" b="0.01" c="0" d="0"/></lateralProfile>',/超高达到竖直/],
+  [tailLane('<width sOffset="0" a="3.5" b="0" c="0" d="0"/>'),'<lateralProfile><crossfall s="0" side="both" a="0.1" b="0.01" c="0" d="0"/></lateralProfile>',/横坡达到竖直/],
+  [tailLane('<width sOffset="0" a="3.5" b="0" c="0" d="0"/><width sOffset="50" a="3.5" b="0" c="0" d="1e304"/>'),'',/有限范围/]
+ ];
+ for(const [lanes,lateral,error]of cases){const source=wrap(tailRoad(lanes,lateral),'');assert.doesNotThrow(()=>extendRoadShape(source,'a',1,'end'));assert.throws(()=>extendRoadShape(source,'a',100,'end'),error);assert.equal(source,wrap(tailRoad(lanes,lateral),''));}
+});
+
+test('valid varying tail widths and banks retain the original end-extension XML and local station records',()=>{
+ const source=wrap(tailRoad(tailLane('<width sOffset="0" a="1" b="0" c="0" d="0"/><width sOffset="40" a="3.5" b="-0.01" c="0" d="0"/>'),'<lateralProfile><superelevation s="0" a="0.05" b="0.0001" c="0" d="0"/><crossfall s="0" side="right" a="0.02" b="0.0001" c="0" d="0"/></lateralProfile>'),'');
+ const result=extendRoadShape(source,'a',100,'end'),expected=source.replace('length="50" junction','length="150" junction').replace('</planView>','<geometry s="50" x="50" y="0" hdg="0" length="100"><line/></geometry></planView>'),after=parsed(result.xml),lane=after.sections[0].lanes.find(current=>current.id===-1);assert.equal(result.xml,expected);close(profileValue(lane.widths,50,'sOffset'),3.4);close(profileValue(lane.widths,150,'sOffset'),2.4);close(profileValue(after.bank,150),.065);assert.deepEqual(descendants(node(result.xml),'width'),descendants(node(source),'width'));assert.equal(extendRoadShape(source,'a',100).xml,result.xml);
+});

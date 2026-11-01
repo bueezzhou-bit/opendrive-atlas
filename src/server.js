@@ -1,3 +1,5 @@
+import os from 'node:os';
+import {createProjectAPI} from './server/atlas-project-api.js';
 import {rasterCORS} from './server/raster-origin.js';
 import {proxyOpenRaster} from './server/open-raster.js';
 import {createScenarioService} from './server/scenario-service.js';
@@ -7,20 +9,25 @@ import {stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resolveViewerGIS,readGISRequest} from './server/viewer-gis.js';
+import {createRuntimeInfo} from './server/runtime-info.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.cjs':'text/javascript; charset=utf-8','.json':'application/json','.gltf':'model/gltf+json','.glb':'model/gltf-binary','.bin':'application/octet-stream','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.webp':'image/webp','.md':'text/plain; charset=utf-8','.txt':'text/plain; charset=utf-8','.xodr':'application/xml','.xosc':'application/xml'};
 const json=(res,code,value)=>{res.writeHead(code,{'content-type':'application/json; charset=utf-8','cache-control':'no-store'});res.end(JSON.stringify(value));};
-export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??''}={}){
+export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??'',dataDirectory=null}={}){
  if(publicOrigin){const u=new URL(publicOrigin);if(!['http:','https:'].includes(u.protocol)||u.origin!==publicOrigin)throw Error('PUBLIC_ORIGIN must be an HTTP(S) origin without a path or trailing slash');}
  const scenarios=createScenarioService({publicOrigin});
+ const runtime=createRuntimeInfo({root});
+ const projects=createProjectAPI(dataDirectory,scenarios,{publicOrigin});
  const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
   try{
    const url=new URL(req.url,'http://localhost');
    if(url.pathname==='/api/open-raster'&&req.method==='GET')return await proxyOpenRaster(req,res,{publicOrigin});
    if(url.pathname==='/api/open-raster'&&req.method==='OPTIONS'){rasterCORS(req,res,{publicOrigin});res.writeHead(204,{'access-control-allow-methods':'GET, OPTIONS','access-control-allow-headers':'Range','access-control-max-age':'600'});return res.end();}
-   if(url.pathname==='/api/health'&&req.method==='GET')return json(res,200,{name:'OpenDRIVE Atlas',status:'ok',version:'1.0.0'});
+   if(url.pathname==='/api/health'&&req.method==='GET')return json(res,200,{name:'OpenDRIVE Atlas',status:'ok',version:'1.0.0',runtime:await runtime(),capabilities:{parallelScenarioApi:true,projectVersions:projects.enabled,persistentTasks:projects.enabled,...scenarios.capacity()}});
+   if(await projects.handle(req,res,url))return;
+   if(url.pathname==='/api/scenario/capacity'&&req.method==='GET')return json(res,200,scenarios.capacity());
    if(url.pathname==='/api/scenario/map'&&req.method==='POST')return json(res,200,await scenarios.upload(req));
    if(url.pathname==='/api/scenario/compile'&&req.method==='POST')return json(res,200,await scenarios.compile(req,res));
    if(url.pathname==='/api/scenario/dependencies'&&req.method==='POST')return json(res,200,await scenarios.dependencies(req));
@@ -37,12 +44,12 @@ export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??''}={
    if(req.method==='HEAD')return res.end();createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   }catch(error){if(res.headersSent)return res.destroy();json(res,error.code==='ENOENT'?404:error.statusCode??400,{error:error.code==='ENOENT'?'Not found':error.message});}
  });
- server.on('close',()=>{server.cleanup=scenarios.close().catch(()=>{});});return server;
+ server.on('close',()=>{server.cleanup=projects.close().then(()=>scenarios.close()).catch(()=>{});});return server;
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const host=process.env.HOST??'localhost',port=Number(process.env.PORT??3100);
  if(!Number.isInteger(port)||port<1||port>65535)throw Error('PORT must be 1–65535');
- const server=createAtlasServer(),servers=[server],local=host.toLowerCase()==='localhost';
+ const server=createAtlasServer({dataDirectory:process.env.ATLAS_DATA_DIRECTORY??path.join(process.env.LOCALAPPDATA??os.homedir(),'OpenDRIVE-Atlas','data')}),servers=[server],local=host.toLowerCase()==='localhost';
  const listen=(target,address,ipv6Only=false)=>new Promise((resolve,reject)=>{const failed=error=>{target.off('listening',ready);reject(error);},ready=()=>{target.off('error',failed);resolve();};target.once('error',failed);target.once('listening',ready);target.listen({port,host:address,ipv6Only});});
  const close=async()=>{await Promise.all(servers.slice(1).map(target=>new Promise(resolve=>target.close(()=>resolve()))));await new Promise(resolve=>server.close(()=>resolve()));await server.cleanup;};
  try{

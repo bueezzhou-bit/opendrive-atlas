@@ -1,3 +1,4 @@
+import {createIndexedMapWorker} from './viewer-indexed-worker.js';
 import {manualTrafficLightState,setTrafficLightOverride} from './viewer-traffic-light-state.js';
 import {canFocusSelection} from '/domain/viewer-inspection.js';
 
@@ -71,7 +72,7 @@ export function setupJunctionTraffic(context){
   stop();context.scene()?.clearTrafficSelection();const file=context.file(),id=$('junctionId').value.trim();
   if(!file||!id){clear('选择已有路口后读取交通信号。');return;}
   if(context.busy()){state.textContent='编辑处理中，请稍后读取。';return;}
-  const token=serial;state.textContent='正在读取交通信号…';reader=new Worker('/viewer-connect-worker.js',{type:'module'});
+  const token=serial;state.textContent='正在读取交通信号…';reader=createIndexedMapWorker('/viewer-connect-worker.js',{type:'module'});
   reader.onmessage=({data})=>{
    if(token!==serial||file!==context.file()||id!==$('junctionId').value.trim())return;
    stop();if(data.type==='error'){clear('读取失败：'+data.message);return;}

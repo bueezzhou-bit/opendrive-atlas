@@ -62,11 +62,11 @@ export function controlsForScenarioActor(run,name,{maxControls=MAX_CONTROLS}={})
 function validateControls(run,name,controls){
  if(!Array.isArray(controls)||!controls.length||controls.length>MAX_CONTROLS)throw Error('轨迹控制点为空或超过编辑上限');
  if(!controls.every(control=>control&&typeof control==='object'))throw Error('轨迹控制点定义无效');
- const expected=controlsForScenarioActor(run,name,{maxControls:controls[0].maxControls}),expectedByFrame=new Map(expected.map(control=>[control.frameIndex,control])),byFrame=new Map();
+ const expected=controlsForScenarioActor(run,name,{maxControls:controls[0].maxControls}),expectedByFrame=new Map(expected.map(control=>[control.frameIndex,control])),{segments,samples}=track(run,name),samplesByFrame=new Map(samples.map(sample=>[sample.frameIndex,sample])),mandatory=new Set(segments.flatMap(segment=>[segment[0].frameIndex,segment.at(-1).frameIndex])),byFrame=new Map();
  for(const control of controls){
   if(!Number.isInteger(control.frameIndex)||byFrame.has(control.frameIndex)||!finitePosition(control.position))throw Error('控制点索引重复或坐标无效');
-  const original=expectedByFrame.get(control.frameIndex);
-  if(!original||control.time!==original.time||control.actor!==name||control.revision!==original.revision||control.maxControls!==original.maxControls||control.segment!==original.segment||control.visible!==original.visible||control.mandatory!==original.mandatory)throw Error('控制点所属参与者、时间或源轨迹已过期，请重新选择参与者');
+  const original=samplesByFrame.get(control.frameIndex);
+  if(!original||!original.state.visible&&!expectedByFrame.has(control.frameIndex)||control.time!==original.time||control.actor!==name||control.revision!==expected[0].revision||control.maxControls!==expected[0].maxControls||control.segment!==original.segment||control.visible!==Boolean(original.state.visible)||control.mandatory!==mandatory.has(control.frameIndex))throw Error('控制点所属参与者、时间或源轨迹已过期，请重新选择参与者');
   byFrame.set(control.frameIndex,control);
  }
  if(expected.some(control=>!byFrame.has(control.frameIndex)&&(control.mandatory||!control.visible)))throw Error('连续段首末、跳变或隐藏边界控制点必须保留');
@@ -158,7 +158,7 @@ export function applyScenarioActorControls(run,name,controls,{replacements=[]}={
   }
  }
  const result={...run,frames:run.frames.map((frame,index)=>edits.has(index)?{...frame,states:frame.states.map(state=>state.name===name?edits.get(index):state)}:frame)};
- if(removedFrames.length)result.trajectoryControlFrames={...run.trajectoryControlFrames,[name]:controls.map(control=>control.frameIndex).sort((a,b)=>a-b)};
+ if(removedFrames.length||controls.some(control=>!expected.some(original=>original.frameIndex===control.frameIndex)))result.trajectoryControlFrames={...run.trajectoryControlFrames,[name]:controls.map(control=>control.frameIndex).sort((a,b)=>a-b)};
  return result;
 }
 
@@ -185,6 +185,33 @@ function replacementEdit(run,name,controls,segments,positions){
  if([...positions.values()].some(position=>!finitePosition(position)))throw Error('轨迹编辑产生非有限坐标，请缩小编辑幅度');
  const revision=controls[0].revision;
  return {controls:controls.map(point=>({...point,position:[...positions.get(point.frameIndex)]})),replacements:segments.filter(segment=>segment[0].state.visible).map(segment=>({actor:name,revision,segment:segment[0].segment,startFrameIndex:segment[0].frameIndex,endFrameIndex:segment.at(-1).frameIndex,followSurface:segment.some(sample=>positions.get(sample.frameIndex)[1]!==sample.state.position[1]),positions:segment.map(sample=>[...positions.get(sample.frameIndex)])}))};
+}
+
+/** Add a key on an unoccupied real frame nearest the clicked pending path, without replacing existing keys. */
+export function insertScenarioActorControl(run,name,controls,segmentId,position,{replacements=[]}={}){
+ if(!finitePosition(position))throw Error('新增控制点坐标无效');
+ const {segments,positions}=pendingTrajectory(run,name,controls,replacements),samples=segments[segmentId];
+ if(!Number.isInteger(segmentId)||!samples||!samples[0].state.visible||samples.length<3)throw Error('请选择至少含三个采样帧的可见连续段');
+ if(controls.length>=MAX_CONTROLS)throw Error('轨迹控制点已达 65 点上限');
+ const occupied=new Set(controls.map(control=>control.frameIndex)),anchors=controls.filter(control=>control.segment===segmentId).sort((a,b)=>a.time-b.time);
+ let chosen=null,hasAvailable=false;
+ for(let index=0;index<anchors.length-1;index++){
+  const left=anchors[index],right=anchors[index+1],interval=samples.filter(sample=>sample.frameIndex>=left.frameIndex&&sample.frameIndex<=right.frameIndex),available=interval.filter(sample=>!occupied.has(sample.frameIndex));
+  if(available.length)hasAvailable=true;
+  let closest=null;
+  for(let sampleIndex=0;sampleIndex<interval.length-1;sampleIndex++){
+   const a=interval[sampleIndex],b=interval[sampleIndex+1],p=positions.get(a.frameIndex),q=positions.get(b.frameIndex),dx=q[0]-p[0],dz=q[2]-p[2],length=dx*dx+dz*dz,u=length?Math.max(0,Math.min(1,((position[0]-p[0])*dx+(position[2]-p[2])*dz)/length)):0,distance=Math.hypot(position[0]-p[0]-u*dx,position[2]-p[2]-u*dz),time=a.time+(b.time-a.time)*u;
+   if(!closest||distance<closest.distance)closest={distance,time};
+  }
+  if(!chosen||closest.distance<chosen.distance||closest.distance===chosen.distance&&!chosen.available.length&&available.length)chosen={...closest,available};
+ }
+ if(!hasAvailable)throw Error('当前连续段的真实采样帧均已有控制点，无法继续增加');
+ if(!chosen.available.length)throw Error('最近轨迹区间的真实采样帧均已有控制点，请在其他区间增加');
+ const sample=chosen.available.reduce((best,current)=>Math.abs(current.time-chosen.time)<Math.abs(best.time-chosen.time)?current:best),frameIndex=sample.frameIndex,previousPosition=[...positions.get(frameIndex)],added={...anchors[0],frameIndex,time:sample.time,position:[...position],segment:segmentId,visible:true,mandatory:false},next=[...controls,added].sort((a,b)=>a.frameIndex-b.frameIndex);
+ // Freeze the pending samples first, then use normal timed displacement for the new key's local influence.
+ const base=replacementEdit(run,name,controls,segments,positions),candidate=applyScenarioActorControls(run,name,next,{replacements:base.replacements});
+ for(const [index,frame]of candidate.frames.entries()){const state=frame.states.find(state=>state.name===name);if(state)positions.set(index,[...state.position]);}
+ return {...replacementEdit(run,name,next,segments,positions),frameIndex,selectedIndex:next.findIndex(control=>control.frameIndex===frameIndex),previousPosition};
 }
 
 /** Remove optional visible keys without deleting replay frames or discontinuity boundaries. */
@@ -265,5 +292,130 @@ export function groundScenarioActorTrajectory(run,name,surface,{previous=run,str
  }
  const invalid=checks.filter(check=>check.status!=='inside'),result={...run,frames:run.frames.map((frame,index)=>edits.has(index)?{...frame,states:frame.states.map(state=>state.name===name?edits.get(index):state)}:frame),trajectorySurface:{actor:name,verified:invalid.length===0,checks}};
  if(strict&&invalid.length){const error=Error(`目标轨迹有 ${invalid.length} 个采样点超出当前层路面，请调整红色轨迹后再应用`);error.candidateRun=result;throw error;}
+ return result;
+}
+
+function trajectorySpeedMetrics(segments){
+ let velocityJump=0,peakSpeed=0,peakAcceleration=0;
+ for(const segment of segments){
+  if(!segment[0].state.visible)continue;
+  const edges=segment.slice(1).map((sample,index)=>{const before=segment[index],duration=sample.time-before.time,speed=gap(sample.state.position,before.state.position)/duration;return {speed,duration};});
+  for(const [index,edge]of edges.entries()){
+   peakSpeed=Math.max(peakSpeed,edge.speed);
+   if(index){const change=Math.abs(edge.speed-edges[index-1].speed);velocityJump=Math.max(velocityJump,change);peakAcceleration=Math.max(peakAcceleration,change/((edge.duration+edges[index-1].duration)/2));}
+  }
+ }
+ if(![velocityJump,peakSpeed,peakAcceleration].every(Number.isFinite))throw Error('轨迹时间调整产生非有限速度，请缩小编辑幅度');
+ return {velocityJump,peakSpeed,peakAcceleration};
+}
+
+const cubicDistance=(u,a,b)=>(u*u*u-2*u*u+u)*a+(-2*u*u*u+3*u*u)+(u*u*u-u*u)*b;
+function inverseCubicDistance(distance,a,b){
+ let left=0,right=1;for(let i=0;i<56;i++){const middle=(left+right)/2;if(cubicDistance(middle,a,b)<distance)left=middle;else right=middle;}return (left+right)/2;
+}
+
+function distanceDerivatives(anchors,startSpeed,endSpeed){
+ const slopes=anchors.slice(1).map((point,index)=>(point.distance-anchors[index].distance)/(point.time-anchors[index].time)),result=anchors.map((_,index)=>{
+  if(!index)return startSpeed;if(index===anchors.length-1)return endSpeed;
+  const before=slopes[index-1],after=slopes[index],left=anchors[index].time-anchors[index-1].time,right=anchors[index+1].time-anchors[index].time;
+  if(before<=0||after<=0)return 0;
+  const w1=2*right+left,w2=right+2*left;return (w1+w2)/(w1/before+w2/after);
+ });
+ // A single derivative belongs to both adjacent intervals. Only decrease it when enforcing
+ // monotone Bezier ordinates, so the final distance curve is C1 and cannot leave the path.
+ for(let index=0;index<slopes.length;index++){
+  const sum=result[index]+result[index+1],limit=3*slopes[index];if(sum>limit){const scale=limit/sum;result[index]*=scale;result[index+1]*=scale;}
+ }
+ return result;
+}
+
+/**
+ * Retime only this actor on the existing shared clock. Edited spatial samples form a fixed
+ * polyline; knots are assigned to distinct real frames and the actor is resampled on it.
+ * With an explicit previous run, untouched segments remain untouched. This is a temporal
+ * smoothness strategy, not a claim that acceleration or collision constraints are feasible.
+ */
+export function retimeScenarioActorTrajectory(run,name,options={}){
+ const {previous=run,stopDistance=1e-6}=options;
+ if(!Number.isFinite(stopDistance)||stopDistance<0||stopDistance>.01)throw Error('停留识别距离必须为 0 至 0.01 米');
+ const {segments,samples}=track(run,name),controls=controlsForScenarioActor(run,name),hasReference=Object.hasOwn(options,'previous'),edits=new Map(),mapped=new Map(controls.map(control=>[control.frameIndex,control.frameIndex])),stopWindows=[];
+ if(!previous?.frames||previous.frames.length!==run.frames.length||previous.frames.some((frame,index)=>frame.time!==run.frames[index].time))throw Error('时间平滑的参考场景必须使用同一采样时钟');
+ let maxQuantizationError=0,maxDesiredTimeShift=0;
+ for(const segment of segments){
+  if(!segment[0].state.visible)continue;
+  const isChanged=!hasReference||segment.some(sample=>{const original=previous.frames[sample.frameIndex]?.states.find(state=>state.name===name);return !original||gap(sample.state.position,original.position)>1e-9;});
+  if(!isChanged)continue;
+  const stopped=segment.slice(1).map((sample,index)=>gap(sample.state.position,segment[index].state.position)<=stopDistance),spans=[];
+  let spanStart=0;
+  for(let index=0;index<stopped.length;index++){
+   if(!stopped[index])continue;
+   if(index>spanStart)spans.push({start:spanStart,end:index,startStopped:spanStart>0,endStopped:true});
+   const start=index;while(index+1<stopped.length&&stopped[index+1])index++;
+   stopWindows.push({segment:segment[0].segment,startFrameIndex:segment[start].frameIndex,endFrameIndex:segment[index+1].frameIndex,startTime:segment[start].time,endTime:segment[index+1].time});spanStart=index+1;
+  }
+  if(segment.length-1>spanStart)spans.push({start:spanStart,end:segment.length-1,startStopped:spanStart>0,endStopped:false});
+  for(const span of spans){
+   const path=segment.slice(span.start,span.end+1);if(path.length<3)continue;
+   const distances=[0];for(let index=1;index<path.length;index++)distances.push(distances.at(-1)+gap(path[index].state.position,path[index-1].state.position));
+   const length=distances.at(-1),duration=path.at(-1).time-path[0].time,average=length/duration;
+   if(!Number.isFinite(average)||average<=0)throw Error('轨迹的移动区间无法分配有效时间');
+   const referenceSpeed=sample=>Math.abs(previous.frames[sample.frameIndex]?.states.find(state=>state.name===name)?.speed??sample.state.speed);
+   let a=span.startStopped?0:Math.min(3,referenceSpeed(path[0])/average),b=span.endStopped?0:Math.min(3,referenceSpeed(path.at(-1))/average);
+   if(a+b>3){const scale=3/(a+b);a*=scale;b*=scale;}
+   const pathByFrame=new Map(path.map((sample,index)=>[sample.frameIndex,index])),internal=controls.filter(control=>control.segment===segment[0].segment&&control.frameIndex>path[0].frameIndex&&control.frameIndex<path.at(-1).frameIndex),anchors=[{time:path[0].time,distance:0,index:0}],firstTime=path[0].time;
+   let lastIndex=0,movedHere=0,desiredHere=0;
+   for(const [index,control]of internal.entries()){
+    const sourceIndex=pathByFrame.get(control.frameIndex),distance=distances[sourceIndex],desiredTime=firstTime+duration*inverseCubicDistance(distance/length,a,b),lower=lastIndex+1,upper=path.length-2-(internal.length-index-1);
+    if(lower>upper)throw Error('控制点过密，无法分配严格递增的时间；请减少控制点或提高场景采样率');
+    let best=lower;for(let candidate=lower+1;candidate<=upper;candidate++)if(Math.abs(path[candidate].time-desiredTime)<Math.abs(path[best].time-desiredTime))best=candidate;
+    const quantization=Math.abs(path[best].time-desiredTime),localStep=Math.max(path[best].time-path[best-1].time,path[best+1].time-path[best].time);
+    if(quantization>localStep*1.01)throw Error('控制点过密，当前采样时钟无法平滑时间；请减少邻近控制点或提高场景采样率');
+    maxQuantizationError=Math.max(maxQuantizationError,quantization);desiredHere=Math.max(desiredHere,Math.abs(desiredTime-control.time));maxDesiredTimeShift=Math.max(maxDesiredTimeShift,Math.abs(desiredTime-control.time));
+    mapped.set(control.frameIndex,path[best].frameIndex);if(path[best].frameIndex!==control.frameIndex)movedHere++;
+    anchors.push({time:path[best].time,distance,index:best});lastIndex=best;
+   }
+   anchors.push({time:path.at(-1).time,distance:length,index:path.length-1});
+   // If every replay frame is a key, preserving every coordinate fixes every timestamp.
+   // Refuse that conflict instead of displaying adjusted seconds with unchanged replay.
+   const minStep=Math.min(...path.slice(1).map((sample,index)=>sample.time-path[index].time));
+   if(internal.length===path.length-2&&!movedHere&&desiredHere>minStep*.25)throw Error('当前每帧均为控制点，无法在保留坐标的同时平滑时间；请减少控制点或提高场景采样率');
+   const derivatives=distanceDerivatives(anchors,a*average,b*average);let interval=0,cursor=0;
+   for(const [index,sample]of path.entries()){
+    while(interval<anchors.length-2&&sample.time>anchors[interval+1].time)interval++;
+    const left=anchors[interval],right=anchors[interval+1],dt=right.time-left.time,u=(sample.time-left.time)/dt,u2=u*u,u3=u2*u;
+    const travelled=Math.max(left.distance,Math.min(right.distance,(2*u3-3*u2+1)*left.distance+(u3-2*u2+u)*dt*derivatives[interval]+(-2*u3+3*u2)*right.distance+(u3-u2)*dt*derivatives[interval+1]));
+    while(cursor<path.length-2&&distances[cursor+1]<travelled)cursor++;
+    const ratio=(travelled-distances[cursor])/(distances[cursor+1]-distances[cursor]),from=path[cursor].state.position,to=path[cursor+1].state.position;
+    let position=from.map((value,axis)=>value+(to[axis]-value)*ratio);
+    const anchor=anchors.find(point=>point.index===index);
+    if(anchor){const sourceIndex=distances.findIndex(distance=>distance===anchor.distance);position=[...path[sourceIndex].state.position];}
+    if(!finitePosition(position))throw Error('轨迹时间调整产生非有限坐标，请缩小编辑幅度');
+    edits.set(sample.frameIndex,{...sample.state,position,retimeReference:path[cursor].state});
+   }
+  }
+ }
+ let changedSamples=0;
+ for(const segment of segments){
+  if(!segment.some(sample=>edits.has(sample.frameIndex)))continue;
+  const moved=segment.map(sample=>({...sample,position:edits.get(sample.frameIndex)?.position??sample.state.position}));let distance=segment[0].state.distance??0;
+  for(const [index,sample]of moved.entries()){
+   const source=edits.get(sample.frameIndex),state=source??{...sample.state},reference=source?.retimeReference??sample.state,velocity=velocityAt(moved,index),sign=movementSign(reference,velocity),horizontal=Math.hypot(velocity[0],velocity[2]),speed=Math.hypot(...velocity);
+   if(index)distance+=gap(sample.position,moved[index-1].position)*sign;
+   if(!Number.isFinite(speed)||!Number.isFinite(distance))throw Error('轨迹时间调整产生非有限运动状态');
+   delete state.retimeReference;state.speed=speed<1e-10?0:sign*speed;state.distance=distance;
+   if(horizontal>1e-10)state.heading=angle(Math.atan2(-velocity[2],velocity[0])+(sign<0?Math.PI:0));
+   if(state.surfaceGrounded)state.pitch=horizontal>1e-10?Math.atan2(velocity[1]*sign,horizontal):0;
+   if(gap(state.position,sample.state.position)>1e-10)changedSamples++;
+   edits.set(sample.frameIndex,state);
+  }
+ }
+ const result={...run,frames:run.frames.map((frame,index)=>edits.has(index)?{...frame,states:frame.states.map(state=>state.name===name?edits.get(index):state)}:frame)},controlTimes=controls.map(control=>{const frameIndex=mapped.get(control.frameIndex);return {previousFrameIndex:control.frameIndex,frameIndex,previousTime:control.time,time:run.frames[frameIndex].time};});
+ const saved=controlTimes.map(control=>control.frameIndex).sort((a,b)=>a-b);if(new Set(saved).size!==saved.length)throw Error('时间调整后的控制点发生重合，请减少控制点');
+ const before=trajectorySpeedMetrics(segments),after=trajectorySpeedMetrics(track(result,name).segments),worsens=['velocityJump','peakAcceleration'].some(key=>after[key]>before[key]+1e-6*Math.max(1,before[key]));
+ // A time warp is optional. A heavily constrained or already smooth edit can be better on
+ // its existing clock; keep that edited geometry exactly instead of forcing a worse warp.
+ if(worsens)return {...run,trajectoryRetiming:{...run.trajectoryRetiming,[name]:{strategy:'monotone-arclength-v1',applied:false,reason:'non-improving',proposed:after,changedSamples:0,movedControls:0,maxTimeShift:0,maxDesiredTimeShift,maxQuantizationError:0,controlTimes:controls.map(control=>({previousFrameIndex:control.frameIndex,frameIndex:control.frameIndex,previousTime:control.time,time:control.time})),stopWindows,before,after:before}}};
+ result.trajectoryControlFrames={...run.trajectoryControlFrames,[name]:saved};
+ result.trajectoryRetiming={...run.trajectoryRetiming,[name]:{strategy:'monotone-arclength-v1',applied:true,changedSamples,movedControls:controlTimes.filter(control=>control.frameIndex!==control.previousFrameIndex).length,maxTimeShift:Math.max(0,...controlTimes.map(control=>Math.abs(control.time-control.previousTime))),maxDesiredTimeShift,maxQuantizationError,controlTimes,stopWindows,before,after}};
  return result;
 }

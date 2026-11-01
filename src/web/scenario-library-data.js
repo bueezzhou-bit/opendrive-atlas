@@ -1,0 +1,14 @@
+const base='/assets/scenario-library/';
+import {getLocalTemplate,readLibrarySnapshot} from './scenario-library-storage.js';
+export const libraryURL=value=>value?.startsWith('/assets/scenarios/')?value:base+value;
+export async function readLibraryInventory(){const response=await fetch(base+'index.json',{cache:'no-store'});if(!response.ok)throw Error('场景库索引读取失败');const builtins=(await response.json()).entries;let records=[],metadata={},management={categories:[],hiddenCategories:[],deletedTemplates:{}};try{const snapshot=await readLibrarySnapshot();records=snapshot.records;metadata=snapshot.metadata;management=snapshot.management;}catch(error){if(globalThis.indexedDB)throw error;}return {entries:[...records.map(r=>({...r.entry,createdAt:r.created??r.entry.createdAt})),...builtins].map(entry=>({...entry,...(Object.hasOwn(metadata,entry.id)?metadata[entry.id]:undefined)})),management};}
+export async function readLibrary({includeDeleted=false}={}){const {entries,management}=await readLibraryInventory();return includeDeleted?entries:entries.filter(entry=>!Object.hasOwn(management.deletedTemplates,entry.id));}
+export async function readTemplate(entry){
+ if(!entry?.importable)throw Error('模板依赖或动作不支持直接导入，请查看详情。');
+ if(entry.local){const record=await getLocalTemplate(entry.id);if(!record)throw Error('本机模板已不存在');return {scenario:new File([record.xml],entry.file,{type:'application/xml'}),map:record.map,catalogs:record.catalogs??[],run:record.run,previewData:record.preview};}
+ const file=async(url)=>{const response=await fetch(libraryURL(url));if(!response.ok)throw Error('模板文件读取失败：'+url);return new File([await response.blob()],url.split('/').at(-1),{type:'application/xml'});};
+ const [scenario,map,...catalogFiles]=await Promise.all([file(entry.scenario),file(entry.map),...entry.catalogs.map(file)]);
+ return {scenario:new File([scenario],entry.file,{type:'application/xml'}),map,catalogs:await Promise.all(catalogFiles.map(async f=>({name:f.name,xml:await f.text()})))};
+}
+export function filterLibrary(entries,{query='',tag='',group='',status=''}={}){const term=query.trim().toLowerCase(),terms=tag.toLowerCase().split(/[,，]/).map(t=>t.trim()).filter(Boolean);return entries.filter(e=>(!group||e.group===group)&&(!status||(status==='ready'?e.importable:!e.importable))&&terms.every(t=>(e.tags??[]).some(label=>label.toLowerCase().includes(t)))&&(!term||[e.title,e.file,e.description,e.road,e.group,...(e.tags??[]),...e.actions,...e.actors.map(a=>a.name)].join(' ').toLowerCase().includes(term)));}
+export function libraryPage(entries,page,size){size=[12,24,48].includes(Number(size))?Number(size):24;const pages=Math.max(1,Math.ceil(entries.length/size)),current=Math.min(pages,Math.max(1,Number(page)||1));return {rows:entries.slice((current-1)*size,current*size),page:current,pages,size};}

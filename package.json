@@ -9,6 +9,8 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "audit:repo": "node scripts/check-repository.mjs --staged",
+    "check:deployment": "node scripts/check-deployment.mjs"
   }
 }

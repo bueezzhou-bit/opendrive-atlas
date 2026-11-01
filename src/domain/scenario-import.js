@@ -1,7 +1,7 @@
-import {parseXml,child,children,descendants,xmlEscape} from './xml-lite.js';
+import {parseXml,child,children,descendants,serializeXml} from './xml-lite.js';
 import {bridgeScenarioSignals} from './scenario-signals.js';
 import {scenarioMotionActions} from './scenario-motion.js';
-export function writeScenarioXml(node){return `<${node.name}${Object.entries(node.attributes).map(([k,v])=>` ${node.name==='OpenSCENARIO'&&k==='xsi'?'xmlns:xsi':node.name==='OpenSCENARIO'&&k==='noNamespaceSchemaLocation'?'xsi:noNamespaceSchemaLocation':k}="${xmlEscape(v)}"`).join('')}${node.children.length||node.text?`>${xmlEscape(node.text??'')}${node.children.map(writeScenarioXml).join('')}</${node.name}>`:'/>'}`;}
+export function writeScenarioXml(node,options){return serializeXml(node,options);}
 function safeTree(xml){
  if(typeof xml!=='string'||xml.length>8*1024*1024)throw Error('XOSC 文件不能超过 8 MiB');
  if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('场景不允许 DTD 或外部实体');
