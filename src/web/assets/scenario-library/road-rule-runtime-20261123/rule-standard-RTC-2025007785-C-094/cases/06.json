@@ -1,0 +1,112 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-094-06",
+  "requirementId": "RTC-2025007785-C-094",
+  "templateId": "rule-standard-RTC-2025007785-C-094",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十条",
+    "legalTextFragment": "车道信号灯表示：（一）绿色箭头灯亮时，准许本车道车辆按指示方向通行；（二）红色叉形灯或者箭头灯亮时，禁止本车道车辆通行。"
+  },
+  "title": "红色叉形车道信号下的停车",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-094/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-094/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-094/RuleActors.xosc"
+  ],
+  "sceneSha256": "564ca30cecc8f9da1fc25e648d08e714fc18f07cc9c911a8b4862cb8951355e8",
+  "mapSha256": "175949f0ffe0e6a161daa2017454ba17018efaa67e603b03e6aace427341d3e4",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-040",
+  "localPlan": {
+    "id": "RTC-2025007785-C-094",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "红色叉形车道信号下的停车",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "728d0d9ee793fa85088ac820d39ae46eac8d373d408ddadf62f65f1929f0227f",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "AtlasLaneSignal",
+        "roadId": "1",
+        "laneId": -1,
+        "stopS": 65,
+        "kind": "lane-cross",
+        "position": [
+          65,
+          0,
+          1.535
+        ]
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "AtlasLaneSignal",
+        "state": "on",
+        "color": "red"
+      },
+      {
+        "kind": "stop-before-line",
+        "roadId": "1",
+        "lineS": 65,
+        "laneId": -1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "signal-outside-route",
+        "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+      }
+    ],
+    "selectedCase": "红色叉形车道信号下的停车：红色叉形灯亮禁止通行",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f4ab5745cdf074300cca4c27311fe82eb4b396734e8231468c8975b46c80203e",
+    "mapSha256": "265ef3efc4d00583c8550966cd5439dd01ce8e07316d3451817bf57d05764217",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "564ca30cecc8f9da1fc25e648d08e714fc18f07cc9c911a8b4862cb8951355e8",
+    "mapSha256": "175949f0ffe0e6a161daa2017454ba17018efaa67e603b03e6aace427341d3e4",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

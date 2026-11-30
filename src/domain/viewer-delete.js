@@ -1,12 +1,12 @@
 import { parseXml, child, children, lexXmlTokens } from './xml-lite.js';
 
 /** Collect selected XML spans without reserializing or interpreting comments/CDATA. */
-export function spans(xml,predicate) {
+export function spans(xml,predicate,options={}) {
   const stack=[],result=[];let primaryNamespace=null;
   for(const token of lexXmlTokens(xml)){
     if(token.kind!=='tag')continue;const text=token.raw,name=token.qualifiedName,empty=token.empty;
     if(token.closing){const node=stack.pop();if(node?.qualifiedName!==name)throw Error('Malformed XML: unexpected closing tag '+name);if(node.keep)result.push({...node,end:token.end});continue;}
-    const namespaces={...stack.at(-1)?.namespaces},parsed=parseXml(empty?text:text.replace(/>$/,'/>'),{fragment:true,namespaces}),attributes=parsed.attributes,namespaceURI=parsed.namespaceURI??'';if(primaryNamespace===null)primaryNamespace=namespaceURI;
+    const namespaces={...(stack.at(-1)?.namespaces??options.namespaces)},parsed=parseXml(empty?text:text.replace(/>$/,'/>'),{fragment:true,namespaces}),attributes=parsed.attributes,namespaceURI=parsed.namespaceURI??'';if(primaryNamespace===null)primaryNamespace=namespaceURI;
     const foreign=Boolean(stack.at(-1)?.foreign)||namespaceURI!==primaryNamespace,semanticName=foreign&&!name.includes(':')?'#foreign:'+name:name;
     for(const [key,value]of Object.entries(attributes))if(key==='xmlns'||key.startsWith('xmlns:'))namespaces[key==='xmlns'?'':key.slice(6)]=value;
     const node={name:semanticName,qualifiedName:name,namespaceURI,foreign,attributes,namespaces,start:token.start,path:[...stack.map(n=>n.name),semanticName],parents:stack};

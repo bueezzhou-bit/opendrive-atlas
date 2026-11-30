@@ -1,0 +1,107 @@
+{
+  "id": "FM-127",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "signal-GreenWaveSignal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_greenWave-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_greenWave-5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "e9e9b270b6422ef7a602626be7e567ddca946de44da9545d125ef8d143fe2073"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "e9e9b270b6422ef7a602626be7e567ddca946de44da9545d125ef8d143fe2073"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "e9e9b270b6422ef7a602626be7e567ddca946de44da9545d125ef8d143fe2073"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "a8e81f974c6fff580c87e308ed90f5a903b9fb717feb5c33e50bf3a16992c472",
+    "mapSha256": "7259449ce08ace887ef74c25b923d840a8c989965092e171ad3eac09de858c75",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "1ed358665cee779c4ec93409828c737b547887b012eeceaf83bcfafe4f281413"
+  },
+  "replaySha256": "156542ff37166bf04ac0d5305429da3393a021692f3279b1b5672b10e6fbfff3",
+  "diagnostics": [
+    "[] [warn] Traffic sign mapping file traffic_signals/opendrive_traffic_signals.txt not located, using specified file path",
+    "[] [warn] Traffic sign mapping file traffic_signals/opendrive_traffic_signals.txt not located",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

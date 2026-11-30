@@ -1,0 +1,76 @@
+{
+  "id": "RR-088",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "照明不良行驶开启灯光",
+  "source": {
+    "id": "RR-088",
+    "sourceType": "scenario",
+    "sourceId": "e6mini",
+    "sourceName": "e6mini.xodr",
+    "reason": "内置城市道路",
+    "sourceSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+    "compatibility": [],
+    "mapSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+    "roadIds": [
+      "0"
+    ],
+    "laneIds": [
+      -2
+    ],
+    "routeLength": 119.99128797340086,
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-11"
+  },
+  "originalSceneSha256": "f9f024b3bf116a6621f20f6c56edb9cbab5f9c11ef361ce680b128d6ffb83e9e",
+  "duration": 12,
+  "facilities": [],
+  "environments": [
+    {
+      "time": 0,
+      "id": "RuleEnvironment-RR-088",
+      "night": true,
+      "fog": false,
+      "snow": false,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry"
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "light",
+      "actor": "Ego",
+      "type": "lowBeam",
+      "mode": 1,
+      "from": 0,
+      "to": 12
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "environment-not-declared",
+      "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+    }
+  ],
+  "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+  "selectedCase": "低照度道路子情况，以夜间零太阳照度表示照明不良",
+  "routeRoadIds": [
+    "0"
+  ],
+  "routeLaneIds": [
+    -2
+  ],
+  "sceneSha256": "1a8dd917863acf91f3ff8a2c0d2b7c2ef65f5a999679a66a1e5d6b6f5877fe5d",
+  "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7"
+}

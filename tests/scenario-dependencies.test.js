@@ -44,3 +44,13 @@ test('the bundled real cut-in resolves its original directory layout and catalog
  const run=await resolveScenarioDependencies(xml,'main.xosc',[{path:'esmini/xosc/main.xosc',getFile:async()=>new File([xml],'main.xosc')},{path:'esmini/xosc/Catalogs/Vehicles/fleet.xosc',getFile:async()=>new File([await read('VehicleCatalog.xosc')],'fleet.xosc')},{path:'esmini/xodr/straight_500m.xodr',getFile:async()=>new File([await read('map.xodr')],'straight_500m.xodr')}]);
  assert.deepEqual(run.missing,[]);assert.equal(run.catalogs.length,1);assert.equal(run.map.name,'straight_500m.xodr');assert.equal(prepareScenario(xml,'new.xodr',run.catalogs.map(c=>c.xml)).catalogFiles[0].name,'VehicleCatalog');
 });
+
+test('unused controller declarations are stripped without accepting active controller catalogs',()=>{
+ const declaration='<ControllerCatalog><Directory path="../../missing-driver-catalog"/></ControllerCatalog>';
+ const xml=scene().replace('</CatalogLocations>',declaration+'</CatalogLocations>');
+ const catalogs=[catalog('Cars',vehicle('sedan'))];
+ assert.doesNotMatch(prepareScenario(xml,'map.xodr',catalogs).xml,/ControllerCatalog|missing-driver-catalog/);
+ assert.throws(()=>prepareScenario(xml.replace('</Storyboard>','<ControllerAction/></Storyboard>'),'map.xodr',catalogs),/调用了控制器目录/);
+ assert.throws(()=>prepareScenario(xml.replace('</CatalogLocations>',declaration+'</CatalogLocations>'),'map.xodr',catalogs),/控制器目录/);
+ assert.throws(()=>prepareScenario(xml,'map.xodr',[catalog('Cars',vehicle('sedan')+'<Controller name="external"/>')]),/控制器目录/);
+});

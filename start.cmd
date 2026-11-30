@@ -15,5 +15,5 @@ if errorlevel 1 (
 )
 if not defined HOST set "HOST=localhost"
 if not defined PORT set "PORT=3100"
-node src/server.js
+node scripts/start-atlas.mjs
 pause

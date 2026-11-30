@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-127-04",
+  "requirementId": "RTC-2025007785-C-127",
+  "templateId": "rule-RR-058",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 39,
+    "printedPage": 35,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十七条",
+    "legalTextFragment": "机动车超车时，应当提前开启左转向灯、变换使用远、近光灯或者鸣喇叭。在没有道路中心线或者同方向只有1条机动车道的道路上，前车遇后车发出超车信号时，在条件许可的情况下，应当降低速度、靠右让路。后车应当在确认有充足的安全距离后，从前车的左侧超越，在与被超车辆拉开必要的安全距离后，开启右转向灯，驶回原车道。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.94
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "遇后车发出超车信号",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-127/cases/04.xosc",
+  "map": "road-rules/RR-058/map.xodr",
+  "catalogs": [
+    "road-rules/RR-058/RuleActors.xosc"
+  ],
+  "sceneSha256": "294323798a67873296c1aca8cdce4c40fd38e3cce83cae50bb68a07523e97312",
+  "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+  "duration": 23
+}

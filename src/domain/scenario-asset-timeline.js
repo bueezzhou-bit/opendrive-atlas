@@ -4,7 +4,7 @@ export const SCENARIO_SERIES=['templates','total','nominal','danger','edge'];
 const kinds=new Set(['nominal','danger','edge']);
 const timestamp=value=>typeof value==='string'&&Number.isFinite(Date.parse(value))?Date.parse(value):null;
 const iso=value=>new Date(value).toISOString();
-function uniqueRows(rows){const seen=new Set();return rows.filter(row=>{if(row.isSource||!kinds.has(row.kind)||seen.has(row.id))return false;seen.add(row.id);return true;});}
+function uniqueRows(rows){const seen=new Set();return rows.filter(row=>{if(row.deletedAt||row.isSource||!kinds.has(row.kind)||seen.has(row.id))return false;seen.add(row.id);return true;});}
 
 /** Missing historical dates become explicit observations, never invented creation dates. */
 export function observeScenarioTimeline(templates,rows,previous,{now=new Date().toISOString()}={}){

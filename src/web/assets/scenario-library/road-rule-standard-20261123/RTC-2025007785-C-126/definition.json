@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-126",
+  "templateId": "rule-RR-057",
+  "title": "超越前车",
+  "category": "交通参与者交互",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 39,
+    "printedPage": 35,
+    "table": "C.1",
+    "row": 4,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十七条",
+    "legalTextFragment": "机动车超车时，应当提前开启左转向灯、变换使用远、近光灯或者鸣喇叭。在没有道路中心线或者同方向只有1条机动车道的道路上，前车遇后车发出超车信号时，在条件许可的情况下，应当降低速度、靠右让路。后车应当在确认有充足的安全距离后，从前车的左侧超越，在与被超车辆拉开必要的安全距离后，开启右转向灯，驶回原车道。"
+  },
+  "existingReference": {
+    "id": "rule-RR-057",
+    "scene": "road-rules/RR-057/scene.xosc",
+    "map": "road-rules/RR-057/map.xodr",
+    "selectedCase": "超越前车"
+  },
+  "executionStatus": "reference-validation-pending",
+  "bindingReason": "已有同名参考子情况；仍不代表新附件的全部要求通过",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-126-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/01.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/02.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/03.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/04.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/05.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/06.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/07.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/08.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/09.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-126-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-126/cases/10.xosc"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-073-02",
+  "requirementId": "RTC-LEGACY-RR-073",
+  "templateId": "rule-RR-073",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "8db182c18640b6a65e2d3d964f2f78cca8b1c943e0ebd6b443200b11a41936f8",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-073",
+    "legalTextFragment": "《条例》第五十一条"
+  },
+  "title": "路口停止信号下的停车位置选择",
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-073/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-073/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-073/RuleActors.xosc"
+  ],
+  "sceneSha256": "037ca4fbbbc3a154de78a351db2362e3a2fcc6ccc56a81fcc9be76fe045a8f49",
+  "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-073",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-073",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "路口停止信号下的停车位置选择",
+    "source": {
+      "id": "RR-073",
+      "sourceType": "scenario",
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "reason": "内置信控路口",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "compatibility": [],
+      "mapSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "roadIds": [
+        "2",
+        "14",
+        "0"
+      ],
+      "laneIds": [
+        -1,
+        -1,
+        -1
+      ],
+      "routeLength": 80.02194797004003,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "0a1cb1e5d54a883928ed48b502aa5355f4ea47f5b75b50c4d8f1e558fa563307",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "stop-line",
+        "points": [
+          [
+            12.686793840780249,
+            0,
+            7.719878548183874
+          ],
+          [
+            12.240984944922937,
+            0,
+            4.6824200005861485
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "1",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "nativeType": "1000001",
+        "position": [
+          13.316543530339246,
+          0,
+          8.56741340203965
+        ]
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "1",
+        "state": "on;off;off"
+      },
+      {
+        "kind": "stop-before-line",
+        "roadId": "3",
+        "lineS": 108.5,
+        "laneId": -1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "signal-outside-route",
+        "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+      }
+    ],
+    "selectedCase": "路口停止信号下的停车位置选择：路口遇停止信号，停在停止线或路口以外",
+    "routeRoadIds": [
+      "3",
+      "11",
+      "0"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "sceneSha256": "8db182c18640b6a65e2d3d964f2f78cca8b1c943e0ebd6b443200b11a41936f8",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "037ca4fbbbc3a154de78a351db2362e3a2fcc6ccc56a81fcc9be76fe045a8f49",
+    "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "FM-083",
+  "title": "地下停车场 · 平行车位泊入",
+  "unitId": "fu-20260524-019",
+  "mode": "park-parallel",
+  "contexts": [
+    "车位泊入",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "whole-car-inside-oriented-target-bay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "76e15ac32d977f1c8b3177d7f3801ea72ddbbecaf89fff003292c7624faa7842",
+  "mapSha256": "85bc871e4fc6f88334b741fc75f3a54fe428bd451054001294d9d6718b058680",
+  "planSha256": "4a6932892154e34a7183da0d4c0e1422c5bda04551ee02ee83a17bed620b0f3c",
+  "replaySha256": "82dcc9d8af22a32eb4f3d618db1e6852ce6ca242895af6e6d9367dd871e0759b",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

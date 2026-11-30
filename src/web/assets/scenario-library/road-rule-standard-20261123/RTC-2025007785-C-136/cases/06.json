@@ -1,0 +1,38 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-136-06",
+  "requirementId": "RTC-2025007785-C-136",
+  "templateId": "rule-standard-RTC-2025007785-C-136",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 39,
+    "printedPage": 35,
+    "table": "C.1",
+    "row": 14,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十九条",
+    "legalTextFragment": "机动车在有禁止掉头或者禁止左转弯标志、标线的地点以及在铁路道口、人行横道、桥梁、急弯、陡坡、隧道或者容易发生危险的路段，不得掉头。机动车在没有禁止掉头或者没有禁止左转弯标志、标线的地点可以掉头，但不得妨碍正常行驶的其他车辆和行人的通行。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 20,
+    "observationSeconds": 25,
+    "triggerDelaySeconds": 2,
+    "engineeringLaneWidthM": 3.3,
+    "engineeringApproachDistanceM": 90,
+    "engineeringRestrictionBoundaryDistanceM": 65
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "禁止掉头标线不得掉头；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "条款专属道路几何与交通设施",
+    "指定标志标线、车道用途及适用范围"
+  ]
+}

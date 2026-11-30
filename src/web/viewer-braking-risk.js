@@ -16,7 +16,7 @@ const detailText=(trial,label)=>{
 };
 
 /** Read-only view shared by the editor tooltip and the result-details drawer. */
-export function createBrakingRiskView(risk){
+export function createBrakingRiskView(risk,{showSensitivity=false}={}){
  const summary=summarizeBrakingRisk(risk),host=node('section','braking-risk');host.dataset.level=summary.level;host.dataset.score=summary.score??'unknown';host.dataset.scoreVersion=summary.scoreVersion;host.dataset.referenceState=summary.referenceOutcome.state;host.setAttribute('aria-label','双制动避碰时间轴与危险评分');
  const heading=node('div','braking-risk-heading'),value=node('div','braking-risk-score'),score=node('strong','',summary.score===null?'—':summary.score),caption=node('span','',' / 100');value.append(node('small','','制动危险评分'),node('div'));value.lastChild.append(score,caption);
  const description=node('div','braking-risk-verdict');description.append(node('strong','',summary.label));
@@ -26,6 +26,7 @@ export function createBrakingRiskView(risk){
  const meter=node('div','braking-risk-meter');meter.setAttribute('aria-hidden','true');if(summary.score!==null){const indicator=node('i');indicator.style.left=`${summary.score}%`;meter.append(indicator);}else meter.classList.add('is-unrated');const scale=node('div','braking-risk-scale');scale.append(node('span','','低危险 · 0'),node('span','','50'),node('span','','100 · 极端危险'));host.append(meter,scale,node('p','braking-risk-reason',summary.reason));
  const trials=summary.trials.filter(trial=>finite(trial.lead)&&trial.lead>0&&trial.lead<=10);
  host.dataset.baselineModel=risk?.baseline?.model??'recorded-ego-motion-v1';
+ if(risk?.baseline?.model==='low-speed-signed-motion-v1')host.append(node('p','braking-risk-baseline','独立低速带方向模型 · 保留原始减速、停车及倒车；主车速度上限4.2 m/s（工程参数）。反应与制动不得跨越行驶方向切换点，结果与前向不减速模型分组统计。'));
  if(risk?.baseline?.model==='unbraked-route-v1')host.append(node('p','braking-risk-baseline',`不减速路线基准${risk.baseline.changed?'（已去除源主车减速）':''} · 首次碰撞 ${finite(risk.firstCollisionTime)?seconds(risk.firstCollisionTime):'未确认'}。制动指令时刻＝基准碰撞时刻－提前量；实际制动再加反应延迟。其他参与者时序保持不变。${risk.baseline.diagnostics?.length?' 基准诊断：'+risk.baseline.diagnostics.join('；'):''}`));
  if(trials.length){
   const figure=node('figure','braking-risk-timeline'),caption=node('figcaption','','制动提前量（相对基准碰撞时刻）');figure.append(caption);
@@ -46,5 +47,17 @@ export function createBrakingRiskView(risk){
   figure.append(chart,selected);host.append(figure);const initial=trials.find(trial=>finite(summary.requiredLeadTime)&&Math.abs(trial.lead-summary.requiredLeadTime)<1e-6)??trials.find(trial=>Math.abs(trial.lead-2)<1e-6)??trials[0],element=[...chart.querySelectorAll('.braking-risk-cell')].find(item=>Number(item.dataset.lead)===initial.lead);show(initial,element);
   const legend=node('div','braking-risk-legend');for(const [state,label]of Object.entries(labels)){const item=node('span'),swatch=node('i');swatch.style.background=palette[state];item.append(swatch,document.createTextNode(label));legend.append(item);}host.append(legend);
  }else host.append(node('p','braking-risk-empty','没有可展示的制动试验，不补造时间点。'));
+ if(showSensitivity&&trials.length){
+  const detail=node('details','braking-risk-method'),reference=trials.find(trial=>Math.abs(trial.lead-2)<1e-6);
+  detail.append(node('summary','','提前量敏感性与归类参考'));
+  detail.append(node('p','',reference?'提前 2 s 判定：'+labels[reference.state]:'未记录提前 2 s 的成对试验，无法从邻近结果推定。'));
+  const settings=[['全力减速度',risk.options?.deceleration,'m/s²'],['反应延迟',risk.options?.reactionTime,'s']].filter(([,value])=>finite(value));
+  if(settings.length)detail.append(node('p','',settings.map(([label,value,unit])=>label+' '+value+' '+unit).join(' · ')));
+  const ordered=[...trials].sort((a,b)=>a.lead-b.lead);
+  const changes=ordered.slice(1).flatMap((trial,index)=>trial.state===ordered[index].state?[]:[seconds(ordered[index].lead)+' → '+seconds(trial.lead)+'：'+labels[ordered[index].state]+' → '+labels[trial.state]]);
+  detail.append(node('p','',changes.length?changes.join('；'):'已扫描点的双制动结论一致。'));
+  detail.append(node('p','','变化范围来自相邻试验点。场景正式类别还取决于执行有效性、危险目标和边缘条件。'));
+  host.append(detail);
+ }
  const formula=node('details','braking-risk-method'),method=node('summary','','双制动评分规则');formula.append(method,node('p','','每个色块对应同一实际提前量的两次试验：红色＝全力制动无法避撞；橙色＝全力制动能避免、3 m/s² 制动无法避免；绿色＝两种制动均能避免。未知或时间不可用显示灰色，不补造对照结果。'),node('p','','仅在两组均完整、一致地扫描 0.8–2.0 s（间隔不超过 0.1 s）且结果单调时评分：2.0 s 为绿色，按 3 m/s² 最小成功提前量映射到 0–49 分；为橙色，按全力最小成功提前量映射到 50–95 分；全力在窗口内全部失败为 100 分。分段内，越需要提前制动，分数越高。缺点、矛盾、旧单模型或非单调结果不评分。'),node('p','','分数是当前两种减速度、反应延迟、参与者轨迹及包围盒模型下的工程指标，不是事故概率，也不改写原始风险等级。“极端危险”仅指 2 秒全力制动窗口内未能避碰，不表示所有更早制动或其他避险行为都无效。'));host.append(formula);return host;
 }

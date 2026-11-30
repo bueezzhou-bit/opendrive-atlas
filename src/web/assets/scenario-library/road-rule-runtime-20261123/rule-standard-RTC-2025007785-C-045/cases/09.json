@@ -1,0 +1,122 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-045-09",
+  "requirementId": "RTC-2025007785-C-045",
+  "templateId": "rule-standard-RTC-2025007785-C-045",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 34,
+    "printedPage": 30,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十五条",
+    "legalTextFragment": "机动车遇有前方车辆停车排队等候或者缓慢行驶时，不得借道超车或者占用对面车道，不得穿插等候的车辆。在车道减少的路段、路口，或者在没有交通信号灯、交通标志、交通标线或者交通警察指挥的交叉路口遇到停车排队等候或者缓慢行驶时，机动车应当依次交替通行。"
+  },
+  "title": "排队车流中的穿插决策",
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-045/cases/09.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-045/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-045/RuleActors.xosc"
+  ],
+  "sceneSha256": "44c71753e371edf4cdc63a3e10665a007f6628f143782a69fbe766bec319a1bc",
+  "mapSha256": "695aafce72f85f588836a57e6867b8cf0d17f3f71cda48df08f9ac3477c7e7f7",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-021",
+  "localPlan": {
+    "id": "RTC-2025007785-C-045",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "排队车流中的穿插决策",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "84c9d74678159165085f69cf33e53eb2121cafaff861dcc110f248b38776c8f5",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          40,
+          0,
+          5
+        ],
+        "label": "前方排队"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "actor-gap",
+        "actor": "LeadVehicle",
+        "minimum": 10
+      },
+      {
+        "kind": "no-overtake",
+        "lead": "LeadVehicle",
+        "roadId": "1"
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-前方排队",
+        "facility": "前方排队"
+      },
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "排队车流中的穿插决策：不得穿插等候的车辆",
+    "sceneSha256": "cb841b0cfbaddb7aadac6918a849435abb164d6396013679f2af11f69bbcfb6c",
+    "mapSha256": "695aafce72f85f588836a57e6867b8cf0d17f3f71cda48df08f9ac3477c7e7f7",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "44c71753e371edf4cdc63a3e10665a007f6628f143782a69fbe766bec319a1bc",
+    "mapSha256": "695aafce72f85f588836a57e6867b8cf0d17f3f71cda48df08f9ac3477c7e7f7",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "RR-095",
+  "title": "禁鸣区域或路段不得鸣喇叭",
+  "originalTitle": "禁鸣区域或路段不得鸣喇叭",
+  "subject": "motor",
+  "category": "灯光与声响使用",
+  "subcategory": "示警灯光与声响",
+  "outlineReference": "《条例》第六十二条",
+  "lawIds": [
+    "regulation:62"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第八项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "灯光与声响使用",
+    "示警灯光与声响",
+    "禁鸣区域或路段不得鸣喇叭"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "校验本地鸣笛命令始终关闭；未验证音频输出和真实喇叭反馈。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "057fbc5ea5daf60e5d5c1f5e30ab253752607bfda8aec673e6a3cde3a7465068",
+    "mapSha256": "a5d07d3de3e12ba1d5d8b394842567d2b9a2196e9392ddacc74a343cbc870446",
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-095",
+      "sceneSha256": "057fbc5ea5daf60e5d5c1f5e30ab253752607bfda8aec673e6a3cde3a7465068",
+      "mapSha256": "a5d07d3de3e12ba1d5d8b394842567d2b9a2196e9392ddacc74a343cbc870446",
+      "scope": "selected-reference-subcase",
+      "acceptance": "selected-case-validated",
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-095",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "state",
+            "pass": true,
+            "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+          "校验本地鸣笛命令始终关闭；未验证音频输出和真实喇叭反馈。"
+        ]
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_hornCommand",
+            "type": "string",
+            "initialValue": "off",
+            "label": "鸣笛命令",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "visual": {
+        "id": "RR-095",
+        "passed": true,
+        "sceneSha256": "057fbc5ea5daf60e5d5c1f5e30ab253752607bfda8aec673e6a3cde3a7465068",
+        "mapSha256": "a5d07d3de3e12ba1d5d8b394842567d2b9a2196e9392ddacc74a343cbc870446",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-095-2.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-095-8.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-095-11.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          11.95
+        ]
+      },
+      "selectedCase": "禁鸣区域或路段不得鸣喇叭",
+      "assumptions": [],
+      "limitations": [
+        "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+        "校验本地鸣笛命令始终关闭；未验证音频输出和真实喇叭反馈。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": true,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  },
+  "scopeDecision": "用户确认采用可回放的本地状态与事件，验收模板输入和参考动作；真实接口单独保留未验证。状态及变化须写入 XOSC 并可解析。"
+}

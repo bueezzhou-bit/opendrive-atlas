@@ -1,12 +1,13 @@
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadBundledGLTF} from './viewer-model-loader.js';
+import {actorAssetFiles} from '/domain/bundled-assets.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
 import {loadRouteCar} from './viewer-route-car.js';
 import {setupActorAnimation} from './viewer-actor-animation.js';
 import {wheelSteering} from '/domain/route-vehicle.js';
 import {actorSurfaceHit,actorSupportSamples,actorSupportOffset} from '/domain/scenario-grounding.js';
 import {actorModelScale} from '/domain/actor-model-scale.js';
-const sources=new Map(),loader=new GLTFLoader();
+const sources=new Map();
 const forward=new THREE.Vector3(),right=new THREE.Vector3(),up=new THREE.Vector3(),matrix=new THREE.Matrix4();
 export async function loadScenarioActor(parent,entity){
  const kind=entity.displayModel??entity.category;
@@ -15,7 +16,7 @@ export async function loadScenarioActor(parent,entity){
  if(kind==='obstacle'||!['suv','truck','bus','pedestrian','cyclist','motorcyclist'].includes(assetKind)){
   const d=entity.dimensions,model=new THREE.Mesh(new THREE.BoxGeometry(Math.max(.1,d.width),Math.max(.1,d.height),Math.max(.1,d.length)),new THREE.MeshStandardMaterial({color:0xdca458,roughness:.75}));model.position.y=d.height/2;parent.add(model);return {layout:[],wheelbase:0,bounds:[d.width,d.height,d.length],source:'XOSC bounding box',setBrake(){},owned:[model.geometry,model.material]};
  }
- if(!sources.has(assetKind))sources.set(assetKind,loader.loadAsync('/assets/scenario-actors/'+fileName+'.glb'+(fileName.endsWith('-v3')?'?rev=20261017-final2':'')).then(gltf=>{gltf.scene.traverse(o=>{if(!o.isMesh)return;const adjust=m=>{if(m.transmission>0)return new THREE.MeshStandardMaterial({name:m.name,map:m.map,color:m.color,transparent:true,opacity:.35,roughness:.2,depthWrite:false});return m;};o.material=Array.isArray(o.material)?o.material.map(adjust):adjust(o.material);o.castShadow=false;o.receiveShadow=true;});return gltf;}).catch(error=>{sources.delete(assetKind);throw error;}));
+ if(!sources.has(assetKind))sources.set(assetKind,loadBundledGLTF('/assets/'+actorAssetFiles[assetKind]+(fileName.endsWith('-v3')?'?rev=20261017-final2':'')).then(gltf=>{gltf.scene.traverse(o=>{if(!o.isMesh)return;const adjust=m=>{if(m.transmission>0)return new THREE.MeshStandardMaterial({name:m.name,map:m.map,color:m.color,transparent:true,opacity:.35,roughness:.2,depthWrite:false});return m;};o.material=Array.isArray(o.material)?o.material.map(adjust):adjust(o.material);o.castShadow=false;o.receiveShadow=true;});return gltf;}).catch(error=>{sources.delete(assetKind);throw error;}));
  const gltf=await sources.get(assetKind),model=clone(gltf.scene);parent.add(model);parent.updateMatrixWorld(true);
  const initial=new THREE.Box3().setFromObject(model,true),size=initial.getSize(new THREE.Vector3()),modelScale=actorModelScale(kind,entity,size);
  model.scale.multiplyScalar(modelScale.scale);parent.updateMatrixWorld(true);

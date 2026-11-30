@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import {createAtlasServer} from '../src/server.js';
+const root='D:/Atlas-runtime/road-rule-fill-20261123',folder='src/web/assets/scenario-library/road-rule-runtime-20261123',{chromium}=await import(pathToFileURL(process.argv[2]).href),index=JSON.parse(await readFile(folder+'/validation-index.json','utf8')),results=JSON.parse(await readFile(root+'/visual-results.json','utf8').catch(()=>'[]'));
+await mkdir(root+'/visual',{recursive:true});const done=new Set(results.filter(r=>r.passed&&index.templates.some(t=>t.id===r.id&&t.sceneSha256===r.sceneSha256&&t.mapSha256===r.mapSha256)).map(r=>r.id)),app=createAtlasServer({dataDirectory:null});await new Promise(r=>app.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.address().port,browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'}),page=await browser.newPage({viewport:{width:1060,height:660}}),pageErrors=[];page.on('pageerror',e=>pageErrors.push(e.message));page.setDefaultTimeout(30000);
+try{await page.goto(base+'/scenario-library.html');await page.waitForFunction(()=>document.getElementById('total')?.textContent.includes('566'));await page.waitForFunction(()=>document.querySelectorAll('#cards article.card').length>0);
+ for(const item of index.templates){if(done.has(item.id))continue;const result={id:item.id,title:item.title,sceneSha256:item.sceneSha256,mapSha256:item.mapSha256,passed:false,screenshots:[]};
+  try{
+   const evidence=await page.evaluate(async item=>{
+    const {renderLibraryPreview}=await import('/scenario-library-preview.js'),read=async path=>{const response=await fetch('/assets/scenario-library/'+path);if(!response.ok)throw Error('Missing visual resource '+path);return response;},preview=await(await read(item.preview)).json(),mesh=await(await read(item.mapPreview)).json(),response=await read(item.replay),run=JSON.parse(await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text());
+    if(!run.ended||!run.frames?.length||!mesh.shapes.some(s=>s.positions.length))throw Error('Incomplete executable preview');
+    document.body.replaceChildren();const heading=document.createElement('h1'),canvas=document.createElement('canvas'),note=document.createElement('p');heading.textContent=item.title;canvas.style.cssText='width:1000px;height:500px;display:block';note.textContent='本地模型工程参考；真实接口与被测系统符合性未验证';document.body.append(heading,canvas,note);globalThis.fillVisual={data:{preview:{...preview,shapes:mesh.shapes},run},canvas,render:renderLibraryPreview};renderLibraryPreview(canvas,globalThis.fillVisual.data,0);
+    return {frames:run.frames.length,actors:run.entities.length,duration:run.frames.at(-1).time,positionsFinite:run.frames.every(f=>f.states.every(s=>s.position.every(Number.isFinite))),sourceSceneSha256:run.source?.sha256??null,ruleStates:run.frames.some(f=>Object.keys(f.ruleStates??{}).length>0)};
+   },item);assert(evidence.positionsFinite);assert(evidence.frames>100);
+   for(const [moment,time]of [['start',0],['middle',evidence.duration/2],['end',evidence.duration-.02]]){
+    const metrics=await page.evaluate(time=>{const {canvas,data,render}=globalThis.fillVisual;render(canvas,data,time);const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let colored=0;for(let i=0;i<pixels.length;i+=4)if(pixels[i]!==16||pixels[i+1]!==36||pixels[i+2]!==45)colored++;return {ready:canvas.dataset.ready,time:Number(canvas.dataset.time),colored};},time);assert.equal(metrics.ready,'true');assert(Math.abs(metrics.time-time)<1e-6);assert(metrics.colored>1000);const path=root+'/visual/'+item.id+'-'+moment+'.png';await page.screenshot({path});result.screenshots.push(path);
+   }
+   result.passed=true;result.evidence=evidence;
+  }catch(error){result.error=error.message;}
+  results.push(result);await writeFile(root+'/visual-results.json',JSON.stringify(results,null,2));if(results.length%10===0)console.log(JSON.stringify({visuallyRendered:results.length,expected:259,failed:results.filter(r=>!r.passed).length}));
+ }
+ const latest=[...new Map(results.map(r=>[r.id,r])).values()],summary={templates:latest.length,expected:259,passed:latest.length===259&&latest.every(r=>r.passed)&&!pageErrors.length,screenshots:latest.reduce((n,r)=>n+r.screenshots.length,0),pageErrors,method:'Native recorded replay rendered in real browser at start/middle/end; automated canvas checks and retained images, not DUT compliance.'};await writeFile(root+'/visual-summary.json',JSON.stringify(summary,null,2));console.log(JSON.stringify(summary));
+}finally{await browser.close();app.closeAllConnections();await new Promise(r=>app.close(r));await app.cleanup;}

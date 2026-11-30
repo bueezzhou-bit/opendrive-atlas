@@ -1,0 +1,133 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-076-08",
+  "requirementId": "RTC-2025007785-C-076",
+  "templateId": "rule-standard-RTC-2025007785-C-076",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 2,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十四条",
+    "legalTextFragment": "道路养护车辆、工程作业车进行作业时，在不影响过往车辆通行的前提下，其行驶路线和方向不受交通标志、标线限制，过往车辆和人员应当注意避让。洒水车、清扫车等机动车应当按照安全作业标准作业；在不影响其他车辆通行的情况下，可以不受车辆分道行驶的限制，但是不得逆向行驶。"
+  },
+  "title": "道路养护作业车辆避让",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-076/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-076/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-076/RuleActors.xosc"
+  ],
+  "sceneSha256": "c90047ed9347db3e9f7a82e99996eb324d710b864afc90358de6a5306dd27676",
+  "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-029",
+  "localPlan": {
+    "id": "RTC-2025007785-C-076",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "道路养护作业车辆避让",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "459f2d793bad4be6b85a6090aa91bf7d735ee768eb185305014d8d52e611c097",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          55,
+          0,
+          5
+        ],
+        "label": "前方养护作业"
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "道路养护作业车辆避让"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_workInProgress": [
+        {
+          "time": 0,
+          "value": "active"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "WorkVehicle",
+        "minimum": 1
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-前方养护作业",
+        "facility": "前方养护作业"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "道路养护作业车辆避让：避让进行作业的道路养护车辆",
+    "sceneSha256": "3256b75aba450616e84d3f788ec5219b511beef63ce13ad468512c96f38cef58",
+    "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "c90047ed9347db3e9f7a82e99996eb324d710b864afc90358de6a5306dd27676",
+    "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

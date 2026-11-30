@@ -24,6 +24,34 @@ const dimensions=[{id:'speed',label:'Speed',unit:'m/s',min:0,max:10,distribution
 const entry=(id,values,extra={})=>({id,label:id,kind:'nominal',sourceFingerprint:'source-a',sourceRevision:1,mapRevision:1,routeRevision:1,batchId:'batch-a',status:'generated',inclusion:'nominal',dimensions:structuredClone(dimensions),constraints:[],values,...extra});
 const snapshot=entries=>({schemaVersion:1,id:'snapshot-a',createdAt:'2026-10-26T00:00:00Z',title:'test',entries});
 
+test('equivalent declared unit aliases share analysis semantics without editing values or source records',()=>{
+ const rows=[entry('native',{speed:5,gap:2,acceleration:0}),entry('aliases',{speed:8,gap:7,acceleration:1},{dimensions:dimensions.map(d=>({...d,unit:d.id==='gap'?'米':d.id==='acceleration'?'m/s^2':'米/秒'}))})],before=JSON.stringify(rows),report=analyzeGeneralization(snapshot(rows));
+ assert.equal(report.groups.length,1);assert.equal(report.dimensions.find(d=>d.id==='gap').unit,'m');assert.equal(report.dimensions.find(d=>d.id==='speed').unit,'m/s');assert.equal(report.marginal.find(d=>d.id==='speed').stats.max,8);
+ assert(report.issues.some(issue=>issue.code==='unit-aliases'&&issue.aliases.some(alias=>alias.from==='米'&&alias.to==='m')));assert.equal(JSON.stringify(rows),before);
+});
+
+test('unknown units, scale differences and distinct sources remain explicit conflicts with evidence',()=>{
+ const base=entry('base',{speed:5,gap:5,acceleration:0}),rows=[base,entry('unknown',{speed:5,gap:5,acceleration:0},{dimensions:dimensions.map(d=>d.id==='speed'?{...d,unit:''}:d)}),entry('scale',{speed:18,gap:5,acceleration:0},{dimensions:dimensions.map(d=>d.id==='speed'?{...d,unit:'km/h'}:d)}),entry('other-source',{speed:5,gap:5,acceleration:0},{sourceFingerprint:'other'})],report=analyzeGeneralization(snapshot(rows)),issue=report.issues.find(issue=>issue.code==='parameter-conflict'&&issue.parameterId==='speed');
+ assert(issue);assert.equal(issue.groupIds.length,4);assert.deepEqual(new Set(issue.variants.map(variant=>variant.unit)),new Set(['m/s','','km/h']));assert.equal(report.dimensions.length,0);assert.equal(report.summary.count,4);assert.equal(rows[2].values.speed,18);
+});
+
+test('source conflict evidence is bounded without truncating scene statistics',()=>{
+ const rows=Array.from({length:20},(_,index)=>entry('row-'+index,{speed:5,gap:5,acceleration:0},{sourceFingerprint:'source-'+index})),report=analyzeGeneralization(snapshot(rows));
+ assert.equal(report.summary.count,20);assert.equal(report.groups.length,20);
+ for(const issue of report.issues.filter(item=>item.code==='parameter-conflict')){assert.equal(issue.variantCount,20);assert.equal(issue.variants.length,12);}
+});
+
+test('invalid parameter guidance identifies unique affected scenes without clipping or filling their values',()=>{
+ const rows=[entry('valid',{speed:5,gap:5,acceleration:0}),entry('missing',{gap:5,acceleration:0}),entry('outside',{speed:50,gap:5,acceleration:0}),entry('invalid',{speed:'bad',gap:Infinity,acceleration:0})],report=analyzeGeneralization(snapshot(rows)),issue=report.issues.find(issue=>issue.code==='invalid-values');
+ assert.deepEqual(new Set(issue.affectedIds),new Set(['missing','outside','invalid']));assert.equal(issue.parameters.find(d=>d.id==='speed').missing,2);assert.equal(issue.parameters.find(d=>d.id==='speed').outOfRange,1);assert.equal(issue.customRanges,false);assert.equal(report.entries.length,4);assert.equal(rows[2].values.speed,50);
+ const narrowed=analyzeGeneralization(snapshot(rows),{ranges:{speed:{min:0,max:3}}});assert.equal(narrowed.issues.find(issue=>issue.code==='invalid-values').customRanges,true);
+});
+
+test('new exclusive braking classes stay separate from historical classification with identical source revisions',()=>{
+ const values={speed:5,gap:5,acceleration:0},old=entry('legacy',values),modern=entry('modern',values,{functional:{planId:'v3-plan',evaluation:{policyVersion:3}}});
+ const result=analyzeGeneralization(snapshot([old,modern]));assert.equal(result.groups.length,2);assert.equal(result.summary.count,2);
+});
+
 test('coverage is recomputed from final rows and fixed configured ranges, ignoring old batch snapshots',()=>{
  const rows=[entry('a',{speed:0,gap:0,acceleration:-5}),entry('b',{speed:10,gap:10,acceleration:5}),entry('duplicate',{speed:10,gap:10,acceleration:5})];for(const row of rows)row.coverage={ratio:1,covered:100,total:100};const before=structuredClone(rows),result=analyzeGeneralization(snapshot(rows),{bins:5});
  assert.equal(result.groups.length,1);assert.equal(result.summary.count,3);assert.equal(result.summary.uniqueCount,2);assert.equal(result.summary.pending,3);const speed=result.marginal.find(item=>item.id==='speed');assert.deepEqual(speed.counts,[1,0,0,0,2]);assert.equal(speed.ratio,.4);assert.equal(speed.stats.n,3);assert.equal(speed.stats.median,10);assert(Math.abs(speed.stats.mean-20/3)<1e-12);assert.equal(speed.boundary.ratio,1);assert.equal(result.joint.covered,2);assert.equal(result.joint.total,25);assert.equal(result.joint.sampleCount,3);assert.deepEqual(rows,before);

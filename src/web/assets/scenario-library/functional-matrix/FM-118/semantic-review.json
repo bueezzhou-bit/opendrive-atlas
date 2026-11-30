@@ -1,0 +1,47 @@
+{
+  "id": "FM-118",
+  "title": "低照明开启近光灯",
+  "unitId": "fu-20260524-037",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "light-input-and-native-change-agree",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "low-light-case-has-night-input",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "479ceeb639f5f4be36b15f7251017541390601b3c4ebe586067749d6c4a3a632",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "0b6a234574b443f26fc72d70b12512f87628698433333d26c1a9eb6aa78e45d9",
+  "replaySha256": "072e1de0cdc955a30fb2d94d640dc2dd258ed44abd5009a5bf9070889db70fd4",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

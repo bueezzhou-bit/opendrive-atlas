@@ -1,0 +1,97 @@
+{
+  "id": "FM-101",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "input-RuleState_systemAvailability-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_systemAvailability-5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "2cca0a00d0497e8be57a4fd63ec86cf3d1b1656d1567007778aa30e13f4e6d0c"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "2cca0a00d0497e8be57a4fd63ec86cf3d1b1656d1567007778aa30e13f4e6d0c"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "2cca0a00d0497e8be57a4fd63ec86cf3d1b1656d1567007778aa30e13f4e6d0c"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "b1bf5917a597914f991a64a48fec3bfa173f3f85e2153369b4314bd05580aff6",
+    "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "ddb0a730665ccbc06ba0c60d9d967f16038b40f57e7c4bc1fb799a3c5e635c27"
+  },
+  "replaySha256": "d2c74c50eff09bf380c10829382652576f952fd07715983cf39c3de2f38ce14f",
+  "diagnostics": [
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

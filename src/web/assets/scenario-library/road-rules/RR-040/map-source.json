@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m_signs",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m_signs.xodr",
+  "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+  "id": "RR-040",
+  "reason": "本车道红叉亮，主车停在信号控制界限之前",
+  "mapSha256": "265ef3efc4d00583c8550966cd5439dd01ce8e07316d3451817bf57d05764217",
+  "sceneSha256": "f4ab5745cdf074300cca4c27311fe82eb4b396734e8231468c8975b46c80203e",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m.xodr",
+  "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337",
+  "id": "RR-005",
+  "reason": "收到明确禁行输入后，在临时管制界限前停车；不代替管理机关权限判断。",
+  "mapSha256": "76b892b3d55ce302b80c7e39152a6a10634a48bf6b88ed19c9d088a6720cdd9c",
+  "sceneSha256": "8bb139fc4169293c5aac16d57f92324dd2bcbe78ec00b002966ee5480725532d",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

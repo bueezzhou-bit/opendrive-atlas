@@ -1,0 +1,135 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-011-04",
+  "requirementId": "RTC-LEGACY-RR-011",
+  "templateId": "rule-RR-011",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "69a80c6716477266486d5ca5520b34ade0896eb39c278c649d04650c0df1e64d",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-011",
+    "legalTextFragment": "《法》第四十二条"
+  },
+  "title": "多种恶劣天气下的行驶策略",
+  "parameters": {
+    "RuleSpeedFactor": 0.94
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-011/cases/04.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-011/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-011/RuleActors.xosc"
+  ],
+  "sceneSha256": "e4f73a30f13ef87fefbd157972062cc093c002320eafa55b006cc0d236cdee50",
+  "mapSha256": "20c6012e1e0041e7683a570a0c26b53e09aa50062901dd6d1c189d04dde4e22f",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-011",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-011",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "多种恶劣天气下的行驶策略",
+    "source": {
+      "id": "RR-011",
+      "sourceType": "scenario",
+      "sourceId": "e6mini",
+      "sourceName": "e6mini.xodr",
+      "reason": "内置城市道路",
+      "sourceSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+      "compatibility": [],
+      "mapSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+      "roadIds": [
+        "0"
+      ],
+      "laneIds": [
+        -2
+      ],
+      "routeLength": 119.99128797340086,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "cb0cf122d26be55eb8571d79be1057ba715054b039825404aaa5eea9c7642f26",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          1.5110649946083237,
+          -0.05659923353168881,
+          -59.994650804013986
+        ],
+        "label": "行驶中遇雨、雾、结冰、雪、沙尘、冰雹等气象条件"
+      }
+    ],
+    "environments": [
+      {
+        "time": 0,
+        "id": "RuleEnvironment-RR-011",
+        "night": false,
+        "fog": true,
+        "snow": false,
+        "visibility": 80,
+        "friction": 0.3,
+        "wetness": "wetWithPuddles"
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "light",
+        "actor": "Ego",
+        "type": "lowBeam",
+        "mode": 1,
+        "from": 0,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "environment-not-declared",
+        "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+      }
+    ],
+    "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+    "selectedCase": "多种恶劣天气下的行驶策略：行驶中遇雨、雾、结冰、雪、沙尘、冰雹等气象条件",
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -2
+    ],
+    "sceneSha256": "69a80c6716477266486d5ca5520b34ade0896eb39c278c649d04650c0df1e64d",
+    "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "e4f73a30f13ef87fefbd157972062cc093c002320eafa55b006cc0d236cdee50",
+    "mapSha256": "20c6012e1e0041e7683a570a0c26b53e09aa50062901dd6d1c189d04dde4e22f",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,16 @@
+.map-import-dialog{width:min(680px,calc(100vw - 28px))}
+.map-import-dialog h2{display:block;margin:0 0 12px}
+.map-import-dialog dl{grid-template-columns:1fr;gap:6px;margin:14px 0}
+.map-import-dialog dd{overflow-wrap:anywhere;white-space:pre-wrap;margin-bottom:8px}
+.map-import-dialog label{display:grid;gap:7px}
+.map-import-dialog select{width:100%;min-width:0;white-space:normal}
+.map-import-dialog p{overflow-wrap:anywhere}
+.map-import-dialog textarea{box-sizing:border-box;width:100%;min-width:0;resize:vertical;padding:8px;border:1px solid #355364;border-radius:5px;background:#1a3142;color:#d9e9f2;font:inherit}
+#mapRegistrationPanel label{display:grid;gap:5px;margin:8px 0}
+.registration-point>span{display:flex;gap:6px;min-width:0}
+.registration-point[hidden]{display:none!important}
+.left #registerMapGroup,.left #exportMapGroup{grid-column:1/-1}
+.registration-point input{flex:1;min-width:0;background:#1b2d3e;border:1px solid #3a5064;border-radius:4px;color:#dce8f3;padding:6px;font-size:11px}
+.registration-point button{flex:none;padding:5px 9px;min-height:30px}
+#mapRegistrationPanel label[hidden]{display:none}
+.left #registerMapGroup{grid-column:1/-1}

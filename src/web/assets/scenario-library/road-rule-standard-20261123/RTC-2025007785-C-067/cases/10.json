@@ -1,0 +1,39 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-067-10",
+  "requirementId": "RTC-2025007785-C-067",
+  "templateId": "rule-standard-RTC-2025007785-C-067",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 35,
+    "printedPage": 31,
+    "table": "C.1",
+    "row": 12,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十二条",
+    "legalTextFragment": "机动车在道路上发生故障，需要停车排除故障时，驾驶人应当立即开启危险报警闪光灯，将机动车移至不妨碍交通的地方停放；难以移动的，应当持续开启危险报警闪光灯，并在来车方向设置警告标志等措施扩大示警距离，必要时迅速报警。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 28,
+    "observationSeconds": 29,
+    "triggerDelaySeconds": 2.8,
+    "initialDistanceToDecisionPointM": 92,
+    "engineeringDecisionObservationSeconds": 14,
+    "engineeringAuthorizationPresent": false,
+    "engineeringStatusChangeDelaySeconds": 10
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "故障停车立即开启危险报警闪光灯；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "条款指定的停车、让行或禁止驶入边界及豁免条件",
+    "受信许可或车辆状态接口，禁止以本地标志冒充真实授权"
+  ]
+}

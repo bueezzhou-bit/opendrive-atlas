@@ -1,0 +1,52 @@
+{
+  "id": "FM-014",
+  "title": "慢车绕行与返回原车道",
+  "unitId": "fu-20260524-005",
+  "mode": "overtake",
+  "contexts": [
+    "城市快速路通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "returns-to-original-lane-after-bypass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "passes-on-inner-same-direction-lane",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "declared-divided-road-environment",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "55e11ebed7686727c523c726c283845a472b1f26d1df75f99cb5888fbc6e6fe7",
+  "mapSha256": "81f48b352ec08e57c0f0580d3a5bf48f9dd50cbe6a93784fbb3ba0dc653675d6",
+  "planSha256": "99277f747910a84809b62ff9a8cdc8d9ae24a9dc3b7085b3570698dea8902691",
+  "replaySha256": "d17ac7faca9c5237f935fcd6e064f2c86e61b168a098a81892d6e6f689831a2f",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

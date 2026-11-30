@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:opendrive-atlas:scene-tags:1.0",
+  "title": "Atlas scene tags - project profile with ISO 3450x conceptual alignment",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "scenario",
+    "taxonomy",
+    "standard_alignment",
+    "functions",
+    "tags",
+    "actors",
+    "parameters",
+    "taxonomy_coverage",
+    "key_tags_zh",
+    "resources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "atlas-scene-tags-1.0"
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "id",
+        "representation",
+        "execution_verified"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "execution_verified": {
+          "type": "boolean"
+        },
+        "representation": {
+          "enum": [
+            "retained_native_reference",
+            "source_declaration"
+          ]
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "required": [
+        "source_sha256",
+        "definition_count",
+        "dictionary_file"
+      ],
+      "properties": {
+        "source_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "definition_count": {
+          "const": 825
+        },
+        "dictionary_file": {
+          "type": "string"
+        }
+      }
+    },
+    "standard_alignment": {
+      "type": "object",
+      "required": [
+        "iso_schema_conformance_claimed"
+      ],
+      "properties": {
+        "iso_schema_conformance_claimed": {
+          "const": false
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tag_id",
+          "key",
+          "label_zh",
+          "path_zh",
+          "scope",
+          "status",
+          "evidence",
+          "source_row"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.]*$"
+          },
+          "tag_id": {
+            "type": "string",
+            "pattern": "^tag-20260506-r[0-9]+$"
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "declared"
+            ]
+          },
+          "source_row": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 829
+          },
+          "scope": {
+            "type": "object"
+          },
+          "path_zh": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "functions": {
+      "type": "object",
+      "required": [
+        "confirmed",
+        "unresolved",
+        "level_not_in_workbook"
+      ],
+      "properties": {
+        "level_not_in_workbook": {
+          "const": true
+        },
+        "confirmed": {
+          "type": "array"
+        },
+        "unresolved": {
+          "type": "array"
+        }
+      }
+    },
+    "actors": {
+      "type": "array"
+    },
+    "parameters": {
+      "type": "array"
+    },
+    "key_tags_zh": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "string"
+      }
+    },
+    "taxonomy_coverage": {
+      "type": "object",
+      "required": [
+        "asserted_definition_count",
+        "unresolved_source_rows"
+      ],
+      "properties": {
+        "unresolved_source_rows": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 829
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "object"
+    }
+  }
+}

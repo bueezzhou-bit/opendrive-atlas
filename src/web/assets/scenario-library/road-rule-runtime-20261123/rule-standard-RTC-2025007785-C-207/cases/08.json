@@ -1,0 +1,131 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-207-08",
+  "requirementId": "RTC-2025007785-C-207",
+  "templateId": "rule-standard-RTC-2025007785-C-207",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 43,
+    "printedPage": 39,
+    "table": "C.1",
+    "row": 3,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十九条",
+    "legalTextFragment": "车或者遇有紧急情况时，应当减速慢行，并鸣喇叭示意。"
+  },
+  "title": "受限视距路段接近时的声光提示",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-207/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-207/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-207/RuleActors.xosc"
+  ],
+  "sceneSha256": "c3f6e8c8b48cb7ca2e11db825b228d1fa80489bb5aa299a634d5443a8058073c",
+  "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-092",
+  "localPlan": {
+    "id": "RTC-2025007785-C-207",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "受限视距路段接近时的声光提示",
+    "duration": 20,
+    "source": {
+      "sourceId": "curve_r100",
+      "sourceType": "scenario",
+      "sourceName": "curve_r100.xodr",
+      "sourceSha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f"
+    },
+    "originalSceneSha256": "2449113ec0b2fb8a5a4fe583286acedb8cfc6a947a49cde2cc4b22d68729ae02",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          520.8602797329848,
+          0,
+          2.9069906733303705
+        ],
+        "label": "急弯慢行"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_hornCommand": [
+        {
+          "time": 0,
+          "value": "off"
+        },
+        {
+          "time": 2,
+          "value": "on"
+        },
+        {
+          "time": 3,
+          "value": "off"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-急弯慢行",
+        "facility": "急弯慢行"
+      },
+      {
+        "kind": "curvature",
+        "minimumRadians": 0.25
+      },
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "受限视距路段接近时的声光提示：驶近影响安全视距的路段",
+    "interfaceUnverified": true,
+    "sceneSha256": "6bd203381822465358d46687399312c0909463fad677e708f24293b61e8c94e9",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "c3f6e8c8b48cb7ca2e11db825b228d1fa80489bb5aa299a634d5443a8058073c",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

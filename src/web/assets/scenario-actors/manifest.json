@@ -52,8 +52,8 @@
     {
       "kind": "motorcycle",
       "file": "motorcycle.glb",
-      "bytes": 3714592,
-      "sha256": "c6d822cc4873bef5fad0b1c614cdda6f0b116177c6da5d19f0ff3668f779ca5b",
+      "bytes": 5661632,
+      "sha256": "6111886385abe72a3889c51cb13ae019d603bbffcaf6b30ff78f3410fc3ab30f",
       "forward": "+Z",
       "units": "m",
       "license": "CC0-1.0",
@@ -179,8 +179,8 @@
       "groundOrigin": "tyre contact plane",
       "legacyDerivative": {
         "file": "motorcyclist.glb",
-        "bytes": 10787644,
-        "sha256": "11a8e2c6153972f184881f119bbab76d58b2cc7bcb9383ae9e0305afc70a5e77"
+        "bytes": 27184552,
+        "sha256": "c0938e7bcbadd0c942df380a73777ee7ba3762d29dc7c41e4f97da49e4e48612"
       },
       "clips": [
         {
@@ -207,5 +207,183 @@
     }
   ],
   "sourceManifest": "sources.json",
-  "preparation": "scripts/prepare-scenario-actors-v3.py (pedestrian/riders, reuses v2 source helpers); scripts/prepare-scenario-actors.py (other vehicles)"
+  "preparation": "scripts/prepare-scenario-actors-v3.py (pedestrian/riders, reuses v2 source helpers); scripts/prepare-scenario-actors.py (other vehicles)",
+  "textureRepairs": [
+    {
+      "file": "motorcycle.glb",
+      "bytes": 5661632,
+      "sha256": "6111886385abe72a3889c51cb13ae019d603bbffcaf6b30ff78f3410fc3ab30f",
+      "previousBytes": 3714592,
+      "previousSha256": "c6d822cc4873bef5fad0b1c614cdda6f0b116177c6da5d19f0ff3668f779ca5b",
+      "geometryAndAnimationPrefixPreserved": true,
+      "reason": "Replaced malformed embedded PNG payloads with same-name images from retained source GLBs; geometry, materials, transforms and animation kept.",
+      "sourceImages": [
+        {
+          "index": 0,
+          "name": "black_iron_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 256518,
+          "sha256": "d318402747c036331d5d2ec3cf0f68db840cb0e918f7630b973b8474761ffde6"
+        },
+        {
+          "index": 1,
+          "name": "aluminium_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 179591,
+          "sha256": "fd844bf4662d78bb132ddc3dcf2862f7c48acd9996b2d632040feb4f6a08b97e"
+        },
+        {
+          "index": 2,
+          "name": "tyre_rubber_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 816138,
+          "sha256": "302da556e88600e398f7b2e69de3fe34fe90aa860ba1e70ec5739c853147651a"
+        },
+        {
+          "index": 3,
+          "name": "glass_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16915,
+          "sha256": "8161cfc07ecff3d81690e0b9290ac3e1e07fe388e33f96c511414119dc77f0cd"
+        },
+        {
+          "index": 4,
+          "name": "red_paint_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 187413,
+          "sha256": "136d7bfeb93b64405c424e8c5068b1404992e97d8fa4056a2091432b77965e39"
+        },
+        {
+          "index": 5,
+          "name": "lamp_amber_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16917,
+          "sha256": "b08a4b0126f248f03f9f73dec1a433b12c2ded43d18a2960cfdbba6aa69f3cc8"
+        },
+        {
+          "index": 6,
+          "name": "brass_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 253553,
+          "sha256": "a64f20e32da233823aa5841dc73b26bed5210ebe38a50fb034a078a8931b4424"
+        },
+        {
+          "index": 7,
+          "name": "lamp_clear_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16915,
+          "sha256": "10543fbedfe8c20e1a6b61b0586396c7eda53247f9f06c42036e2fca62abfe39"
+        },
+        {
+          "index": 8,
+          "name": "white_paint_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 185605,
+          "sha256": "2d6a5a60d241cd8e95f8a5d2e0577c5aba5c72a299d0add462303cb74191dee0"
+        },
+        {
+          "index": 9,
+          "name": "lamp_red_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16918,
+          "sha256": "b2fa88c6fac650a5935dcac52b015b15642ad17837445799c4908f41a7edfc0b"
+        }
+      ]
+    },
+    {
+      "file": "motorcyclist.glb",
+      "bytes": 27184552,
+      "sha256": "c0938e7bcbadd0c942df380a73777ee7ba3762d29dc7c41e4f97da49e4e48612",
+      "previousBytes": 10787644,
+      "previousSha256": "11a8e2c6153972f184881f119bbab76d58b2cc7bcb9383ae9e0305afc70a5e77",
+      "geometryAndAnimationPrefixPreserved": true,
+      "reason": "Replaced malformed embedded PNG payloads with same-name images from retained source GLBs; geometry, materials, transforms and animation kept.",
+      "sourceImages": [
+        {
+          "index": 3,
+          "name": "tyre_rubber_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 816138,
+          "sha256": "302da556e88600e398f7b2e69de3fe34fe90aa860ba1e70ec5739c853147651a"
+        },
+        {
+          "index": 4,
+          "name": "glass_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16915,
+          "sha256": "8161cfc07ecff3d81690e0b9290ac3e1e07fe388e33f96c511414119dc77f0cd"
+        },
+        {
+          "index": 5,
+          "name": "red_paint_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 187413,
+          "sha256": "136d7bfeb93b64405c424e8c5068b1404992e97d8fa4056a2091432b77965e39"
+        },
+        {
+          "index": 6,
+          "name": "lamp_amber_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16917,
+          "sha256": "b08a4b0126f248f03f9f73dec1a433b12c2ded43d18a2960cfdbba6aa69f3cc8"
+        },
+        {
+          "index": 7,
+          "name": "brass_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 253553,
+          "sha256": "a64f20e32da233823aa5841dc73b26bed5210ebe38a50fb034a078a8931b4424"
+        },
+        {
+          "index": 8,
+          "name": "lamp_clear_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16915,
+          "sha256": "10543fbedfe8c20e1a6b61b0586396c7eda53247f9f06c42036e2fca62abfe39"
+        },
+        {
+          "index": 9,
+          "name": "white_paint_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 185605,
+          "sha256": "2d6a5a60d241cd8e95f8a5d2e0577c5aba5c72a299d0add462303cb74191dee0"
+        },
+        {
+          "index": 10,
+          "name": "lamp_red_motorcycle_2k",
+          "source": "motorcycle-source.glb",
+          "bytes": 16918,
+          "sha256": "b2fa88c6fac650a5935dcac52b015b15642ad17837445799c4908f41a7edfc0b"
+        },
+        {
+          "index": 11,
+          "name": "afro_diffuse",
+          "source": "pedestrian-source.glb",
+          "bytes": 4817185,
+          "sha256": "dc0db7dd8a13802f02303ca7e49844b219e09db134471b7061538a8af8f7c7fb"
+        },
+        {
+          "index": 15,
+          "name": "skin_male_african_middleage_NRM",
+          "source": "pedestrian-source.glb",
+          "bytes": 4129336,
+          "sha256": "5b7e90353022b38cd8f59606f39ca4a5c2af51de3589240ad8592748b58bf102"
+        },
+        {
+          "index": 16,
+          "name": "skin_male_african_middleage",
+          "source": "pedestrian-source.glb",
+          "bytes": 4139484,
+          "sha256": "5130c59aa53fa92044030c6b1c94d8627cddc4fc2512608cbe0bc4380f5198b9"
+        },
+        {
+          "index": 20,
+          "name": "teeth",
+          "source": "pedestrian-source.glb",
+          "bytes": 1799930,
+          "sha256": "d0afb57869c6fbb56b98f5efc4aec629ee7593e70d8dd2bfb9de923acfb65f43"
+        }
+      ]
+    }
+  ]
 }

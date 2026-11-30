@@ -1,0 +1,115 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-112-06",
+  "requirementId": "RTC-2025007785-C-112",
+  "templateId": "rule-standard-RTC-2025007785-C-112",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 38,
+    "printedPage": 34,
+    "table": "C.1",
+    "row": 10,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十六条",
+    "legalTextFragment": "机动车行驶中遇有下列情形之一的，最高行驶速度不得超过每小时30公里，其中拖拉机、电瓶车、轮式专用机械车不得超过每小时15公里：（一）进出非机动车道，通过铁路道口、急弯路、窄路、窄桥时；（二）掉头、转弯、下陡坡时；（三）遇雾、雨、雪、沙尘、冰雹，能见度在50米以内时；（四）在冰雪、泥泞的道路上行驶时；（五）牵引发生故障的机动车时。"
+  },
+  "title": "急弯路段减速通过",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-112/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-112/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-112/RuleActors.xosc"
+  ],
+  "sceneSha256": "019940263b9c3413f9bc752fd1df8d7d75722121b6a268c675414b690321da7f",
+  "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-053",
+  "localPlan": {
+    "id": "RTC-2025007785-C-112",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "急弯路段减速通过",
+    "duration": 20,
+    "source": {
+      "sourceId": "curve_r100",
+      "sourceType": "scenario",
+      "sourceName": "curve_r100.xodr",
+      "sourceSha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f"
+    },
+    "originalSceneSha256": "b1fd0b5c6c0fc97d6764305aac75a358cd9de7cfa9fc831f73f605d29a1acc2d",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          520.8602797329848,
+          0,
+          2.9069906733303705
+        ],
+        "label": "急弯慢行"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-急弯慢行",
+        "facility": "急弯慢行"
+      },
+      {
+        "kind": "curvature",
+        "minimumRadians": 0.25
+      },
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "急弯路段减速通过：通过急弯路",
+    "sceneSha256": "229c9f3865b713f67168295a8ad9e6b4a577be0478414b06fab713e608e90dc0",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "019940263b9c3413f9bc752fd1df8d7d75722121b6a268c675414b690321da7f",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

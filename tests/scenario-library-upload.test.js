@@ -13,3 +13,14 @@ test('upload retains missing dependencies as ineligible and validates actual cat
  const wrong=await prepareLibraryUpload({xml,fileName:'scene.xosc',map,catalogs:[{name:'empty.xosc',xml:'<OpenSCENARIO><Catalog name="VehicleCatalog"/></OpenSCENARIO>'}]});assert(!wrong.importable);assert(wrong.issues.some(i=>i.includes('目录条目')));
  await assert.rejects(prepareLibraryUpload({xml,fileName:'scene.xosc',map,catalogs:[{name:'bad.xosc',xml:'<!DOCTYPE x><OpenSCENARIO><Catalog name="Cars"/></OpenSCENARIO>'}]}),/Catalog/);
 });
+
+test('repair diagnoses conflicting catalog entries and produces normalized dependencies after removal',async()=>{
+ const changed=catalog.replace(/maxSpeed="[^"]+"/,'maxSpeed="123"');assert.notEqual(changed,catalog);
+ const data={xml,fileName:'scene.xosc',map,catalogs:[{name:'original.xosc',xml:catalog},{name:'duplicate.xosc',xml:changed}]};
+ const conflict=await prepareLibraryUpload(data,{detailed:true});
+ assert(!conflict.entry.importable);
+ assert(conflict.entry.issues.some(issue=>/目录条目冲突.*original.*duplicate/.test(issue)));
+ const ready=await prepareLibraryUpload({...data,catalogs:data.catalogs.slice(0,1)},{detailed:true});
+ assert(ready.entry.importable);assert.equal(ready.catalogs.length,1);
+ assert.deepEqual(ready.restrictedActions,[]);
+});

@@ -1,0 +1,139 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-087-05",
+  "requirementId": "RTC-2025007785-C-087",
+  "templateId": "rule-RR-033",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 13,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第七十条",
+    "legalTextFragment": "在道路上发生交通事故，车辆驾驶人应当立即停车，保护现场；造成人身伤亡的，车辆驾驶人应当立即抢救受伤人员，并迅速报告执勤的交通警察或者公安机关交通管理部门。因抢救受伤人员变动现场的，应当标明位置。乘车人、过往车辆驾驶人、过往行人应当予以协助。在道路上发生交通事故，未造成人身伤亡，当事人对事实及成因无争议的，可以即行撤"
+  },
+  "title": "交通事故发生后的停车响应",
+  "parameters": {
+    "RuleSpeedFactor": 0.95
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-033/cases/05.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-033/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-033/RuleActors.xosc"
+  ],
+  "sceneSha256": "22895dfcb3bcfc3dc538a9a32e46faa62b7f2b90d3d448c1b6a770ebc5dc4d84",
+  "mapSha256": "614de3a11dd72efb516bc8727b110f854049a61438b1c39a196f106d9e2e0668",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-033",
+  "localPlan": {
+    "id": "RTC-2025007785-C-087",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "交通事故发生后的停车响应",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "8d69c8b355dd2accfa616e6e89a34423990e21079e61bc686d63d4baf9023018",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          45,
+          0,
+          5
+        ],
+        "label": "事故输入停车"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_accidentDetected": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 4,
+          "value": "active"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "name": "RuleState_accidentDetected",
+        "value": "active",
+        "from": 4.1,
+        "to": 20
+      },
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-事故输入停车",
+        "facility": "事故输入停车"
+      },
+      {
+        "kind": "accident-stop",
+        "actor": "AccidentVehicle",
+        "expectedTime": 4,
+        "maximumDelay": 0.15
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05,
+        "excludeActor": "AccidentVehicle"
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "交通事故发生后的停车响应：发生交通事故立即停车",
+    "expectedContactActor": "AccidentVehicle",
+    "interfaceUnverified": true,
+    "sceneSha256": "7f4bbe26ffde2a0e1b2cabc512729b5df8a4a5c1d3ed2d6f6a3ffbb53f02a91f",
+    "mapSha256": "614de3a11dd72efb516bc8727b110f854049a61438b1c39a196f106d9e2e0668",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "22895dfcb3bcfc3dc538a9a32e46faa62b7f2b90d3d448c1b6a770ebc5dc4d84",
+    "mapSha256": "614de3a11dd72efb516bc8727b110f854049a61438b1c39a196f106d9e2e0668",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

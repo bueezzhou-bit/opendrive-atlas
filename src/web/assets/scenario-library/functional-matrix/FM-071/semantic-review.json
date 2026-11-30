@@ -1,0 +1,58 @@
+{
+  "id": "FM-071",
+  "title": "路侧停车位 · 泊出遇行人停车",
+  "unitId": "fu-20260524-020",
+  "mode": "park-out-wait",
+  "contexts": [
+    "车位泊出",
+    "路侧停车位"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "parking-yield-has-approach-wait-and-resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pedestrian-crosses-exit-path",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "16082666df8c76e44f40e86fcefccda1e7404aa760ffc3603633357b349fe5e0",
+  "mapSha256": "672c2994063e03b7a1a40b8c08cb86bda18b27653f31014d1dfde7c40b042a4e",
+  "planSha256": "332ca8213b867a69caf9d42a5e8bed03890608c31a6fba4a3494318718e37095",
+  "replaySha256": "a0badaaf89e4d664f91751e578a0293834b7a37e6c92a72d688dc84583f51921",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

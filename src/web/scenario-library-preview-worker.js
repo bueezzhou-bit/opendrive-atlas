@@ -20,5 +20,5 @@ self.onmessage=async({data})=>{try{
   for(const object of descendants(child(root,'Entities'),'ScenarioObject'))if(!resolved.has(object.attributes.name))unresolved.push(object.attributes.name);
   for(const [i,polyline]of descendants(root,'Polyline').entries()){const positions=descendants(polyline,'Vertex').flatMap(v=>{const w=descendants(v,'WorldPosition')[0];if(!w)return [];const p=[number(w.attributes.x),number(w.attributes.z),-number(w.attributes.y)];return p.every(Number.isFinite)?[p]:[];});if(positions.length>1)tracks.push({name:'声明轨迹 '+(i+1),points:positions});}
  }
- const preview={shapes,signals,points,tracks,unresolved,label:'来源地图 / 声明位置与轨迹',truncated:count>256||vertices>120000};self.postMessage({preview,xml:data.run?exportAdaptedScenario(data.run,data.file.name,{preserveSamples:true}):undefined});
+ const preview={shapes,signals,points,tracks,unresolved,label:'来源地图 / 声明位置与轨迹',truncated:count>256||vertices>120000};self.postMessage({preview,xml:data.run?exportAdaptedScenario(data.run,data.file.name,{preserveSamples:true,sourceXml:data.xml,parameters:data.parameters??{}}):undefined});
 }catch(error){self.postMessage({error:error.message});}};

@@ -1,0 +1,58 @@
+{
+  "id": "RR-110",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "在没有划分车道的道路通行",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "a66c615c9263d114f2b8554e9b6a0be84880570ae4f3ff8ef51711467f844b04",
+  "facilities": [],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "keep-lane",
+      "laneId": -1
+    },
+    {
+      "kind": "no-dynamic-signals"
+    },
+    {
+      "kind": "unmarked-road"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "未施划车道标线的道路右侧通行工程参考；场景中的逻辑车道用于定位，不冒充实际施划标线。",
+  "thresholdPending": true,
+  "sceneSha256": "bed32fa6fcebe643debbddf80988f930a723c874f0dd4e5a91c59e79b0b90c9c",
+  "mapSha256": "5eb4c3f0310cb930967c8cfc16abb42a7784ed613e6414bbb1481c61cb72e052"
+}

@@ -30,3 +30,9 @@ runtime-data
 data
 *.log
 __pycache__
+.playwright-cli
+deliverables
+src/web/assets/scenario-assessments
+src/web/assets/scenario-labels/cases
+src/web/assets/scenario-labels/templates
+src/web/assets/scenario-labels/manifest.json

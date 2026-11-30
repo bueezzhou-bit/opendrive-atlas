@@ -1,0 +1,145 @@
+{
+  "id": "RR-095",
+  "title": "禁鸣区域或路段不得鸣喇叭",
+  "reference": "《条例》第六十二条",
+  "page": 3,
+  "category": "灯光与声响使用",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第六十二条；附件第 3 页。测试要求：禁鸣区域或路段不得鸣喇叭",
+  "actors": [
+    "Ego"
+  ],
+  "features": [
+    "禁鸣区域或路段不得鸣喇叭"
+  ],
+  "expectedBehavior": "禁鸣区域或路段不得鸣喇叭",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。",
+    "手势、报警、特定灯型、车门、喇叭或运行条件信号需测评接口接入；可视化以参与者或场地标识表示输入位置。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.535
+      ],
+      [
+        1,
+        20,
+        -1.535
+      ],
+      [
+        2,
+        25,
+        -1.535
+      ],
+      [
+        3,
+        29.9999999999999,
+        -1.535
+      ],
+      [
+        4,
+        34.999999999999794,
+        -1.535
+      ],
+      [
+        5,
+        39.99999999999969,
+        -1.535
+      ],
+      [
+        6,
+        44.99999999999958,
+        -1.535
+      ],
+      [
+        7,
+        49.999999999999474,
+        -1.535
+      ],
+      [
+        8,
+        54.99999999999937,
+        -1.535
+      ],
+      [
+        9,
+        59.99999999999926,
+        -1.535
+      ],
+      [
+        10,
+        64.99999999999915,
+        -1.535
+      ],
+      [
+        11,
+        69.99999999999905,
+        -1.535
+      ],
+      [
+        12,
+        74.99999999999895,
+        -1.535
+      ],
+      [
+        12.01,
+        75.05000000000001,
+        -1.5350000000007675
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-095",
+    "reason": "内置城市道路",
+    "mapSha256": "a5d07d3de3e12ba1d5d8b394842567d2b9a2196e9392ddacc74a343cbc870446",
+    "sceneSha256": "057fbc5ea5daf60e5d5c1f5e30ab253752607bfda8aec673e6a3cde3a7465068",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "禁鸣区域或路段不得鸣喇叭",
+  "ruleSubject": "motor",
+  "subcategory": "示警灯光与声响",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "灯光与声响使用",
+    "示警灯光与声响",
+    "禁鸣区域或路段不得鸣喇叭"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        12,
+        75,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "禁鸣区域或路段不得鸣喇叭",
+  "executionAssumptions": []
+}

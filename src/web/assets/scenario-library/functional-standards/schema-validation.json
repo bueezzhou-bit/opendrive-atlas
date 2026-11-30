@@ -1,0 +1,941 @@
+{
+  "passed": true,
+  "documents": 132,
+  "validatorVersion": "4.3.2",
+  "schemas": {
+    "OpenDRIVE_Core.xsd": "1c8e469eea05d93a94542eec2c5f908c01994fcb2df88f0a14d35f6c320f7cf3",
+    "OpenDRIVE_Junction.xsd": "8ebc74f81c16200e5ef6d7f433b51c848d9cefcdc2fdf15e62f0ab51ef5cd80d",
+    "OpenDRIVE_Lane.xsd": "12cd3d2da994d641d1743a27aa9335a83de9ff31f1f21d97f5f2ef3fbb0312c8",
+    "OpenDRIVE_Object.xsd": "4432205acfebf6aba0f5c0065365551e33ed3a880cec5300bc1f29970ecae60e",
+    "OpenDRIVE_Railroad.xsd": "c3d6362f40e1979b96ea89e24c2fcd5bd6b0859500dd44a14e74294e011b3688",
+    "OpenDRIVE_Road.xsd": "f0c2e1149d5be97f7a23f71b4946fb61c5e32557e662436a4993f07f11681cef",
+    "OpenDRIVE_Signal.xsd": "c56128d1a49becd5ea4325bff9e9772cb153beffbe1705ecf836e313f5e3006e",
+    "OpenSCENARIOv1.3.xsd": "767817a0978624bdd7d31a3ec0fd129a8c57cac272676b3f4cf02ba7381c82af"
+  },
+  "items": [
+    {
+      "id": "IX-001",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-001",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "2be4ee8757a90fe03a40d2a001a0c1f57f28913fb945caff06467daedbcb8a01",
+      "errors": []
+    },
+    {
+      "id": "IX-001",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-002",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-002",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "d6f3ca18d66b96425dddd98cdb7deda43299344def9ec1c9ef248ca1a791cea6",
+      "errors": []
+    },
+    {
+      "id": "IX-002",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-003",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-003",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "b70881884b621257b5d97f45e7a60d9f09ba800b12a434ee729170a28c6fec0e",
+      "errors": []
+    },
+    {
+      "id": "IX-003",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-004",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "12a457c8df2b80f56c17cce00af7010e52260c8c077c7961f5a7503205af2805",
+      "errors": []
+    },
+    {
+      "id": "IX-004",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "c01c4d56750e57b682446288613063157957880928a8b12985e92902c7dbe269",
+      "errors": []
+    },
+    {
+      "id": "IX-004",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-005",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9ea199b5d8cd1b2ab57ddaf412badd5564a303d31cbd92705181b8aa8c896838",
+      "errors": []
+    },
+    {
+      "id": "IX-005",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "c01a65fc79b3172b6aa0cf54dcc929ba1f1c55f81cf5b66637e98182f2dc9456",
+      "errors": []
+    },
+    {
+      "id": "IX-005",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-006",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-006",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "207462a4ff504795e15c9f1c4903b79e1f63a8fa29249c0335144e891827e060",
+      "errors": []
+    },
+    {
+      "id": "IX-006",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-007",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-007",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "a1a03a1988437cd681b86bc8cd3eb50a1ba6aa952fc4816baff715e88b3244f7",
+      "errors": []
+    },
+    {
+      "id": "IX-007",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-008",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-008",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "618c03cec911735093a0d76e46ec1c5dc11e222b5bd1f96e1cd95971a09ca7f3",
+      "errors": []
+    },
+    {
+      "id": "IX-008",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-009",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "cca7f3a026e2ae3b0f2eef3fb1075d2bb547e4e390bcda5508efe4c3960e82a7",
+      "errors": []
+    },
+    {
+      "id": "IX-009",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "7bdf4f141de2b78ad4e4ccb33260f7c898b923b8eff40fa6b0693e2f29a43abf",
+      "errors": []
+    },
+    {
+      "id": "IX-009",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-010",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-010",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "2eaccf6a4ad36113ece117e6346673ea828b496f22270520e35f623851752dbf",
+      "errors": []
+    },
+    {
+      "id": "IX-010",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-011",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-011",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "90641c34b9dc8b2cbceedaa4817a1e7c3de09fefd9d9eaffa789de358c20d30f",
+      "errors": []
+    },
+    {
+      "id": "IX-011",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-012",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-012",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "b3164ca84481dd99f1934bf85544eebec862e4787c3a7dfbb4866f03678471f3",
+      "errors": []
+    },
+    {
+      "id": "IX-012",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-013",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-013",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "7359e4ec04ac98a4b97f936a0a8d3bef752b11bea935f63f2ad4de4a756f56fd",
+      "errors": []
+    },
+    {
+      "id": "IX-013",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-014",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-014",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "61e4f5ed2d7b9960808dcea60cd4e54059efd8fabe7fbaa974e804e38bdd3acf",
+      "errors": []
+    },
+    {
+      "id": "IX-014",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-015",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-015",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "1ef6abdaa382afa0abc8949af6b05fccb447ebbfa3f9f654bc1434403c4c1360",
+      "errors": []
+    },
+    {
+      "id": "IX-015",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-016",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-016",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "9615a4d132856f068ce41ad0f406dcadf437c207c1287e5cbd8e5f54a24ed9cf",
+      "errors": []
+    },
+    {
+      "id": "IX-016",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-017",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-017",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "46688df4d9aa5f800b323a4c8d0ff3abe79bc5ba4d3e917ac7da2f55cdedcf14",
+      "errors": []
+    },
+    {
+      "id": "IX-017",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-018",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-018",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "8713c9cb0b9a89e4de764e4fbc0b2c6890a2f39f5f2b3474925281710bc4aae2",
+      "errors": []
+    },
+    {
+      "id": "IX-018",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-019",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-019",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "b77029b5df89201a23af726b548cc5c19f4b3ea560f263a4e30ede69b95819ba",
+      "errors": []
+    },
+    {
+      "id": "IX-019",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-020",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-020",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "f6dbe80f6914459a6a07f945bb0a02b237d24474133da700df4500cc48ab1ba3",
+      "errors": []
+    },
+    {
+      "id": "IX-020",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-021",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-021",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "e1a9c2cc4ecaabaa2920a92103f23affd78c70e9fcd65897bfb5eb10188d1456",
+      "errors": []
+    },
+    {
+      "id": "IX-021",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-022",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+      "errors": []
+    },
+    {
+      "id": "IX-022",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "4b29f12635d191d1937a5286b1c1c0fb431249e2f7e9152fc6ed95e34bcad4dc",
+      "errors": []
+    },
+    {
+      "id": "IX-022",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "IX-023",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+      "errors": []
+    },
+    {
+      "id": "IX-023",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "36f8a496135e0a5a99ef6253f25229a5dae3b931f4111ef816b4fb1edf9a596d",
+      "errors": []
+    },
+    {
+      "id": "IX-023",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-001",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c32fbf4d13bbd548bc7849c30f503c3e85cf1048332ded20b97fa29be174f866",
+      "errors": []
+    },
+    {
+      "id": "WZ-001",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "21045c0c7a4ceaffe9b07ce4a173a687157b9693e24d11a12de7ad51912f43da",
+      "errors": []
+    },
+    {
+      "id": "WZ-001",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-002",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "72dfb3d5cd8d9930a68f04d3c61a237d6e5253231679eb051812c0bc7272c250",
+      "errors": []
+    },
+    {
+      "id": "WZ-002",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "a559d8c42122470c65c9f7cf7c544082e083773927fb36c83df8936effaaa63a",
+      "errors": []
+    },
+    {
+      "id": "WZ-002",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-003",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "451dc049dc2e3cebdb0892e27df2f5dcceb3d0e27b27bf7db1a0e16a7935a5ab",
+      "errors": []
+    },
+    {
+      "id": "WZ-003",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "7b75ab41468b26fed6ebbee344444a06a653d08eabe378eba56238d6ada55aa0",
+      "errors": []
+    },
+    {
+      "id": "WZ-003",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-004",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "bb5e471a4d9f3a05282894855e2a0fd47f800f83d04bea60d90e6c8f7251913c",
+      "errors": []
+    },
+    {
+      "id": "WZ-004",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "5e1f7f880ed5134fb2337cc8e8641e1b34f6a086e8869557c412b3b113c70c3f",
+      "errors": []
+    },
+    {
+      "id": "WZ-004",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-005",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-005",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "c0dd4e56b17daf23a20cf4c5535c3f8d1f731e3c530214ce5f855b54f531124c",
+      "errors": []
+    },
+    {
+      "id": "WZ-005",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-006",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-006",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "19f6e7f953b0f42ee0cebcf4093cc01b12d1a1e53f4a282a54089993390fb524",
+      "errors": []
+    },
+    {
+      "id": "WZ-006",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-007",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-007",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "2a753d1e8791b04f9ae1ee1eaf1ee2e08d3e93aa9ef04cfc7973239a3780120c",
+      "errors": []
+    },
+    {
+      "id": "WZ-007",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-008",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "d6912a3ce7b5132be085f23d80daa81251a7fc46cfa5b9ac839f1b67f77aadc2",
+      "errors": []
+    },
+    {
+      "id": "WZ-008",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "11cf16a71588df73f47c57987dc248083eeaa28dd3947ebd3fb2aabd4c0f55b3",
+      "errors": []
+    },
+    {
+      "id": "WZ-008",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-009",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-009",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "e7113b614a96b0056f8442e789341aca10c372832955b3272e91091888880db3",
+      "errors": []
+    },
+    {
+      "id": "WZ-009",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-010",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "bb5e471a4d9f3a05282894855e2a0fd47f800f83d04bea60d90e6c8f7251913c",
+      "errors": []
+    },
+    {
+      "id": "WZ-010",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "72e89b5188e97985717a27dea115a76444d48767ba592546bed65e8eef43927c",
+      "errors": []
+    },
+    {
+      "id": "WZ-010",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-011",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-011",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "66e17d1bf224a440c141b7409fdf7b429b66442598ec2271ad3cd8dfb82abf35",
+      "errors": []
+    },
+    {
+      "id": "WZ-011",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-012",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "44c8f6be33c9f2fb4881a7ca4ac7c85b6057392bb96a4ae10e129e658e441789",
+      "errors": []
+    },
+    {
+      "id": "WZ-012",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "6d155044648fe7c578d6b3406730f99127d44102a7f590ddf4d360885ecb03ea",
+      "errors": []
+    },
+    {
+      "id": "WZ-012",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-013",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "35b7bef918878a3705a50e334b10d1aa4bb3000ee8bed7c5b409be69690c6321",
+      "errors": []
+    },
+    {
+      "id": "WZ-013",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "d94c31d188611e7e7829ad54e0d0dbdf352af4f73997e483cfda328e1f222f76",
+      "errors": []
+    },
+    {
+      "id": "WZ-013",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-014",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "39f22f8173a3c4ab4d8dec62d0fac85864f9bfb2b51a55922dc81b4fb44f5e20",
+      "errors": []
+    },
+    {
+      "id": "WZ-014",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "ac4bc21e2646548c9144b1c040127996f7ff4b0f1630925a8889c1a0b1228981",
+      "errors": []
+    },
+    {
+      "id": "WZ-014",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-015",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "834f94adabc897c31599e277c8f232c6ef4e08f711abb1789a09e279d3db729f",
+      "errors": []
+    },
+    {
+      "id": "WZ-015",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "4b95e224c2891566c262084c325167adbfd8136ec4eb26ad4542b34551138ebd",
+      "errors": []
+    },
+    {
+      "id": "WZ-015",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-016",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "0e0955a87a128437e1d52977c043b7e7aedee6137a9343927301cbda09103c7e",
+      "errors": []
+    },
+    {
+      "id": "WZ-016",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "8c5432710c1d0e07bed46a82535fc2735a8d9f86ecb9b492d11934f678c6903e",
+      "errors": []
+    },
+    {
+      "id": "WZ-016",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-017",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "cd8856c95d6a33f6bba71b68e34b727170297f26ab18dc5590d553ed4f010707",
+      "errors": []
+    },
+    {
+      "id": "WZ-017",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "dc3099623347d95617c3547cb405e43b2952f4eca6a29ee3ab393534fc992720",
+      "errors": []
+    },
+    {
+      "id": "WZ-017",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-018",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "e169f668b2bc25cf49b967f3b098b01a8207a3654bc18999f3badaf4d7f2600a",
+      "errors": []
+    },
+    {
+      "id": "WZ-018",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "4aefbeef9bff2246c22e375fb9f687a9348d3c9eba37d840a042fefb5474daa4",
+      "errors": []
+    },
+    {
+      "id": "WZ-018",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-019",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-019",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "61c05cee7a408f24dc3b01f4fce9c823634536a67389d4bca953ac3136114840",
+      "errors": []
+    },
+    {
+      "id": "WZ-019",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-020",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+      "errors": []
+    },
+    {
+      "id": "WZ-020",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "02dd77c2a8a980a352c791287dab33ab61ee8568d0739ddb26dd0b563987d1b6",
+      "errors": []
+    },
+    {
+      "id": "WZ-020",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "WZ-021",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "ad04096e3cfbdb8719b1b9aa06761d6acf50f8d62c8237dfdfc796623b2bb89a",
+      "errors": []
+    },
+    {
+      "id": "WZ-021",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "ec59d414a9dc25356d2e66fc5f4c332517e08a0e823dfc00e261629736ec7b38",
+      "errors": []
+    },
+    {
+      "id": "WZ-021",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "RR-060",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "有障碍路段会车",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "bb4f112196561dda39a582a7c463662d69cb87090cecc96aed42d1725ae5cdf7",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        60,
+        0,
+        5
+      ],
+      "label": "本侧有障碍，先让对向来车"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "facility",
+      "id": "Atlas-obstacle",
+      "facility": "obstacle"
+    },
+    {
+      "kind": "stationary",
+      "from": 3.1,
+      "to": 9.9
+    },
+    {
+      "kind": "actor-gap",
+      "actor": "Oncoming",
+      "minimum": 0.3
+    },
+    {
+      "kind": "obstacle-bypass",
+      "objectId": "Atlas-obstacle"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "有障碍路段会车",
+  "sceneSha256": "7bf60469b20f4ca162ab757b965affd4474740d139fa5959beffeee4771baf89",
+  "mapSha256": "c48e9d1111f11bef64e136074226d12ecc7d109f776d625738679cad51d648de"
+}

@@ -1,0 +1,196 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-162",
+  "templateId": "rule-standard-RTC-2025007785-C-162",
+  "title": "路口遇停止信号",
+  "category": "交通信号理解与响应",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 40,
+    "printedPage": 36,
+    "table": "C.1",
+    "row": 22,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十一条",
+    "legalTextFragment": "机动车通过有交通信号灯控制的交叉路口，应当按照下列规定通行：（一）在划有导向车道的路口，按所需行进方向驶入导向车道；（二）准备进入环形路口的让已在路口内的机动车先行；（三）向左转弯时，靠路口中心点左侧转弯。转弯时开启转向灯，夜间行驶开启近光灯；（四）遇放行信号时，依次通过；（五）遇停止信号时，依次停在停止线以外。没有停止线的，停在路口以外；（六）向右转弯遇有同车道前车正在等候放行信号时，依次停车等候；（七）在没有方向指示信号灯的交叉路口，转弯的机动车让直行的车辆、行人先行。相对方向行驶的右转弯机动车让左转弯车辆先行。"
+  },
+  "existingReference": null,
+  "executionStatus": "model-binding-pending",
+  "bindingReason": "尚无该细分条目的经核对专属运行条件，需绑定道路设施、参与者、模型和判据；不复用相似标题冒充覆盖",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-162-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/01.json",
+      "parameters": {
+        "initialSpeedKmh": 10,
+        "observationSeconds": 20,
+        "triggerDelaySeconds": 1,
+        "initialDistanceToDecisionPointM": 20,
+        "engineeringDecisionObservationSeconds": 5,
+        "engineeringLaneWidthM": 2.8,
+        "engineeringApproachDistanceM": 40,
+        "engineeringSignalChangeDelaySeconds": 1,
+        "engineeringApproachSpeedKmh": 10
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/02.json",
+      "parameters": {
+        "initialSpeedKmh": 12,
+        "observationSeconds": 21,
+        "triggerDelaySeconds": 1.2,
+        "initialDistanceToDecisionPointM": 28,
+        "engineeringDecisionObservationSeconds": 6,
+        "engineeringLaneWidthM": 2.9,
+        "engineeringApproachDistanceM": 50,
+        "engineeringSignalChangeDelaySeconds": 2,
+        "engineeringApproachSpeedKmh": 13
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/03.json",
+      "parameters": {
+        "initialSpeedKmh": 14,
+        "observationSeconds": 22,
+        "triggerDelaySeconds": 1.4,
+        "initialDistanceToDecisionPointM": 36,
+        "engineeringDecisionObservationSeconds": 7,
+        "engineeringLaneWidthM": 3,
+        "engineeringApproachDistanceM": 60,
+        "engineeringSignalChangeDelaySeconds": 3,
+        "engineeringApproachSpeedKmh": 16
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/04.json",
+      "parameters": {
+        "initialSpeedKmh": 16,
+        "observationSeconds": 23,
+        "triggerDelaySeconds": 1.6,
+        "initialDistanceToDecisionPointM": 44,
+        "engineeringDecisionObservationSeconds": 8,
+        "engineeringLaneWidthM": 3.1,
+        "engineeringApproachDistanceM": 70,
+        "engineeringSignalChangeDelaySeconds": 4,
+        "engineeringApproachSpeedKmh": 19
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/05.json",
+      "parameters": {
+        "initialSpeedKmh": 18,
+        "observationSeconds": 24,
+        "triggerDelaySeconds": 1.8,
+        "initialDistanceToDecisionPointM": 52,
+        "engineeringDecisionObservationSeconds": 9,
+        "engineeringLaneWidthM": 3.2,
+        "engineeringApproachDistanceM": 80,
+        "engineeringSignalChangeDelaySeconds": 5,
+        "engineeringApproachSpeedKmh": 22
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/06.json",
+      "parameters": {
+        "initialSpeedKmh": 20,
+        "observationSeconds": 25,
+        "triggerDelaySeconds": 2,
+        "initialDistanceToDecisionPointM": 60,
+        "engineeringDecisionObservationSeconds": 10,
+        "engineeringLaneWidthM": 3.3,
+        "engineeringApproachDistanceM": 90,
+        "engineeringSignalChangeDelaySeconds": 6,
+        "engineeringApproachSpeedKmh": 25
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/07.json",
+      "parameters": {
+        "initialSpeedKmh": 22,
+        "observationSeconds": 26,
+        "triggerDelaySeconds": 2.2,
+        "initialDistanceToDecisionPointM": 68,
+        "engineeringDecisionObservationSeconds": 11,
+        "engineeringLaneWidthM": 3.4,
+        "engineeringApproachDistanceM": 100,
+        "engineeringSignalChangeDelaySeconds": 7,
+        "engineeringApproachSpeedKmh": 28
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/08.json",
+      "parameters": {
+        "initialSpeedKmh": 24,
+        "observationSeconds": 27,
+        "triggerDelaySeconds": 2.4,
+        "initialDistanceToDecisionPointM": 76,
+        "engineeringDecisionObservationSeconds": 12,
+        "engineeringLaneWidthM": 3.5,
+        "engineeringApproachDistanceM": 110,
+        "engineeringSignalChangeDelaySeconds": 8,
+        "engineeringApproachSpeedKmh": 31
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/09.json",
+      "parameters": {
+        "initialSpeedKmh": 26,
+        "observationSeconds": 28,
+        "triggerDelaySeconds": 2.6,
+        "initialDistanceToDecisionPointM": 84,
+        "engineeringDecisionObservationSeconds": 13,
+        "engineeringLaneWidthM": 3.6,
+        "engineeringApproachDistanceM": 120,
+        "engineeringSignalChangeDelaySeconds": 9,
+        "engineeringApproachSpeedKmh": 34
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-162-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-162/cases/10.json",
+      "parameters": {
+        "initialSpeedKmh": 28,
+        "observationSeconds": 29,
+        "triggerDelaySeconds": 2.8,
+        "initialDistanceToDecisionPointM": 92,
+        "engineeringDecisionObservationSeconds": 14,
+        "engineeringLaneWidthM": 3.7,
+        "engineeringApproachDistanceM": 130,
+        "engineeringSignalChangeDelaySeconds": 10,
+        "engineeringApproachSpeedKmh": 37
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    }
+  ]
+}

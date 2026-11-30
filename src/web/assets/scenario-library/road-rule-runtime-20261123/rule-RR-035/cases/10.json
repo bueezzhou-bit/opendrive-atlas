@@ -1,0 +1,150 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-035-10",
+  "requirementId": "RTC-LEGACY-RR-035",
+  "templateId": "rule-RR-035",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "ad32fdd5da7aef0903f7641b833d2be0a8bd131f1df09816f1a7d87ddf558172",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-035",
+    "legalTextFragment": "《条例》第三十八条"
+  },
+  "title": "黄灯切换时已过线车辆驶离",
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-035/cases/10.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-035/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-035/RuleActors.xosc"
+  ],
+  "sceneSha256": "6a3c8cc7d1452fa8a73d5a3f08776b10ed116bd4d3060262d16cf5dda0746559",
+  "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+  "duration": 13,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-035",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-035",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "黄灯切换时已过线车辆驶离",
+    "source": {
+      "id": "RR-035",
+      "sourceType": "scenario",
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "reason": "内置信控路口",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "compatibility": [],
+      "mapSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "roadIds": [
+        "2",
+        "14",
+        "0"
+      ],
+      "laneIds": [
+        -1,
+        -1,
+        -1
+      ],
+      "routeLength": 80.02194797004003,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "c6b2273d4d28b3e2378eb1cac915c6ec2de68920162691f82716b28e0191a190",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "stop-line",
+        "points": [
+          [
+            12.686793840780249,
+            0,
+            7.719878548183874
+          ],
+          [
+            12.240984944922937,
+            0,
+            4.6824200005861485
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "1",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "nativeType": "1000001",
+        "position": [
+          13.316543530339246,
+          0,
+          8.56741340203965
+        ]
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "1",
+        "state": "off;on;off"
+      },
+      {
+        "kind": "start-beyond-line",
+        "roadId": "3",
+        "lineS": 108.5,
+        "laneId": -1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "signal-outside-route",
+        "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+      }
+    ],
+    "selectedCase": "黄灯切换时已过线车辆驶离：黄灯亮时已越过停止线的车辆可继续通行",
+    "routeRoadIds": [
+      "3",
+      "11",
+      "0"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "sceneSha256": "ad32fdd5da7aef0903f7641b833d2be0a8bd131f1df09816f1a7d87ddf558172",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "6a3c8cc7d1452fa8a73d5a3f08776b10ed116bd4d3060262d16cf5dda0746559",
+    "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

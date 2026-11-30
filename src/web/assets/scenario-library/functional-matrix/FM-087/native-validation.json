@@ -1,0 +1,129 @@
+{
+  "id": "FM-087",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "input-RuleState_parkingBay-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_parkingBay-7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_parkingBay-35",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_gear-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_gear-25",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "parking-yield-has-approach-wait-and-resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pedestrian-crosses-exit-path",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "3dc505096107038c7b72f03efe632728721537cb6aa423cb5cbf3b4927df1e00"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "3dc505096107038c7b72f03efe632728721537cb6aa423cb5cbf3b4927df1e00"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "3dc505096107038c7b72f03efe632728721537cb6aa423cb5cbf3b4927df1e00"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "5fc10641f3ad1846c07a9290006cb5444d2986bdba91738bc4012bcc151a36ac",
+    "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "a4fcc13a129d67f9b3d55033d6d51977fbd04d3f9e2c89cf6e9bf2e0ffb4d0c4"
+  },
+  "replaySha256": "a0afc6197590fe25b227710add77af909ca82624b74382db53c30c1ef24a4ff3",
+  "diagnostics": [
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

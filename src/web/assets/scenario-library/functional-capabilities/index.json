@@ -1,0 +1,3344 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "functional-capabilities-fc-002-006",
+      "semanticRevision": "20261115-capability-v1",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-002-006",
+      "title": "跟车行驶功能 · 静态目标物避让能力",
+      "file": "FC-002-006.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "高速公路通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-002",
+        "associatedUnitIds": [],
+        "capability": "静态目标物避让能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-002-006",
+        "contextFamilies": [
+          "高速公路通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-002",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-002-cap-006"
+            ],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "高速公路本车道前方存在静止车辆，主车参考轨迹减速停车。可泛化主车速度与静止障碍物初始距离，并保留实际双制动评估。参数为工程示例，未接入被测系统。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-002-006/scene.xosc",
+      "map": "functional-capabilities/FC-002-006/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-002-006/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-002-006/preview.json",
+      "mapPreview": "functional-capabilities/FC-002-006/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-002-006/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "高速公路通行"
+        ],
+        "ego": [
+          "跟车行驶功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "follow-stop"
+        ]
+      },
+      "tags": [
+        "高速公路通行",
+        "跟车行驶功能",
+        "follow-stop",
+        "工程矩阵",
+        "静态目标物避让能力",
+        "静止车辆",
+        "初始间距",
+        "高速公路"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-002-cap-006"
+        ],
+        "sourceRows": [
+          21
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证"
+    },
+    {
+      "id": "functional-capabilities-fc-029-003",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-029-003",
+      "title": "驾驶员脱离监测功能 · 驾驶员离位监测能力",
+      "file": "FC-029-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-029",
+        "associatedUnitIds": [],
+        "capability": "驾驶员离位监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-029-003",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-029",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-029-cap-003"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "驾驶员离位监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-029-003/scene.xosc",
+      "map": "functional-capabilities/FC-029-003/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-029-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-029-003/preview.json",
+      "mapPreview": "functional-capabilities/FC-029-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-029-003/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "驾驶员脱离监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "驾驶员脱离监测功能",
+        "state-stop",
+        "工程矩阵",
+        "驾驶员离位监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-029-003/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-029-cap-003"
+        ],
+        "sourceRows": [
+          188
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-029-003/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-029-003/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-029-003/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-029-004",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-029-004",
+      "title": "驾驶员脱离监测功能 · 驾驶员脱手监测能力",
+      "file": "FC-029-004.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-029",
+        "associatedUnitIds": [],
+        "capability": "驾驶员脱手监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-029-004",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-029",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-029-cap-004"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "驾驶员脱手监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-029-004/scene.xosc",
+      "map": "functional-capabilities/FC-029-004/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-029-004/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-029-004/preview.json",
+      "mapPreview": "functional-capabilities/FC-029-004/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-029-004/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "驾驶员脱离监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "驾驶员脱离监测功能",
+        "state-stop",
+        "工程矩阵",
+        "驾驶员脱手监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-029-004/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-029-cap-004"
+        ],
+        "sourceRows": [
+          189
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-029-004/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-029-004/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-029-004/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-030-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-030-001",
+      "title": "后援用户接管能力监测功能 · 后援用户姿态监测能力",
+      "file": "FC-030-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-030",
+        "associatedUnitIds": [],
+        "capability": "后援用户姿态监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-030-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-030",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-030-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "后援用户姿态监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-030-001/scene.xosc",
+      "map": "functional-capabilities/FC-030-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-030-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-030-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-030-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-030-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "后援用户接管能力监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "后援用户接管能力监测功能",
+        "state-stop",
+        "工程矩阵",
+        "后援用户姿态监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-030-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-030-cap-001"
+        ],
+        "sourceRows": [
+          190
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-030-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-030-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-030-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-030-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-030-002",
+      "title": "后援用户接管能力监测功能 · 后援用户分心监测能力",
+      "file": "FC-030-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-030",
+        "associatedUnitIds": [],
+        "capability": "后援用户分心监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-030-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-030",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-030-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "后援用户分心监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-030-002/scene.xosc",
+      "map": "functional-capabilities/FC-030-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-030-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-030-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-030-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-030-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "后援用户接管能力监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "后援用户接管能力监测功能",
+        "state-stop",
+        "工程矩阵",
+        "后援用户分心监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-030-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-030-cap-002"
+        ],
+        "sourceRows": [
+          191
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-030-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-030-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-030-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-030-003",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-030-003",
+      "title": "后援用户接管能力监测功能 · 后援用户疲劳监测能力",
+      "file": "FC-030-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-030",
+        "associatedUnitIds": [],
+        "capability": "后援用户疲劳监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-030-003",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-030",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-030-cap-003"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "后援用户疲劳监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-030-003/scene.xosc",
+      "map": "functional-capabilities/FC-030-003/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-030-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-030-003/preview.json",
+      "mapPreview": "functional-capabilities/FC-030-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-030-003/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "后援用户接管能力监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "后援用户接管能力监测功能",
+        "state-stop",
+        "工程矩阵",
+        "后援用户疲劳监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-030-003/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-030-cap-003"
+        ],
+        "sourceRows": [
+          192
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-030-003/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-030-003/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-030-003/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-030-004",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-030-004",
+      "title": "后援用户接管能力监测功能 · 后援用户离位监测能力",
+      "file": "FC-030-004.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-030",
+        "associatedUnitIds": [],
+        "capability": "后援用户离位监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-030-004",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-030",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-030-cap-004"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "后援用户离位监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-030-004/scene.xosc",
+      "map": "functional-capabilities/FC-030-004/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-030-004/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-030-004/preview.json",
+      "mapPreview": "functional-capabilities/FC-030-004/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-030-004/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "后援用户接管能力监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "后援用户接管能力监测功能",
+        "state-stop",
+        "工程矩阵",
+        "后援用户离位监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-030-004/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-030-cap-004"
+        ],
+        "sourceRows": [
+          193
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-030-004/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-030-004/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-030-004/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-030-005",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-030-005",
+      "title": "后援用户接管能力监测功能 · 后援用户脱手监测能力",
+      "file": "FC-030-005.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-030",
+        "associatedUnitIds": [],
+        "capability": "后援用户脱手监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-030-005",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-030",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-030-cap-005"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "后援用户脱手监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-030-005/scene.xosc",
+      "map": "functional-capabilities/FC-030-005/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-030-005/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-030-005/preview.json",
+      "mapPreview": "functional-capabilities/FC-030-005/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-030-005/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "后援用户接管能力监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "后援用户接管能力监测功能",
+        "state-stop",
+        "工程矩阵",
+        "后援用户脱手监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-030-005/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-030-cap-005"
+        ],
+        "sourceRows": [
+          194
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-030-005/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-030-005/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-030-005/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-031-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-031-002",
+      "title": "激活和退出 · 故障退出能力",
+      "file": "FC-031-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-031",
+        "associatedUnitIds": [],
+        "capability": "故障退出能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-031-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-031",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-031-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "故障退出能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-031-002/scene.xosc",
+      "map": "functional-capabilities/FC-031-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-031-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-031-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-031-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-031-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "激活和退出"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "激活和退出",
+        "state-stop",
+        "工程矩阵",
+        "故障退出能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-031-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-031-cap-002"
+        ],
+        "sourceRows": [
+          196
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-031-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-031-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-031-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-031-003",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-031-003",
+      "title": "激活和退出 · 失效退出能力",
+      "file": "FC-031-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-031",
+        "associatedUnitIds": [],
+        "capability": "失效退出能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-031-003",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-031",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-031-cap-003"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "失效退出能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-031-003/scene.xosc",
+      "map": "functional-capabilities/FC-031-003/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-031-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-031-003/preview.json",
+      "mapPreview": "functional-capabilities/FC-031-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-031-003/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "激活和退出"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "激活和退出",
+        "state-stop",
+        "工程矩阵",
+        "失效退出能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-031-003/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-031-cap-003"
+        ],
+        "sourceRows": [
+          197
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-031-003/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-031-003/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-031-003/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-032-003",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-032-003",
+      "title": "干预响应功能 · 车抑制人干预能力",
+      "file": "FC-032-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-032",
+        "associatedUnitIds": [],
+        "capability": "车抑制人干预能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-032-003",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-032",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-032-cap-003"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "车抑制人干预能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-032-003/scene.xosc",
+      "map": "functional-capabilities/FC-032-003/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-032-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-032-003/preview.json",
+      "mapPreview": "functional-capabilities/FC-032-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-032-003/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "干预响应功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "干预响应功能",
+        "state-stop",
+        "工程矩阵",
+        "车抑制人干预能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-032-003/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-032-cap-003"
+        ],
+        "sourceRows": [
+          200
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-032-003/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-032-003/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-032-003/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-036-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-036-001",
+      "title": "环境显示与报警功能 · 环境还原显示能力",
+      "file": "FC-036-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-036",
+        "associatedUnitIds": [],
+        "capability": "环境还原显示能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-036-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-036",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-036-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "环境还原显示能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-036-001/scene.xosc",
+      "map": "functional-capabilities/FC-036-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-036-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-036-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-036-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-036-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "WarningObstacle",
+          "type": "truck"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "环境显示与报警功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "环境显示与报警功能",
+        "state-stop",
+        "工程矩阵",
+        "环境还原显示能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-036-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-036-cap-001"
+        ],
+        "sourceRows": [
+          206
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "WarningObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 95,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-036-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-036-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-036-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-036-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-036-002",
+      "title": "环境显示与报警功能 · 用户操作提示能力",
+      "file": "FC-036-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-036",
+        "associatedUnitIds": [],
+        "capability": "用户操作提示能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-036-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-036",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-036-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "用户操作提示能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-036-002/scene.xosc",
+      "map": "functional-capabilities/FC-036-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-036-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-036-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-036-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-036-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "环境显示与报警功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "环境显示与报警功能",
+        "state-stop",
+        "工程矩阵",
+        "用户操作提示能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-036-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-036-cap-002"
+        ],
+        "sourceRows": [
+          207
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-036-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-036-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-036-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-036-003",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-036-003",
+      "title": "环境显示与报警功能 · 故障报警能力",
+      "file": "FC-036-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-036",
+        "associatedUnitIds": [],
+        "capability": "故障报警能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-036-003",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-036",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-036-cap-003"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "故障报警能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-036-003/scene.xosc",
+      "map": "functional-capabilities/FC-036-003/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-036-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-036-003/preview.json",
+      "mapPreview": "functional-capabilities/FC-036-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-036-003/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "环境显示与报警功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "环境显示与报警功能",
+        "state-stop",
+        "工程矩阵",
+        "故障报警能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-036-003/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-036-cap-003"
+        ],
+        "sourceRows": [
+          208
+        ],
+        "priority": 1
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-036-003/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-036-003/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-036-003/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-029-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-029-001",
+      "title": "驾驶员脱离监测功能 · 驾驶员分心监测能力",
+      "file": "FC-029-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-029",
+        "associatedUnitIds": [],
+        "capability": "驾驶员分心监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-029-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-029",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-029-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "驾驶员分心监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-029-001/scene.xosc",
+      "map": "functional-capabilities/FC-029-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-029-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-029-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-029-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-029-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "驾驶员脱离监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "驾驶员脱离监测功能",
+        "state-stop",
+        "工程矩阵",
+        "驾驶员分心监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-029-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-029-cap-001"
+        ],
+        "sourceRows": [
+          186
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-029-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-029-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-029-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-029-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-029-002",
+      "title": "驾驶员脱离监测功能 · 驾驶员疲劳监测能力",
+      "file": "FC-029-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-029",
+        "associatedUnitIds": [],
+        "capability": "驾驶员疲劳监测能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-029-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-029",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-029-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "驾驶员疲劳监测能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-029-002/scene.xosc",
+      "map": "functional-capabilities/FC-029-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-029-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-029-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-029-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-029-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "驾驶员脱离监测功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "驾驶员脱离监测功能",
+        "state-stop",
+        "工程矩阵",
+        "驾驶员疲劳监测能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-029-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-029-cap-002"
+        ],
+        "sourceRows": [
+          187
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-029-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-029-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-029-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-031-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-031-001",
+      "title": "激活和退出 · 探测ODC边界能力",
+      "file": "FC-031-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-031",
+        "associatedUnitIds": [],
+        "capability": "探测ODC边界能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-031-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-031",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-031-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "探测ODC边界能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-031-001/scene.xosc",
+      "map": "functional-capabilities/FC-031-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-031-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-031-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-031-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-031-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "激活和退出"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "激活和退出",
+        "state-stop",
+        "工程矩阵",
+        "探测ODC边界能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-031-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-031-cap-001"
+        ],
+        "sourceRows": [
+          195
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-031-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-031-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-031-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-032-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-032-001",
+      "title": "干预响应功能 · 横向干预响应能力",
+      "file": "FC-032-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-032",
+        "associatedUnitIds": [],
+        "capability": "横向干预响应能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-032-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-032",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-032-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "横向干预响应能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-032-001/scene.xosc",
+      "map": "functional-capabilities/FC-032-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-032-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-032-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-032-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-032-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "干预响应功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "干预响应功能",
+        "state-stop",
+        "工程矩阵",
+        "横向干预响应能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-032-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-032-cap-001"
+        ],
+        "sourceRows": [
+          198
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-032-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-032-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-032-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-032-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-032-002",
+      "title": "干预响应功能 · 纵向干预响应能力",
+      "file": "FC-032-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-032",
+        "associatedUnitIds": [],
+        "capability": "纵向干预响应能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-032-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-032",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-032-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "纵向干预响应能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-032-002/scene.xosc",
+      "map": "functional-capabilities/FC-032-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-032-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-032-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-032-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-032-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "干预响应功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "干预响应功能",
+        "state-stop",
+        "工程矩阵",
+        "纵向干预响应能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-032-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-032-cap-002"
+        ],
+        "sourceRows": [
+          199
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-032-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-032-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-032-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-033-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-033-001",
+      "title": "驾驶员超控功能 · 横向超控能力",
+      "file": "FC-033-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-033",
+        "associatedUnitIds": [],
+        "capability": "横向超控能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-033-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-033",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-033-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "横向超控能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-033-001/scene.xosc",
+      "map": "functional-capabilities/FC-033-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-033-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-033-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-033-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-033-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "驾驶员超控功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "驾驶员超控功能",
+        "state-stop",
+        "工程矩阵",
+        "横向超控能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-033-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-033-cap-001"
+        ],
+        "sourceRows": [
+          201
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-033-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-033-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-033-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-033-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-033-002",
+      "title": "驾驶员超控功能 · 纵向超控能力",
+      "file": "FC-033-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-033",
+        "associatedUnitIds": [],
+        "capability": "纵向超控能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-033-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-033",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-033-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "纵向超控能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-033-002/scene.xosc",
+      "map": "functional-capabilities/FC-033-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-033-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-033-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-033-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-033-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "驾驶员超控功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "驾驶员超控功能",
+        "state-stop",
+        "工程矩阵",
+        "纵向超控能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-033-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-033-cap-002"
+        ],
+        "sourceRows": [
+          202
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-033-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-033-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-033-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-034-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-034-001",
+      "title": "接管功能 · 接管有效性判定能力",
+      "file": "FC-034-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-034",
+        "associatedUnitIds": [],
+        "capability": "接管有效性判定能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-034-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-034",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-034-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "接管有效性判定能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-034-001/scene.xosc",
+      "map": "functional-capabilities/FC-034-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-034-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-034-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-034-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-034-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "接管功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "接管功能",
+        "state-stop",
+        "工程矩阵",
+        "接管有效性判定能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-034-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-034-cap-001"
+        ],
+        "sourceRows": [
+          203
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-034-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-034-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-034-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-035-001",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-035-001",
+      "title": "功能状态显示功能 · 导航路径显示能力",
+      "file": "FC-035-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-035",
+        "associatedUnitIds": [],
+        "capability": "导航路径显示能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-035-001",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-035",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-035-cap-001"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "导航路径显示能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-035-001/scene.xosc",
+      "map": "functional-capabilities/FC-035-001/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-035-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-035-001/preview.json",
+      "mapPreview": "functional-capabilities/FC-035-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-035-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "功能状态显示功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "功能状态显示功能",
+        "state-stop",
+        "工程矩阵",
+        "导航路径显示能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-035-001/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-035-cap-001"
+        ],
+        "sourceRows": [
+          204
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-035-001/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-035-001/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-035-001/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    },
+    {
+      "id": "functional-capabilities-fc-035-002",
+      "semanticRevision": "20261115-traffic-v2",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FC-035-002",
+      "title": "功能状态显示功能 · 决策状态显示能力",
+      "file": "FC-035-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "人机交互类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-035",
+        "associatedUnitIds": [],
+        "capability": "决策状态显示能力",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FC-035-002",
+        "contextFamilies": [
+          "人机交互类功能单元"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-035",
+            "role": "primary",
+            "capabilityIds": [
+              "fu-20260524-035-cap-002"
+            ],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "决策状态显示能力：XOSC显式记录本地状态、触发条件及事件顺序，主车按参考轨迹减速停车。可调整输入时刻与轨迹速度倍率。人体状态、控制权与HMI接口为工程注入，真实接口未验证。典型交通干扰为本车道静止车辆；状态时刻与参考运动同步缩放，原功能输入保留。",
+      "source": "202605功能单元目录及工程矩阵",
+      "scenario": "functional-capabilities/FC-035-002/scene.xosc",
+      "map": "functional-capabilities/FC-035-002/map.xodr",
+      "catalogs": [
+        "functional-capabilities/FC-035-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-capabilities/FC-035-002/preview.json",
+      "mapPreview": "functional-capabilities/FC-035-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-capabilities/FC-035-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "StaticObstacle",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "人机交互类功能单元"
+        ],
+        "ego": [
+          "功能状态显示功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "state-stop"
+        ]
+      },
+      "tags": [
+        "人机交互类功能单元",
+        "功能状态显示功能",
+        "state-stop",
+        "工程矩阵",
+        "决策状态显示能力",
+        "本地状态与事件",
+        "真实接口未验证",
+        "静止车辆交通干扰",
+        "原始功能输入保留"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        },
+        {
+          "name": "原始无交通干扰功能输入",
+          "url": "/assets/scenario-library/functional-capabilities/FC-035-002/input-reference/scene.xosc",
+          "scope": "原始字段、场景文件及执行回放完整保留；新增交通干扰不替代真实接口验收"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-input-validated",
+      "capabilityCampaign": {
+        "id": "functional-capabilities-20261115",
+        "capabilityIds": [
+          "fu-20260524-035-cap-002"
+        ],
+        "sourceRows": [
+          205
+        ],
+        "priority": 2
+      },
+      "generationRequirements": {
+        "nominalCount": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "trafficInterference": {
+        "actor": "StaticObstacle",
+        "type": "stationary-vehicle",
+        "defaultDistance": 100,
+        "engineeringExample": true,
+        "originalStateInputsRetained": true
+      },
+      "executionValidated": true,
+      "capabilityInputStatus": "engineering-input-validated",
+      "validationScope": "engineering-input-and-reference-motion",
+      "validation": "工程输入与参考轨迹已校验；具体场景30/10/10单独统计，真实接口和被测系统能力未验证",
+      "originalInputReference": {
+        "scenario": "functional-capabilities/FC-035-002/input-reference/scene.xosc",
+        "map": "functional-capabilities/FC-035-002/input-reference/map.xodr",
+        "catalogs": [
+          "functional-capabilities/FC-035-002/input-reference/FunctionalActors.xosc"
+        ]
+      }
+    }
+  ]
+}

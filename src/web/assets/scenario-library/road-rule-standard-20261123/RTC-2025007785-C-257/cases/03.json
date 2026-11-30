@@ -1,0 +1,39 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-257-03",
+  "requirementId": "RTC-2025007785-C-257",
+  "templateId": "rule-standard-RTC-2025007785-C-257",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十一条",
+    "legalTextFragment": "机动车在高速公路上行驶，遇有雾、雨、雪、沙尘、冰雹等低能见度气象条件时，应当遵守下列规定：（一）能见度小于200米时，开启雾灯、近光灯、示廓灯和前后位灯，车速不得超过每小时60公里，与同车道前车保持100米以上的距离；（二）能见度小于100米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时40公里，与同车道前车保持50米以上的距离；（三）能见度小于50米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时20公里，并从最近的出口尽快驶离高速公路。遇有前款规定情形时，高速公路管理部门应当通过显示屏等方式发布速度限制、保持车距等提示信息。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 14,
+    "observationSeconds": 22,
+    "triggerDelaySeconds": 1.4,
+    "visibilityM": 49,
+    "engineeringFrictionCoefficient": 0.35,
+    "engineeringLeadGapM": 44,
+    "engineeringRelativeSpeedKmh": -5
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "高速公路能见度小于50米行驶；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "气象、路面附着与传感器可见性模型",
+    "前车、相邻车辆和道路通行条件"
+  ]
+}

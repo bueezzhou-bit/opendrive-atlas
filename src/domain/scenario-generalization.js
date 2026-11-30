@@ -1,8 +1,10 @@
+import {samplingGrid,quantizeGeneralizationValue,onSamplingGrid} from './scenario-sampling-grid.js';
 import {MAX_GENERALIZATION_ENTRIES,MAX_GENERALIZATION_ATTEMPTS,GENERALIZATION_XML_BYTES} from './scenario-generalization-budget.js';
 import {inspectScenario} from './scenario-import.js';
-import {attachDimensionEvidence} from './scenario-dimension-evidence.js';
+import {attachDimensionEvidence,attachDimensionUnits} from './scenario-dimension-evidence.js';
 import {inspectScenarioActions,applyScenarioActionEdit} from './scenario-action-edit.js';
 import {child,children,descendants,xmlEscape} from './xml-lite.js';
+import {validateScenarioTrajectories} from './scenario-trajectory-validation.js';
 
 const numericTypes=new Set(['double','float','int','integer','long','short','unsignedInt','unsignedShort']);
 const integerTypes=new Set(['int','integer','long','short','unsignedInt','unsignedShort']);
@@ -57,7 +59,28 @@ function declarationCheck(data,values){
 }
 
 /** Discover only declared numeric parameters and already allowlisted inline Action fields. */
-export function generalizationDimensions(xml,{catalogs=[],parameters={},includeEvidence=false}={}){
+const segmentAxes={x:'X 平移',y:'Y 平移',z:'Z 平移',s:'道路纵向平移',offset:'车道横向平移',time:'点时间平移'};
+const segmentPattern=/^segment:(scenario:[\d.]+):(\d+):(\d+):(x|y|z|s|offset|time)$/;
+
+export function trajectorySegmentDimension(dimensions,id){
+ const match=String(id).match(segmentPattern);if(!match)return null;
+ const [,actionId,startText,endText,axis]=match,start=Number(startText),end=Number(endText);
+ if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<1||end<=start||end-start>=10000)return null;
+ const members=dimensions.filter(d=>d.actionId===actionId&&d.trajectoryAxis===axis&&d.trajectoryPoint>=start&&d.trajectoryPoint<=end);
+ if(members.length!==end-start+1)return null;
+ const {unit,usage}=members[0],minimums=members.filter(d=>d.min!==undefined).map(d=>d.min-d.value),maximums=members.filter(d=>d.max!==undefined).map(d=>d.max-d.value);
+ return {id,label:`${usage[0].actor} · ${usage[0].action} · 轨迹段 ${start}–${end} · ${segmentAxes[axis]}`,source:'action',actionId,unit,value:0,type:'double',integer:false,usage,
+  min:minimums.length?Math.max(...minimums):undefined,max:maximums.length?Math.min(...maximums):undefined,
+  segmentFields:members.map(({fieldKey,value})=>({fieldKey,value}))};
+}
+
+function actionOverrides(dimensions,values){
+ return dimensions.filter(d=>d.source==='action').flatMap(d=>d.segmentFields
+  ? d.segmentFields.map(field=>[d.actionId,field.fieldKey,Number((field.value+values[d.id]).toPrecision(15))])
+  : [[d.actionId,d.fieldKey,values[d.id]]]);
+}
+
+export function generalizationDimensions(xml,{catalogs=[],parameters={},includeEvidence=false,segmentIds=[]}={}){
  const data=rootData(xml,parameters),dimensions=[],diagnostics=[],byParameter=new Map(),seenFields=new Set();
  for(const node of data.declarations){const {name,parameterType:type}=node.attributes;if(!numericTypes.has(type))continue;const resolved=data.resolve(name);
   if(!resolved){diagnostics.push(`参数 ${name} 不是可安全解析的有限数值，未列为采样维度。`);continue;}
@@ -68,17 +91,20 @@ export function generalizationDimensions(xml,{catalogs=[],parameters={},includeE
  }
  for(const node of data.declarations){const resolved=data.resolve(node.attributes.name);if(resolved?.name!==node.attributes.name&&byParameter.has(resolved?.name))mergeBounds(byParameter.get(resolved.name),node);}
  for(const action of inspectScenarioActions(xml,{catalogs,parameters}).actions){if(action.sourceKind!=='scenario'||action.readonlyReason)continue;
+  if(action.generalizationDisabledReason){diagnostics.push(action.actor+'：'+action.generalizationDisabledReason);continue;}
   for(const field of action.fields){if(field.kind!=='number'||!field.present||seenFields.has(field.key))continue;seenFields.add(field.key);const unit=fieldUnit(field,data.info.root),usage={actionId:action.id,action:action.name,actor:action.actor,field:field.label,fieldKey:field.key,unit},ref=String(field.value).trim().match(referencePattern);
    if(ref){const name=ref[1],resolved=isRootReference(data.info.root,field.nodePath,name)?data.resolve(name):null,dimension=resolved?byParameter.get(resolved.name):null;
     if(!dimension){diagnostics.push(`动作 ${action.name} 的 ${field.label} 引用局部或不可解析参数，未重复采样。`);continue;}
     dimension.usage.push(usage);dimension.integer||=Boolean(field.integer);if(field.min!==undefined&&(dimension.min===undefined||field.min>=dimension.min)){if(dimension.min!==field.min)dimension.exclusiveMin=false;dimension.min=field.min;dimension.exclusiveMin||=Boolean(field.exclusiveMin);}if(field.max!==undefined&&(dimension.max===undefined||field.max<dimension.max)){dimension.max=field.max;dimension.exclusiveMax=false;}if(field.rateConvention)dimension.rateConvention=field.rateConvention;continue;
    }
    if(!finite(field.value)){diagnostics.push(`动作 ${action.name} 的 ${field.label} 含表达式，保留原定义且不执行表达式。`);continue;}
-   dimensions.push({id:'action:'+field.key,label:action.actor+' · '+action.name+' · '+field.label,source:'action',actionId:action.id,fieldKey:field.key,value:Number(field.value),unit,type:'double',integer:Boolean(field.integer),min:field.min,max:field.max,rateConvention:field.rateConvention,exclusiveMin:field.exclusiveMin,usage:[usage]});
+   dimensions.push({id:'action:'+field.key,label:action.actor+' · '+action.name+' · '+field.label,source:'action',actionId:action.id,fieldKey:field.key,trajectoryPoint:field.trajectoryPoint,trajectoryAxis:field.trajectoryAxis,trajectoryRoad:field.trajectoryRoad,value:Number(field.value),unit,type:'double',integer:Boolean(field.integer),min:field.min,max:field.max,rateConvention:field.rateConvention,exclusiveMin:field.exclusiveMin,usage:[usage]});
   }
  }
  for(const dimension of dimensions.filter(d=>d.source==='parameter'))dimension.unit=[...new Set(dimension.usage.map(u=>u.unit).filter(Boolean))].join(' / ');
+ attachDimensionUnits(data.info.root,dimensions,data.resolve);
  if(includeEvidence)attachDimensionEvidence(xml,data.info.root,dimensions,data.resolve);
+ for(const id of new Set(segmentIds)){const segment=trajectorySegmentDimension(dimensions,id);if(segment)dimensions.push(segment);}
  return {dimensions,diagnostics};
 }
 
@@ -94,10 +120,12 @@ export function generalizationRangeIssue(dimension,config){
 }
 
 function settings(input,available){
- if(!Array.isArray(input)||input.length<1||input.length>12)throw Error('请选择 1–12 个泛化维度');const seen=new Set();
- return input.map(config=>{const dimension=available.find(d=>d.id===config.id);if(!dimension||seen.has(config.id))throw Error('泛化维度未知或重复');seen.add(config.id);const min=number(config.min),max=number(config.max),distribution=config.distribution??'uniform';
+ if(!Array.isArray(input)||input.length<1||input.length>12)throw Error('请选择 1–12 个泛化维度');const seen=new Set(),fields=new Set();
+ return input.map(config=>{const dimension=available.find(d=>d.id===config.id);if(!dimension||seen.has(config.id))throw Error('泛化维度未知或重复');seen.add(config.id);
+  if(dimension.source==='action')for(const field of dimension.segmentFields??[dimension]){if(fields.has(field.fieldKey))throw Error('轨迹段与单点或其他轨迹段重复修改同一字段');fields.add(field.fieldKey);}
+  const min=number(config.min),max=number(config.max),distribution=config.distribution??'uniform';
   const issue=generalizationRangeIssue(dimension,config);if(issue)throw Error(issue.message);
-  if(!['uniform','gaussian','empirical'].includes(distribution))throw Error('未知参数分布');const item={...dimension,min,max,distribution};
+  if(!['uniform','gaussian','empirical'].includes(distribution))throw Error('未知参数分布');const item={...dimension,min,max,distribution,...(config.step!==undefined?{step:config.step}:{})};samplingGrid(item);
   if(distribution==='gaussian'){item.mean=config.mean===undefined?min+(max-min)/2:number(config.mean);item.std=config.std===undefined?(max-min)/6||1:number(config.std);if(!Number.isFinite(item.mean)||item.mean<min||item.mean>max||!Number.isFinite(item.std)||item.std<=0)throw Error('高斯均值须在范围内，标准差须为正有限数值');}
   if(distribution==='empirical'){if(!Array.isArray(config.values)||!config.values.length||config.values.length>1024)throw Error('经验分布需要 1–1024 个带权数值');const weights=new Map();for(const entry of config.values){const value=number(typeof entry==='object'&&entry!==null?entry.value:entry),weight=typeof entry==='object'&&entry!==null?number(entry.weight??1):1;if(!Number.isFinite(value)||value<min||value>max||dimension.integer&&!Number.isSafeInteger(value)||!Number.isFinite(weight)||weight<=0)throw Error('经验分布的数值须在范围内，权重须为正有限数值');weights.set(value,(weights.get(value)??0)+weight);}const total=[...weights.values()].reduce((a,b)=>a+b,0);if(!Number.isFinite(total))throw Error('经验分布权重总和过大');item.values=[...weights].map(([value,weight])=>({value,weight:weight/total}));}
   return item;
@@ -105,7 +133,7 @@ function settings(input,available){
 }
 /** Normalized source-backed dimensions for the serializable feedback search. */
 export function generalizationSearchSpace(xml,{catalogs=[],parameters={},dimensions:input}={}){
- const discovery=generalizationDimensions(xml,{catalogs,parameters});return {dimensions:settings(input,discovery.dimensions),diagnostics:discovery.diagnostics};
+ const discovery=generalizationDimensions(xml,{catalogs,parameters,segmentIds:Array.isArray(input)?input.slice(0,12).map(d=>d?.id).filter(id=>String(id).startsWith("segment:")):[]});return {dimensions:settings(input,discovery.dimensions),diagnostics:discovery.diagnostics};
 }
 function boundaryValues(dimension){return dimension.min===dimension.max?[]:[dimension.min,dimension.max].filter(value=>dimension.distribution!=='empirical'||dimension.values.some(item=>item.value===value));}
 function sample(dimension,random){
@@ -133,7 +161,7 @@ function patchParameters(xml,root,overrides){
 }
 function materialize(xml,data,dimensions,values,catalogs){
  const parameters={...data.configured};for(const d of dimensions)if(d.source==='parameter')parameters[d.parameterName]=String(values[d.id]);let output=patchParameters(xml,data.info.root,parameters);
- const groups=new Map();for(const d of dimensions)if(d.source==='action'){if(!groups.has(d.actionId))groups.set(d.actionId,{});groups.get(d.actionId)[d.fieldKey]=String(values[d.id]);}
+ const groups=new Map();for(const [id,key,value] of actionOverrides(dimensions,values)){if(!groups.has(id))groups.set(id,{});groups.get(id)[key]=String(value);}
  for(const [id,fields]of groups){const selection=inspectScenarioActions(output,{catalogs,parameters}).actions.find(action=>action.id===id);output=applyScenarioActionEdit(output,selection,{catalogs,parameters,values:fields}).xml;}
  inspectScenario(output);return {xml:output,parameters};
 }
@@ -149,6 +177,14 @@ function coverageReport(dimensions,seen,bins,target,groups){
  if(!groups)return {model:'marginal-bins-v1',bins,target,total:marginalTotal,covered:marginalCovered,ratio:marginalCovered/marginalTotal,perDimension,reached:marginalCovered/marginalTotal+1e-12>=target};
  const combinations=groups.map(g=>({ids:g.dims.map(d=>d.id),shape:g.dims.map(d=>binCount(d,bins)),total:g.total,covered:g.seen.size,ratio:g.seen.size/g.total,reached:g.seen.size/g.total+1e-12>=target})),total=combinations.reduce((n,g)=>n+g.total,0),covered=combinations.reduce((n,g)=>n+g.covered,0);
  return {model:'pairwise-bins-v1',bins,target,total,covered,ratio:covered/total,perDimension,combinations,reached:combinations.every(g=>g.reached),minimumGroupRatio:Math.min(...combinations.map(g=>g.ratio)),denominator:'configured-rectangular-bins',feasibility:'unproven'};
+}
+
+/** Apply the same configured-grid denominator to persisted, qualified samples across rounds. */
+export function cumulativeGeneralizationCoverage(dimensions,values,{bins=4,target=.8,criticalDimensions=[]}={}){
+ if(!Array.isArray(dimensions)||!dimensions.length||dimensions.length>12||!Number.isInteger(bins)||bins<2||bins>12||!Number.isFinite(target)||target<=0||target>1)throw Error('累计覆盖配置无效');
+ const groups=combinationGroups(dimensions,bins,criticalDimensions),seen=new Map(dimensions.map(d=>[d.id,new Set()]));
+ for(const sample of values){if(!dimensions.every(d=>Number.isFinite(sample[d.id])&&sample[d.id]>=d.min&&sample[d.id]<=d.max))continue;for(const d of dimensions)seen.get(d.id).add(binOf(sample[d.id],d,bins));for(const group of groups)group.seen.add(group.dims.map(d=>binOf(sample[d.id],d,bins)).join('/'));}
+ return coverageReport(dimensions,seen,bins,target,groups);
 }
 
 /** The first accepted prefix reaching every configured combination coverage target for this exact seed and
@@ -171,25 +207,29 @@ export function generatePlannedNominalVariants(xml,options={}){
 /** Materialize deterministic, bounded, traceable source XOSC variants. This is sampling, not simulator validation. */
 export function generateScenarioVariants(xml,{catalogs=[],parameters={},dimensions:input,kind='nominal',count=20,seed='1',goal='count',coverageBins=5,coverageTarget=1,coverageModel='marginal-bins-v1',criticalDimensions=[],complexity=1,rarity=0,constraints=[],attemptLimit,proposals,planOnly=false}={}){
  if(!['nominal','danger','edge'].includes(kind)||!['count','coverage'].includes(goal))throw Error('泛化类型或目标无效');if(!Number.isInteger(count)||count<1||count>MAX_GENERALIZATION_ENTRIES)throw Error('单次泛化数量超过资源保护边界');if(!Number.isInteger(coverageBins)||coverageBins<2||coverageBins>12||!Number.isFinite(coverageTarget)||coverageTarget<=0||coverageTarget>1)throw Error('覆盖目标需要 2–12 个分箱和 (0,1] 比例');if(String(seed).length>256)throw Error('随机种子过长');
- const data=rootData(xml,parameters),discovery=generalizationDimensions(xml,{catalogs,parameters}),dimensions=settings(input,discovery.dimensions),ids=new Set(dimensions.map(d=>d.id));
+ const data=rootData(xml,parameters),discovery=generalizationDimensions(xml,{catalogs,parameters,segmentIds:Array.isArray(input)?input.slice(0,12).map(d=>d?.id).filter(id=>String(id).startsWith("segment:")):[]}),dimensions=settings(input,discovery.dimensions),ids=new Set(dimensions.map(d=>d.id));
  if(!Number.isInteger(complexity)||complexity<1||complexity>dimensions.length||!Number.isFinite(rarity)||rarity<0||rarity>1)throw Error('边缘复杂度或稀缺性目标无效');
  if(!Array.isArray(constraints)||constraints.length>64)throw Error('组合约束过多或无效');for(const item of constraints)if(!ids.has(item.left)||!['<','<=','>','>=','==','!='].includes(item.op)||(item.right!==undefined?!ids.has(item.right):!finite(item.value)))throw Error('组合约束需要已选择维度和有限比较值');
  if(!['marginal-bins-v1','pairwise-bins-v1'].includes(coverageModel))throw Error('覆盖模型无效');const jointGroups=coverageModel==='pairwise-bins-v1'?combinationGroups(dimensions,coverageBins,criticalDimensions):null;
  const limit=attemptLimit??Math.min(MAX_GENERALIZATION_ATTEMPTS,Math.max(512,count*64));if(!Number.isInteger(limit)||limit<1||limit>MAX_GENERALIZATION_ATTEMPTS)throw Error('采样尝试上限超过资源保护边界');if(proposals!==undefined&&(!Array.isArray(proposals)||proposals.length>MAX_GENERALIZATION_ATTEMPTS))throw Error('显式候选需要有界数值列表');const initialCheck=declarationCheck(data,data.configured);if(initialCheck)throw Error('当前配置不满足'+initialCheck);
- const textBudget=64*1024*1024,random=randomGenerator(seed),variants=[],signatures=new Set(),seen=new Map(dimensions.map(d=>[d.id,new Set()])),rejections={duplicate:0,combination:0,sourceConstraint:0,distribution:0,boundary:0,rarity:0},diagnostics=[...discovery.diagnostics],eligibleBoundaries=dimensions.filter(d=>boundaryValues(d).length),boundaryUnsupported=kind==='edge'&&eligibleBoundaries.length<complexity,boundaryImpossible=proposals!==undefined&&boundaryUnsupported;let attempted=0,outputBytes=0,budgetReached=false,coverage=coverageReport(dimensions,seen,coverageBins,coverageTarget,jointGroups);
+ const textBudget=64*1024*1024,random=randomGenerator(seed),variants=[],signatures=new Set(),seen=new Map(dimensions.map(d=>[d.id,new Set()])),rejections={duplicate:0,combination:0,sourceConstraint:0,trajectory:0,distribution:0,boundary:0,rarity:0},diagnostics=[...discovery.diagnostics],eligibleBoundaries=dimensions.filter(d=>boundaryValues(d).length),boundaryUnsupported=kind==='edge'&&eligibleBoundaries.length<complexity,boundaryImpossible=proposals!==undefined&&boundaryUnsupported;let attempted=0,outputBytes=0,budgetReached=false,coverage=coverageReport(dimensions,seen,coverageBins,coverageTarget,jointGroups);
  if(boundaryUnsupported)diagnostics.push('配置分布的有效支持不足以满足边界组合维度数；不会伪造经验分布中不存在的端点。');
  while(!boundaryImpossible&&variants.length<count&&attempted<limit&&(proposals===undefined||attempted<proposals.length)){if(!planOnly&&variants.length&&outputBytes+xml.length*2>textBudget){budgetReached=true;break;}attempted++;let values={};
   if(proposals!==undefined){const proposal=proposals[attempted-1];if(!proposal||typeof proposal!=='object'||Array.isArray(proposal)||Object.keys(proposal).length!==dimensions.length||Object.keys(proposal).some(id=>!ids.has(id))){rejections.distribution++;continue;}values={...proposal};}
   else{for(const d of dimensions){const sampled=sample(d,random);values[d.id]=d.min===d.max?d.min:Math.max(d.min,Math.min(d.max,clean(sampled)));}if(kind==='edge'){const choices=eligibleBoundaries.map(d=>({d,order:random()})).sort((a,b)=>a.order-b.order);for(const {d}of choices.slice(0,complexity)){const ends=boundaryValues(d);values[d.id]=ends[Math.floor(random()*ends.length)];}}}
+  if(!dimensions.every(d=>Number.isFinite(values[d.id])&&values[d.id]>=d.min&&values[d.id]<=d.max)){rejections.distribution++;continue;}
+  for(const d of dimensions)values[d.id]=quantizeGeneralizationValue(values[d.id],d);
+  if(!dimensions.every(d=>onSamplingGrid(values[d.id],d)&&(d.distribution!=='empirical'||d.values.some(item=>item.value===values[d.id])))){rejections.distribution++;continue;}
   if(!dimensions.every(d=>Number.isFinite(values[d.id])&&values[d.id]>=d.min&&values[d.id]<=d.max&&(!d.integer||Number.isSafeInteger(values[d.id]))&&(d.distribution!=='empirical'||d.values.some(item=>item.value===values[d.id])))){rejections.distribution++;continue;}
   if(proposals!==undefined&&kind==='edge'&&dimensions.filter(d=>d.min!==d.max&&(values[d.id]===d.min||values[d.id]===d.max)).length<complexity){rejections.boundary++;continue;}
   if(!constraints.every(item=>compare(values[item.left],item.op,item.right!==undefined?values[item.right]:Number(item.value)))){rejections.combination++;continue;}
   const parametersCandidate={...data.configured};for(const d of dimensions)if(d.source==='parameter')parametersCandidate[d.parameterName]=values[d.id];if(declarationCheck(data,parametersCandidate)){rejections.sourceConstraint++;continue;}
+  try{validateScenarioTrajectories(data.info.root,{parameters:parametersCandidate,fields:Object.fromEntries(actionOverrides(dimensions,values).map(([,key,value])=>[key,value])),checkSegmentMotion:dimensions.some(d=>d.segmentFields)});}catch(error){rejections.trajectory++;if(!diagnostics.includes(error.message))diagnostics.push(error.message);continue;}
   const signature=JSON.stringify(dimensions.map(d=>values[d.id]));if(signatures.has(signature)){rejections.duplicate++;continue;}
   const mass=dimensions.reduce((product,d)=>product*binMass(values[d.id],d,coverageBins),1),rarityEstimate={score:Math.max(0,Math.min(1,1-mass)),binMass:mass,bins:coverageBins,assumption:'独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率'};
   if(kind==='edge'&&rarityEstimate.score+1e-12<rarity){rejections.rarity++;continue;}
   const configured=planOnly?{xml:'',parameters:parametersCandidate}:materialize(xml,data,dimensions,values,catalogs);if(variants.length&&outputBytes+configured.xml.length*2>textBudget){budgetReached=true;break;}outputBytes+=configured.xml.length*2;const identity=planOnly?signature:xml+'\0'+JSON.stringify(configured.parameters)+'\0'+kind+'\0'+String(seed)+'\0'+signature,id='gen-'+hash(identity)+hash(identity,2246822519),index=variants.length+1;
-  variants.push(planOnly?{id,values}:{id,label:({nominal:'标称',danger:'危险候选',edge:'边缘'})[kind]+' '+String(index).padStart(3,'0'),kind,...configured,values,status:'generated',provenance:{model:'parameter-sampling-v1',seed:String(seed),index,distributions:dimensions.map(d=>({id:d.id,min:d.min,max:d.max,distribution:d.distribution,...(d.distribution==='gaussian'?{mean:d.mean,std:d.std}:{}),...(d.distribution==='empirical'?{values:d.values}:{})})),complexity:kind==='edge'?dimensions.filter(d=>d.min!==d.max&&(values[d.id]===d.min||values[d.id]===d.max)).length:0,rarityEstimate,sourceFingerprint:hash(xml)+hash(xml,2246822519),validation:'参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈'}});
+  variants.push(planOnly?{id,values}:{id,label:({nominal:'标称',danger:'危险候选',edge:'边缘'})[kind]+' '+String(index).padStart(3,'0'),kind,...configured,values,status:'generated',provenance:{model:'parameter-sampling-v1',seed:String(seed),index,distributions:dimensions.map(d=>({id:d.id,min:d.min,max:d.max,distribution:d.distribution,...(d.step!==undefined?{step:d.step}:{}),...(d.distribution==='gaussian'?{mean:d.mean,std:d.std}:{}),...(d.distribution==='empirical'?{values:d.values}:{})})),complexity:kind==='edge'?dimensions.filter(d=>d.min!==d.max&&(values[d.id]===d.min||values[d.id]===d.max)).length:0,rarityEstimate,sourceFingerprint:hash(xml)+hash(xml,2246822519),validation:'参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈'}});
   signatures.add(signature);for(const d of dimensions)seen.get(d.id).add(binOf(values[d.id],d,coverageBins));if(jointGroups)for(const group of jointGroups)group.seen.add(group.dims.map(d=>binOf(values[d.id],d,coverageBins)).join('/'));coverage=coverageReport(dimensions,seen,coverageBins,coverageTarget,jointGroups);if(goal==='coverage'&&coverage.reached)break;
  }
  if(jointGroups)diagnostics.push('覆盖率统计所有两两分箱组合及选定的关键三维组合，每组均须达标；分母是配置矩形网格，未命中格不等于不可行，也不代表完整高维组合或真实交通风险覆盖。');else if(goal==='coverage')diagnostics.push('覆盖率仅指已选参数各自范围的边际分箱覆盖，不代表所有参数组合、行为或交通风险覆盖。');
@@ -199,3 +239,5 @@ export function generateScenarioVariants(xml,{catalogs=[],parameters={},dimensio
  if((goal==='count'&&variants.length<count)||(goal==='coverage'&&!coverage.reached))diagnostics.push(`采样未达到目标：已生成 ${variants.length}/${count}，${jointGroups?'组合':'边际'}覆盖 ${(coverage.ratio*100).toFixed(1)}%；保留不足和拒绝统计。`);
  return {variants,coverage,attempted,rejected:Object.values(rejections).reduce((a,b)=>a+b,0),rejections,diagnostics};
 }
+
+export {binOf as generalizationBin,combinationGroups as generalizationCombinationGroups};

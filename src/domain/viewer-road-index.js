@@ -7,7 +7,7 @@ export function createRoadIndexAccumulator(size,token){
   if(node.name==='road'){if(ids.has(node.attributes.id))throw Error('地图含重复道路 ID');ids.add(node.attributes.id);}
   const roadLinks=node.name==='road'?(child(node,'link')?.children??[]).map(n=>({...n.attributes})):[],references=node.name==='road'?roadLinks.filter(n=>n.elementType==='road').map(n=>n.elementId):node.name==='junction'?children(node,'connection').flatMap(n=>[n.attributes.incomingRoad,n.attributes.connectingRoad,n.attributes.linkedRoad].filter(v=>v!==undefined)):[];
   const tags=new Map(children(node,'userData').map(n=>[n.attributes.code,n.attributes.value])),signalNodes=children(child(node,'signals'),'signal');
-  elements.push({name:node.name,id:node.attributes.id,...range,references,roadLinks,junction:node.attributes.junction,templateId:tags.get('atlas.template'),roundaboutId:tags.get('atlas.roundabout'),signals:signalNodes.map(n=>({id:n.attributes.id,related:[...children(n,'dependency'),...children(n,'reference').filter(r=>r.attributes.elementType==='signal')].map(d=>d.attributes.id).filter(Boolean)})),signalReferences:children(child(node,'signals'),'signalReference').map(n=>n.attributes.id),controllerIds:node.name==='junction'?children(node,'controller').map(n=>n.attributes.id):[],controlledSignals:node.name==='controller'?children(node,'control').map(n=>n.attributes.signalId):[]});
+  elements.push({name:node.name,id:node.attributes.id,...range,references,roadLinks,junction:node.attributes.junction,mapGroupId:tags.get('atlas.map.group'),templateId:tags.get('atlas.template'),roundaboutId:tags.get('atlas.roundabout'),signals:signalNodes.map(n=>({id:n.attributes.id,related:[...children(n,'dependency'),...children(n,'reference').filter(r=>r.attributes.elementType==='signal')].map(d=>d.attributes.id).filter(Boolean)})),signalReferences:children(child(node,'signals'),'signalReference').map(n=>n.attributes.id),controllerIds:node.name==='junction'?children(node,'controller').map(n=>n.attributes.id):[],controlledSignals:node.name==='controller'?children(node,'control').map(n=>n.attributes.signalId):[]});
  },finish(){return {version:1,size,token,elements};}};
 }
 export async function buildViewerRoadIndex(file,token){
@@ -39,7 +39,7 @@ export async function readIndexedContext(file,index,query){
    let changed=true;while(changed){changed=false;for(const e of entries)if(e.name==='road'&&e.signals.some(s=>signalIds.has(s.id))){selected.add(e);for(const s of e.signals)if(signalIds.has(s.id))for(const id of s.related)if(!signalIds.has(id)){signalIds.add(id);changed=true;}}}
   }
  }else if(query.kind==='group'){
-  const g=query.group,explicit=new Set(g.roadIds??[]);for(const e of entries)if(e.name==='road'&&(g.kind==='selection'?explicit.has(e.id):g.kind==='junction'?e.junction===g.id:g.kind==='template'?e.templateId===g.id:e.roundaboutId===g.id))selected.add(e);
+  const g=query.group,explicit=new Set(g.roadIds??[]);for(const e of entries)if(e.name==='road'&&(g.kind==='selection'?explicit.has(e.id):g.kind==='map'?e.mapGroupId===g.id:g.kind==='junction'?e.junction===g.id:g.kind==='template'?e.templateId===g.id:e.roundaboutId===g.id))selected.add(e);
   if(g.kind==='selection'&&selected.size!==explicit.size)throw Error('框选道路已变化，请重新框选');
  }
  const xml=await Promise.all(entries.filter(e=>e.name==='header'||selected.has(e)).map(e=>file.slice(e.start,e.end).text()));return '<OpenDRIVE>'+xml.join('')+'</OpenDRIVE>';

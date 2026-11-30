@@ -1,0 +1,29 @@
+{
+  "id": "RR-073",
+  "sourceType": "scenario",
+  "sourceId": "fabriksgatan_traffic_lights",
+  "sourceName": "fabriksgatan_traffic_lights.xodr",
+  "reason": "停止线前停车等候",
+  "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+  "compatibility": [],
+  "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+  "roadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "laneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "routeLength": 80.02194797004003,
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "sceneSha256": "8db182c18640b6a65e2d3d964f2f78cca8b1c943e0ebd6b443200b11a41936f8",
+  "augmentation": "execution-plan.json"
+}

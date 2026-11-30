@@ -1,0 +1,1162 @@
+{
+  "version": "reference-20260413",
+  "source": "功能单元清单及其能力20260413(1).xlsx",
+  "sha256": "e24707940f344f3e594a0b6536de4928af153784db4b17a7de3ea79734005786",
+  "units": [
+    {
+      "id": "fu-20260413-001",
+      "name": "车道跟随功能（无交通流、无环境影响、静态因素）",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "通用类",
+      "family": "车道巡航控制功能",
+      "sourceRow": 2,
+      "capabilities": [
+        {
+          "name": "直线路段通行能力",
+          "note": null,
+          "sourceRow": 2
+        },
+        {
+          "name": "大曲率弯道路段通行能力",
+          "note": null,
+          "sourceRow": 3
+        },
+        {
+          "name": "连续弯道通行能力",
+          "note": null,
+          "sourceRow": 4
+        },
+        {
+          "name": "车道居中能力",
+          "note": null,
+          "sourceRow": 5
+        },
+        {
+          "name": "速度控制能力",
+          "note": null,
+          "sourceRow": 6
+        },
+        {
+          "name": "限高限宽通行能力",
+          "note": null,
+          "sourceRow": 7
+        },
+        {
+          "name": "应对静止障碍物的能力",
+          "note": null,
+          "sourceRow": 8
+        },
+        {
+          "name": "车道内的风险躲避能力",
+          "note": "如相邻车道存在大车、防御性驾驶",
+          "sourceRow": 9
+        },
+        {
+          "name": "上下坡路段通行能力",
+          "note": null,
+          "sourceRow": 10
+        },
+        {
+          "name": "道路边缘识别能力",
+          "note": null,
+          "sourceRow": 11
+        },
+        {
+          "name": "识别本车道中断能力",
+          "note": null,
+          "sourceRow": 12
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-002",
+      "name": "跟车行驶功能（在车道内发生、动态因素）",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "通用类",
+      "family": "车道巡航控制功能",
+      "sourceRow": 13,
+      "capabilities": [
+        {
+          "name": "跟车启停能力",
+          "note": "跟车静止、跟车起步",
+          "sourceRow": 13
+        },
+        {
+          "name": "跟车距离控制能力",
+          "note": null,
+          "sourceRow": 14
+        },
+        {
+          "name": "应对车辆切入能力",
+          "note": null,
+          "sourceRow": 15
+        },
+        {
+          "name": "应对前车切出能力",
+          "note": null,
+          "sourceRow": 16
+        },
+        {
+          "name": "应对弱势交通参与者能力",
+          "note": null,
+          "sourceRow": 17
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-003",
+      "name": "驾驶员触发的换道控制功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "通用类",
+      "family": "换道控制功能",
+      "sourceRow": 18,
+      "capabilities": [
+        {
+          "name": "直道换道能力",
+          "note": null,
+          "sourceRow": 18
+        },
+        {
+          "name": "弯道换道能力",
+          "note": null,
+          "sourceRow": 19
+        },
+        {
+          "name": "应对目标车道存在干扰车辆的换道能力",
+          "note": null,
+          "sourceRow": 20
+        },
+        {
+          "name": "换道条件确认能力",
+          "note": "驾驶员发出错误指令",
+          "sourceRow": 21
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-004",
+      "name": "驾驶员确认的换道控制功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "通用类",
+      "family": "换道控制功能",
+      "sourceRow": 22,
+      "capabilities": [
+        {
+          "name": "直道换道能力",
+          "note": null,
+          "sourceRow": 22
+        },
+        {
+          "name": "弯道换道能力",
+          "note": null,
+          "sourceRow": 23
+        },
+        {
+          "name": "应对目标车道存在干扰车辆的换道能力",
+          "note": null,
+          "sourceRow": 24
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-005",
+      "name": "系统触发的换道控制功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "通用类",
+      "family": "换道控制功能",
+      "sourceRow": 25,
+      "capabilities": [
+        {
+          "name": "直道换道能力",
+          "note": null,
+          "sourceRow": 25
+        },
+        {
+          "name": "弯道换道能力",
+          "note": null,
+          "sourceRow": 26
+        },
+        {
+          "name": "应对目标车道存在干扰车辆的换道能力",
+          "note": null,
+          "sourceRow": 27
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-006",
+      "name": "有信号灯路口直行通过功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "路口通行功能",
+      "sourceRow": 28,
+      "capabilities": [
+        {
+          "name": "平面交叉路口通过能力",
+          "note": "包括T、Y、X、十字路口",
+          "sourceRow": 28
+        },
+        {
+          "name": "非对齐路口通过能力",
+          "note": "受桥墩影响、进辅路",
+          "sourceRow": 29
+        },
+        {
+          "name": "可变车道通过能力（包含潮汐车道）",
+          "note": null,
+          "sourceRow": 30
+        },
+        {
+          "name": "待行区识别通行能力",
+          "note": null,
+          "sourceRow": 31
+        },
+        {
+          "name": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+          "note": null,
+          "sourceRow": 32
+        },
+        {
+          "name": "避让路口通行区障碍物的能力",
+          "note": null,
+          "sourceRow": 33
+        },
+        {
+          "name": "避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 34
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-007",
+      "name": "无信号灯路口直行通过功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "路口通行功能",
+      "sourceRow": 35,
+      "capabilities": [
+        {
+          "name": "平面交叉路口通过能力",
+          "note": "包括T、Y、X、十字路口",
+          "sourceRow": 35
+        },
+        {
+          "name": "非对齐路口通过能力",
+          "note": "受桥墩影响、进辅路",
+          "sourceRow": 36
+        },
+        {
+          "name": "避让路口通行区障碍物的能力",
+          "note": null,
+          "sourceRow": 37
+        },
+        {
+          "name": "避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 38
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-008",
+      "name": "有信号灯路口转向功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "路口通行功能",
+      "sourceRow": 39,
+      "capabilities": [
+        {
+          "name": "平面交叉路口通过能力",
+          "note": "包括T、Y、X、十字路口",
+          "sourceRow": 39
+        },
+        {
+          "name": "可变车道通过能力（包含潮汐车道）",
+          "note": null,
+          "sourceRow": 40
+        },
+        {
+          "name": "待行区识别通行能力",
+          "note": null,
+          "sourceRow": 41
+        },
+        {
+          "name": "应对右转渠化的能力",
+          "note": null,
+          "sourceRow": 42
+        },
+        {
+          "name": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+          "note": "应对全方向指示信号灯控制路口的能力、应对左转专用信号灯控制路口的能力、应对右转专用信号灯控制路口的能力",
+          "sourceRow": 43
+        },
+        {
+          "name": "避让路口通行区障碍物的能力",
+          "note": null,
+          "sourceRow": 44
+        },
+        {
+          "name": "避让通行区域其他车辆的能力",
+          "note": null,
+          "sourceRow": 45
+        },
+        {
+          "name": "避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 46
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-009",
+      "name": "无信号灯路口转向功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "路口通行功能",
+      "sourceRow": 47,
+      "capabilities": [
+        {
+          "name": "平面交叉路口通过能力",
+          "note": "包括T、Y、X、十字路口",
+          "sourceRow": 47
+        },
+        {
+          "name": "避让路口通行区障碍物的能力",
+          "note": null,
+          "sourceRow": 48
+        },
+        {
+          "name": "避让通行区域其他车辆的能力",
+          "note": null,
+          "sourceRow": 49
+        },
+        {
+          "name": "避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 50
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-010",
+      "name": "本车道障碍物避让通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "作业区通行功能",
+      "sourceRow": 51,
+      "capabilities": [
+        {
+          "name": "识别限速标志标线的能力",
+          "note": null,
+          "sourceRow": 51
+        },
+        {
+          "name": "应对临时变道、改道线的能力",
+          "note": null,
+          "sourceRow": 52
+        },
+        {
+          "name": "应对施工区域交通设施的能力",
+          "note": null,
+          "sourceRow": 53
+        },
+        {
+          "name": "识别施工车辆的能力",
+          "note": "静态",
+          "sourceRow": 54
+        },
+        {
+          "name": "应对移动作业区的能力",
+          "note": "动态",
+          "sourceRow": 55
+        },
+        {
+          "name": "应对直行车道部分封闭的能力",
+          "note": null,
+          "sourceRow": 56
+        },
+        {
+          "name": "应对匝道作业区的能力",
+          "note": null,
+          "sourceRow": 57
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-011",
+      "name": "跨车道边线障碍物绕行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "作业区通行功能",
+      "sourceRow": 58,
+      "capabilities": [
+        {
+          "name": "识别限速标志标线的能力",
+          "note": null,
+          "sourceRow": 58
+        },
+        {
+          "name": "应对临时变道、改道线的能力",
+          "note": null,
+          "sourceRow": 59
+        },
+        {
+          "name": "应对施工区域交通设施的能力",
+          "note": null,
+          "sourceRow": 60
+        },
+        {
+          "name": "识别施工车辆的能力",
+          "note": null,
+          "sourceRow": 61
+        },
+        {
+          "name": "应对移动作业区的能力",
+          "note": null,
+          "sourceRow": 62
+        },
+        {
+          "name": "借用对向机动车道绕行的能力",
+          "note": "适用于双向道路临时借道，有无来车",
+          "sourceRow": 63
+        },
+        {
+          "name": "借用相邻同向机动车道绕行的能力",
+          "note": null,
+          "sourceRow": 64
+        },
+        {
+          "name": "借用非机动车道绕行的能力",
+          "note": "非机动车道宽度不足借用路肩",
+          "sourceRow": 65
+        },
+        {
+          "name": "应对直行车道部分封闭的能力",
+          "note": null,
+          "sourceRow": 66
+        },
+        {
+          "name": "应对匝道作业区的能力",
+          "note": null,
+          "sourceRow": 67
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-012",
+      "name": "U型掉头功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "掉头功能",
+      "sourceRow": 68,
+      "capabilities": [
+        {
+          "name": "通过专用掉头路口的能力",
+          "note": null,
+          "sourceRow": 68
+        },
+        {
+          "name": "应对中央隔离带开口处掉头的能力",
+          "note": null,
+          "sourceRow": 69
+        },
+        {
+          "name": "应对掉头区域存在人行横道的能力",
+          "note": null,
+          "sourceRow": 70
+        },
+        {
+          "name": "应对避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 71
+        },
+        {
+          "name": "应对对向来车的能力",
+          "note": null,
+          "sourceRow": 72
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-013",
+      "name": "N型掉头功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "掉头功能",
+      "sourceRow": 73,
+      "capabilities": [
+        {
+          "name": "通过专用掉头路口的能力",
+          "note": null,
+          "sourceRow": 73
+        },
+        {
+          "name": "应对中央隔离带开口处掉头的能力",
+          "note": null,
+          "sourceRow": 74
+        },
+        {
+          "name": "应对掉头区域存在人行横道的能力",
+          "note": null,
+          "sourceRow": 75
+        },
+        {
+          "name": "应对避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 76
+        },
+        {
+          "name": "应对对向来车的能力",
+          "note": null,
+          "sourceRow": 77
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-014",
+      "name": "合流通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "分合流通行功能",
+      "sourceRow": 78,
+      "capabilities": [
+        {
+          "name": "汇入主路的能力",
+          "note": "车道减少 辅路汇入主路",
+          "sourceRow": 78
+        },
+        {
+          "name": "交替通行能力",
+          "note": null,
+          "sourceRow": 79
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-015",
+      "name": "分流通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "分合流通行功能",
+      "sourceRow": 80,
+      "capabilities": [
+        {
+          "name": "进入目标分流车道的能力",
+          "note": "进入匝道、辅路",
+          "sourceRow": 80
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-016",
+      "name": "隧道通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "特殊区域通行功能",
+      "sourceRow": 81,
+      "capabilities": [
+        {
+          "name": "应对隧道明暗变化能力",
+          "note": null,
+          "sourceRow": 81
+        },
+        {
+          "name": "应对通讯信号弱的能力",
+          "note": null,
+          "sourceRow": 82
+        },
+        {
+          "name": "识别隧道窄路肩的能力",
+          "note": null,
+          "sourceRow": 83
+        },
+        {
+          "name": "应对避让弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 84
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-017",
+      "name": "匝道通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "特殊区域通行功能",
+      "sourceRow": 85,
+      "capabilities": [
+        {
+          "name": "进入匝道的能力",
+          "note": null,
+          "sourceRow": 85
+        },
+        {
+          "name": "驶出匝道的能力",
+          "note": null,
+          "sourceRow": 86
+        },
+        {
+          "name": "匝道内通行的能力",
+          "note": null,
+          "sourceRow": 87
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-018",
+      "name": "环岛通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "特殊区域通行功能",
+      "sourceRow": 88,
+      "capabilities": [
+        {
+          "name": "有信号灯环岛通行能力",
+          "note": null,
+          "sourceRow": 88
+        },
+        {
+          "name": "无信号灯环岛通行能力",
+          "note": null,
+          "sourceRow": 89
+        },
+        {
+          "name": "避让环岛弱势交通参与者的能力",
+          "note": null,
+          "sourceRow": 90
+        },
+        {
+          "name": "避让环岛通行区障碍物的能力",
+          "note": null,
+          "sourceRow": 91
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-019",
+      "name": "高速收费站通行功能",
+      "category": "行驶类DDT执行功能单元",
+      "subcategory": "场景应对类",
+      "family": "特殊区域通行功能",
+      "sourceRow": 92,
+      "capabilities": [
+        {
+          "name": "通过收费广场的能力",
+          "note": null,
+          "sourceRow": 92
+        },
+        {
+          "name": "进入ETC车道的能力",
+          "note": null,
+          "sourceRow": 93
+        },
+        {
+          "name": "进入人工收费车道能力",
+          "note": null,
+          "sourceRow": 94
+        },
+        {
+          "name": "识别车道栏杆的能力",
+          "note": null,
+          "sourceRow": 95
+        },
+        {
+          "name": "排队等待缴费的能力",
+          "note": null,
+          "sourceRow": 96
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-020",
+      "name": "寻位功能",
+      "category": "泊车类DDT执行功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 97,
+      "capabilities": [
+        {
+          "name": "车位可用性判断能力",
+          "note": null,
+          "sourceRow": 97
+        },
+        {
+          "name": "跨楼层寻位通行能力",
+          "note": null,
+          "sourceRow": 98
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-021",
+      "name": "记忆循迹功能",
+      "category": "泊车类DDT执行功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 99,
+      "capabilities": [
+        {
+          "name": "泊车路径记忆与存储能力",
+          "note": null,
+          "sourceRow": 99
+        },
+        {
+          "name": "循迹过程动态风险避让能力",
+          "note": null,
+          "sourceRow": 100
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-022",
+      "name": "停车场巡航功能",
+      "category": "泊车类DDT执行功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 101,
+      "capabilities": [
+        {
+          "name": "静态障碍物避让能力",
+          "note": null,
+          "sourceRow": 101
+        },
+        {
+          "name": "动态交通参与者避让能力",
+          "note": null,
+          "sourceRow": 102
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-023",
+      "name": "车位泊入功能",
+      "category": "泊车类DDT执行功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 103,
+      "capabilities": [
+        {
+          "name": "车位泊入能力",
+          "note": null,
+          "sourceRow": 103
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-024",
+      "name": "车位泊出功能",
+      "category": "泊车类DDT执行功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 104,
+      "capabilities": [
+        {
+          "name": "车位泊车能力",
+          "note": null,
+          "sourceRow": 104
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-025",
+      "name": "停车场收费口通过功能",
+      "category": "泊车类DDT执行功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 105,
+      "capabilities": [
+        {
+          "name": "ETC 专用车道识别与通行能力",
+          "note": null,
+          "sourceRow": 105
+        },
+        {
+          "name": "人工 / 自助收费车道识别与通行能力",
+          "note": null,
+          "sourceRow": 106
+        },
+        {
+          "name": "收费车道栏杆识别与应对能力",
+          "note": null,
+          "sourceRow": 107
+        },
+        {
+          "name": "收费口排队跟车与启停能力",
+          "note": null,
+          "sourceRow": 108
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-026",
+      "name": "直线停车功能",
+      "category": "风险控制类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 109,
+      "capabilities": [
+        {
+          "name": "直线停车能力",
+          "note": null,
+          "sourceRow": 109
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-027",
+      "name": "本车道应急停车功能",
+      "category": "风险控制类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 110,
+      "capabilities": [
+        {
+          "name": "本车道应急停车能力",
+          "note": null,
+          "sourceRow": 110
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-028",
+      "name": "靠边应急停车功能",
+      "category": "风险控制类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 111,
+      "capabilities": [
+        {
+          "name": "靠边应急停车能力",
+          "note": null,
+          "sourceRow": 111
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-029",
+      "name": "驾驶员注意力监测功能",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 112,
+      "capabilities": [
+        {
+          "name": "监测驾驶员是否分心的能力",
+          "note": null,
+          "sourceRow": 112
+        },
+        {
+          "name": "监测驾驶员是否疲劳的能力",
+          "note": null,
+          "sourceRow": 113
+        },
+        {
+          "name": "监测驾驶员是否离位的能力",
+          "note": null,
+          "sourceRow": 114
+        },
+        {
+          "name": "监测驾驶员是否脱手的能力",
+          "note": null,
+          "sourceRow": 115
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-030",
+      "name": "后援用户接管能力监测",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 116,
+      "capabilities": [
+        {
+          "name": "监测后援用户姿态的能力",
+          "note": null,
+          "sourceRow": 116
+        },
+        {
+          "name": "监测后援用户分心的能力",
+          "note": null,
+          "sourceRow": 117
+        },
+        {
+          "name": "监测后援用户疲劳的能力",
+          "note": null,
+          "sourceRow": 118
+        },
+        {
+          "name": "监测后援用户离位的能力",
+          "note": null,
+          "sourceRow": 119
+        },
+        {
+          "name": "监测后援用户脱手的能力",
+          "note": null,
+          "sourceRow": 120
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-031",
+      "name": "激活和退出",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 121,
+      "capabilities": [
+        {
+          "name": "探测ODC边界的能力",
+          "note": null,
+          "sourceRow": 121
+        },
+        {
+          "name": "故障退出的能力",
+          "note": null,
+          "sourceRow": 122
+        },
+        {
+          "name": "失效退出的能力",
+          "note": null,
+          "sourceRow": 123
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-032",
+      "name": "领航及状态显示功能",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 124,
+      "capabilities": [
+        {
+          "name": "导航路径显示的能力",
+          "note": null,
+          "sourceRow": 124
+        },
+        {
+          "name": "决策状态显示的能力",
+          "note": null,
+          "sourceRow": 125
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-033",
+      "name": "显示与报警功能",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 126,
+      "capabilities": [
+        {
+          "name": "周围目标物显示能力",
+          "note": null,
+          "sourceRow": 126
+        },
+        {
+          "name": "故障报警能力",
+          "note": null,
+          "sourceRow": 127
+        },
+        {
+          "name": "功能状态显示能力",
+          "note": null,
+          "sourceRow": 128
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-034",
+      "name": "车辆状态信号灯控制",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 129,
+      "capabilities": [
+        {
+          "name": "使用转向灯的能力",
+          "note": null,
+          "sourceRow": 129
+        },
+        {
+          "name": "使用制动灯的能力",
+          "note": null,
+          "sourceRow": 130
+        },
+        {
+          "name": "使用雾灯的能力",
+          "note": null,
+          "sourceRow": 131
+        },
+        {
+          "name": "使用远近灯光的能力",
+          "note": null,
+          "sourceRow": 132
+        },
+        {
+          "name": "使用危险报警灯的能力",
+          "note": null,
+          "sourceRow": 133
+        },
+        {
+          "name": "使用倒车灯的能力",
+          "note": null,
+          "sourceRow": 134
+        },
+        {
+          "name": "使用自动驾驶标识灯的能力",
+          "note": null,
+          "sourceRow": 135
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-035",
+      "name": "干预响应功能",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 136,
+      "capabilities": [
+        {
+          "name": "横向干预能力",
+          "note": null,
+          "sourceRow": 136
+        },
+        {
+          "name": "纵向干预能力",
+          "note": null,
+          "sourceRow": 137
+        },
+        {
+          "name": "车抑制人的干预能力",
+          "note": null,
+          "sourceRow": 138
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-036",
+      "name": "驾驶员超控功能",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 139,
+      "capabilities": [
+        {
+          "name": "横向超控能力",
+          "note": null,
+          "sourceRow": 139
+        },
+        {
+          "name": "纵向超控能力",
+          "note": null,
+          "sourceRow": 140
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-037",
+      "name": "接管功能",
+      "category": "人机交互类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 141,
+      "capabilities": [
+        {
+          "name": "接管有效性的判定能力",
+          "note": null,
+          "sourceRow": 141
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-038",
+      "name": "远程后援功能",
+      "category": "车路云协同类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 142,
+      "capabilities": [
+        {
+          "name": "远程协助能力",
+          "note": null,
+          "sourceRow": 142
+        },
+        {
+          "name": "远程操作能力",
+          "note": null,
+          "sourceRow": 143
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-039",
+      "name": "道路状态信息交互功能",
+      "category": "车路云协同类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 144,
+      "capabilities": [
+        {
+          "name": "车路云数据获取能力",
+          "note": null,
+          "sourceRow": 144
+        },
+        {
+          "name": "车辆状态信息上传能力",
+          "note": null,
+          "sourceRow": 145
+        },
+        {
+          "name": "交通管制信息交互能力",
+          "note": null,
+          "sourceRow": 146
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-040",
+      "name": "泊车协同控制功能",
+      "category": "车路云协同类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 147,
+      "capabilities": [
+        {
+          "name": "泊车资源信息交互能力",
+          "note": null,
+          "sourceRow": 147
+        },
+        {
+          "name": "车位引导能力",
+          "note": null,
+          "sourceRow": 148
+        }
+      ]
+    },
+    {
+      "id": "fu-20260413-041",
+      "name": "充换电协同控制功能",
+      "category": "车路云协同类功能单元",
+      "subcategory": null,
+      "family": null,
+      "sourceRow": 149,
+      "capabilities": [
+        {
+          "name": "充换电资源信息交互能力",
+          "note": null,
+          "sourceRow": 149
+        },
+        {
+          "name": "充换电流程自动触发能力",
+          "note": null,
+          "sourceRow": 150
+        }
+      ]
+    }
+  ]
+}

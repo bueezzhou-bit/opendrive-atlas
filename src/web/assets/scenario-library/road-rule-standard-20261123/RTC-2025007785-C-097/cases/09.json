@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-097-09",
+  "requirementId": "RTC-2025007785-C-097",
+  "templateId": "rule-RR-043",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十三条",
+    "legalTextFragment": "道路与铁路平面交叉道口有两个红灯交替闪烁或者一个红灯亮时，表示禁止车辆、行人通行；红灯熄灭时，表示允许车辆、行人通行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "铁路平交道口红灯亮起禁止通行",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-097/cases/09.xosc",
+  "map": "road-rules/RR-043/map.xodr",
+  "catalogs": [
+    "road-rules/RR-043/RuleActors.xosc"
+  ],
+  "sceneSha256": "8cf793bb23500c4a77474d623ef49fe0170c70dbe67a338a329aee56050d19c1",
+  "mapSha256": "f2d7a413bedfa10f2daeda8c5f673eec09d9676dde7718d1a467f343839a76ad",
+  "duration": 14
+}

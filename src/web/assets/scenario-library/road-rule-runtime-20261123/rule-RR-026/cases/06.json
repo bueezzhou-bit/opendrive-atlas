@@ -1,0 +1,106 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-026-06",
+  "requirementId": "RTC-LEGACY-RR-026",
+  "templateId": "rule-RR-026",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-026",
+    "legalTextFragment": "《法》第五十二条"
+  },
+  "title": "可行驶故障车辆的安全停靠",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-026/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-026/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-026/RuleActors.xosc"
+  ],
+  "sceneSha256": "d98f850aa63bffc3635ca0b7c23255d0076b87d71ad6a118e0be0f69c7ef4655",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-026",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-026",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "可行驶故障车辆的安全停靠",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "76ed706a1df4fee562573643c1aeb2e52f9df8586d2ca02466ecb0cf13f546b8",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_vehicleFault": [
+        {
+          "time": 0,
+          "value": "active"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "parked-in-lane",
+        "laneId": -2,
+        "from": 9
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "可行驶故障车辆的安全停靠：发生故障但不影响驾驶能力，将车辆移至不妨碍交通的地方停放",
+    "sceneSha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "d98f850aa63bffc3635ca0b7c23255d0076b87d71ad6a118e0be0f69c7ef4655",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "FM-061-danger-002",
+  "templateId": "functional-matrix-fm-061",
+  "requirementId": "FM-061",
+  "title": "环岛内跟车通行",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-061/scene.xosc",
+    "originalSceneSha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b",
+    "originalMapSha256": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6"
+  },
+  "scenario": "functional-review-20261124/1df2caa3093d/cases/FM-061-danger-002.xosc",
+  "map": "functional-review-20261124/1df2caa3093d/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/1df2caa3093d/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "e488f0be2243dba249f4e44315c51778b7d3f89b2994e570257ec25176854791",
+  "mapSha256": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "101.4",
+    "StudyArrival": "32",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101.4,
+    "parameter:StudyArrival": 32,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-061-danger",
+    "index": 2,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "162178761ac47248",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "FM-061",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-005",
+      "sha256": "1a946411b0cee815b78b28be88344d668c8004182c75ac1764248dbdf03990be"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20.000000000000057,
+    "actors": [
+      {
+        "name": "Circulating",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "60003",
+      "60002",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+    ],
+    "referenceSpeedKmh": 20.000000000000057,
+    "expectStationary": false,
+    "sceneSha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b",
+    "mapSha256": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 17,
+      "group": "环岛通行",
+      "title": "环岛内跟车通行",
+      "mode": "round-follow"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-061",
+    "id": "FM-061",
+    "sourceSceneSha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b",
+    "sourceMapSha256": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-061",
+      "title": "环岛内跟车通行",
+      "source": {
+        "scenario": "functional-matrix/FM-061/scene.xosc",
+        "originalSceneSha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b",
+        "originalMapSha256": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 32,
+      "roadId": "1",
+      "s": 122.90893292733298,
+      "t": -1.7490625162654287,
+      "homeLaneId": 1,
+      "homeT": 1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

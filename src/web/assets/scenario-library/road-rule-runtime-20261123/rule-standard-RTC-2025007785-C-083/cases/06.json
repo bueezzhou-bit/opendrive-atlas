@@ -1,0 +1,145 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-083-06",
+  "requirementId": "RTC-2025007785-C-083",
+  "templateId": "rule-standard-RTC-2025007785-C-083",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第六十八条",
+    "legalTextFragment": "机动车在高速公路上发生故障时，应当依照本法第五十二条的有关规定办理；但是，警告标志应当设置在故障车来车方向一百五十米以外，车上人员应当迅速转移到右侧路肩上或者应急车道内，并且迅速报警。机动车在高速公路上发生故障或者交通事故，无法正常行驶的，应当由救援车、清障车拖曳、牵引。"
+  },
+  "title": "高速故障停车后的警告标志布设",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-083/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-083/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-083/RuleActors.xosc"
+  ],
+  "sceneSha256": "e0098c8797a200f262543462064f1e59eaba4386362f19e66354cf112eb3783d",
+  "mapSha256": "28b0f4956139dbc1ffcfdb433349c3c750eb8e766a7a6724b33583e11744dd36",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-025",
+  "localPlan": {
+    "id": "RTC-2025007785-C-083",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "高速故障停车后的警告标志布设",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "cf2c3014b06404f8168d21cd9081daf4c15f4f8863ae5bcc52a65d9f11c5ef2b",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          100,
+          0,
+          9
+        ],
+        "label": "高快速路三车道工程路网"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_roadClass": [
+        {
+          "time": 0,
+          "value": "高速工程路段"
+        }
+      ],
+      "RuleState_configuredSpeedKmh": [
+        {
+          "time": 0,
+          "value": "90"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "高速故障停车后的警告标志布设",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "explicit-motion-reference",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "selectedCase": "高速故障停车后的警告标志布设：在高速公路上发生故障设置警告标志",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "ab9340fc4bfb31d26ec9a9e1d7dd19af763c6060ad360c7e0971c3ad0d694e19",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_roadClass": "道路类型",
+      "RuleState_configuredSpeedKmh": "参考车速km/h"
+    },
+    "localModel": true,
+    "modelExpectation": {
+      "gate": false,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.96
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "e0098c8797a200f262543462064f1e59eaba4386362f19e66354cf112eb3783d",
+    "mapSha256": "28b0f4956139dbc1ffcfdb433349c3c750eb8e766a7a6724b33583e11744dd36",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

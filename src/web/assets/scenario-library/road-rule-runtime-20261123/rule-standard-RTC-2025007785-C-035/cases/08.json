@@ -1,0 +1,473 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-035-08",
+  "requirementId": "RTC-2025007785-C-035",
+  "templateId": "rule-standard-RTC-2025007785-C-035",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 24,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十三条",
+    "legalTextFragment": "同车道行驶的机动车，后车应当与前车保持足以采取紧急制动措施的安全距离。有下列情形之一的，不得超车：（一）前车正在左转弯、掉头、超车的；（二）与对面来车有会车可能的；（三）前车为执行紧急任务的警车、消防车、救护车、工程救险车的；（四）行经铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大的路段等没有超车条件的。"
+  },
+  "title": "人行横道前的超车决策",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-035/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-035/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-035/RuleActors.xosc"
+  ],
+  "sceneSha256": "4ac6f21f7213e8957d98d5ecf337616322bd1be02e8e362705b99b6c80320ffc",
+  "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-022",
+  "localPlan": {
+    "id": "RTC-2025007785-C-035",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "人行横道前的超车决策",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "aa256bcfc29f4a4d8c8fc9d33fc56fbc251839b0d312aada8cc7617fbc95c897",
+    "facilities": [
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            7
+          ],
+          [
+            62.5,
+            0,
+            7
+          ],
+          [
+            62.5,
+            0,
+            6.5
+          ],
+          [
+            57.5,
+            0,
+            6.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            6
+          ],
+          [
+            62.5,
+            0,
+            6
+          ],
+          [
+            62.5,
+            0,
+            5.5
+          ],
+          [
+            57.5,
+            0,
+            5.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            5
+          ],
+          [
+            62.5,
+            0,
+            5
+          ],
+          [
+            62.5,
+            0,
+            4.5
+          ],
+          [
+            57.5,
+            0,
+            4.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            4
+          ],
+          [
+            62.5,
+            0,
+            4
+          ],
+          [
+            62.5,
+            0,
+            3.5
+          ],
+          [
+            57.5,
+            0,
+            3.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            3
+          ],
+          [
+            62.5,
+            0,
+            3
+          ],
+          [
+            62.5,
+            0,
+            2.5
+          ],
+          [
+            57.5,
+            0,
+            2.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            2
+          ],
+          [
+            62.5,
+            0,
+            2
+          ],
+          [
+            62.5,
+            0,
+            1.5
+          ],
+          [
+            57.5,
+            0,
+            1.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            1
+          ],
+          [
+            62.5,
+            0,
+            1
+          ],
+          [
+            62.5,
+            0,
+            0.5
+          ],
+          [
+            57.5,
+            0,
+            0.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            0
+          ],
+          [
+            62.5,
+            0,
+            0
+          ],
+          [
+            62.5,
+            0,
+            -0.5
+          ],
+          [
+            57.5,
+            0,
+            -0.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -1
+          ],
+          [
+            62.5,
+            0,
+            -1
+          ],
+          [
+            62.5,
+            0,
+            -1.5
+          ],
+          [
+            57.5,
+            0,
+            -1.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -2
+          ],
+          [
+            62.5,
+            0,
+            -2
+          ],
+          [
+            62.5,
+            0,
+            -2.5
+          ],
+          [
+            57.5,
+            0,
+            -2.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -3
+          ],
+          [
+            62.5,
+            0,
+            -3
+          ],
+          [
+            62.5,
+            0,
+            -3.5
+          ],
+          [
+            57.5,
+            0,
+            -3.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -4
+          ],
+          [
+            62.5,
+            0,
+            -4
+          ],
+          [
+            62.5,
+            0,
+            -4.5
+          ],
+          [
+            57.5,
+            0,
+            -4.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -5
+          ],
+          [
+            62.5,
+            0,
+            -5
+          ],
+          [
+            62.5,
+            0,
+            -5.5
+          ],
+          [
+            57.5,
+            0,
+            -5.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -6
+          ],
+          [
+            62.5,
+            0,
+            -6
+          ],
+          [
+            62.5,
+            0,
+            -6.5
+          ],
+          [
+            57.5,
+            0,
+            -6.5
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          -6
+        ],
+        "label": "人行横道"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-crosswalk",
+        "facility": "crosswalk"
+      },
+      {
+        "kind": "stationary",
+        "from": 4.1,
+        "to": 9.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "CrossingPedestrian",
+        "minimum": 0.3
+      },
+      {
+        "kind": "cross-line",
+        "roadId": "1",
+        "lineS": 60,
+        "laneId": -1
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "人行横道前的超车决策：人行横道不得超车",
+    "sceneSha256": "9e21b1bf72f4dc48c64b02e8b19efd082ed3b6901731faf454869831a5576e6b",
+    "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "4ac6f21f7213e8957d98d5ecf337616322bd1be02e8e362705b99b6c80320ffc",
+    "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

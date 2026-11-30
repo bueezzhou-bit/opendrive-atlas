@@ -1,0 +1,37 @@
+{
+  "id": "FM-094",
+  "title": "直线停车功能 · 正常制动停车",
+  "unitId": "fu-20260524-025",
+  "mode": "straight-stop",
+  "contexts": [
+    "风险控制"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "3fe12e65e370a5b2032d9a6b7439705f4c78fce5a60dd92f06ba20a860713034",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "d636983eb807866e2e255b2b2e8c4ee22fcbb5c98a3abef7b44fa51744abd285",
+  "replaySha256": "63f1ca83b40edfac58ebcb1672f103ce9fe2f22007e56b4a24040fe34f4cd44c",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

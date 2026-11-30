@@ -1,0 +1,93 @@
+{
+  "id": "WZ-019",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "input-RuleState_ODD-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_ODD-4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "f7abd4b012ce07ea3f3b72a790c4b4fb33b9e06cd99477545644307427696326"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "f7abd4b012ce07ea3f3b72a790c4b4fb33b9e06cd99477545644307427696326"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "f7abd4b012ce07ea3f3b72a790c4b4fb33b9e06cd99477545644307427696326"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "61c05cee7a408f24dc3b01f4fce9c823634536a67389d4bca953ac3136114840",
+    "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "e0d7e81f96c51f04eea3857b4c2916136dd80b7f4611dcbfcecfb91439beced2"
+  },
+  "replaySha256": "7e41f243c236c3e0eaa993d251dac0d566f3f3e432ae8dbc6ba72704b7464cc0",
+  "diagnostics": [
+    "[] [warn] In Sun, intensity is deprecated in v1.1. Use illuminance instead, Accepting it anyway.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

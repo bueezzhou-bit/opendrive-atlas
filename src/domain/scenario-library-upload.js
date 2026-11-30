@@ -12,20 +12,20 @@ export function inspectLibraryUpload(xml,fileName){
  const entry={id:'upload',title:fileName.replace(/\.(?:xosc|xsoc)$/i,''),file:fileName,local:true,templateType:'source',source:'本机导入场景',version:(header.revMajor??'?')+'.'+(header.revMinor??'?'),sourceDescription:header.description??'',actors,actions:[],catalogs:[],parameters:children(child(root,'ParameterDeclarations'),'ParameterDeclaration').length,road:descendants(root,'LogicFile')[0]?.attributes.filepath??'未声明来源地图',environment:'来源道路',issues:[],validation:'待运行验证'};
  Object.assign(entry,describeLibraryScenario(xml,entry));return {root,entry};
 }
-export async function prepareLibraryUpload({xml,fileName,map=null,catalogs=[]}){
- const {root,entry}=inspectLibraryUpload(xml,fileName),issues=[];
+export async function prepareLibraryUpload({xml,fileName,map=null,catalogs=[]},{detailed=false}={}){
+ const {root,entry}=inspectLibraryUpload(xml,fileName),issues=[];let normalizedCatalogs=catalogs,restrictedActions=[];
  if(catalogs.length>16)throw Error('Catalog 文件不能超过 16 个');
  for(const catalog of catalogs){if(typeof catalog.xml!=='string'||new TextEncoder().encode(catalog.xml).length>8*1024*1024||/<!DOCTYPE|<!ENTITY|<include\b/i.test(catalog.xml))throw Error('Catalog 内容无效或包含外部实体');const document=parseXml(catalog.xml),body=child(document,'Catalog');if(document.name!=='OpenSCENARIO'||!body)throw Error('补选文件必须是 OpenSCENARIO Catalog');for(const actor of entry.actors)if(body.attributes.name===actor.catalog){const definition=body.children.find(n=>n.attributes.name===actor.reference);if(definition){actor.type=({Vehicle:'车辆',Pedestrian:'行人',MiscObject:'地物'})[definition.name]??actor.type;actor.category=definition.attributes.vehicleCategory;}}}
- try{inspectScenario(xml);}catch(error){issues.push(error.message);}
+ try{inspectScenario(xml);}catch(error){issues.push(error.message);if(detailed&&/控制器|外部脚本|自定义动作/.test(error.message)){const nodes=new Set(['ControllerCatalog','ObjectController','AssignControllerAction','ActivateControllerAction','OverrideControllerValueAction','UserDefinedAction','CustomCommandAction']);const scan=(node,owner)=>{if(restrictedActions.length>=24)return;if(['Action','Event','ScenarioObject'].includes(node.name))owner=node.attributes.name??owner;if(nodes.has(node.name))restrictedActions.push({type:node.name,owner});for(const next of node.children)scan(next,owner);};scan(root,'');}}
  if(!map)issues.push('尚缺来源 XODR，请在添加窗口补选地图');
  if(!issues.some(i=>!i.startsWith('尚缺'))){
   // Validate selected catalogs using existing scoped/transitive resolution, on a copy.
   const copy=structuredClone(root);for(const directory of descendants(child(copy,'CatalogLocations'),'Directory'))directory.attributes.path='catalogs';
   const network=child(copy,'RoadNetwork');for(const logic of children(network,'LogicFile'))logic.attributes.filepath='map.xodr';
-  const check=writeScenarioXml(copy),entries=[{path:'upload/'+fileName,getFile:async()=>({size:check.length,text:async()=>check})},...catalogs.map((c,i)=>({path:'upload/catalogs/'+i+'.xosc',getFile:async()=>({size:c.xml.length,text:async()=>c.xml})}))];
+  const check=writeScenarioXml(copy),entries=[{path:'upload/'+fileName,getFile:async()=>({size:check.length,text:async()=>check})},...catalogs.map((c,i)=>({path:'upload/catalogs/'+i+'/'+String(c.name??'catalog.xosc').split(/[\\/]/).at(-1).replace(/[^\p{L}\p{N}._ -]/gu,'_')+'.xosc',getFile:async()=>({size:c.xml.length,text:async()=>c.xml})}))];
   if(map)entries.push({path:'upload/map.xodr',getFile:async()=>map});
-  try{const resolved=await resolveScenarioDependencies(check,fileName,entries);for(const missing of resolved.missing)issues.push('缺少目录条目：'+missing);}catch(error){issues.push(error.message);}
+  try{const resolved=await resolveScenarioDependencies(check,fileName,entries,{collectConflicts:detailed});normalizedCatalogs=resolved.catalogs;for(const missing of resolved.missing)issues.push('缺少目录条目：'+missing);issues.push(...resolved.conflicts);}catch(error){issues.push(error.message);}
  }
  entry.catalogs=catalogs.map(c=>c.name);entry.issues=issues;entry.importable=!issues.length;entry.road=map?.name??entry.road;Object.assign(entry,describeLibraryScenario(xml,entry));
- return entry;
+ return detailed?{entry,catalogs:normalizedCatalogs,restrictedActions}:entry;
 }

@@ -15,7 +15,7 @@ function indexFor(file,signal){
 }
 function scopeFor(data){
  if(data.roadIds&&!data.action)return {ids:data.roadIds,allowMissing:true};
- if(['designOptions','laneProperties'].includes(data.action))return {ids:[data.roadId]};
+ if(['designOptions','laneProperties','laneLocations'].includes(data.action))return {ids:[data.roadId]};
  if(['shapeDirections','shapePoints'].includes(data.action)){if(data.action==='shapePoints'&&Array.isArray(data.points)&&data.points.length!==data.pointCount)return null;return {ids:[data.roadId],references:true};}
  if(data.action==='laneOptions')return {ids:[data.fromId,data.toId]};
  if(['junctionContext','junctionTraffic'].includes(data.action))return {context:{kind:'junction',id:data.junctionId,traffic:data.action==='junctionTraffic'}};

@@ -1,0 +1,37 @@
+{
+  "id": "FM-038",
+  "title": "无信号右转与横向交通交互",
+  "unitId": "fu-20260524-013",
+  "mode": "junction",
+  "contexts": [
+    "路口通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "1a5b1696103a853668b8b0f2d43208afa215660b4eb6e9d2f9e6ffa91e9736c1",
+  "mapSha256": "c28a419588736a9985aa0c90edd1322692f3941f96c5c2301cc4c4036173f987",
+  "planSha256": "5a5d2bc619241082c2f498b7b0795a3f18c9d1f5700fa49d01f9130580aa3a73",
+  "replaySha256": "6f5312dfbbc7cc83445ffae7c1b792ccfd7d96fc25a97df0ec90c85a742c9b77",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

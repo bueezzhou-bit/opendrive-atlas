@@ -1,0 +1,38 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-264-02",
+  "requirementId": "RTC-2025007785-C-264",
+  "templateId": "rule-standard-RTC-2025007785-C-264",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 47,
+    "printedPage": 43,
+    "table": "C.1",
+    "row": 4,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十二条",
+    "legalTextFragment": "车；（三）骑、轧车行道分界线或者在路肩上行驶；（四）非紧急情况时在应急车道行驶或者停车；（五）试车或者学习驾驶机动车。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 12,
+    "observationSeconds": 21,
+    "triggerDelaySeconds": 1.2,
+    "engineeringLeadGapM": 32,
+    "engineeringRelativeSpeedKmh": -7,
+    "engineeringRestrictionBoundaryDistanceM": 25
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "高速公路不得在减速车道上超车；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "前车、相邻车辆和道路通行条件",
+    "指定标志标线、车道用途及适用范围"
+  ]
+}

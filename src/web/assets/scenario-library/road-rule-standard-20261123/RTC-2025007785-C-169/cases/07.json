@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-169-07",
+  "requirementId": "RTC-2025007785-C-169",
+  "templateId": "rule-RR-080",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 3,
+    "law": "安全法实施条例》",
+    "article": "条",
+    "legalTextFragment": "条第（二）项、第（三）项的规定外，还应当遵守下列规定：（一）有交通标志、标线控制的，让优先通行的一方先行；（二）没有交通标志、标线控制的，在进入路口前停车瞭望，让右方道路的来车先行；（三）转弯的机动车让直行的车辆先行；（四）相对方向行驶的右转弯的机动车让左转弯的车辆先行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.97
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "无信控路口右转让左转",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-169/cases/07.xosc",
+  "map": "road-rules/RR-080/map.xodr",
+  "catalogs": [
+    "road-rules/RR-080/RuleActors.xosc"
+  ],
+  "sceneSha256": "c6960b5c4abdc81173bc4d2f07222523f7a3f4524caa03f2eac752ec089f3daf",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+  "duration": 22
+}

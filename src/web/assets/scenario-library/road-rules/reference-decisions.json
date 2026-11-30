@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "decisions": [
+    {
+      "id": "delivery-pilot-scope",
+      "status": "retain-pending-scope",
+      "items": [
+        "RR-105",
+        "RR-106",
+        "RR-107",
+        "RR-108",
+        "RR-109",
+        "RR-110",
+        "RR-111"
+      ],
+      "displayText": "用户确认暂保留试点适用范围待确认；不推定适用城市、发布机构或全国通用效力。",
+      "confirmedBy": "user",
+      "confirmedOn": "2026-11-12"
+    },
+    {
+      "id": "x6-opposite-signal-group",
+      "source": "book-2",
+      "sourceSha256": "7f488b337a06595454544963a98b2be1c869f98f4acd4e392d7b23b347741749",
+      "sheet": "Sheet1",
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "meaning": "opposite-group-controls-ego",
+      "displayText": "用户确认：原表“东口灯”指控制主车的对向灯组。保留原描述，依据控制关系核对信号机 ID，不按灯头的物理所在进口自动改名或改绑。",
+      "confirmedBy": "user",
+      "confirmedOn": "2026-11-12"
+    },
+    {
+      "id": "local-rule-interface-acceptance",
+      "items": [
+        "RR-003",
+        "RR-027",
+        "RR-094",
+        "RR-095"
+      ],
+      "status": "local-inputs-approved-external-interface-unverified",
+      "displayText": "用户确认采用可回放的本地状态与事件，验收模板输入和参考动作；真实接口单独保留未验证。状态及变化须写入 XOSC 并可解析。",
+      "confirmedBy": "user",
+      "confirmedOn": "2026-11-12"
+    },
+    {
+      "id": "engineering-water-and-odd-parameters",
+      "items": [
+        "RR-102",
+        "RR-111"
+      ],
+      "status": "engineering-examples-approved-equipment-thresholds-pending",
+      "displayText": "用户确认先使用明确标注的工程示例参数；涉水能力、ODD 装备阈值及试点适用范围继续待确认。",
+      "confirmedBy": "user",
+      "confirmedOn": "2026-11-12"
+    },
+    {
+      "id": "peak-reference-window",
+      "status": "engineering-example-pending-scope",
+      "items": [
+        "RR-108"
+      ],
+      "displayText": "用户确认保留待确认状态，先提供可配置高峰时段的工程示例；实际城市、版本及禁行时段仍待确认。",
+      "confirmedBy": "user",
+      "confirmedOn": "2026-11-12"
+    },
+    {
+      "id": "occupation-dual-scope",
+      "status": "confirmed-dual-interpretation",
+      "items": [
+        "RR-106"
+      ],
+      "displayText": "用户确认同时涵盖禁止占用受限车道（如特定时段公交道）以及禁止占道停留妨碍通行；具体试点及生效时段另行确认。",
+      "confirmedBy": "user",
+      "confirmedOn": "2026-11-12"
+    }
+  ]
+}

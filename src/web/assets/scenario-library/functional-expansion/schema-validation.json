@@ -1,0 +1,143 @@
+{
+  "passed": true,
+  "documents": 18,
+  "validatorVersion": "4.3.2",
+  "schemas": {
+    "OpenDRIVE_Core.xsd": "1c8e469eea05d93a94542eec2c5f908c01994fcb2df88f0a14d35f6c320f7cf3",
+    "OpenDRIVE_Junction.xsd": "8ebc74f81c16200e5ef6d7f433b51c848d9cefcdc2fdf15e62f0ab51ef5cd80d",
+    "OpenDRIVE_Lane.xsd": "12cd3d2da994d641d1743a27aa9335a83de9ff31f1f21d97f5f2ef3fbb0312c8",
+    "OpenDRIVE_Object.xsd": "4432205acfebf6aba0f5c0065365551e33ed3a880cec5300bc1f29970ecae60e",
+    "OpenDRIVE_Railroad.xsd": "c3d6362f40e1979b96ea89e24c2fcd5bd6b0859500dd44a14e74294e011b3688",
+    "OpenDRIVE_Road.xsd": "f0c2e1149d5be97f7a23f71b4946fb61c5e32557e662436a4993f07f11681cef",
+    "OpenDRIVE_Signal.xsd": "c56128d1a49becd5ea4325bff9e9772cb153beffbe1705ecf836e313f5e3006e",
+    "OpenSCENARIOv1.3.xsd": "767817a0978624bdd7d31a3ec0fd129a8c57cac272676b3f4cf02ba7381c82af"
+  },
+  "items": [
+    {
+      "id": "FR-001",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df",
+      "errors": []
+    },
+    {
+      "id": "FR-001",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "b9679ea2238d5c6318f594c7c356c7698f7ade998bd0e4c229684817ecca1f9b",
+      "errors": []
+    },
+    {
+      "id": "FR-001",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "FR-002",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "e65d71cf8b5e8153f72db86908202537688c483d7ebdfc0eedc2e1551e0955d3",
+      "errors": []
+    },
+    {
+      "id": "FR-002",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "15387be5be5511cc4654d576053003014b350e5aeabbc9f2094ec1fe0b36bc94",
+      "errors": []
+    },
+    {
+      "id": "FR-002",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "FR-003",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "c1b640d42c60bdfdc1975f46ddc24b503642d5f65501ec689e84a4a7c6dc0d6c",
+      "errors": []
+    },
+    {
+      "id": "FR-003",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "f227851bcdbd567202342ee1b3a2d8b3ad81f3d137dcc9455d25ef80d7360546",
+      "errors": []
+    },
+    {
+      "id": "FR-003",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "FR-004",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "295ef0b6cfdd1d9a80a13f2e2d4a313863d3565caf283849ffb0ad82fd643f17",
+      "errors": []
+    },
+    {
+      "id": "FR-004",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "f63c3d06e04a685f623bb1e923bfdcfcd3dd2eba59ef5c470043c3deec841788",
+      "errors": []
+    },
+    {
+      "id": "FR-004",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "FR-005",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "1a946411b0cee815b78b28be88344d668c8004182c75ac1764248dbdf03990be",
+      "errors": []
+    },
+    {
+      "id": "FR-005",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "e620c1391bb004813301604ec0b08e21d874b5d1ed9e62e622c6fec7dc4b501e",
+      "errors": []
+    },
+    {
+      "id": "FR-005",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    },
+    {
+      "id": "FR-006",
+      "file": "map.xodr",
+      "passed": true,
+      "sha256": "8141e096f8f9ed546aa49ac7d0a47ea53fc7c3875bd1d0a5e81733eba1594916",
+      "errors": []
+    },
+    {
+      "id": "FR-006",
+      "file": "scene.xosc",
+      "passed": true,
+      "sha256": "84c26e807263b5aaf43695be6f52850a0bfc08c6bd2e092aa82e4459eb015a56",
+      "errors": []
+    },
+    {
+      "id": "FR-006",
+      "file": "FunctionalActors.xosc",
+      "passed": true,
+      "sha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+      "errors": []
+    }
+  ]
+}

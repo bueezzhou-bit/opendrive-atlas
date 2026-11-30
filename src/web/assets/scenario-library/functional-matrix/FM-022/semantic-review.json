@@ -1,0 +1,37 @@
+{
+  "id": "FM-022",
+  "title": "系统触发后车接近时取消换道",
+  "unitId": "fu-20260524-005",
+  "mode": "lane-reject",
+  "contexts": [
+    "换道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "63652d22bbd6076a5fc74a8c4edb61c83fdce90beee59b322f09192cf523e0a9",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "860e1bc797eefa129599f969c9b2a142d26c01ddd9ec9a47db84d8b4fe28e59f",
+  "replaySha256": "52e5de8c72b7f15ba66dd2f35b59b52c1bc9ea45ce09b05fdcd4628345aefb6e",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

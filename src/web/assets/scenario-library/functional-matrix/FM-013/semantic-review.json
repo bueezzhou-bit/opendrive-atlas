@@ -1,0 +1,42 @@
+{
+  "id": "FM-013",
+  "title": "邻车切入与保持间距",
+  "unitId": "fu-20260524-002",
+  "mode": "cut-in",
+  "contexts": [
+    "城市快速路通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "declared-divided-road-environment",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "f6abd3dffd6585f435b36f32d20d151456f9ff6afbd5e51cb1ba5642af583abb",
+  "mapSha256": "81f48b352ec08e57c0f0580d3a5bf48f9dd50cbe6a93784fbb3ba0dc653675d6",
+  "planSha256": "98b00b695f4d4392a3dcd86819e9316b3741d9ed89b5b3d89251e4ede557b211",
+  "replaySha256": "fa7b7a3163ac2141d997599cdf97b0152f5c886a9c1b6aebc75b6fec80884605",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

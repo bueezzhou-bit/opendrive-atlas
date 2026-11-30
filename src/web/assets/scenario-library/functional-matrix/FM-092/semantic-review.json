@@ -1,0 +1,43 @@
+{
+  "id": "FM-092",
+  "title": "停车场出口缴费开闸",
+  "unitId": "fu-20260524-024",
+  "mode": "gate-etc",
+  "contexts": [
+    "停车场闸机",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate-and-signal-present",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "da65212938b41a1f1d0eb712acaa9ab63b6e1d6fd99426626f88b9ed13d43d09",
+  "mapSha256": "818ddfcdac479bf59242f8ce3f074bf43516c960fd131b690219751d11f24036",
+  "planSha256": "15435fb5fec5075a36960d297ae81040e8c3836140d25b4732ebc1b91a0d6970",
+  "replaySha256": "f145dfce38a83ed46718fed4c0e411a75efbb611e1de46d5a33cb9b66fd00bdf",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

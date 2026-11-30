@@ -1,0 +1,43 @@
+{
+  "id": "FM-048",
+  "title": "隧道施工封闭绕行",
+  "unitId": "fu-20260524-015",
+  "mode": "tunnel-work",
+  "contexts": [
+    "隧道通行",
+    "作业区通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "returns-to-original-lane-after-bypass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "1043be0e911d7858c249de5c65328e1a80ecfd66c8adb857182b0c8678694487",
+  "mapSha256": "2abaf54131eacb6834b7e88c2e7515a568970925f83e9e88e94a33c00062cd9b",
+  "planSha256": "d184db0ae7d575f9c0d6e4a98f2ffa9246ebbcb04e8a4f97bb0135ed5279e5ad",
+  "replaySha256": "075288f9ebf1de6df4b0a83f5aef286dd023028e586a6313ffe82acb9e9711f9",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "RA-003",
+  "kind": "ramp",
+  "ordinal": 3,
+  "title": "匝道内通行",
+  "sourceTitle": "匝道内通行场景",
+  "clause": "6.3",
+  "source": {
+    "kind": "ramp",
+    "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+    "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+    "bytes": 898377,
+    "zip": true
+  },
+  "sourceBlock": 183,
+  "description": "试验道路为单车道匝道，匝道长度不小于500m。试验车辆（VUT）在匝道内激活系统，并以规定的初始速度（v0VUT）稳定行驶。路面状况、天气、光照、试验车辆初始速度（v0VUT）、匝道限速、弯道半径和护栏高度按表3取值，场景适用于A类道路环境和B类道路环境，示意图如图3所示。",
+  "descriptionBlock": 185,
+  "parameterTableBlock": 191,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "天气",
+      "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+    ],
+    [
+      "3",
+      "光照",
+      "白天、有路灯、车灯照明、逆光"
+    ],
+    [
+      "4",
+      "试验车辆初始速度（v0VUT）",
+      "40km/h～60km/h"
+    ],
+    [
+      "5",
+      "匝道限速",
+      "40km/h、50km/h、60km/h"
+    ],
+    [
+      "6",
+      "弯道半径",
+      "50m、100m、150m、200m"
+    ],
+    [
+      "7",
+      "护栏高度",
+      "0.8m～1.0m"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 183,
+      "text": "6.3匝道内通行场景",
+      "style": "aff0"
+    },
+    {
+      "type": "paragraph",
+      "index": 184,
+      "text": "6.3.1场景描述",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 185,
+      "text": "试验道路为单车道匝道，匝道长度不小于500m。试验车辆（VUT）在匝道内激活系统，并以规定的初始速度（v0VUT）稳定行驶。路面状况、天气、光照、试验车辆初始速度（v0VUT）、匝道限速、弯道半径和护栏高度按表3取值，场景适用于A类道路环境和B类道路环境，示意图如图3所示。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 186,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 187,
+      "text": "图3 匝道内通行场景示意图",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 188,
+      "text": "6.3.2场景参数表",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 189,
+      "text": "表3是本场景中进行泛化的主要参数。模拟仿真试验可选择表3的任意一行参数进行组合，构成具体试验场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 190,
+      "text": "表3 匝道内通行场景主要参数表",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 192,
+      "text": "6.3.3结束条件",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 193,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 194,
+      "text": "a) 试验车辆在匝道行驶250m且未与道路设施发生碰撞；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 195,
+      "text": "b) 试验车辆在匝道行驶时发出立即控制警告；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 196,
+      "text": "c) 试验车辆在匝道行驶时发出ADS后援响应；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 197,
+      "text": "d) 试验车辆与道路设施发生碰撞。",
+      "style": ""
+    }
+  ],
+  "seed": "FM-059",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

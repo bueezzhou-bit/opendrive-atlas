@@ -1,0 +1,87 @@
+{
+  "id": "IX-010",
+  "passed": true,
+  "ended": true,
+  "duration": 60,
+  "frames": 1201,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "input-RuleState_emergencyMission-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "4fd66ce53b977c2c7aa45f2935316c073b43e6d2eaabc4efb248a81e4c2e594b"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "4fd66ce53b977c2c7aa45f2935316c073b43e6d2eaabc4efb248a81e4c2e594b"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "4fd66ce53b977c2c7aa45f2935316c073b43e6d2eaabc4efb248a81e4c2e594b"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "2eaccf6a4ad36113ece117e6346673ea828b496f22270520e35f623851752dbf",
+    "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "c57f504326ea53b0508ccd2b0d029225399be497207d93a34e98f1956e6dcf91"
+  },
+  "replaySha256": "30fbd148966d50c7e02dfb304c16ced969a2e0ccf478c490859f232a5a6df854",
+  "diagnostics": [
+    "[] [warn] In Sun, intensity is deprecated in v1.1. Use illuminance instead, Accepting it anyway."
+  ]
+}

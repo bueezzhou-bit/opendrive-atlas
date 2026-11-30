@@ -42,3 +42,11 @@ test('flat straight motion stays sparse and dense export still preserves every i
  assert.equal(simplifyTimedStates(states).length,2);assert.equal(vertices(run).length,2);
  assert.equal(vertices(run,{preserveSamples:true}).length,states.length);
 });
+
+test('precision archives can tighten position simplification without changing the default',()=>{
+ const states=straight();states[1].position[1]=.001;const run=runFor(states),before=structuredClone(run);
+ assert.equal(vertices(run).length,2);
+ assert.equal(vertices(run,{positionToleranceM:.0001}).length,3);
+ assert.deepEqual(run,before);
+ for(const tolerance of [0,-1,NaN,Infinity])assert.throws(()=>vertices(run,{positionToleranceM:tolerance}),RangeError);
+});

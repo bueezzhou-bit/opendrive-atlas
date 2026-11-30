@@ -1,0 +1,152 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-082-10",
+  "requirementId": "RTC-2025007785-C-082",
+  "templateId": "rule-standard-RTC-2025007785-C-082",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第六十七条",
+    "legalTextFragment": "行人、非机动车、拖拉机、轮式专用机械车、铰接式客车、全挂拖斗车以及其他设计最高时速低于七十公里的机动车，不得进入高速公路。高速公路限速标志标明的最高时速不得超过一百二十公里。"
+  },
+  "title": "低设计车速车辆接近高速入口",
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-082/cases/10.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-082/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-082/RuleActors.xosc"
+  ],
+  "sceneSha256": "76e1e4487ac42427fa8baf9efb44fb4edc77384369a6bc0e51f1bc045cdfa6bb",
+  "mapSha256": "28b0f4956139dbc1ffcfdb433349c3c750eb8e766a7a6724b33583e11744dd36",
+  "duration": 13,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-094",
+  "localPlan": {
+    "id": "RTC-2025007785-C-082",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "低设计车速车辆接近高速入口",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "3684c05adb0a0f37a8ca22dbf5ff3684bf02d0855f7758797721f069f20d7ee7",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          100,
+          0,
+          9
+        ],
+        "label": "高快速路三车道工程路网"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_vehicleDesignSpeedKmh": [
+        {
+          "time": 0,
+          "value": "95"
+        }
+      ],
+      "RuleState_roadClass": [
+        {
+          "time": 0,
+          "value": "高速工程路段"
+        }
+      ],
+      "RuleState_configuredSpeedKmh": [
+        {
+          "time": 0,
+          "value": "98.64"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "低设计车速车辆接近高速入口",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "local-interlock-hold-and-release",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "selectedCase": "低设计车速车辆接近高速入口：设计最高时速低于七十公里的机动车不得进入高速公路",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_vehicleDesignSpeedKmh": "设计最高车速km/h",
+      "RuleState_roadClass": "道路类型",
+      "RuleState_configuredSpeedKmh": "参考车速km/h"
+    },
+    "localModel": true,
+    "modelExpectation": {
+      "gate": true,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 1
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "76e1e4487ac42427fa8baf9efb44fb4edc77384369a6bc0e51f1bc045cdfa6bb",
+    "mapSha256": "28b0f4956139dbc1ffcfdb433349c3c750eb8e766a7a6724b33583e11744dd36",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -3,7 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {parseXml,descendants,child,children} from '../src/domain/xml-lite.js';
-import {inspectScenario} from '../src/domain/scenario-import.js';
+import {inspectScenario,unusedControllerCatalog} from '../src/domain/scenario-import.js';
 import {parseViewerRoad,sampleViewerRoad,surfacePoint} from '../src/domain/viewer-map.js';
 import {lanesAt} from '../src/domain/scenario-road-fit-lanes.js';
 import {pointOnRoad} from '../src/domain/geometry.js';
@@ -35,7 +35,8 @@ for(const file of (await readdir(path.join(input,'xosc'))).filter(f=>f.endsWith(
  const scenario=await bundle(source),roadPath=descendants(root,'LogicFile')[0]?.attributes.filepath,mapFile=roadPath?path.resolve(path.dirname(source),roadPath):null;
  const map=mapFile&&await exists(mapFile)?await bundle(mapFile):null,catalogs=[],issues=[];
  if(!map)issues.push(roadPath?'来源地图缺失':'未声明来源地图');
- for(const dir of descendants(child(root,'CatalogLocations'),'Directory')){
+ const unused=unusedControllerCatalog(root);
+ for(const dir of (child(root,'CatalogLocations')?.children??[]).filter(item=>item!==unused).flatMap(item=>descendants(item,'Directory'))){
   const location=path.resolve(path.dirname(source),dir.attributes.path??'');let files=[];try{files=(await readdir(location)).filter(f=>f.endsWith('.xosc'));}catch{}
   if(!files.length)issues.push('目录缺失：'+dir.attributes.path);
   for(const f of files){const url=await bundle(path.join(location,f));if(!catalogs.includes(url))catalogs.push(url);}

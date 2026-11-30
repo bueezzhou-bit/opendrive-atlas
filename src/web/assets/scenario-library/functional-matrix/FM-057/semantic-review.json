@@ -1,0 +1,42 @@
+{
+  "id": "FM-057",
+  "title": "短间隙汇入拒绝与等待",
+  "unitId": "fu-20260524-016",
+  "mode": "ramp-wait",
+  "contexts": [
+    "匝道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "uses-physical-merge-map",
+      "pass": true,
+      "detail": "[\"1\",\"5\",\"0\"]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "8394f0a2b2f24fd726badc4533fba3d5712d56aadd0d0b280930ccc5fb1061a9",
+  "mapSha256": "665094da07dde44dfd6341a6dec2a9b85112237b2a14470ac4a8ac94de429b9f",
+  "planSha256": "314a1c29762593cdc85e621e41cb97e962939bc2740d96b58fb477050b131dd4",
+  "replaySha256": "2141e635e853ae57032ccfd0e87307fe3e81b9dac11986ef2e576fbedac9af62",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

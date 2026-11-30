@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-003-10",
+  "requirementId": "RTC-2025007785-C-003",
+  "templateId": "rule-RR-110",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 32,
+    "printedPage": 28,
+    "table": "C.1",
+    "row": 3,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第三十六条",
+    "legalTextFragment": "根据道路条件和通行需要，道路划分为机动车道、非机动车道和人行道的，机动车、非机动车、行人实行分道通行。没有划分机动车道、非机动车道和人行道的，机动车在道路中间通行，非机动车和行人在道路两侧通行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "在没有划分车道的道路通行",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-003/cases/10.xosc",
+  "map": "road-rules/RR-110/map.xodr",
+  "catalogs": [
+    "road-rules/RR-110/RuleActors.xosc"
+  ],
+  "sceneSha256": "b82f2ae6aad67ee7dd4d654691ad1b6aca073918901b5bd773e2ead6516c1756",
+  "mapSha256": "5eb4c3f0310cb930967c8cfc16abb42a7784ed613e6414bbb1481c61cb72e052",
+  "duration": 21
+}

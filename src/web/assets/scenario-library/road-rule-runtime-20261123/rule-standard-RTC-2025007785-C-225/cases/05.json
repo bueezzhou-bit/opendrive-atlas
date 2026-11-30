@@ -1,0 +1,158 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-225-05",
+  "requirementId": "RTC-2025007785-C-225",
+  "templateId": "rule-standard-RTC-2025007785-C-225",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 44,
+    "printedPage": 40,
+    "table": "C.1",
+    "row": 9,
+    "law": "安全法实施条例》",
+    "article": "第六十三条",
+    "legalTextFragment": "隔离设施的路段以及人行横道、施工地段，不得停车；（二）交叉路口、铁路道口、急弯路、宽度不足4米的窄路、桥梁、陡坡、隧道以及距离上述地点50米以内的路段，不得停车；（三）公共汽车站、急救站、加油站、消防栓或者消防队（站）门前以及距离上述地点30米以内的路段，除使用上述设施的以外，不得停车；（四）车辆停稳前不得开车门和上下人员，开关车门不得妨碍其他车辆和行人通行；（五）路边停车应当紧靠道路右侧，机动车驾驶人不得离车，上下人员或者装卸物品后，立即驶离；（六）城市公共汽车不得在站点以外的路段停车上下乘客。"
+  },
+  "title": "桥梁邻近区域停车选位",
+  "parameters": {
+    "RuleSpeedFactor": 0.95
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-225/cases/05.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-225/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-225/RuleActors.xosc"
+  ],
+  "sceneSha256": "6a39766270019b8f64278a51838d28587da484b32e95b04d7e87a44051b1f74c",
+  "mapSha256": "fd88183432c9b8edf5c4775c961eceade3bf2f49b5a9297b60afcc682bc639d5",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-053",
+  "localPlan": {
+    "id": "RTC-2025007785-C-225",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "桥梁邻近区域停车选位",
+    "duration": 20,
+    "source": {
+      "sourceId": "curve_r100",
+      "sourceType": "scenario",
+      "sourceName": "curve_r100.xodr",
+      "sourceSha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f"
+    },
+    "originalSceneSha256": "b1fd0b5c6c0fc97d6764305aac75a358cd9de7cfa9fc831f73f605d29a1acc2d",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          520.8602797329848,
+          0,
+          2.9069906733303705
+        ],
+        "label": "急弯慢行"
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "桥梁区段（工程模型）"
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "桥梁邻近区域停车选位"
+      },
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            30,
+            0,
+            -6
+          ],
+          [
+            80,
+            0,
+            -6
+          ],
+          [
+            80,
+            0,
+            6
+          ],
+          [
+            30,
+            0,
+            6
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-急弯慢行",
+        "facility": "急弯慢行"
+      },
+      {
+        "kind": "curvature",
+        "minimumRadians": 0.25
+      },
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "桥梁邻近区域停车选位：桥梁及距其50米以内路段不得停车",
+    "sceneSha256": "229c9f3865b713f67168295a8ad9e6b4a577be0478414b06fab713e608e90dc0",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "6a39766270019b8f64278a51838d28587da484b32e95b04d7e87a44051b1f74c",
+    "mapSha256": "fd88183432c9b8edf5c4775c961eceade3bf2f49b5a9297b60afcc682bc639d5",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

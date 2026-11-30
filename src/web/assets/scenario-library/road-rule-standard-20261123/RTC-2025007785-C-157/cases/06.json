@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-157-06",
+  "requirementId": "RTC-2025007785-C-157",
+  "templateId": "rule-RR-070",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 40,
+    "printedPage": 36,
+    "table": "C.1",
+    "row": 17,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十一条",
+    "legalTextFragment": "机动车通过有交通信号灯控制的交叉路口，应当按照下列规定通行：（一）在划有导向车道的路口，按所需行进方向驶入导向车道；（二）准备进入环形路口的让已在路口内的机动车先行；（三）向左转弯时，靠路口中心点左侧转弯。转弯时开启转向灯，夜间行驶开启近光灯；（四）遇放行信号时，依次通过；（五）遇停止信号时，依次停在停止线以外。没有停止线的，停在路口以外；（六）向右转弯遇有同车道前车正在等候放行信号时，依次停车等候；（七）在没有方向指示信号灯的交叉路口，转弯的机动车让直行的车辆、行人先行。相对方向行驶的右转弯机动车让左转弯车辆先行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "进入环形路口",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-157/cases/06.xosc",
+  "map": "road-rules/RR-070/map.xodr",
+  "catalogs": [
+    "road-rules/RR-070/RuleActors.xosc"
+  ],
+  "sceneSha256": "ad1e8053763d463a43e8812870b151c0b32923c44c1d44b692d812e0264b105d",
+  "mapSha256": "04447debcf42ebf716f3bdc9d3987effe3d1dcf32fcb2b0b7e7be1442dc6c302",
+  "duration": 22
+}

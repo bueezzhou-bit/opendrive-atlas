@@ -1,0 +1,42 @@
+{
+  "id": "FM-113",
+  "title": "无人响应时减缓停车",
+  "unitId": "fu-20260524-034",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "takeover-result-has-local-follow-up",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "1249b94a0ff574f6e26c67191c38c379fde6777cafff28f31a68076710adf97c",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "46fb61ed0797d40e92d8a00b6d7272ce27bef02c433aad032aba77af240b5095",
+  "replaySha256": "63336ed022fb196ec4dd4089992a980eed5976e46b86c37d935eb08f3383bcff",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

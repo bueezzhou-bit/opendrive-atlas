@@ -1,0 +1,2 @@
+import {readMapGeolocation,relocateMap} from '/domain/map-geolocation.js';
+self.onmessage=async({data})=>{try{if(data.action==='read')self.postMessage({metadata:(await readMapGeolocation(data.file)).metadata});else self.postMessage({type:'done',file:await relocateMap(data.file,data.offset,{georeference:data.georeference}),geolocated:true,report:[data.offset?'整张地图地理定位已更新（header.offset）；道路局部坐标及连接保持原样':'geoReference 已替换；道路局部坐标及连接保持原样']});}catch(error){self.postMessage({type:'error',message:error.message});}};

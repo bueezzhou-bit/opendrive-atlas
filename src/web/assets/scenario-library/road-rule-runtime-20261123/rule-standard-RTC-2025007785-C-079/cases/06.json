@@ -1,0 +1,117 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-079-06",
+  "requirementId": "RTC-2025007785-C-079",
+  "templateId": "rule-standard-RTC-2025007785-C-079",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十六条",
+    "legalTextFragment": "机动车应当在规定地点停放。禁止在人行道上停放机动车；但是，依照本法第三十三条规定施划的停车泊位除外。在道路上临时停车的，不得妨碍其他车辆和行人通行。"
+  },
+  "title": "人行道附近停车选位",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-079/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-079/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-079/RuleActors.xosc"
+  ],
+  "sceneSha256": "ad716a8050de0d014e4f4bf9ed67fe95e3e48b526cf195296bf06f226e8debd1",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-030",
+  "localPlan": {
+    "id": "RTC-2025007785-C-079",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "人行道附近停车选位",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "1dbcf6833f4ecf14134feb2bfb1f528d739a2e109f65332412b70f882b2451da",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          8
+        ],
+        "label": "人行道（非停车泊位）"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "keep-lane",
+        "laneId": -1
+      },
+      {
+        "kind": "no-stopping-zone",
+        "roadId": "1",
+        "fromS": 40,
+        "toS": 80
+      },
+      {
+        "kind": "lane-type",
+        "laneId": -3,
+        "type": "sidewalk"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "人行道附近停车选位：禁止在人行道上停放",
+    "sceneSha256": "e866ce757f833aca80ab11fc79192888efc33dcf1d4fdaa831ec12a527a95639",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "ad716a8050de0d014e4f4bf9ed67fe95e3e48b526cf195296bf06f226e8debd1",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

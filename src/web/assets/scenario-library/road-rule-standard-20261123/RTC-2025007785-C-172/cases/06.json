@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-172-06",
+  "requirementId": "RTC-2025007785-C-172",
+  "templateId": "rule-RR-083",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 6,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十三条",
+    "legalTextFragment": "机动车遇有前方交叉路口交通阻塞时，应当依次停在路口以外等候，不得进入路口。机动车在遇有前方机动车停车排队等候或者缓慢行驶时，应当依次排队，不得从前方车辆两侧穿插或者超越行驶，不得在人行横道、网状线区域内停车等候。机动车在车道减少的路口、路段，遇有前方机动车停车排队等候或者缓慢行驶的，应当每车道一辆依次交替驶入车道减少后的路口、路段。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "不得在人行横道停车等候",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-172/cases/06.xosc",
+  "map": "road-rules/RR-083/map.xodr",
+  "catalogs": [
+    "road-rules/RR-083/RuleActors.xosc"
+  ],
+  "sceneSha256": "8142c8dae4d222f628f79d079786f939d20033cb08eda02ea12b948b44217856",
+  "mapSha256": "db4c690b0bf2022438a1988124764cdac32d68259355c8a1dcd28aa074de06a9",
+  "duration": 22
+}

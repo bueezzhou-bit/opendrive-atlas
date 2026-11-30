@@ -1,0 +1,110 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-130-07",
+  "requirementId": "RTC-2025007785-C-130",
+  "templateId": "rule-standard-RTC-2025007785-C-130",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 39,
+    "printedPage": 35,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十八条",
+    "legalTextFragment": "在没有中心隔离设施或者没有中心线的道路上，机动车遇相对方向来车时应当遵守下列规定：（一）减速靠右行驶，并与其他车辆、行人保持必要的安全距离；（二）在有障碍的路段，无障碍的一方先行；但有障碍的一方已驶入障碍路段而无障碍的一方未驶入时，有障碍的一方先行；（三）在狭窄的坡路，上坡的一方先行；但下坡的一方已行至中途而上坡的一方未上坡时，下坡的一方先行；（四）在狭窄的山路，不靠山体的一方先行；（五）夜间会车应当在距相对方向来车150米以外改用近光灯，在窄路、窄桥与非机动车会车时应当使用近光灯。"
+  },
+  "title": "狭窄坡路上下行会车",
+  "parameters": {
+    "RuleSpeedFactor": 0.97
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-130/cases/07.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-130/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-130/RuleActors.xosc"
+  ],
+  "sceneSha256": "d0eb243a9046618cda13b4710e89865a4f7d9deaf55837262511d3c303625cff",
+  "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-061",
+  "localPlan": {
+    "id": "RTC-2025007785-C-130",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "狭窄坡路上下行会车",
+    "duration": 20,
+    "source": {
+      "sourceId": "crest-curve",
+      "sourceType": "scenario",
+      "sourceName": "crest-curve.xodr",
+      "sourceSha256": "bc3a9a53974c89d5ce0fbe113264e4c18b8c6faed42972ab7ad50a56c344e280"
+    },
+    "originalSceneSha256": "0be18b3a092601f749674ca2b6f15f58687ee1e7e2f1823dfc25011ca37fe7a8",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "downhill",
+        "minimumDrop": 2
+      },
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "stationary",
+        "from": 3.1,
+        "to": 12.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "UphillVehicle",
+        "minimum": 0.1
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "狭窄坡路上下行会车：狭窄坡路会车",
+    "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+    "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "d0eb243a9046618cda13b4710e89865a4f7d9deaf55837262511d3c303625cff",
+    "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

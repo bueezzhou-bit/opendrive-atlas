@@ -1,0 +1,55 @@
+{
+  "id": "FM-059",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-004",
+    "sha256": "295ef0b6cfdd1d9a80a13f2e2d4a313863d3565caf283849ffb0ad82fd643f17"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000001364,
+  "actors": [
+    {
+      "name": "Lead",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {},
+  "stateLabels": {},
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "0"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 30.000000000001364,
+  "expectStationary": false,
+  "sceneSha256": "bb004b519832d5e3a0f9aa6b6b6e7f40a3cf90c8c4127caa2dfe4a0baff0da46",
+  "mapSha256": "f797fc7834cf25133c6563cc6a249fd085e92f44ff88d5327c2a06d7eb29fae5",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 16,
+    "group": "匝道通行",
+    "title": "弯曲匝道内前车制动",
+    "mode": "ramp-follow"
+  }
+}

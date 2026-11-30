@@ -1,0 +1,38 @@
+{
+  "id": "FR-002",
+  "passed": true,
+  "sceneSha256": "15387be5be5511cc4654d576053003014b350e5aeabbc9f2094ec1fe0b36bc94",
+  "mapSha256": "e65d71cf8b5e8153f72db86908202537688c483d7ebdfc0eedc2e1551e0955d3",
+  "replaySha256": "2f6b121170d3223605d83ff478e42c2d44e6d6d8c042e82014dd36e82115e51f",
+  "moments": [
+    {
+      "time": 1.25,
+      "ego": [
+        40.83333333333335,
+        0,
+        1.75
+      ]
+    },
+    {
+      "time": 5,
+      "ego": [
+        103.3333333333323,
+        0,
+        1.75
+      ]
+    },
+    {
+      "time": 15,
+      "ego": [
+        269.99999999999545,
+        0,
+        1.75
+      ]
+    }
+  ],
+  "screenshots": [
+    "D:/Atlas-runtime/functional-expansion-20261114/screenshots/FR-002-0.05.png",
+    "D:/Atlas-runtime/functional-expansion-20261114/screenshots/FR-002-0.2.png",
+    "D:/Atlas-runtime/functional-expansion-20261114/screenshots/FR-002-0.6.png"
+  ]
+}

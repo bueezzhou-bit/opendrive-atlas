@@ -1,0 +1,39 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-167-10",
+  "requirementId": "RTC-2025007785-C-167",
+  "templateId": "rule-standard-RTC-2025007785-C-167",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 1,
+    "law": "安全法实施条例》",
+    "article": "条",
+    "legalTextFragment": "条第（二）项、第（三）项的规定外，还应当遵守下列规定：（一）有交通标志、标线控制的，让优先通行的一方先行；（二）没有交通标志、标线控制的，在进入路口前停车瞭望，让右方道路的来车先行；（三）转弯的机动车让直行的车辆先行；（四）相对方向行驶的右转弯的机动车让左转弯的车辆先行。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 28,
+    "observationSeconds": 29,
+    "triggerDelaySeconds": 2.8,
+    "engineeringLaneWidthM": 3.7,
+    "engineeringApproachDistanceM": 130,
+    "engineeringSignalChangeDelaySeconds": 10,
+    "engineeringApproachSpeedKmh": 37
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "无交通信号路口通行；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "条款专属道路几何与交通设施",
+    "实际信号状态、控制器或警察指挥输入"
+  ]
+}

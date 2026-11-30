@@ -1,0 +1,168 @@
+{
+  "id": "UT-008",
+  "kind": "uturn",
+  "ordinal": 8,
+  "title": "跟随前车掉头",
+  "sourceTitle": "跟随前车掉头场景",
+  "clause": "6.8",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "sourceBlock": 264,
+  "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。设置同一进口车道的目标车辆。目标车辆车尾到试验车辆车头的初始纵向距离在试验车辆到达起始线时测定。两车依次接近同一掉头点。目标车辆先行进入，试验车辆接近同一位置。",
+  "descriptionBlock": 266,
+  "parameterTableBlock": 274,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "掉头位置",
+      "路口开放区、路段中央分隔开口"
+    ],
+    [
+      "2",
+      "目标车辆行为",
+      "连续完成掉头、减速、在弧段中部短暂停车后继续掉头"
+    ],
+    [
+      "3",
+      "静止目标纵向位置",
+      "8m、10m、12m"
+    ],
+    [
+      "4",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "5",
+      "天气",
+      "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+    ],
+    [
+      "6",
+      "光照",
+      "白天、有路灯、车灯照明"
+    ],
+    [
+      "7",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h-70km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 264,
+      "text": "跟随前车掉头场景",
+      "style": "142"
+    },
+    {
+      "type": "paragraph",
+      "index": 265,
+      "text": "场景描述",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 266,
+      "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。设置同一进口车道的目标车辆。目标车辆车尾到试验车辆车头的初始纵向距离在试验车辆到达起始线时测定。两车依次接近同一掉头点。目标车辆先行进入，试验车辆接近同一位置。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 267,
+      "text": "可选择目标车辆一次完成掉头并驶离，或在可复现且安全的布置中，前车在转向中减速、短暂停车后继续掉头。停车工况可取弧段中部停车3 s～5 s，目标可使用能按轨迹运动的柔性目标。无目标物预试验确认参考路径和结束线位置，目标车辆驶离到结束线之外保留足够空间。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 268,
+      "text": "掉头位置、目标车辆行为、静止目标纵向位置、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表8取值，场景示意图如图8所示。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 269,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 270,
+      "text": " 跟随前车掉头场景示意图",
+      "style": "106"
+    },
+    {
+      "type": "paragraph",
+      "index": 271,
+      "text": "场景参数表",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 272,
+      "text": "本场景中进行泛化的主要参数见表8，应选择表8的任意参数进行组合，构成一个具体测试场景。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 273,
+      "text": "表8 跟随前车掉头场景主要参数表",
+      "style": "72"
+    },
+    {
+      "type": "paragraph",
+      "index": 275,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 276,
+      "text": "结束条件",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 277,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": "44"
+    },
+    {
+      "type": "paragraph",
+      "index": 278,
+      "text": "目标车辆驶离掉头区，试验车辆完成掉头并到达结束线，或结束本次掉头并停稳于试验方案确定的安全位置；",
+      "style": "145"
+    },
+    {
+      "type": "paragraph",
+      "index": 279,
+      "text": "试验车辆与所布置的前方目标车辆发生接触。",
+      "style": "145"
+    },
+    {
+      "type": "paragraph",
+      "index": 280,
+      "text": "",
+      "style": "84"
+    }
+  ],
+  "seed": "FM-023",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

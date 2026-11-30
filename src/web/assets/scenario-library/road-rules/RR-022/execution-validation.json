@@ -1,0 +1,65 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-022",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "facility-Atlas-crosswalk",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stationary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "actor-gap",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    },
+    {
+      "name": "cross-line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "9e21b1bf72f4dc48c64b02e8b19efd082ed3b6901731faf454869831a5576e6b",
+    "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+    "planSha256": "db9074362bc08ee015385e8431830409409f193ecfe9abbd24b787c651d1cb59"
+  },
+  "nativeEvidenceSha256": "3d0398f8a22bfc6d5ae986c27d7150e503b9425bf27dc92226b9f4157b02a621"
+}

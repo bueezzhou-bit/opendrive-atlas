@@ -15,6 +15,10 @@ function run({targetZ=0}={}){
  return {ego:'Ego',ended:true,duration:6,entities:[entity('Ego'),entity('NPC')],frames:Array.from({length:121},(_,index)=>({time:Number((index*.05).toFixed(8)),states:[state('Ego',index*.5,10),state('NPC',30,0,targetZ)]})),adaptation:{mode:'route',roadFit:{fitted:[{actor:'NPC',samples:121,segments:1}],unresolved:[]}},diagnostics:[]};
 }
 const codes=result=>result.reasons.map(reason=>reason.code);
+test('nominal generation can remain a draft but truncated reference execution cannot qualify',()=>{
+ assert.equal(evaluateGeneralizationAdmission({kind:'nominal',status:'generated'}).accepted,true);
+ const reference=run();reference.ended=false;const result=evaluateGeneralizationAdmission(entry('nominal'),{run:reference});assert.equal(result.accepted,false);assert(codes(result).includes('execution-incomplete'));
+});
 
 test('nominal road warnings and edge targets remain independent of the common dual-braking result',()=>{
  const adapted=run();adapted.adaptation.roadFit={fitted:[],unresolved:[{actor:'NPC',reasons:['outside']} ]};const risk=evaluateScenarioRisk(adapted);

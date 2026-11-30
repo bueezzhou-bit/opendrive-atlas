@@ -1,3 +1,4 @@
+import {signalProgramColor} from './scenario-signals.js';
 const keys=['red','yellow','green'];
 export const signalTimingStates=['red','yellow','green','off','red-flash','yellow-flash','green-flash'];
 const off=()=>({red:false,yellow:false,green:false});
@@ -26,7 +27,7 @@ export function signalReplayTimes(run,bindings){
  const duration=run.duration,times=new Set([0,duration]);for(const f of run.frames)times.add(f.time);
  const add=t=>{if(t>=0&&t<=duration)times.add(Math.round(t*1e8)/1e8);if(times.size>100000)throw Error('信号时序事件过多，请减少闪烁频率或场景时长');};
  for(const head of bindings){if(head.source==='timing'&&run.signalTimings?.[head.key]){const timing=normalizeSignalTiming(run.signalTimings[head.key]),cycle=timing.phases.reduce((s,p)=>s+p.duration,0);for(let base=timing.delay;base<=duration;base+=cycle){let at=base;for(const p of timing.phases){add(at);if(p.state.endsWith('-flash'))for(let delta=p.period/2;delta<p.duration-1e-8&&at+delta<=duration;delta+=p.period/2)add(at+delta);at+=p.duration;add(at);}}}
-  else if(head.source.startsWith('signal:')){const id=head.source.slice(7);let previous;for(const [index,frame] of run.frames.entries()){const state=frame.signals?.[id];if(state===previous)continue;previous=state;if(!run.signalProgram?.colors?.[state]?.flashing?.length)continue;let end=duration;for(let next=index+1;next<run.frames.length;next++)if(run.frames[next].signals?.[id]!==state){end=run.frames[next].time;break;}for(let t=frame.time+.5;t<end-1e-8;t+=.5)add(t);}}
+  else if(head.source.startsWith('signal:')){const id=head.source.slice(7);let previous;for(const [index,frame] of run.frames.entries()){const state=frame.signals?.[id];if(state===previous)continue;previous=state;if(!signalProgramColor(run.signalProgram,id,state)?.flashing?.length)continue;let end=duration;for(let next=index+1;next<run.frames.length;next++)if(run.frames[next].signals?.[id]!==state){end=run.frames[next].time;break;}for(let t=frame.time+.5;t<end-1e-8;t+=.5)add(t);}}
  }
  return [...times].sort((a,b)=>a-b);
 }

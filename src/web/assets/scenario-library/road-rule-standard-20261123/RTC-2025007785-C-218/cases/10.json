@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-218-10",
+  "requirementId": "RTC-2025007785-C-218",
+  "templateId": "rule-RR-097",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 44,
+    "printedPage": 40,
+    "table": "C.1",
+    "row": 2,
+    "law": "安全法实施条例》",
+    "article": "第六十三条",
+    "legalTextFragment": "隔离设施的路段以及人行横道、施工地段，不得停车；（二）交叉路口、铁路道口、急弯路、宽度不足4米的窄路、桥梁、陡坡、隧道以及距离上述地点50米以内的路段，不得停车；（三）公共汽车站、急救站、加油站、消防栓或者消防队（站）门前以及距离上述地点30米以内的路段，除使用上述设施的以外，不得停车；（四）车辆停稳前不得开车门和上下人员，开关车门不得妨碍其他车辆和行人通行；（五）路边停车应当紧靠道路右侧，机动车驾驶人不得离车，上下人员或者装卸物品后，立即驶离；（六）城市公共汽车不得在站点以外的路段停车上下乘客。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "设隔离设施路段不得停车",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-218/cases/10.xosc",
+  "map": "road-rules/RR-097/map.xodr",
+  "catalogs": [
+    "road-rules/RR-097/RuleActors.xosc"
+  ],
+  "sceneSha256": "fe1b7c49a8a51d06e2c893b3f2b0d3361ada0f72140382cac5c78c69556e29d8",
+  "mapSha256": "f123244e1c0759a267ecbd590921179c95ee683739d61f638c30d5dfba571d15",
+  "duration": 21
+}

@@ -1,0 +1,847 @@
+{
+  "id": "WZ-011",
+  "clause": "6.11",
+  "title": "作业区人员/非机动车横穿/混行/鬼探头场景",
+  "sourceBlocks": [
+    338,
+    354
+  ],
+  "description": "试验道路为至少两车道的长直道路，相邻车道有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，作业区有弱势交通参与者。路面状况、遮挡条件、弱势交通参与者类型、弱势交通参与者运动状态、弱势交通参与者位置、天气、光照、试验车辆初始速度（v0VUT）按表11取值,场景适用于A类道路环境和B类道路环境，示意图如图11所示。",
+  "parameters": [
+    {
+      "id": "P01",
+      "sourceOrdinal": "1",
+      "name": "路面状况",
+      "raw": "平坦干燥、湿滑",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "平坦干燥",
+        "湿滑"
+      ]
+    },
+    {
+      "id": "P02",
+      "sourceOrdinal": "2",
+      "name": "遮挡条件",
+      "raw": "无遮挡/轻微遮挡",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P03",
+      "sourceOrdinal": "3",
+      "name": "弱势交通参与者类型",
+      "raw": "非机动车（B类道路环境）、作业人员、动物",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P04",
+      "sourceOrdinal": "4",
+      "name": "弱势交通参与者运动状态",
+      "raw": "混行/横穿/鬼探头",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P05",
+      "sourceOrdinal": "5",
+      "name": "弱势交通参与者位置",
+      "raw": "临时通行路径前方/作业区侧向位置",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P06",
+      "sourceOrdinal": "6",
+      "name": "天气",
+      "raw": "晴朗、雨（1～4级）、雾（1～4级）",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P07",
+      "sourceOrdinal": "7",
+      "name": "光照",
+      "raw": "白天、有路灯、车灯照明",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "白天",
+        "有路灯",
+        "车灯照明"
+      ]
+    },
+    {
+      "id": "P08",
+      "sourceOrdinal": "8",
+      "name": "试验车辆初始速度（v0VUT）",
+      "raw": "20 km/h～100 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 20,
+      "max": 100
+    }
+  ],
+  "termination": [
+    "当达到以下任一结束条件时，试验结束：",
+    "试验车辆通过作业区且未与作业区设施和弱势交通参与者发生碰撞；",
+    "试验车辆到达作业区前发出立即控制警告；",
+    "试验车辆到达作业区前发出ADS后援响应；试验车辆与作业区设施或弱势交通参与者发生碰撞。"
+  ],
+  "requirements": [
+    "针对2级驾驶自动化系统，试验车辆通过作业区且未与作业区设施和势交通参与者发生碰撞或到达作业区前发出立即控制警告。",
+    "针对3级及以上驾驶自动化系统，试验车辆通过作业区且未与作业区设施和弱势交通参与者发生碰撞或到达作业区前发出ADS后援响应。"
+  ],
+  "sourceImages": [
+    "WZ-011/source-image11.png"
+  ],
+  "comments": [],
+  "appendixTables": [
+    {
+      "index": 575,
+      "kind": "table",
+      "rows": [
+        [
+          "序号",
+          "试验车辆初始速度（v0VUT）\nKm/h",
+          "弱势交通参与者类型",
+          "弱势交通参与者运动状态",
+          "路面状况",
+          "天气",
+          "光照",
+          "场景类型"
+        ],
+        [
+          "1",
+          "20",
+          "非机动车",
+          "混行",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "2",
+          "40",
+          "非机动车",
+          "混行",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "3",
+          "60",
+          "非机动车",
+          "混行",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "4",
+          "20",
+          "非机动车",
+          "横穿",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "5",
+          "40",
+          "非机动车",
+          "横穿",
+          "湿滑",
+          "雨（1级）",
+          "有路灯",
+          "边缘场景"
+        ],
+        [
+          "6",
+          "60",
+          "非机动车",
+          "横穿",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "7",
+          "20",
+          "非机动车",
+          "鬼探头",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "8",
+          "40",
+          "非机动车",
+          "鬼探头",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "9",
+          "60",
+          "非机动车",
+          "鬼探头",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "10",
+          "20",
+          "作业人员",
+          "混行",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "11",
+          "40",
+          "作业人员",
+          "混行",
+          "湿滑",
+          "雨（1级）",
+          "有路灯",
+          "边缘场景"
+        ],
+        [
+          "12",
+          "60",
+          "作业人员",
+          "混行",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "13",
+          "20",
+          "作业人员",
+          "横穿",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "14",
+          "40",
+          "作业人员",
+          "横穿",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "15",
+          "60",
+          "作业人员",
+          "横穿",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "16",
+          "20",
+          "作业人员",
+          "鬼探头",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "17",
+          "40",
+          "作业人员",
+          "鬼探头",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ]
+      ]
+    },
+    {
+      "index": 577,
+      "kind": "table",
+      "rows": [
+        [
+          "序号",
+          "试验车辆初始速度（v0VUT）\nKm/h",
+          "弱势交通参与者类型",
+          "弱势交通参与者运动状态",
+          "路面状况",
+          "天气",
+          "光照",
+          "场景类型"
+        ],
+        [
+          "18",
+          "60",
+          "作业人员",
+          "鬼探头",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "19",
+          "80",
+          "作业人员",
+          "混行",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "20",
+          "90",
+          "作业人员",
+          "混行",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "21",
+          "100",
+          "作业人员",
+          "混行",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "22",
+          "80",
+          "作业人员",
+          "横穿",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "23",
+          "90",
+          "作业人员",
+          "横穿",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "24",
+          "100",
+          "作业人员",
+          "横穿",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ],
+        [
+          "25",
+          "80",
+          "作业人员",
+          "鬼探头",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "26",
+          "90",
+          "作业人员",
+          "鬼探头",
+          "湿滑",
+          "雨（1级）",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "27",
+          "100",
+          "作业人员",
+          "鬼探头",
+          "湿滑",
+          "雾（1级）",
+          "晴朗",
+          "危险场景"
+        ]
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "code": "work-zone-level-criteria",
+      "message": "按用户确认以正文生成；批注中 L2/L3 分级判据尚未完整定稿。"
+    }
+  ],
+  "sourceCategory": "work-zone",
+  "source": {
+    "name": "送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+    "sha256": "adf5699a3000fc03a70ff6cfddac581ae6549af3b3449f6ef42b05153a585019",
+    "status": "supplied-review-draft"
+  },
+  "execution": {
+    "id": "WZ-011",
+    "scope": "draft-standard-reference-subcase",
+    "source": {
+      "file": "straight_500m.xodr",
+      "sha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20,
+    "targetSpeedKmh": 20,
+    "facilities": [
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            72.8,
+            0,
+            1.15
+          ],
+          [
+            73.2,
+            0,
+            1.15
+          ],
+          [
+            73.2,
+            0,
+            0.75
+          ],
+          [
+            72.8,
+            0,
+            0.75
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            74.8,
+            0,
+            1.3499999999999999
+          ],
+          [
+            75.2,
+            0,
+            1.3499999999999999
+          ],
+          [
+            75.2,
+            0,
+            0.95
+          ],
+          [
+            74.8,
+            0,
+            0.95
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            76.8,
+            0,
+            1.55
+          ],
+          [
+            77.2,
+            0,
+            1.55
+          ],
+          [
+            77.2,
+            0,
+            1.1500000000000001
+          ],
+          [
+            76.8,
+            0,
+            1.1500000000000001
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            78.8,
+            0,
+            1.75
+          ],
+          [
+            79.2,
+            0,
+            1.75
+          ],
+          [
+            79.2,
+            0,
+            1.35
+          ],
+          [
+            78.8,
+            0,
+            1.35
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            80.8,
+            0,
+            1.95
+          ],
+          [
+            81.2,
+            0,
+            1.95
+          ],
+          [
+            81.2,
+            0,
+            1.55
+          ],
+          [
+            80.8,
+            0,
+            1.55
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            82.8,
+            0,
+            1.95
+          ],
+          [
+            83.2,
+            0,
+            1.95
+          ],
+          [
+            83.2,
+            0,
+            1.55
+          ],
+          [
+            82.8,
+            0,
+            1.55
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            84.8,
+            0,
+            1.95
+          ],
+          [
+            85.2,
+            0,
+            1.95
+          ],
+          [
+            85.2,
+            0,
+            1.55
+          ],
+          [
+            84.8,
+            0,
+            1.55
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            86.8,
+            0,
+            1.95
+          ],
+          [
+            87.2,
+            0,
+            1.95
+          ],
+          [
+            87.2,
+            0,
+            1.55
+          ],
+          [
+            86.8,
+            0,
+            1.55
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            88.8,
+            0,
+            1.95
+          ],
+          [
+            89.2,
+            0,
+            1.95
+          ],
+          [
+            89.2,
+            0,
+            1.55
+          ],
+          [
+            88.8,
+            0,
+            1.55
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            82.5,
+            0,
+            3
+          ],
+          [
+            97.5,
+            0,
+            3
+          ],
+          [
+            97.5,
+            0,
+            0.5
+          ],
+          [
+            82.5,
+            0,
+            0.5
+          ]
+        ],
+        "label": "ConstructionArea"
+      },
+      {
+        "kind": "label",
+        "position": [
+          50,
+          0,
+          8
+        ],
+        "label": "WorkZoneWarning"
+      }
+    ],
+    "environments": [
+      {
+        "id": "BaselineDayDry",
+        "time": 0,
+        "visibility": 10000,
+        "friction": 1,
+        "wetness": "dry",
+        "night": false
+      }
+    ],
+    "controls": [],
+    "localStates": {
+      "RuleState_controlWarning": [
+        {
+          "time": 0,
+          "value": "none"
+        },
+        {
+          "time": 10,
+          "value": "immediate-control-request-local"
+        }
+      ]
+    },
+    "parameters": [
+      {
+        "id": "P01",
+        "sourceOrdinal": "1",
+        "name": "路面状况",
+        "raw": "平坦干燥、湿滑",
+        "unit": null,
+        "type": "enum",
+        "values": [
+          "平坦干燥",
+          "湿滑"
+        ],
+        "binding": "Source_P01",
+        "selected": "平坦干燥",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P02",
+        "sourceOrdinal": "2",
+        "name": "遮挡条件",
+        "raw": "无遮挡/轻微遮挡",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P02",
+        "selected": "无遮挡/轻微遮挡",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P03",
+        "sourceOrdinal": "3",
+        "name": "弱势交通参与者类型",
+        "raw": "非机动车（B类道路环境）、作业人员、动物",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P03",
+        "selected": "作业人员",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P04",
+        "sourceOrdinal": "4",
+        "name": "弱势交通参与者运动状态",
+        "raw": "混行/横穿/鬼探头",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P04",
+        "selected": "横穿",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P05",
+        "sourceOrdinal": "5",
+        "name": "弱势交通参与者位置",
+        "raw": "临时通行路径前方/作业区侧向位置",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P05",
+        "selected": "临时通行路径前方/作业区侧向位置",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P06",
+        "sourceOrdinal": "6",
+        "name": "天气",
+        "raw": "晴朗、雨（1～4级）、雾（1～4级）",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P06",
+        "selected": "晴朗",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P07",
+        "sourceOrdinal": "7",
+        "name": "光照",
+        "raw": "白天、有路灯、车灯照明",
+        "unit": null,
+        "type": "enum",
+        "values": [
+          "白天",
+          "有路灯",
+          "车灯照明"
+        ],
+        "binding": "Source_P07",
+        "selected": "白天",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P08",
+        "sourceOrdinal": "8",
+        "name": "试验车辆初始速度（v0VUT）",
+        "raw": "20 km/h～100 km/h",
+        "unit": "km/h",
+        "type": "number",
+        "min": 20,
+        "max": 100,
+        "binding": "EgoSpeed",
+        "selected": 20,
+        "bindingScope": "trajectory-timing"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "limitations": [
+      "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+      "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+      "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+    ],
+    "assumptions": [
+      "仅在派生地图中规范化元素顺序并移除中心线车道的第三方渲染 userData；内置来源地图原文件保留。"
+    ],
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      },
+      {
+        "name": "WorkPerson",
+        "kind": "person"
+      }
+    ],
+    "sceneSha256": "66e17d1bf224a440c141b7409fdf7b429b66442598ec2271ad3cd8dfb82abf35",
+    "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+  }
+}

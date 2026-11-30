@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {pathToFileURL} from 'node:url';
+import {createAtlasServer} from '../src/server.js';
+import {projectBlobReferences} from '../src/domain/atlas-project-codec.js';
+const root='D:/Atlas-runtime/scenario-remediation-20261128/ui-isolated',data='D:/OpenDRIVE-Atlas/data';
+await mkdir(root,{recursive:true});
+const plan=JSON.parse(await readFile('output/scenario-remediation-20261128/publication-plan.json','utf8'));
+const selected=[...['esmini-trailers','esmini-cut-in_visibility','esmini-highway_merge'].map(t=>plan.records.find(r=>r.templateId===t)),plan.records.find(r=>r.sourceId==='5f92bdb6-ab5e-488a-90cc-0d5f1ab3f8fe')??plan.records.find(r=>r.id.startsWith('repaired-case-'))].filter(Boolean);
+const db=new DatabaseSync(data+'/atlas.sqlite',{readOnly:true}),source=[];
+for(const item of selected){const row=db.prepare("SELECT * FROM library_records WHERE bucket='assets' AND id=?").get(item.id);source.push(row);if(item.sourceId&&row.id.startsWith('repaired-case-'))source.push(db.prepare("SELECT * FROM library_records WHERE bucket='assets' AND id=?").get(item.sourceId));}
+const unresolved=db.prepare("SELECT * FROM library_records WHERE bucket='assets' AND id=?").get('5f92bdb6-ab5e-488a-90cc-0d5f1ab3f8fe');source.push(unresolved);
+for(const row of [...source]){const asset=JSON.parse(row.payload);const context=db.prepare("SELECT * FROM library_records WHERE bucket='contexts' AND id=?").get(asset.contextId);if(!source.some(r=>r.bucket==='contexts'&&r.id===context.id))source.push(context);}
+db.close();
+const app=createAtlasServer({dataDirectory:root+'/database-v4'});await new Promise(r=>app.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.address().port;
+for(const row of source){const value=JSON.parse(row.payload);for(const ref of projectBlobReferences(value)){const r=await fetch(base+'/api/projects/blob',{method:'POST',headers:{Origin:base},body:await readFile(data+'/blobs/'+ref.hash)});assert(r.ok);}const r=await fetch(base+'/api/storage/commit',{method:'POST',headers:{Origin:base,'content-type':'application/json'},body:JSON.stringify({records:[{bucket:row.bucket,id:row.id,stamp:row.stamp,value,expectedVersion:null}]})});assert(r.ok);}
+// Preserve source versions in the isolated clone so version-bound evidence remains testable.
+const clone=new DatabaseSync(root+'/database-v4/atlas.sqlite');for(const row of source)clone.prepare('UPDATE library_records SET version=? WHERE bucket=? AND id=?').run(row.version,row.bucket,row.id);clone.close();
+const {chromium}=await import(pathToFileURL(process.argv[2]).href),browser=await chromium.launch({headless:true,executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--enable-unsafe-swiftshader']}),errors=[],results=[];
+try{
+for(const item of selected){const page=await browser.newPage({viewport:{width:1440,height:1000},acceptDownloads:true});page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(60000);await page.goto(base+'/scenario-library-dashboard.html#template='+item.templateId);const row=page.locator('#assetTable tbody tr').filter({has:page.locator('[data-preview="'+item.id+'"]')});
+const buttons=page.locator('#assetTable tbody tr');await buttons.first().waitFor();const saved=JSON.parse(source.find(r=>r.bucket==='assets'&&r.id===item.id).payload),actual=buttons.filter({hasText:saved.label}).first();await actual.getByRole('button',{name:'标签与说明',exact:true}).click();const dialog=page.locator('.scene-tag-dialog');await dialog.locator('.scene-tag-leaf').first().waitFor({state:'attached'});assert.equal(await dialog.locator('.scene-tag-leaf').count(),825);
+const pending=page.waitForEvent('download');await dialog.getByRole('button',{name:'下载完整标签 JSON',exact:true}).click();const file=root+'/'+item.templateId+'-tags.json';await(await pending).saveAs(file);const tags=JSON.parse(await readFile(file,'utf8'));assert(tags.observations.classification_context);assert(tags.assessment);await page.screenshot({path:root+'/'+item.templateId+'-tags.png'});
+if(item.templateId==='esmini-trailers')assert(tags.observations.classification_context.vehicleGroup.members.length>1);
+results.push({id:item.id,templateId:item.templateId,tagTree:true,exportedTags:tags.scenario.id,assessment:true});await page.close();
+const editor=await browser.newPage({viewport:{width:1280,height:800}});editor.on('pageerror',e=>errors.push(e.message));await editor.goto(base+'/?archive='+item.id,{waitUntil:'domcontentloaded'});await writeFile(root+'/'+item.templateId+'-loaded-body.txt',await editor.locator('body').innerText());await editor.waitForFunction(()=>document.getElementById('routePause')&&!document.getElementById('routePause').disabled,undefined,{timeout:90000});await editor.locator('#routePause').click();assert(await editor.locator('#viewport canvas').count());await editor.screenshot({path:root+'/'+item.templateId+'-editor.png'});await editor.locator('#routeStop').click();results.at(-1).editorPreview=true;await editor.close();console.log(JSON.stringify(results.at(-1)));
+}
+const page=await browser.newPage();await page.goto(base+'/scenario-library-dashboard.html#template=esmini-cut-in');await page.getByText('未完整运行，待处理',{exact:false}).first().waitFor();const archived=page.locator('#assetTable tbody tr').filter({hasText:JSON.parse(unresolved.payload).label}).last();await archived.getByRole('button',{name:'标签与说明',exact:true}).click();await page.getByText('关键动作仍未闭合',{exact:false}).first().waitFor();results.push({historicalIncompleteReason:true});await page.screenshot({path:root+'/historical-review.png'});assert.deepEqual(errors,[]);await writeFile(root+'/verification.json',JSON.stringify({passed:true,isolated:true,results,pageErrors:errors},null,2));
+}catch(e){await writeFile(root+'/failure.json',JSON.stringify({error:e.stack,results,pageErrors:errors},null,2));throw e;}finally{await browser.close();app.closeAllConnections();await new Promise(r=>app.close(r));await app.cleanup;}

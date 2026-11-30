@@ -1,0 +1,71 @@
+{
+  "id": "RR-048",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "在没有限速标志、标线和道路中心线的公路上行驶",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "594c5c82f6f923208d05dab937c1a2701d23816bbd53a8e4e126d2fdc1660f7a",
+  "facilities": [],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "keep-lane",
+      "laneId": -1
+    },
+    {
+      "kind": "no-dynamic-signals"
+    },
+    {
+      "kind": "no-speed-signs"
+    },
+    {
+      "kind": "unmarked-road"
+    },
+    {
+      "kind": "speed-limit",
+      "maximumKph": 40
+    },
+    {
+      "kind": "road-class",
+      "value": "rural"
+    },
+    {
+      "kind": "driving-lane-count",
+      "side": "right",
+      "count": 1
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "在没有限速标志、标线和道路中心线的公路上行驶",
+  "sceneSha256": "e209d01fbdd419414c4c255d715bb49921d7f1356530bf765e85f996596b1ad8",
+  "mapSha256": "e0dfb6bf96a894be250ab306002df05c46ab8d55c35a8aa34a87bc80f4effd12"
+}

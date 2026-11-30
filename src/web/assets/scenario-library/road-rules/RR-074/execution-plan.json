@@ -1,0 +1,100 @@
+{
+  "id": "RR-074",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "右转遇前车等候放行",
+  "duration": 20,
+  "source": {
+    "sourceId": "fabriksgatan_traffic_lights",
+    "sourceType": "scenario",
+    "sourceName": "fabriksgatan_traffic_lights.xodr",
+    "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+  },
+  "originalSceneSha256": "6447b9691f3d0a629c7706d0d57845aee73869309ade1cd6e594138166ce1e42",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        -54.806854153174015,
+        0,
+        19.57662264039542
+      ],
+      "label": "前车等候右转"
+    }
+  ],
+  "environments": [],
+  "controls": [
+    {
+      "signalId": "AtlasEgoSignal",
+      "roadId": "3",
+      "laneId": -1,
+      "kind": "round"
+    }
+  ],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "movement",
+      "connectorId": "11",
+      "turn": "right",
+      "complete": false
+    },
+    {
+      "kind": "light",
+      "type": "indicatorRight",
+      "mode": 2,
+      "from": 0,
+      "to": 20
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-前车等候右转",
+      "facility": "前车等候右转"
+    },
+    {
+      "kind": "stationary",
+      "from": 15,
+      "to": 20
+    },
+    {
+      "kind": "approach-stop",
+      "roadId": "3",
+      "boundaryS": 113.25949070763556,
+      "laneId": -1
+    },
+    {
+      "kind": "signal",
+      "id": "AtlasEgoSignal",
+      "state": "on;off;off"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "routeLaneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "selectedCase": "实际右转子情况；右转遇前车等候放行",
+  "sceneSha256": "e775b8073fd8fbb75e11a563c2c78c79c9c4708db55a2e9dbc9be45f17336d97",
+  "mapSha256": "b3045d6dbe6d35056903d24c27091af50757cf9b27277052889597ae51ae04f9"
+}

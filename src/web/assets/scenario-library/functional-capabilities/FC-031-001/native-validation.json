@@ -1,0 +1,129 @@
+{
+  "id": "FC-031-001",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "input-RuleState_activation-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_activation-5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_ODD-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_ODD-4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_capabilitySource-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_exitCause-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_exitCause-4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "odd-precedes-activation-or-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "5bcb171a27aadf9dc8af9487ee030853f730d3ebbbd0f7ebc469204cc9530af9"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "5bcb171a27aadf9dc8af9487ee030853f730d3ebbbd0f7ebc469204cc9530af9"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "5bcb171a27aadf9dc8af9487ee030853f730d3ebbbd0f7ebc469204cc9530af9"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "e1dd00cdd3a57fa47547075577e35fbd692829a3e87a69d9a7d14873e550ee03",
+    "mapSha256": "8fe0d42d21f5aafe6ff1102f5f363f64bbe7d5b86650ab3d64c42c25232a5a13",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "66f5fea9798bbc698987abe9434bc2f595ae38dd8fb971a60c7d3a2f26e2a402"
+  },
+  "replaySha256": "462119a70d25b4049f90f9e13d6c4f51d50d0b0b07a766bfd3a220961ae98a87",
+  "diagnostics": [
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

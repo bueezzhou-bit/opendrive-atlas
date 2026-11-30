@@ -1,0 +1,90 @@
+{
+  "id": "IX-015",
+  "passed": true,
+  "ended": true,
+  "duration": 60,
+  "frames": 1201,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "signal-S-Ego",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "8fa5df7ca73c7466640ef37ca6fc8514bf6f34c1ed8ade5bebb6947eb2ddfa05"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "8fa5df7ca73c7466640ef37ca6fc8514bf6f34c1ed8ade5bebb6947eb2ddfa05"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "8fa5df7ca73c7466640ef37ca6fc8514bf6f34c1ed8ade5bebb6947eb2ddfa05"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "1ef6abdaa382afa0abc8949af6b05fccb447ebbfa3f9f654bc1434403c4c1360",
+    "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "0f98708b7b4d901e844f0942d205789d36a296b98f909d868ae944c5dafacc4d"
+  },
+  "replaySha256": "c9e7144af1d4f9a01dbda88889e407e4e0f6087cb97a778f8c6e9f9cec0e4acd",
+  "diagnostics": [
+    "[] [warn] Traffic sign mapping file traffic_signals/opendrive_traffic_signals.txt not located, using specified file path",
+    "[] [warn] Traffic sign mapping file traffic_signals/opendrive_traffic_signals.txt not located",
+    "[] [warn] In Sun, intensity is deprecated in v1.1. Use illuminance instead, Accepting it anyway.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

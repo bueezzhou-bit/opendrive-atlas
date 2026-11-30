@@ -1,0 +1,185 @@
+{
+  "id": "RR-045",
+  "title": "变更车道不得影响相关车道内行驶的机动车的正常行驶",
+  "originalTitle": "变更车道不得影响相关车道内行驶的机动车的正常行驶",
+  "subject": "motor",
+  "category": "跟车、超车与变道",
+  "subcategory": "变更车道",
+  "outlineReference": "《条例》第四十四条",
+  "lawIds": [
+    "regulation:44"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "条文对应通行要求；完整适用条件见原文",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "跟车、超车与变道",
+    "变更车道",
+    "变更车道不得影响相关车道内行驶的机动车的正常行驶"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:5.变更车道:9",
+        "score": 0.3714,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:5.变更车道:8",
+        "score": 0.3714,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:5.变更车道:7",
+        "score": 0.3714,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": [
+      {
+        "key": "book-2:Sheet1:131",
+        "score": 0.3714,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:130",
+        "score": 0.3714,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:129",
+        "score": 0.3714,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ]
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "3a8210571e4d2d97013ab7f25ab50f639ac3e6c8c4e7ebc2651911781c708644",
+    "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-045",
+      "sceneSha256": "3a8210571e4d2d97013ab7f25ab50f639ac3e6c8c4e7ebc2651911781c708644",
+      "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-045",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "lane-change",
+            "pass": true,
+            "detail": "按实际横向坐标与起止车道几何中心检查，保留内核对非行车车道的最近行车道编号"
+          },
+          {
+            "name": "light",
+            "pass": true,
+            "detail": "读取 SE_GetObjectLightState 原生返回值"
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "3a8210571e4d2d97013ab7f25ab50f639ac3e6c8c4e7ebc2651911781c708644",
+          "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+          "planSha256": "df95abd9df47fb63ffa2098275fa738abe018da249b4743f6ae279b3bdde7f1d"
+        },
+        "nativeEvidenceSha256": "43f6ffe38ab7461cd17db13992b86d9b7c9cc5c5f35870141831d1939c349088"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-045",
+        "passed": true,
+        "sceneSha256": "3a8210571e4d2d97013ab7f25ab50f639ac3e6c8c4e7ebc2651911781c708644",
+        "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-045-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-045-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-045-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-045-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "变更车道不得影响相关车道内行驶的机动车的正常行驶",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

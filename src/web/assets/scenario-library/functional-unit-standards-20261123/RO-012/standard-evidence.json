@@ -1,0 +1,1019 @@
+{
+  "sourceRequirement": {
+    "id": "RO-012",
+    "kind": "roundabout",
+    "ordinal": 12,
+    "title": "方向盘干预抑制",
+    "sourceTitle": "方向盘干预抑制场景",
+    "clause": "6.12",
+    "source": {
+      "kind": "roundabout",
+      "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+      "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+      "bytes": 1075245,
+      "zip": true
+    },
+    "sourceBlock": 384,
+    "description": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+    "descriptionBlock": 386,
+    "parameterTableBlock": 392,
+    "parameterRows": [
+      [
+        "序号",
+        "参数名称",
+        "取值"
+      ],
+      [
+        "1",
+        "驾驶自动化等级",
+        "2级、3级"
+      ],
+      [
+        "2",
+        "干预类型",
+        "转向、制动、加速"
+      ],
+      [
+        "3",
+        "干预强度",
+        "低于制造商声明阈值、超过制造商声明阈值"
+      ],
+      [
+        "4",
+        "制动干预结果",
+        "产生更大减速度、保持车辆静止"
+      ],
+      [
+        "5",
+        "试验车辆初始速度（v0VUT）",
+        "20 km/h～80 km/h；静止保持工况为0 km/h"
+      ],
+      [
+        "6",
+        "路面状况",
+        "干燥、湿滑"
+      ],
+      [
+        "7",
+        "天气",
+        "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+      ],
+      [
+        "8",
+        "光照",
+        "白天、有路灯、车灯照明"
+      ]
+    ],
+    "sourceParagraphs": [
+      {
+        "type": "paragraph",
+        "index": 384,
+        "text": "6.12　方向盘干预抑制场景",
+        "style": "142"
+      },
+      {
+        "type": "paragraph",
+        "index": 385,
+        "text": "6.12.1　场景描述",
+        "style": "144"
+      },
+      {
+        "type": "paragraph",
+        "index": 386,
+        "text": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+        "style": "45"
+      },
+      {
+        "type": "paragraph",
+        "index": 387,
+        "text": "",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 388,
+        "text": "图12　驾驶员及后援用户干预响应场景示意图",
+        "style": "73"
+      },
+      {
+        "type": "paragraph",
+        "index": 389,
+        "text": "6.12.2　场景参数表",
+        "style": "144"
+      },
+      {
+        "type": "paragraph",
+        "index": 390,
+        "text": "表12为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+        "style": "45"
+      },
+      {
+        "type": "paragraph",
+        "index": 391,
+        "text": "表12　驾驶员及后援用户干预响应场景主要参数表",
+        "style": "73"
+      },
+      {
+        "type": "paragraph",
+        "index": 393,
+        "text": "6.12.3　结束条件",
+        "style": "144"
+      },
+      {
+        "type": "paragraph",
+        "index": 394,
+        "text": "当达到以下任一条件时，试验结束：",
+        "style": "45"
+      },
+      {
+        "type": "paragraph",
+        "index": 395,
+        "text": "a)　完成相应干预输入后的响应或控制权转移观察；",
+        "style": "22"
+      },
+      {
+        "type": "paragraph",
+        "index": 396,
+        "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+        "style": "22"
+      },
+      {
+        "type": "paragraph",
+        "index": 397,
+        "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+        "style": "22"
+      }
+    ],
+    "seed": "FM-061",
+    "minimums": {
+      "nominal": 30,
+      "danger": 10,
+      "edge": 10
+    },
+    "realInterfaceVerified": false,
+    "sutEvaluated": false,
+    "sourceStatus": "送审稿"
+  },
+  "generation": {
+    "templateId": "unit-standard-20261123-ro-012",
+    "id": "RO-012",
+    "sourceSceneSha256": "a9271c1fee68514a899a9fa6f2ffc24cc9b3b5e77926379575275dd674e7eb4b",
+    "sourceMapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "sourceRequirement": {
+      "id": "RO-012",
+      "kind": "roundabout",
+      "ordinal": 12,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.12",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 384,
+      "description": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+      "descriptionBlock": 386,
+      "parameterTableBlock": 392,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "驾驶自动化等级",
+          "2级、3级"
+        ],
+        [
+          "2",
+          "干预类型",
+          "转向、制动、加速"
+        ],
+        [
+          "3",
+          "干预强度",
+          "低于制造商声明阈值、超过制造商声明阈值"
+        ],
+        [
+          "4",
+          "制动干预结果",
+          "产生更大减速度、保持车辆静止"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h；静止保持工况为0 km/h"
+        ],
+        [
+          "6",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "7",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "8",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 384,
+          "text": "6.12　方向盘干预抑制场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 385,
+          "text": "6.12.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 386,
+          "text": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 387,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 388,
+          "text": "图12　驾驶员及后援用户干预响应场景示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 389,
+          "text": "6.12.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 390,
+          "text": "表12为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 391,
+          "text": "表12　驾驶员及后援用户干预响应场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 393,
+          "text": "6.12.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 394,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 395,
+          "text": "a)　完成相应干预输入后的响应或控制权转移观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 396,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 397,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "anchor": {
+      "time": 5.75,
+      "roadId": "60003",
+      "s": 41.94444444444401,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 5.055555555555991,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference",
+    "labels": {
+      "parameter:StudySpeedPercent": "同步速度百分比（%）",
+      "parameter:StudyVisibilityM": "能见度（m）",
+      "parameter:StudyFriction": "摩擦系数倍率",
+      "parameter:StudyArrival": "干扰相遇时刻（s）",
+      "parameter:StudyLateral": "干扰横向偏置（m）"
+    },
+    "observed": {
+      "parameter:StudySpeedPercent": {
+        "min": 100.5,
+        "max": 106.3,
+        "uniqueCount": 35
+      },
+      "parameter:StudyVisibilityM": {
+        "min": 2000,
+        "max": 4900,
+        "uniqueCount": 30
+      },
+      "parameter:StudyFriction": {
+        "min": 0.6,
+        "max": 1,
+        "uniqueCount": 7
+      },
+      "parameter:StudyArrival": {
+        "min": 5.75,
+        "max": 5.75,
+        "uniqueCount": 1
+      },
+      "parameter:StudyLateral": {
+        "min": 0,
+        "max": 0,
+        "uniqueCount": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "RO-012-nominal-001",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-001.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.81,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-002",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-002.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.73,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-003",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-003.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-004",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-004.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.57,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-005",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-005.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.49,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-006",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-006.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.41,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-007",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-007.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.34,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-008",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-008.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.26,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-009",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-009.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.18,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-010",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-010.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.11,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-011",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-011.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.03,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-012",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-012.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.95,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-013",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-013.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.88,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-014",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-014.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.8,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-015",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-015.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.73,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-016",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-016.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-017",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-017.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.58,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-018",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-018.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.5,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-019",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-019.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.43,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-020",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-020.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.36,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-021",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-021.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.28,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-022",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-022.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.21,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-023",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-023.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.14,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-024",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-024.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.06,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-025",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-025.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.99,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-026",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-026.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.92,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-027",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-027.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.85,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-028",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-028.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.78,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-029",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-029.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.71,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-nominal-030",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-030.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.63,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-001",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-001.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.61,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-002",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-002.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.41,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-003",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-003.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.22,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-004",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-004.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.03,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-005",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-005.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.84,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-006",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-006.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-007",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-007.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.47,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-008",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-008.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.28,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-009",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-009.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.1,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-danger-010",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-danger-010.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.92,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-001",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-001.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.61,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-002",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-002.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.41,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-003",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-003.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.22,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-004",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-004.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.03,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-005",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-005.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.84,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-006",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-006.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-007",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-007.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.47,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-008",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-008.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.28,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-009",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-009.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.1,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RO-012-edge-010",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-edge-010.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.92,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    }
+  ]
+}

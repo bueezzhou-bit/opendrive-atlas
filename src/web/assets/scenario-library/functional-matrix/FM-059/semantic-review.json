@@ -1,0 +1,37 @@
+{
+  "id": "FM-059",
+  "title": "弯曲匝道内前车制动",
+  "unitId": "fu-20260524-016",
+  "mode": "ramp-follow",
+  "contexts": [
+    "匝道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "bb004b519832d5e3a0f9aa6b6b6e7f40a3cf90c8c4127caa2dfe4a0baff0da46",
+  "mapSha256": "f797fc7834cf25133c6563cc6a249fd085e92f44ff88d5327c2a06d7eb29fae5",
+  "planSha256": "9c39d754449a6c9b331a5c9a4666ff2b0bc70a2b88d25ed53790241e784a09c0",
+  "replaySha256": "26372e62ace9599e6cbe5a437334d00dffa2ffddd85caba74953275cf2eea20d",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

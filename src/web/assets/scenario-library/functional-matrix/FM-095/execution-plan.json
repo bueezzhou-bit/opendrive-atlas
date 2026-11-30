@@ -1,0 +1,51 @@
+{
+  "id": "FM-095",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000000085,
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {},
+  "stateLabels": {},
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 0.55
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 30.000000000000085,
+  "expectStationary": false,
+  "sceneSha256": "d3f67e9ff47e08c511f99e81333e01fa5e4c30600356f3e19f04774b600dc56f",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 25,
+    "group": "风险控制",
+    "title": "直线停车功能 · 湿滑输入与停车",
+    "mode": "wet-stop"
+  }
+}

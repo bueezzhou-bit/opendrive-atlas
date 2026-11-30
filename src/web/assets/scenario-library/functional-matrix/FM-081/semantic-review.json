@@ -1,0 +1,48 @@
+{
+  "id": "FM-081",
+  "title": "露天停车场 · 记忆路线复现及泊入",
+  "unitId": "fu-20260524-022",
+  "mode": "park-memory",
+  "contexts": [
+    "记忆循迹",
+    "露天停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "whole-car-inside-oriented-target-bay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "e17332e830f66a4e867ee1bf72737638b3a120f22acd68b2108f444c56e00b0a",
+  "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+  "planSha256": "bb54638952f9be953b428f98c016ae9a8a0ed9be123e1c4c8e82a5fcdad0f076",
+  "replaySha256": "d6c96c5d6a9510571d2f90f4891c8cffaef1ae61458fded2bdbbc6961a12cca0",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

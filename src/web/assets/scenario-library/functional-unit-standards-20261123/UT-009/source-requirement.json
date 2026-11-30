@@ -1,0 +1,165 @@
+{
+  "id": "UT-009",
+  "kind": "uturn",
+  "ordinal": 9,
+  "title": "天气环境运行边界",
+  "sourceTitle": "天气环境运行边界场景",
+  "clause": "6.9",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "sourceBlock": 281,
+  "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+  "descriptionBlock": 283,
+  "parameterTableBlock": 291,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "天气",
+      "晴、雨、雪、雾"
+    ],
+    [
+      "3",
+      "光照",
+      "白天、有路灯、车灯照明"
+    ],
+    [
+      "4",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h-100km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 281,
+      "text": "天气环境运行边界场景",
+      "style": "142"
+    },
+    {
+      "type": "paragraph",
+      "index": 282,
+      "text": "场景描述",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 283,
+      "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 284,
+      "text": "一次用例宜以一个边界变量为主，其他变量保持在适用范围内或按物理关系联动。场地可在受控条件下实施可重复的环境变化。无法稳定复现的雨雪雾或低照度边界在仿真中实施。分别观察已经激活后的边界响应，或在范围外申请激活时的功能状态。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 285,
+      "text": "路面状况、天气、光照、试验车辆初始速度（v0VUT）按表9取值，场景示意图如图9所示。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 286,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 287,
+      "text": "天气环境运行边界场景示意图",
+      "style": "106"
+    },
+    {
+      "type": "paragraph",
+      "index": 288,
+      "text": "场景参数表",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 289,
+      "text": "本场景中进行泛化的主要参数见表9，可选择表9的任意参数进行组合，构成一个具体测试场景。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 290,
+      "text": "表9 天气环境运行边界场景主要参数表",
+      "style": "72"
+    },
+    {
+      "type": "paragraph",
+      "index": 292,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 293,
+      "text": "结束条件",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 294,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": "44"
+    },
+    {
+      "type": "paragraph",
+      "index": 295,
+      "text": "试验车辆发出立即控制警告；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 296,
+      "text": "试验车辆发出ADS后援响应；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 297,
+      "text": "试验车辆发出远程协助请求；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 298,
+      "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 299,
+      "text": "试验车辆未在合法区域内完成掉头。",
+      "style": "84"
+    }
+  ],
+  "seed": "FM-024",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

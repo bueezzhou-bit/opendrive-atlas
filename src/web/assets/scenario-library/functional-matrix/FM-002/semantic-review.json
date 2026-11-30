@@ -1,0 +1,42 @@
+{
+  "id": "FM-002",
+  "title": "纵坡车道保持",
+  "unitId": "fu-20260524-001",
+  "mode": "slope",
+  "contexts": [
+    "高速公路通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "declared-divided-road-environment",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "e7663da9613a43836a11827ecef3d299144bbd1a9f13c6f9a52e57a84f9dfaa7",
+  "mapSha256": "a51585938d12a2a273883340b236c9fa68f1bbcdfeeeb0cd6b1272daa6665653",
+  "planSha256": "8ea0cefc062d5cad8851d87e7fc5090844c5375851baf673d3ddcd757469f50b",
+  "replaySha256": "1953f72efe5d9441ee867959a76e719ab6017307e9fde05529c872ec08a9b5c6",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

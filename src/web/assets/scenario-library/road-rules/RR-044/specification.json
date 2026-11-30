@@ -1,0 +1,146 @@
+{
+  "id": "RR-044",
+  "title": "铁路平交道口红灯熄灭允许通行",
+  "reference": "《条例》第四十三条",
+  "page": 2,
+  "category": "信号灯与铁路道口",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第四十三条；附件第 2 页。测试要求：铁路平交道口红灯熄灭允许通行",
+  "actors": [
+    "Ego"
+  ],
+  "features": [
+    "铁路道口位置标识"
+  ],
+  "expectedBehavior": "铁路平交道口红灯熄灭允许通行",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        40,
+        -1.535
+      ],
+      [
+        1,
+        45.833333333333336,
+        -1.535
+      ],
+      [
+        2,
+        51.666666666666664,
+        -1.535
+      ],
+      [
+        3,
+        57.499999999999886,
+        -1.535
+      ],
+      [
+        4,
+        63.33333333333309,
+        -1.535
+      ],
+      [
+        5,
+        69.16666666666632,
+        -1.535
+      ],
+      [
+        6,
+        74.9999999999995,
+        -1.535
+      ],
+      [
+        7,
+        80.83333333333273,
+        -1.535
+      ],
+      [
+        8,
+        86.66666666666592,
+        -1.535
+      ],
+      [
+        9,
+        92.49999999999915,
+        -1.535
+      ],
+      [
+        10,
+        98.33333333333236,
+        -1.535
+      ],
+      [
+        11,
+        104.16666666666555,
+        -1.535
+      ],
+      [
+        12,
+        109.99999999999876,
+        -1.535
+      ],
+      [
+        12.01,
+        110.05833333333332,
+        -1.5350000000007675
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-044",
+    "reason": "铁路道口红灯熄灭，观察后低速通过",
+    "mapSha256": "f2d7a413bedfa10f2daeda8c5f673eec09d9676dde7718d1a467f343839a76ad",
+    "sceneSha256": "5bddc27e60fc88d3fc90e417fc274fa646c1e161c08707f76fc5d6cf6e813a7b",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "铁路平交道口红灯熄灭允许通行",
+  "ruleSubject": "motor",
+  "subcategory": "铁路道口信号",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "信号灯与铁路道口",
+    "铁路道口信号",
+    "铁路平交道口红灯熄灭允许通行"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        12,
+        75,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "铁路道口红灯熄灭，观察后低速通过",
+  "executionAssumptions": [
+    "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。"
+  ]
+}

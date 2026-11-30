@@ -1,0 +1,43 @@
+{
+  "id": "FM-080",
+  "title": "露天停车场 · 跳过占用车位并选择空位",
+  "unitId": "fu-20260524-021",
+  "mode": "park-search",
+  "contexts": [
+    "自动寻位",
+    "露天停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "4c7cf0a1ccdd8298acffe9bc6f41971a66a6a9b0912102e3a9d37e4f89eb7d6f",
+  "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+  "planSha256": "153ea4768551880e93230771e9d652e286f14b7843c8c26358cf6f253d7cc708",
+  "replaySha256": "5660f261a920e275fda2f6cbb5f124768138f55adc237b76b6cbb313c06a58d9",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

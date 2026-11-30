@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-080-01",
+  "requirementId": "RTC-2025007785-C-080",
+  "templateId": "rule-RR-031",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 6,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十六条",
+    "legalTextFragment": "机动车应当在规定地点停放。禁止在人行道上停放机动车；但是，依照本法第三十三条规定施划的停车泊位除外。在道路上临时停车的，不得妨碍其他车辆和行人通行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "在停车泊位停放",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-080/cases/01.xosc",
+  "map": "road-rules/RR-031/map.xodr",
+  "catalogs": [
+    "road-rules/RR-031/RuleActors.xosc"
+  ],
+  "sceneSha256": "de3f052e81dfd731f4701124e2678774f48838e8f1ac499bfd2da75ac7bb2651",
+  "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+  "duration": 23
+}

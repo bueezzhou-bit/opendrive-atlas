@@ -1,0 +1,37 @@
+{
+  "id": "FM-124",
+  "title": "远程建议确认",
+  "unitId": "fu-20260524-040",
+  "mode": "state-stop",
+  "contexts": [
+    "车路云协同类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "18dfd4855bcdb244d4bfecefdaf4513462a376c8888bd21c049cf1d2a7967b22",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "e40503a2bfe7431e09b66bf608528a0a90344e91b2fae9efc84b6e6756fea61d",
+  "replaySha256": "84b633b83d1000e390aadadb14d76ce92e9032f42ffd16dc07dd1f23b50a39b8",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

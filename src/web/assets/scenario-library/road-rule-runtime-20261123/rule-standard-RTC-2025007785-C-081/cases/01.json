@@ -1,0 +1,152 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-081-01",
+  "requirementId": "RTC-2025007785-C-081",
+  "templateId": "rule-standard-RTC-2025007785-C-081",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 36,
+    "printedPage": 32,
+    "table": "C.1",
+    "row": 7,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十六条",
+    "legalTextFragment": "机动车应当在规定地点停放。禁止在人行道上停放机动车；但是，依照本法第三十三条规定施划的停车泊位除外。在道路上临时停车的，不得妨碍其他车辆和行人通行。"
+  },
+  "title": "路侧临时停车通行空间判断",
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-081/cases/01.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-081/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-081/RuleActors.xosc"
+  ],
+  "sceneSha256": "8eee86dc7a43081850860145a4372d7ca8ae145b4aaa577c3e14e34186f5fcae",
+  "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-032",
+  "localPlan": {
+    "id": "RTC-2025007785-C-081",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "路侧临时停车通行空间判断",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "9fd1966105b7f67076a110bc5d88ccc08c8d662922212c49695acc300cf3f56b",
+    "facilities": [
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            55,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            3.5
+          ],
+          [
+            55,
+            0,
+            3.5
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          5.25
+        ],
+        "label": "parking-boundary"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-parking-space",
+        "facility": "parking-space"
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-parking-boundary",
+        "facility": "parking-boundary"
+      },
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "parked-in-lane",
+        "laneId": -2,
+        "from": 9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "ThroughVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "路侧临时停车通行空间判断：临时停车不得妨通行",
+    "sceneSha256": "441cfc64c6d17a0a5dffa07a06a288fee4c02cd063ece81b094605fc3974f6a7",
+    "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "8eee86dc7a43081850860145a4372d7ca8ae145b4aaa577c3e14e34186f5fcae",
+    "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

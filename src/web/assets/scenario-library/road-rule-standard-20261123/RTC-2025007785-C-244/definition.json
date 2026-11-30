@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-244",
+  "templateId": "rule-RR-103",
+  "title": "让行借道行驶的非机动车",
+  "category": "交通参与者交互",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 45,
+    "printedPage": 41,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第七十条",
+    "legalTextFragment": "驾驶自行车、电动自行车、三轮车在路段上横过机动车道，应当下车推行，有人行横道或者行人过街设施的，应当从人行横道或者行人过街设施通过；没有人行横道、没有行人过街设施或者不便使用行人过街设施的，在确认安全后直行通过。因非机动车道被占用无法在本车道内行驶的非机动车，可以在受阻的路段借用相邻的机动车道行驶，并在驶过被占用路段后迅速驶回非机动车道。机动车遇此情况应当减速让行。"
+  },
+  "existingReference": {
+    "id": "rule-RR-103",
+    "scene": "road-rules/RR-103/scene.xosc",
+    "map": "road-rules/RR-103/map.xodr",
+    "selectedCase": "让行借道行驶的非机动车"
+  },
+  "executionStatus": "reference-validation-pending",
+  "bindingReason": "已有同名参考子情况；仍不代表新附件的全部要求通过",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-244-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/01.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/02.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/03.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/04.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/05.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/06.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/07.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/08.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/09.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-244-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/10.xosc"
+    }
+  ]
+}

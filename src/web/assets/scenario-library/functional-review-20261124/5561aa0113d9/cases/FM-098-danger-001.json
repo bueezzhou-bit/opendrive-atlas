@@ -1,0 +1,201 @@
+{
+  "id": "FM-098-danger-001",
+  "templateId": "functional-matrix-fm-098",
+  "requirementId": "FM-098",
+  "title": "靠边应急停车功能 · 路肩可用",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-098/scene.xosc",
+    "originalSceneSha256": "c3d51409e65dbf8c6a40134d8e322d87e4186d5365af61155902f41ee8b782c1",
+    "originalMapSha256": "48fef2b156ab1d9221701f012d251c6a24b7daf881c405cd2f6f44ff628f214e"
+  },
+  "scenario": "functional-review-20261124/5561aa0113d9/cases/FM-098-danger-001.xosc",
+  "map": "functional-review-20261124/5561aa0113d9/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/5561aa0113d9/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "092f5473e71a3831bc8758a470081f945b1e5bb75cc8626d8b8b4d91fe59efe2",
+  "mapSha256": "48fef2b156ab1d9221701f012d251c6a24b7daf881c405cd2f6f44ff628f214e",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "101",
+    "StudyArrival": "36",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101,
+    "parameter:StudyArrival": 36,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-098-danger",
+    "index": 1,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 35.5,
+        "max": 36.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "de42955101c890b7",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "FM-098",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 30.000000000000085,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_vehicleFault": [
+        {
+          "time": 0,
+          "value": "none"
+        },
+        {
+          "time": 2,
+          "value": "fault-local"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_vehicleFault": "车辆故障输入"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+    ],
+    "referenceSpeedKmh": 30.000000000000085,
+    "expectStationary": false,
+    "sceneSha256": "c3d51409e65dbf8c6a40134d8e322d87e4186d5365af61155902f41ee8b782c1",
+    "mapSha256": "48fef2b156ab1d9221701f012d251c6a24b7daf881c405cd2f6f44ff628f214e",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 27,
+      "group": "风险控制",
+      "title": "靠边应急停车功能 · 路肩可用",
+      "mode": "pull-over"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-098",
+    "id": "FM-098",
+    "sourceSceneSha256": "c3d51409e65dbf8c6a40134d8e322d87e4186d5365af61155902f41ee8b782c1",
+    "sourceMapSha256": "48fef2b156ab1d9221701f012d251c6a24b7daf881c405cd2f6f44ff628f214e",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-098",
+      "title": "靠边应急停车功能 · 路肩可用",
+      "source": {
+        "scenario": "functional-matrix/FM-098/scene.xosc",
+        "originalSceneSha256": "c3d51409e65dbf8c6a40134d8e322d87e4186d5365af61155902f41ee8b782c1",
+        "originalMapSha256": "48fef2b156ab1d9221701f012d251c6a24b7daf881c405cd2f6f44ff628f214e"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "road-to-operation-space",
+    "anchor": {
+      "time": 36,
+      "roadId": "1",
+      "s": 119.98693379790942,
+      "t": -5.2500000000026255,
+      "homeLaneId": -1,
+      "homeT": -5.2500000000026255,
+      "extent": 28.861739379323623,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 35.5,
+        "max": 36.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "邻近车辆由道路侵入当前操作空间；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "RR-046",
+  "sceneSha256": "10e23edabfda6dc467143bf4954247795f231cfe29329e756b310f279fb7252d",
+  "mapSha256": "d49ddb1cea9edd9212f1c8894168da4646d1adba49a9f66495d8ab3a0a5d0dea",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-046",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "keep-lane",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "facility-Atlas-限速",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "speed-sign",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "speed-limit",
+        "pass": true,
+        "detail": "按原生速度 m/s 换算 km/h 检查"
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "10e23edabfda6dc467143bf4954247795f231cfe29329e756b310f279fb7252d",
+      "mapSha256": "d49ddb1cea9edd9212f1c8894168da4646d1adba49a9f66495d8ab3a0a5d0dea",
+      "planSha256": "f023f232c8a4d77ec0259299441438206530482a8f0a1b3c939af0304cfaece2"
+    },
+    "nativeEvidenceSha256": "c6d6dc80d68ef0c74d5261ef26c7266384afbfdb73de633a2039a78826293e2c"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [],
+  "visual": {
+    "id": "RR-046",
+    "passed": true,
+    "sceneSha256": "10e23edabfda6dc467143bf4954247795f231cfe29329e756b310f279fb7252d",
+    "mapSha256": "d49ddb1cea9edd9212f1c8894168da4646d1adba49a9f66495d8ab3a0a5d0dea",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-046-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-046-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-046-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-046-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "不得超过限速标志、限速标线标明的速度",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

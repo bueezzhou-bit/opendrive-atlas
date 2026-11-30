@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-198-05",
+  "requirementId": "RTC-2025007785-C-198",
+  "templateId": "rule-standard-RTC-2025007785-C-198",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 18,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十八条",
+    "legalTextFragment": "机动车在夜间没有路灯、照明不良或者遇有雾、雨、雪、沙尘、冰雹等低能见度情况下行驶时，应当开启前照灯、示廓灯和后位灯，但同方向行驶的后车与前车近距离行驶时，不得使用远光灯。机动车雾天行驶应当开启雾灯和危险报警闪光灯。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 18,
+    "observationSeconds": 24,
+    "triggerDelaySeconds": 1.8,
+    "visibilityM": 99,
+    "engineeringFrictionCoefficient": 0.45
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "低能见度行驶开启灯光；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "气象、路面附着与传感器可见性模型"
+  ]
+}

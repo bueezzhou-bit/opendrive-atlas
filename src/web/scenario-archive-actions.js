@@ -1,0 +1,2 @@
+export function archiveAction(action,data={},progress=()=>{}){return new Promise((resolve,reject)=>{const worker=new Worker('/scenario-archive-actions-worker.js',{type:'module'});worker.onmessage=({data:message})=>{if(message.progress){progress(message.progress);return;}worker.terminate();message.error?reject(Error(message.error)):resolve(message.result);};worker.onerror=()=>{worker.terminate();reject(Error('场景后台读取失败'));};worker.postMessage({action,...data});});}
+export function previewArchive(id){window.open('/?archive='+encodeURIComponent(id),'_blank','noopener');}

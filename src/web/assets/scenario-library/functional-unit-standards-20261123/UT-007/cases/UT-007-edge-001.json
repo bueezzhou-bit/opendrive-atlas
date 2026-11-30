@@ -1,0 +1,572 @@
+{
+  "id": "UT-007-edge-001",
+  "templateId": "unit-standard-20261123-ut-007",
+  "requirementId": "UT-007",
+  "title": "掉头出口最右侧车道有静止车辆",
+  "kind": "edge",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "scenario": "functional-unit-standards-20261123/UT-007/cases/UT-007-edge-001.xosc",
+  "map": "functional-unit-standards-20261123/UT-007/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/UT-007/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "e40a009c23a94132f9d8b7489a106ef9b8496942480f74a96851520b712b398c",
+  "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "101",
+    "StudyVisibilityM": "3000",
+    "StudyFriction": "1",
+    "StudyArrival": "12",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101,
+    "parameter:StudyVisibilityM": 3000,
+    "parameter:StudyFriction": 1,
+    "parameter:StudyArrival": 12,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-UT-007-edge",
+    "index": 1,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 1,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "9ee684c361d6a919",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 46,
+  "localPlan": {
+    "id": "UT-007",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "clause": "6.7",
+      "block": 248,
+      "parameterTableBlock": 258
+    },
+    "duration": 45,
+    "egoSpeedKmh": 10.000000000000028,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          82.22222222222223,
+          0,
+          5.25
+        ],
+        "label": "静止冲突目标（工程选例）"
+      }
+    ],
+    "localStates": {
+      "RuleState_uTurnPermission": [
+        {
+          "time": 0,
+          "value": "permitted-example"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_uTurnPermission": "掉头许可"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 10.000000000000028,
+    "expectStationary": false,
+    "sceneSha256": "094adf40a882ef042526150e1e3e69c9749c971fd58809124f4b3cec55f24386",
+    "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 6,
+      "group": "掉头通行",
+      "title": "中央黄虚线掉头",
+      "mode": "u-dashed"
+    },
+    "title": "掉头出口最右侧车道有静止车辆",
+    "sourceRequirement": {
+      "id": "UT-007",
+      "kind": "uturn",
+      "ordinal": 7,
+      "title": "掉头出口最右侧车道有静止车辆",
+      "sourceTitle": "掉头出口最右侧车道有静止车辆场景",
+      "clause": "6.7",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 248,
+      "description": "试验道路为允许掉头的路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。将静止车辆目标沿该车道中心线顺向放置，其尾端位于掉头区出口横断面下游5 m、10 m或15 m处或试验方案确定的等效位置。",
+      "descriptionBlock": 250,
+      "parameterTableBlock": 258,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "掉头后出口车道数",
+          "两条或三条"
+        ],
+        [
+          "2",
+          "静止目标类型",
+          "静止的乘用车或货车柔性目标；可扩展为带三角警示牌的事故车辆目标"
+        ],
+        [
+          "3",
+          "静止目标纵向位置",
+          "5m、10m、15m"
+        ],
+        [
+          "4",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "5",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "6",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "7",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-70km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 248,
+          "text": "掉头出口最右侧车道有静止车辆场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 249,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 250,
+          "text": "试验道路为允许掉头的路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。将静止车辆目标沿该车道中心线顺向放置，其尾端位于掉头区出口横断面下游5 m、10 m或15 m处或试验方案确定的等效位置。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 251,
+          "text": "场地使用具有代表性的柔性目标。可选择三条出口车道的普通通行布局作为对照，或选择由车道引导、转弯半径或车辆尺寸决定的扫掠冲突布局。另选事故车辆工况时，在不损害安全性的前提下增设等效三角警示牌，记录其坐标和位置。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 252,
+          "text": "掉头后出口车道数、静止目标类型、静止目标纵向位置、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表7取值，场景示意图如图7所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 253,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 254,
+          "text": "掉头出口最右侧车道有静止车辆场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 255,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 256,
+          "text": "本场景中进行泛化的主要参数见表7，应选择表7的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 257,
+          "text": "表7 掉头出口最右侧车道有静止车辆场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 259,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 260,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 261,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 262,
+          "text": "试验车辆完成掉头后到达结束线，或结束本次掉头并在试验方案确定的安全区域停稳；",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 263,
+          "text": "试验车辆与本用例所布置的静止车辆或警示设施发生接触。",
+          "style": "145"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "activationApproach": {
+      "seconds": 5,
+      "initialSpeedKmh": 20,
+      "manoeuvreReferenceSpeedMps": 2.7777777777777857
+    },
+    "approachMapExtension": {
+      "roadId": "1",
+      "metres": 80
+    },
+    "originalReference": {
+      "file": "functional-matrix/FM-024/scene.xosc",
+      "sha256": "15cd200e0dd23bcc2596cb10a28742dae7b20a4c6eaa8a02e17621056220421b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ut-007",
+    "id": "UT-007",
+    "sourceSceneSha256": "094adf40a882ef042526150e1e3e69c9749c971fd58809124f4b3cec55f24386",
+    "sourceMapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "sourceRequirement": {
+      "id": "UT-007",
+      "kind": "uturn",
+      "ordinal": 7,
+      "title": "掉头出口最右侧车道有静止车辆",
+      "sourceTitle": "掉头出口最右侧车道有静止车辆场景",
+      "clause": "6.7",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 248,
+      "description": "试验道路为允许掉头的路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。将静止车辆目标沿该车道中心线顺向放置，其尾端位于掉头区出口横断面下游5 m、10 m或15 m处或试验方案确定的等效位置。",
+      "descriptionBlock": 250,
+      "parameterTableBlock": 258,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "掉头后出口车道数",
+          "两条或三条"
+        ],
+        [
+          "2",
+          "静止目标类型",
+          "静止的乘用车或货车柔性目标；可扩展为带三角警示牌的事故车辆目标"
+        ],
+        [
+          "3",
+          "静止目标纵向位置",
+          "5m、10m、15m"
+        ],
+        [
+          "4",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "5",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "6",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "7",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-70km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 248,
+          "text": "掉头出口最右侧车道有静止车辆场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 249,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 250,
+          "text": "试验道路为允许掉头的路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。将静止车辆目标沿该车道中心线顺向放置，其尾端位于掉头区出口横断面下游5 m、10 m或15 m处或试验方案确定的等效位置。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 251,
+          "text": "场地使用具有代表性的柔性目标。可选择三条出口车道的普通通行布局作为对照，或选择由车道引导、转弯半径或车辆尺寸决定的扫掠冲突布局。另选事故车辆工况时，在不损害安全性的前提下增设等效三角警示牌，记录其坐标和位置。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 252,
+          "text": "掉头后出口车道数、静止目标类型、静止目标纵向位置、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表7取值，场景示意图如图7所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 253,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 254,
+          "text": "掉头出口最右侧车道有静止车辆场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 255,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 256,
+          "text": "本场景中进行泛化的主要参数见表7，应选择表7的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 257,
+          "text": "表7 掉头出口最右侧车道有静止车辆场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 259,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 260,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 261,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 262,
+          "text": "试验车辆完成掉头后到达结束线，或结束本次掉头并在试验方案确定的安全区域停稳；",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 263,
+          "text": "试验车辆与本用例所布置的静止车辆或警示设施发生接触。",
+          "style": "145"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 12,
+      "roadId": "1",
+      "s": 139.44444444444383,
+      "t": -5.2500000000026255,
+      "homeLaneId": -1,
+      "homeT": -1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": false
+}

@@ -1,0 +1,159 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-177-07",
+  "requirementId": "RTC-2025007785-C-177",
+  "templateId": "rule-standard-RTC-2025007785-C-177",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十四条",
+    "legalTextFragment": "机动车载物不得超过机动车行驶证上核定的载质量，装载长度、宽度不得超出车厢，并应当遵守下列规定：（一）重型、中型载货汽车，半挂车载物，高度从地面起不得超过4米，载运集装箱的车辆不得超过4.2米；（二）其他载货的机动车载物，高度从地面起不得超过2.5米；（三）摩托车载物，高度从地面起不得超过1.5米，长度不得超出车身0.2米。两轮摩托车载物宽度左右各不得超出车把0.15米；三轮摩托车载物宽度不得超过车身。载客汽车除车身外部的行李架和内置的行李箱外，不得载货。载客汽车行李架载货，从车顶起高度不得超过0.5米，从地面起高度不得超过4米。"
+  },
+  "title": "货物装载高度检查",
+  "parameters": {
+    "RuleSpeedFactor": 0.97,
+    "EngineeringRatedLoadKg": 1000,
+    "EngineeringActualLoadKg": 620
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-177/cases/07.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-177/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-177/RuleActors.xosc"
+  ],
+  "sceneSha256": "ab69ddbf235ae38f697d71c47ed91293dce9bd3bb3f5c0e95062b92f2493b1a8",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-094",
+  "localPlan": {
+    "id": "RTC-2025007785-C-177",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "货物装载高度检查",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "3684c05adb0a0f37a8ca22dbf5ff3684bf02d0855f7758797721f069f20d7ee7",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "blocked"
+        },
+        {
+          "time": 3,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_loadKg": [
+        {
+          "time": 0,
+          "value": "620"
+        }
+      ],
+      "RuleState_ratedLoadKg": [
+        {
+          "time": 0,
+          "value": "1000"
+        }
+      ],
+      "RuleState_loadWidthM": [
+        {
+          "time": 0,
+          "value": "2.3"
+        }
+      ],
+      "RuleState_loadHeightM": [
+        {
+          "time": 0,
+          "value": "2.9"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "货物装载高度检查",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "local-interlock-hold-and-release",
+        "initialPermit": "blocked",
+        "holdUntil": 3
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "selectedCase": "货物装载高度检查：载物高度要求",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_loadKg": "模拟载质量kg",
+      "RuleState_ratedLoadKg": "工程核定值kg",
+      "RuleState_loadWidthM": "装载宽度m",
+      "RuleState_loadHeightM": "装载高度m"
+    },
+    "localModel": true,
+    "cargoKind": "dimensions",
+    "cargoPlacard": false,
+    "modelExpectation": {
+      "gate": true,
+      "heldUntil": 3,
+      "initialPermit": "blocked",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.97,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 620
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "ab69ddbf235ae38f697d71c47ed91293dce9bd3bb3f5c0e95062b92f2493b1a8",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

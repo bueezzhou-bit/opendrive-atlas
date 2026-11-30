@@ -1,0 +1,65 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-057",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "overtake-complete",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "lane-change",
+      "pass": true,
+      "detail": "按实际横向坐标与起止车道几何中心检查，保留内核对非行车车道的最近行车道编号"
+    },
+    {
+      "name": "return-lane",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "actor-gap",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "758250885c72574b337e3a73fca252d2b3182fffc8acf036dbe43e15845c8045",
+    "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+    "planSha256": "f078d744dc261fb83fe65b9ffa3274d77abde7f8113477ab7077dbc3bb02c980"
+  },
+  "nativeEvidenceSha256": "f12d0f53eb4104a1b30778645e76a4f546bc18d25144ea177fadc09d07c620db"
+}

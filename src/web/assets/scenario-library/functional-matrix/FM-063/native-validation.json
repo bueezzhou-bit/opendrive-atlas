@@ -1,0 +1,118 @@
+{
+  "id": "FM-063",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "signal-GateSignal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_payment-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_payment-4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_gate-0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "input-RuleState_gate-6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "0db86f077be34cda0a4c7a68d6a76f6ddf548a7bcfab94a9bbb04d8d5f828cb3"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "0db86f077be34cda0a4c7a68d6a76f6ddf548a7bcfab94a9bbb04d8d5f828cb3"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "0db86f077be34cda0a4c7a68d6a76f6ddf548a7bcfab94a9bbb04d8d5f828cb3"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "337b9e3a8015891d2814efefb4116d2909e300d36343d08c603a25da2a08a3fe",
+    "mapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "e53ee7dd595e55dbb1aea7f0b4fffe4277f0d8ca5ab002cd8810a8088a4c963d"
+  },
+  "replaySha256": "fdd42971cabc67f49c245118d7b38181c4cdece21f1c329c286348ea96ff9737",
+  "diagnostics": [
+    "[] [warn] Traffic sign mapping file traffic_signals/opendrive_traffic_signals.txt not located, using specified file path",
+    "[] [warn] Traffic sign mapping file traffic_signals/opendrive_traffic_signals.txt not located",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time.",
+    "[] [warn] Parameter SetAction deprecated from OSC 1.2. Please use Variable SetAction instead. Accepting for this time."
+  ]
+}

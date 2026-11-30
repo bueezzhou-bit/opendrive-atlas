@@ -3,26 +3,17 @@ import {trafficLightState} from './viewer-traffic-light-state.js';
 import {trafficLightTexture} from './viewer-traffic-light-texture.js';
 import {projectedDiameter,detailLevel} from '/domain/viewer-detail.js';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {loadBundledGLTF} from './viewer-model-loader.js';
+import {environmentAssetCatalog} from '/domain/bundled-assets.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-const catalog={
- poles:['community/furniture/support-pole.glb'],cones:['community/furniture/traffic-cone.glb'],
- buildings:['lod/modular_urban_apartments_facade/apartment-2-far.glb','lod/modular_urban_apartments_facade/apartment-4-far.glb','lod/polyhaven-buildings/factory-hall-far.glb','lod/polyhaven-buildings/brick-offices-far.glb','lod/polyhaven-buildings/brick-campus-far.glb'],
- pavilions:['lod/community/pavilion-far.glb'],
- residentialBuildings:['lod/community/residential-block-far.glb'],
- roadLamps:['community/road-lamps/urban.glb','community/road-lamps/highway.glb','community/road-lamps/residential.glb','polyhaven/street_lamp_01/street_lamp_01_1k.gltf'],
- traditionalBuildings:['lod/community/chinese-house-far.glb','lod/community/chinese-store-far.glb','lod/community/chinese-restaurant-far.glb'],
- benches:['polyhaven/painted_wooden_bench/painted_wooden_bench_1k.gltf'],aircons:['polyhaven/exterior_aircon_unit/exterior_aircon_unit_1k.gltf'],
- trees:['lod/tree_small_02/tree_small_02_1k-far.glb','lod/shrub_02/shrub_02_1k-far.glb','polyhaven/fern_02/fern_02_1k.gltf','polyhaven/shrub_sorrel_01/shrub_sorrel_01_1k.gltf'],
- lamps:['polyhaven/street_lamp_01/street_lamp_01_1k.gltf'],signals:['traffic-realistic/traffic-head.glb'],signs:['vrspace/sign-neutral-2k.glb'],stopSigns:['vrspace/sign-stop-2k.glb'],guardrails:['opengameart/guardrail/guardrail.glb'],barriers:['polyhaven/concrete_road_barrier/concrete_road_barrier_1k.gltf'],obstacles:[]
-};
+const catalog=environmentAssetCatalog;
 /** Small far meshes load first; visible instances request finer geometry and textures. */
 export async function loadEnvironmentAssets(renderer){
- const loader=new GLTFLoader(),templates={},failures=[],records=[];
+ const templates={},failures=[],records=[];
  let lightingMode='day',modelRevision=0;const lodStats={passes:0,reused:0,tested:0,sorted:0,comparisons:0,matrixWrites:0,signalColorWrites:0};
  function updateEmission(mesh,kind){if(kind==='roadLamps'&&mesh.material.emissive?.getHex())mesh.material.emissiveIntensity=lightingMode==='night'?3:lightingMode==='sunset'?.7:0;}
  async function read(file,normalize){
-  const {scene}=await loader.loadAsync(`/assets/${file}`);scene.updateMatrixWorld(true);scene.traverse(node=>{for(const material of (Array.isArray(node.material)?node.material:[node.material]).filter(Boolean))for(const value of Object.values(material))if(value?.isTexture)value.anisotropy=Math.min(16,renderer?.capabilities.getMaxAnisotropy()||4);});
+  const {scene}=await loadBundledGLTF(`/assets/${file}`);scene.updateMatrixWorld(true);scene.traverse(node=>{for(const material of (Array.isArray(node.material)?node.material:[node.material]).filter(Boolean))for(const value of Object.values(material))if(value?.isTexture)value.anisotropy=Math.min(16,renderer?.capabilities.getMaxAnisotropy()||4);});
   const box=new THREE.Box3().setFromObject(scene,true),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
   if(!normalize){if(Math.min(size.x,size.y,size.z)<=0)throw Error('Empty model bounds');normalize=new THREE.Matrix4().makeScale(1/size.x,1/size.y,1/size.z).multiply(new THREE.Matrix4().makeTranslation(-center.x,-center.y,-center.z));}
   const grouped=new Map();

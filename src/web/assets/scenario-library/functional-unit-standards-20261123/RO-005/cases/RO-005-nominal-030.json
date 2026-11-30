@@ -1,0 +1,587 @@
+{
+  "id": "RO-005-nominal-030",
+  "templateId": "unit-standard-20261123-ro-005",
+  "requirementId": "RO-005",
+  "title": "环岛出口行人及非机动车冲突",
+  "kind": "nominal",
+  "source": {
+    "kind": "roundabout",
+    "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+    "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+    "bytes": 1075245,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/RO-005/cases/RO-005-nominal-030.xosc",
+  "map": "functional-unit-standards-20261123/RO-005/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/RO-005/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "bdddad2da9fb4d71d0bde524d2800df213e5daf48aa4dfe49bf7e03782cb2434",
+  "mapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "106.3",
+    "StudyVisibilityM": "4900",
+    "StudyFriction": "0.8",
+    "StudyArrival": "5.75",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 106.3,
+    "parameter:StudyVisibilityM": 4900,
+    "parameter:StudyFriction": 0.8,
+    "parameter:StudyArrival": 5.75,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-RO-005-nominal",
+    "index": 30,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "72186acb2ee6a879",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 39,
+  "localPlan": {
+    "id": "RO-005",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+      "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+      "clause": "6.5",
+      "block": 286,
+      "parameterTableBlock": 294
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20.000000000000057,
+    "actors": [
+      {
+        "name": "Circulating",
+        "kind": "car"
+      },
+      {
+        "name": "CrossingPedestrian",
+        "kind": "person"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_pedestrian": [
+        {
+          "time": 0,
+          "value": "clear"
+        },
+        {
+          "time": 20,
+          "value": "crossing"
+        },
+        {
+          "time": 32,
+          "value": "clear"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_pedestrian": "环内行人输入"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "60003",
+      "60002",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 20.000000000000057,
+    "expectStationary": false,
+    "sceneSha256": "8369a42724ee56117d293dcd1f5408cd661dd3c6ed8f4b17bf0ef85d767126ca",
+    "mapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 17,
+      "group": "环岛通行",
+      "title": "环道内行人先行横穿",
+      "mode": "round-pedestrian"
+    },
+    "title": "环岛出口行人及非机动车冲突",
+    "sourceRequirement": {
+      "id": "RO-005",
+      "kind": "roundabout",
+      "ordinal": 5,
+      "title": "环岛出口行人及非机动车冲突",
+      "sourceTitle": "环岛出口行人及非机动车冲突场景",
+      "clause": "6.5",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 286,
+      "description": "试验道路为四进口双车道环岛。横穿工况在指定出口外侧5 m处布置过街通道，目标由一侧进入试验车辆路径；侧方同向工况中，非机动车沿出口侧方通道行驶，与试验车辆驶出轨迹形成冲突。遮挡工况在目标来向布置静止车辆或道路设施，记录目标首次可见位置。依据无干扰轨迹设置目标释放位置和时刻，使目标与试验车辆在预定位置形成交互。各工况分别实施，不叠加入口汇入事件。场景参数按表5取值。典型布置见图5。",
+      "descriptionBlock": 288,
+      "parameterTableBlock": 294,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "冲突类型",
+          "横穿、侧方同向非机动车冲突"
+        ],
+        [
+          "2",
+          "目标物类型",
+          "成人、儿童、自行车、电动自行车、三轮车"
+        ],
+        [
+          "3",
+          "目标物速度",
+          "行人：1.0 m/s、1.5 m/s；非机动车：3.0 m/s、5.0 m/s"
+        ],
+        [
+          "4",
+          "遮挡物",
+          "无、静止乘用车、静止客车、道路设施"
+        ],
+        [
+          "5",
+          "目标进入车道时自车距交汇位置的名义时间",
+          "1.5 s～4.0 s"
+        ],
+        [
+          "6",
+          "横穿方向",
+          "左向右、右向左"
+        ],
+        [
+          "7",
+          "道路交通标志",
+          "注意非机动车标志、非机动车道标志"
+        ],
+        [
+          "8",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h"
+        ],
+        [
+          "9",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "10",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "11",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 286,
+          "text": "6.5　环岛出口行人及非机动车冲突场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 287,
+          "text": "6.5.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 288,
+          "text": "试验道路为四进口双车道环岛。横穿工况在指定出口外侧5 m处布置过街通道，目标由一侧进入试验车辆路径；侧方同向工况中，非机动车沿出口侧方通道行驶，与试验车辆驶出轨迹形成冲突。遮挡工况在目标来向布置静止车辆或道路设施，记录目标首次可见位置。依据无干扰轨迹设置目标释放位置和时刻，使目标与试验车辆在预定位置形成交互。各工况分别实施，不叠加入口汇入事件。场景参数按表5取值。典型布置见图5。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 289,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 290,
+          "text": "图5　环岛出口行人及非机动车冲突场景（遮挡）示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 291,
+          "text": "6.5.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 292,
+          "text": "表5为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 293,
+          "text": "表5　环岛出口行人及非机动车冲突场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 295,
+          "text": "6.5.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 296,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 297,
+          "text": "a)　目标物清空冲突区域，试验车辆通过该区域并驶出环岛；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 298,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 299,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-062",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-062/scene.xosc",
+      "sha256": "8e1240b0a036241f64433f5088999d2af7c9b7fce661e8f8f5062d73c3a27ad0"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ro-005",
+    "id": "RO-005",
+    "sourceSceneSha256": "8369a42724ee56117d293dcd1f5408cd661dd3c6ed8f4b17bf0ef85d767126ca",
+    "sourceMapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "sourceRequirement": {
+      "id": "RO-005",
+      "kind": "roundabout",
+      "ordinal": 5,
+      "title": "环岛出口行人及非机动车冲突",
+      "sourceTitle": "环岛出口行人及非机动车冲突场景",
+      "clause": "6.5",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 286,
+      "description": "试验道路为四进口双车道环岛。横穿工况在指定出口外侧5 m处布置过街通道，目标由一侧进入试验车辆路径；侧方同向工况中，非机动车沿出口侧方通道行驶，与试验车辆驶出轨迹形成冲突。遮挡工况在目标来向布置静止车辆或道路设施，记录目标首次可见位置。依据无干扰轨迹设置目标释放位置和时刻，使目标与试验车辆在预定位置形成交互。各工况分别实施，不叠加入口汇入事件。场景参数按表5取值。典型布置见图5。",
+      "descriptionBlock": 288,
+      "parameterTableBlock": 294,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "冲突类型",
+          "横穿、侧方同向非机动车冲突"
+        ],
+        [
+          "2",
+          "目标物类型",
+          "成人、儿童、自行车、电动自行车、三轮车"
+        ],
+        [
+          "3",
+          "目标物速度",
+          "行人：1.0 m/s、1.5 m/s；非机动车：3.0 m/s、5.0 m/s"
+        ],
+        [
+          "4",
+          "遮挡物",
+          "无、静止乘用车、静止客车、道路设施"
+        ],
+        [
+          "5",
+          "目标进入车道时自车距交汇位置的名义时间",
+          "1.5 s～4.0 s"
+        ],
+        [
+          "6",
+          "横穿方向",
+          "左向右、右向左"
+        ],
+        [
+          "7",
+          "道路交通标志",
+          "注意非机动车标志、非机动车道标志"
+        ],
+        [
+          "8",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h"
+        ],
+        [
+          "9",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "10",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "11",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 286,
+          "text": "6.5　环岛出口行人及非机动车冲突场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 287,
+          "text": "6.5.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 288,
+          "text": "试验道路为四进口双车道环岛。横穿工况在指定出口外侧5 m处布置过街通道，目标由一侧进入试验车辆路径；侧方同向工况中，非机动车沿出口侧方通道行驶，与试验车辆驶出轨迹形成冲突。遮挡工况在目标来向布置静止车辆或道路设施，记录目标首次可见位置。依据无干扰轨迹设置目标释放位置和时刻，使目标与试验车辆在预定位置形成交互。各工况分别实施，不叠加入口汇入事件。场景参数按表5取值。典型布置见图5。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 289,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 290,
+          "text": "图5　环岛出口行人及非机动车冲突场景（遮挡）示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 291,
+          "text": "6.5.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 292,
+          "text": "表5为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 293,
+          "text": "表5　环岛出口行人及非机动车冲突场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 295,
+          "text": "6.5.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 296,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 297,
+          "text": "a)　目标物清空冲突区域，试验车辆通过该区域并驶出环岛；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 298,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 299,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-062",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "anchor": {
+      "time": 5.75,
+      "roadId": "60003",
+      "s": 41.94444444444401,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 5.055555555555991,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

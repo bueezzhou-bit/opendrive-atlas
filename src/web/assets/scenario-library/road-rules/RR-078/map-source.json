@@ -1,0 +1,27 @@
+{
+  "sourceId": "fabriksgatan_traffic_lights",
+  "sourceType": "scenario",
+  "sourceName": "fabriksgatan_traffic_lights.xodr",
+  "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+  "id": "RR-078",
+  "reason": "实际直行子情况；无信控、无优先标志路口停车瞭望并让右方来车",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+  "sceneSha256": "fad797bb10988d6533c1a96f85a7066ff270b91704783acead19e69580aeeb77",
+  "roadIds": [
+    "3",
+    "12",
+    "1"
+  ],
+  "laneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

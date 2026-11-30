@@ -1,0 +1,114 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-LEGACY-RR-016",
+  "templateId": "rule-RR-016",
+  "title": "多类受限路段的超车决策",
+  "category": "跟车、超车与变道",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "f79d0892856ae32ea65d892e389569185c4ca8155d3e3058edc248312ae42622",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-016",
+    "legalTextFragment": "《法》第四十三条"
+  },
+  "sourceRequirement": "铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大、无超车条件的路段不得超车",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-LEGACY-RR-016-01",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-02",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-03",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-04",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-05",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-06",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-07",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-08",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-09",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-016-10",
+      "file": "road-rule-runtime-20261123/rule-RR-016/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

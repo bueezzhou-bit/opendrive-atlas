@@ -1,0 +1,156 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-118",
+  "templateId": "rule-standard-RTC-2025007785-C-118",
+  "title": "遇雾且能见度在50米以内",
+  "category": "特殊环境应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 38,
+    "printedPage": 34,
+    "table": "C.1",
+    "row": 16,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十六条",
+    "legalTextFragment": "机动车行驶中遇有下列情形之一的，最高行驶速度不得超过每小时30公里，其中拖拉机、电瓶车、轮式专用机械车不得超过每小时15公里：（一）进出非机动车道，通过铁路道口、急弯路、窄路、窄桥时；（二）掉头、转弯、下陡坡时；（三）遇雾、雨、雪、沙尘、冰雹，能见度在50米以内时；（四）在冰雪、泥泞的道路上行驶时；（五）牵引发生故障的机动车时。"
+  },
+  "existingReference": null,
+  "executionStatus": "model-binding-pending",
+  "bindingReason": "尚无该细分条目的经核对专属运行条件，需绑定道路设施、参与者、模型和判据；不复用相似标题冒充覆盖",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-118-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/01.json",
+      "parameters": {
+        "initialSpeedKmh": 10,
+        "observationSeconds": 20,
+        "triggerDelaySeconds": 1,
+        "visibilityM": 20,
+        "engineeringFrictionCoefficient": 0.25
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/02.json",
+      "parameters": {
+        "initialSpeedKmh": 12,
+        "observationSeconds": 21,
+        "triggerDelaySeconds": 1.2,
+        "visibilityM": 35,
+        "engineeringFrictionCoefficient": 0.3
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/03.json",
+      "parameters": {
+        "initialSpeedKmh": 14,
+        "observationSeconds": 22,
+        "triggerDelaySeconds": 1.4,
+        "visibilityM": 49,
+        "engineeringFrictionCoefficient": 0.35
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/04.json",
+      "parameters": {
+        "initialSpeedKmh": 16,
+        "observationSeconds": 23,
+        "triggerDelaySeconds": 1.6,
+        "visibilityM": 70,
+        "engineeringFrictionCoefficient": 0.4
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/05.json",
+      "parameters": {
+        "initialSpeedKmh": 18,
+        "observationSeconds": 24,
+        "triggerDelaySeconds": 1.8,
+        "visibilityM": 99,
+        "engineeringFrictionCoefficient": 0.45
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/06.json",
+      "parameters": {
+        "initialSpeedKmh": 20,
+        "observationSeconds": 25,
+        "triggerDelaySeconds": 2,
+        "visibilityM": 150,
+        "engineeringFrictionCoefficient": 0.5
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/07.json",
+      "parameters": {
+        "initialSpeedKmh": 22,
+        "observationSeconds": 26,
+        "triggerDelaySeconds": 2.2,
+        "visibilityM": 199,
+        "engineeringFrictionCoefficient": 0.55
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/08.json",
+      "parameters": {
+        "initialSpeedKmh": 24,
+        "observationSeconds": 27,
+        "triggerDelaySeconds": 2.4,
+        "visibilityM": 250,
+        "engineeringFrictionCoefficient": 0.6
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/09.json",
+      "parameters": {
+        "initialSpeedKmh": 26,
+        "observationSeconds": 28,
+        "triggerDelaySeconds": 2.6,
+        "visibilityM": 350,
+        "engineeringFrictionCoefficient": 0.65
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-118-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-118/cases/10.json",
+      "parameters": {
+        "initialSpeedKmh": 28,
+        "observationSeconds": 29,
+        "triggerDelaySeconds": 2.8,
+        "visibilityM": 500,
+        "engineeringFrictionCoefficient": 0.7
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    }
+  ]
+}

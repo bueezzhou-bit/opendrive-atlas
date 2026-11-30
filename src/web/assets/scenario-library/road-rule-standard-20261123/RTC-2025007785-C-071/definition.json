@@ -1,0 +1,160 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-071",
+  "templateId": "rule-RR-027",
+  "title": "车辆故障必要时迅速报警",
+  "category": "交通风险预测与应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 35,
+    "printedPage": 31,
+    "table": "C.1",
+    "row": 16,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十二条",
+    "legalTextFragment": "机动车在道路上发生故障，需要停车排除故障时，驾驶人应当立即开启危险报警闪光灯，将机动车移至不妨碍交通的地方停放；难以移动的，应当持续开启危险报警闪光灯，并在来车方向设置警告标志等措施扩大示警距离，必要时迅速报警。"
+  },
+  "existingReference": {
+    "id": "rule-RR-027",
+    "scene": "road-rules/RR-027/scene.xosc",
+    "map": "road-rules/RR-027/map.xodr"
+  },
+  "executionStatus": "model-binding-pending",
+  "bindingReason": "新附件所需真实功能接口待接入，按用户选择暂不执行",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-071-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/01.json",
+      "parameters": {
+        "initialSpeedKmh": 10,
+        "observationSeconds": 20,
+        "triggerDelaySeconds": 1,
+        "engineeringAuthorizationPresent": true,
+        "engineeringStatusChangeDelaySeconds": 1
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/02.json",
+      "parameters": {
+        "initialSpeedKmh": 12,
+        "observationSeconds": 21,
+        "triggerDelaySeconds": 1.2,
+        "engineeringAuthorizationPresent": false,
+        "engineeringStatusChangeDelaySeconds": 2
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/03.json",
+      "parameters": {
+        "initialSpeedKmh": 14,
+        "observationSeconds": 22,
+        "triggerDelaySeconds": 1.4,
+        "engineeringAuthorizationPresent": true,
+        "engineeringStatusChangeDelaySeconds": 3
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/04.json",
+      "parameters": {
+        "initialSpeedKmh": 16,
+        "observationSeconds": 23,
+        "triggerDelaySeconds": 1.6,
+        "engineeringAuthorizationPresent": false,
+        "engineeringStatusChangeDelaySeconds": 4
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/05.json",
+      "parameters": {
+        "initialSpeedKmh": 18,
+        "observationSeconds": 24,
+        "triggerDelaySeconds": 1.8,
+        "engineeringAuthorizationPresent": true,
+        "engineeringStatusChangeDelaySeconds": 5
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/06.json",
+      "parameters": {
+        "initialSpeedKmh": 20,
+        "observationSeconds": 25,
+        "triggerDelaySeconds": 2,
+        "engineeringAuthorizationPresent": false,
+        "engineeringStatusChangeDelaySeconds": 6
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/07.json",
+      "parameters": {
+        "initialSpeedKmh": 22,
+        "observationSeconds": 26,
+        "triggerDelaySeconds": 2.2,
+        "engineeringAuthorizationPresent": true,
+        "engineeringStatusChangeDelaySeconds": 7
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/08.json",
+      "parameters": {
+        "initialSpeedKmh": 24,
+        "observationSeconds": 27,
+        "triggerDelaySeconds": 2.4,
+        "engineeringAuthorizationPresent": false,
+        "engineeringStatusChangeDelaySeconds": 8
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/09.json",
+      "parameters": {
+        "initialSpeedKmh": 26,
+        "observationSeconds": 28,
+        "triggerDelaySeconds": 2.6,
+        "engineeringAuthorizationPresent": true,
+        "engineeringStatusChangeDelaySeconds": 9
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-071-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-071/cases/10.json",
+      "parameters": {
+        "initialSpeedKmh": 28,
+        "observationSeconds": 29,
+        "triggerDelaySeconds": 2.8,
+        "engineeringAuthorizationPresent": false,
+        "engineeringStatusChangeDelaySeconds": 10
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    }
+  ]
+}

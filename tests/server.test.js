@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createAtlasServer} from '../src/server.js';
+import {request} from 'node:http';
 test('standalone server serves app, workers, vendor and health without OpenX, and restricts GIS origins',async()=>{
  const server=createAtlasServer({publicOrigin:'https://atlas.example'});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base=`http://127.0.0.1:${server.address().port}`;
@@ -15,4 +16,14 @@ test('standalone server serves app, workers, vendor and health without OpenX, an
   assert.equal((await fetch(base+'/api/viewer/gis',{method:'POST',headers:{Origin:'https://atlas.example'},body})).status,400);
   assert.equal((await fetch(base+'/api/projects')).status,404);
  }finally{await new Promise(resolve=>server.close(resolve));}
+});
+
+test('unknown Host cannot bypass local API protection by matching its own Origin',async()=>{
+ const server=createAtlasServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const base=`http://127.0.0.1:${server.address().port}`;
+ try{
+  for(const origin of [undefined,'http://rebound.example'])for(const pathname of ['/','/api/health','/api/scenario/map']){
+   const response=await new Promise((resolve,reject)=>{const req=request(base+pathname,{method:pathname.endsWith('/map')?'POST':'GET',headers:{Host:'rebound.example',...(origin?{Origin:origin}:{})}},res=>{let body='';res.setEncoding('utf8');res.on('data',text=>body+=text);res.on('end',()=>resolve({status:res.statusCode,body}));});req.on('error',reject);req.end(pathname.endsWith('/map')?'<OpenDRIVE><header/></OpenDRIVE>':undefined);});assert.equal(response.status,403);assert.match(JSON.parse(response.body).error,/Host 不受信任/);
+  }
+  assert.equal((await fetch(base+'/api/health')).status,200);
+ }finally{await new Promise(resolve=>server.close(resolve));await server.cleanup;}
 });

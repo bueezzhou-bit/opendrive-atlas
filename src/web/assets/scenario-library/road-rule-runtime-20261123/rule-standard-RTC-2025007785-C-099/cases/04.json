@@ -1,0 +1,129 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-099-04",
+  "requirementId": "RTC-2025007785-C-099",
+  "templateId": "rule-standard-RTC-2025007785-C-099",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 13,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十四条",
+    "legalTextFragment": "在道路同方向划有2条以上机动车道的，左侧为快速车道，右侧为慢速车道。在快速车道行驶的机动车应当按照快速车道规定的速度行驶，未达到快速车道规定的行驶速度的，应当在慢速车道行驶。摩托车应当在最右侧车道行驶。有交通标志标明行驶速度"
+  },
+  "title": "快速车道巡航与速度选择",
+  "parameters": {
+    "RuleSpeedFactor": 0.94
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-099/cases/04.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-099/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-099/RuleActors.xosc"
+  ],
+  "sceneSha256": "34ebc2d44e3e8ce5ecfac9098ae087328e1296b11baa01ae05b85e8f602d4dfe",
+  "mapSha256": "c9267fb56f04dbd4ba51b137e7e6c14106a3ea36120d6261a831036bb4c062d9",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-045",
+  "localPlan": {
+    "id": "RTC-2025007785-C-099",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "快速车道巡航与速度选择",
+    "duration": 12,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "cab6a04a1c45aad9f8491a5bccb05e611cb82bc4a86cdafc75f0e73deb8334e1",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          100,
+          0,
+          9
+        ],
+        "label": "多车道工程路网"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "快速车道巡航与速度选择",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "explicit-motion-reference",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "快速车道巡航与速度选择：在快速车道行驶",
+    "sceneSha256": "3a8210571e4d2d97013ab7f25ab50f639ac3e6c8c4e7ebc2651911781c708644",
+    "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁"
+    },
+    "localModel": true,
+    "modelExpectation": {
+      "gate": false,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.94
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "34ebc2d44e3e8ce5ecfac9098ae087328e1296b11baa01ae05b85e8f602d4dfe",
+    "mapSha256": "c9267fb56f04dbd4ba51b137e7e6c14106a3ea36120d6261a831036bb4c062d9",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dashboardKeyTags,assessmentCellValues} from '../src/web/scenario-dashboard-cells.js';
+test('dashboard changes the missing-level presentation without rewriting explicit configurations or source labels',()=>{const tags=['等级未配置 · 跟车行驶功能','L4 · 车道跟随功能','道路：直道','主车：直行','工程代表性（代理）：98分','模型危险性（代理）：0分','参数边界性（代理）：20分','仿真测试（建议）'];assert.deepEqual(dashboardKeyTags(tags),['覆盖L2-L5 · 跟车行驶功能','L4 · 车道跟随功能','道路：直道','主车：直行']);assert(tags[0].startsWith('等级未配置'));});
+test('numeric columns keep real zeros and uncertainty distinct, without score labels or percent signs',()=>{assert.deepEqual(assessmentCellValues({evaluation:{traits:{representativeness:{score:96.67},danger:{score:0},edge:{score:null}}},allocation:{recommendation:'hybrid_recommended'}}),['96.67','0','—','仿真+实车']);assert.deepEqual(assessmentCellValues(),['—','—','—','—']);});
+test('test method has the requested three compact presentations while blocked cases remain unknown',()=>{for(const [value,expected]of [['simulation_first','仿真优先'],['simulation','仿真优先'],['physical','实车优先'],['physical_required','实车优先'],['hybrid','仿真+实车'],['blocked','—']])assert.equal(assessmentCellValues({allocation:{recommendation:value}})[3],expected);});

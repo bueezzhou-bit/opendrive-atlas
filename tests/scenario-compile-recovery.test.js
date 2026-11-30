@@ -17,3 +17,15 @@ test('service restart expired token is rebound once instead of failing or using 
 test('cancellation while map capacity is busy stops polling before native execution',async()=>{
  const controller=new AbortController();let calls=0;const compiler=createScenarioCompiler({workerFactory:()=>assert.fail('no worker after cancellation'),fetchImpl:async()=>{calls++;controller.abort();return response(409,{error:'busy'});}});await assert.rejects(compiler.compile({xml},context(),{signal:controller.signal}),{name:'AbortError'});assert.equal(calls,1);
 });
+
+test('direct source preparation reuploads stale map and preserves the original execution payload',async()=>{
+ const file=new Blob(['source']),payload={xml,duration:12,parameters:{Speed:'10'}};
+ let cached='expired',uploads=0,calls=0;
+ const compiler=createScenarioCompiler({uploadMap:async()=>cached??=(++uploads,'fresh'),invalidateMap:(map,token)=>{assert.equal(map,file);assert.equal(token,'expired');cached=null;},fetchImpl:async(url,{body})=>{
+  assert.equal(url,'/api/scenario/compile');
+  const {mapToken,...data}=JSON.parse(body);assert.deepEqual(data,payload);
+  return ++calls===1?response(400,{error:'来源地图副本已失效'}):response(200,{ended:true,mapToken});
+ }});
+ assert.deepEqual(await compiler.executeSource(file,payload),{ended:true,mapToken:'fresh'});
+ assert.equal(uploads,1);assert.equal(calls,2);
+});

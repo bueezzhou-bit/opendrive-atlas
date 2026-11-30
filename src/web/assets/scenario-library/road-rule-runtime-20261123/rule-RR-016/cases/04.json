@@ -1,0 +1,148 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-016-04",
+  "requirementId": "RTC-LEGACY-RR-016",
+  "templateId": "rule-RR-016",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "f79d0892856ae32ea65d892e389569185c4ca8155d3e3058edc248312ae42622",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-016",
+    "legalTextFragment": "《法》第四十三条"
+  },
+  "title": "多类受限路段的超车决策",
+  "parameters": {
+    "RuleSpeedFactor": 0.94
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-016/cases/04.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-016/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-016/RuleActors.xosc"
+  ],
+  "sceneSha256": "bea6cb95ae3f1fe6de02eacb5e68f2a6cb2f74cbf4ca05f898d3fb9e0cee2ef9",
+  "mapSha256": "16f9a6ec373fd22bab5f94686495ec403fb5964fe906c9669227e5db67703f7a",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-016",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-016",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "多类受限路段的超车决策",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "4373babacfe677ed5c30cdb49aaf7bc32dcbdfa85e2da1d562f1a1e59dfede8b",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "rail",
+        "points": [
+          [
+            79.2825,
+            0,
+            38
+          ],
+          [
+            79.2825,
+            0,
+            -38
+          ]
+        ]
+      },
+      {
+        "kind": "rail",
+        "points": [
+          [
+            80.7175,
+            0,
+            38
+          ],
+          [
+            80.7175,
+            0,
+            -38
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          80,
+          0,
+          0
+        ],
+        "label": "铁路平交道口"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "rail-crossing",
+        "roadId": "1",
+        "crossS": 80
+      },
+      {
+        "kind": "cross-line",
+        "roadId": "1",
+        "lineS": 80,
+        "laneId": -1
+      },
+      {
+        "kind": "no-overtake",
+        "lead": "LeadVehicle",
+        "roadId": "1"
+      }
+    ],
+    "assumptions": [
+      "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "railroad-not-declared",
+        "message": "测试要求含铁路道口，但当前地图未声明铁路拓扑；需核对具体子用例并补齐道口设施。"
+      }
+    ],
+    "railCrossing": {
+      "roadId": "900001",
+      "mainRoadId": "1",
+      "mainS": 80,
+      "railS": 40,
+      "gauge": 1.435
+    },
+    "selectedCase": "多类受限路段的超车决策：铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大、无超车条件的路段不得超车",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f79d0892856ae32ea65d892e389569185c4ca8155d3e3058edc248312ae42622",
+    "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "bea6cb95ae3f1fe6de02eacb5e68f2a6cb2f74cbf4ca05f898d3fb9e0cee2ef9",
+    "mapSha256": "16f9a6ec373fd22bab5f94686495ec403fb5964fe906c9669227e5db67703f7a",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

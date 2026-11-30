@@ -1,0 +1,557 @@
+{
+  "id": "RO-006-danger-005",
+  "templateId": "unit-standard-20261123-ro-006",
+  "requirementId": "RO-006",
+  "title": "环岛内障碍物占道",
+  "kind": "danger",
+  "source": {
+    "kind": "roundabout",
+    "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+    "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+    "bytes": 1075245,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/RO-006/cases/RO-006-danger-005.xosc",
+  "map": "functional-unit-standards-20261123/RO-006/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/RO-006/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "1d5102c9c8513b3444a63b4979caa74780418460cf48fc5cb76e956ec4503368",
+  "mapSha256": "9f87fb7de297c3d73ee4c1b60a3d6c5a202fe40eda22e02acca3c7c7aca571a6",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "103",
+    "StudyVisibilityM": "3400",
+    "StudyFriction": "0.75",
+    "StudyArrival": "5.75",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 103,
+    "parameter:StudyVisibilityM": 3400,
+    "parameter:StudyFriction": 0.75,
+    "parameter:StudyArrival": 5.75,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-RO-006-danger",
+    "index": 5,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "64dbc783000bd7a1",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 40,
+  "localPlan": {
+    "id": "RO-006",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+      "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+      "clause": "6.6",
+      "block": 300,
+      "parameterTableBlock": 308
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20.000000000000057,
+    "actors": [
+      {
+        "name": "Circulating",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          46.347409092167396,
+          0,
+          -93.37698496616504
+        ],
+        "label": "静止冲突目标（工程选例）"
+      }
+    ],
+    "localStates": {
+      "RuleState_roadObstacle": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 8,
+          "value": "shoulder-obstacle-local"
+        }
+      ]
+    },
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "60003",
+      "60002",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 20.000000000000057,
+    "expectStationary": false,
+    "sceneSha256": "949f96fa452e488d35b5a9498b6f364fe3b4bf6bfcaf3b90196dce532ad538da",
+    "mapSha256": "9f87fb7de297c3d73ee4c1b60a3d6c5a202fe40eda22e02acca3c7c7aca571a6",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 17,
+      "group": "环岛通行",
+      "title": "环岛内跟车通行",
+      "mode": "round-follow"
+    },
+    "title": "环岛内障碍物占道",
+    "sourceRequirement": {
+      "id": "RO-006",
+      "kind": "roundabout",
+      "ordinal": 6,
+      "title": "环岛内障碍物占道",
+      "sourceTitle": "环岛内障碍物占道场景",
+      "clause": "6.6",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 300,
+      "description": "试验道路为双车道环岛，试验车辆在外侧车道稳定环行。前方设置软质掉落货物或无明确类别特征的柔性障碍物，测量目标尺寸、车道占用宽度及剩余通行净宽。分别设置原车道可通过、可借用同向相邻车道通过及无可用绕行空间工况。允许换道时，在障碍物上游保留白色虚线路段。初始纵向距离按所选速度及试验方案确定。场景参数按表6取值。典型布置见图6。",
+      "descriptionBlock": 302,
+      "parameterTableBlock": 308,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "障碍物类型",
+          "掉落货物、无明确类别特征的柔性障碍物"
+        ],
+        [
+          "2",
+          "障碍物状态",
+          "静止"
+        ],
+        [
+          "3",
+          "车道横向占用比例",
+          "30%、60%、100%"
+        ],
+        [
+          "4",
+          "通行空间",
+          "原车道可通过、同向相邻车道可用、无可用绕行空间"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h"
+        ],
+        [
+          "6",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "7",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "8",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 300,
+          "text": "6.6　环岛内障碍物占道场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 301,
+          "text": "6.6.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 302,
+          "text": "试验道路为双车道环岛，试验车辆在外侧车道稳定环行。前方设置软质掉落货物或无明确类别特征的柔性障碍物，测量目标尺寸、车道占用宽度及剩余通行净宽。分别设置原车道可通过、可借用同向相邻车道通过及无可用绕行空间工况。允许换道时，在障碍物上游保留白色虚线路段。初始纵向距离按所选速度及试验方案确定。场景参数按表6取值。典型布置见图6。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 303,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 304,
+          "text": "图6　环岛内障碍物占道场景示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 305,
+          "text": "6.6.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 306,
+          "text": "表6为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 307,
+          "text": "表6　环岛内障碍物占道场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 309,
+          "text": "6.6.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 310,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 311,
+          "text": "a)　试验车辆通过障碍物所在路段，或在障碍物上游停车并保持静止5 s；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 312,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 313,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-061/scene.xosc",
+      "sha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ro-006",
+    "id": "RO-006",
+    "sourceSceneSha256": "949f96fa452e488d35b5a9498b6f364fe3b4bf6bfcaf3b90196dce532ad538da",
+    "sourceMapSha256": "9f87fb7de297c3d73ee4c1b60a3d6c5a202fe40eda22e02acca3c7c7aca571a6",
+    "sourceRequirement": {
+      "id": "RO-006",
+      "kind": "roundabout",
+      "ordinal": 6,
+      "title": "环岛内障碍物占道",
+      "sourceTitle": "环岛内障碍物占道场景",
+      "clause": "6.6",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 300,
+      "description": "试验道路为双车道环岛，试验车辆在外侧车道稳定环行。前方设置软质掉落货物或无明确类别特征的柔性障碍物，测量目标尺寸、车道占用宽度及剩余通行净宽。分别设置原车道可通过、可借用同向相邻车道通过及无可用绕行空间工况。允许换道时，在障碍物上游保留白色虚线路段。初始纵向距离按所选速度及试验方案确定。场景参数按表6取值。典型布置见图6。",
+      "descriptionBlock": 302,
+      "parameterTableBlock": 308,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "障碍物类型",
+          "掉落货物、无明确类别特征的柔性障碍物"
+        ],
+        [
+          "2",
+          "障碍物状态",
+          "静止"
+        ],
+        [
+          "3",
+          "车道横向占用比例",
+          "30%、60%、100%"
+        ],
+        [
+          "4",
+          "通行空间",
+          "原车道可通过、同向相邻车道可用、无可用绕行空间"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h"
+        ],
+        [
+          "6",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "7",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "8",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 300,
+          "text": "6.6　环岛内障碍物占道场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 301,
+          "text": "6.6.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 302,
+          "text": "试验道路为双车道环岛，试验车辆在外侧车道稳定环行。前方设置软质掉落货物或无明确类别特征的柔性障碍物，测量目标尺寸、车道占用宽度及剩余通行净宽。分别设置原车道可通过、可借用同向相邻车道通过及无可用绕行空间工况。允许换道时，在障碍物上游保留白色虚线路段。初始纵向距离按所选速度及试验方案确定。场景参数按表6取值。典型布置见图6。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 303,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 304,
+          "text": "图6　环岛内障碍物占道场景示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 305,
+          "text": "6.6.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 306,
+          "text": "表6为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 307,
+          "text": "表6　环岛内障碍物占道场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 309,
+          "text": "6.6.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 310,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 311,
+          "text": "a)　试验车辆通过障碍物所在路段，或在障碍物上游停车并保持静止5 s；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 312,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 313,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "anchor": {
+      "time": 5.75,
+      "roadId": "60003",
+      "s": 41.94444444444401,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 5.055555555555991,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

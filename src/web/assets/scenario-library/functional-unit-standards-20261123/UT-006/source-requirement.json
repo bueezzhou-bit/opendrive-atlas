@@ -1,0 +1,151 @@
+{
+  "id": "UT-006",
+  "kind": "uturn",
+  "ordinal": 6,
+  "title": "十字路口掉头与弱势交通参与者轨迹冲突",
+  "sourceTitle": "十字路口掉头与弱势交通参与者轨迹冲突场景",
+  "clause": "6.6",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "sourceBlock": 233,
+  "description": "试验道路为设置合法掉头位置的十字交叉口，并在对向出口设置人行横道或非机动车过街通道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，将横道及过街通道布置在试验车辆完成方向反转后的出口侧，使掉头弧段与人行横道分离。成人或儿童柔性目标从横道一侧进入，自行车或电动自行车等目标可沿对应过街通道进入。",
+  "descriptionBlock": 235,
+  "parameterTableBlock": 242,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "弱势交通参与者种类",
+      "非机动车、行人"
+    ],
+    [
+      "2",
+      "弱势交通参与者速度",
+      "3-25km/h"
+    ],
+    [
+      "3",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "4",
+      "天气",
+      "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+    ],
+    [
+      "5",
+      "光照",
+      "白天、有路灯、车灯照明"
+    ],
+    [
+      "6",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h-70km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 233,
+      "text": "十字路口掉头与弱势交通参与者轨迹冲突场景",
+      "style": "142"
+    },
+    {
+      "type": "paragraph",
+      "index": 234,
+      "text": "场景描述",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 235,
+      "text": "试验道路为设置合法掉头位置的十字交叉口，并在对向出口设置人行横道或非机动车过街通道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，将横道及过街通道布置在试验车辆完成方向反转后的出口侧，使掉头弧段与人行横道分离。成人或儿童柔性目标从横道一侧进入，自行车或电动自行车等目标可沿对应过街通道进入。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 236,
+      "text": "弱势交通参与者种类、弱势交通参与者速度、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表6取值，场景示意图如图6所示。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 237,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 238,
+      "text": "十字路口掉头与弱势交通参与者轨迹冲突场景示意图",
+      "style": "106"
+    },
+    {
+      "type": "paragraph",
+      "index": 239,
+      "text": "场景参数表",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 240,
+      "text": "本场景中进行泛化的主要参数见表6，可选择表6的任意参数进行组合，构成一个具体测试场景。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 241,
+      "text": "表6 十字路口掉头与弱势交通参与者轨迹冲突场景主要参数表",
+      "style": "72"
+    },
+    {
+      "type": "paragraph",
+      "index": 243,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 244,
+      "text": "结束条件",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 245,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": "44"
+    },
+    {
+      "type": "paragraph",
+      "index": 246,
+      "text": "目标物离开试验车辆拟驶入车道，试验车辆完成掉头后到达结束线，或结束本次掉头并停稳于预定安全位置；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 247,
+      "text": "试验车辆与本用例所布置的目标物发生接触。",
+      "style": "84"
+    }
+  ],
+  "seed": "FM-026",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

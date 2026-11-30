@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-095-09",
+  "requirementId": "RTC-2025007785-C-095",
+  "templateId": "rule-RR-041",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十二条",
+    "legalTextFragment": "闪光警告信号灯为持续闪烁的黄灯，提示车辆、行人通行时注意瞭望，确认安全后通过。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "黄灯闪烁安全通过",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-095/cases/09.xosc",
+  "map": "road-rules/RR-041/map.xodr",
+  "catalogs": [
+    "road-rules/RR-041/RuleActors.xosc"
+  ],
+  "sceneSha256": "4d1a6b688605385b321d10d9c1588b4892dd561e0a2d9cc31dada171f98e2795",
+  "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+  "duration": 14
+}

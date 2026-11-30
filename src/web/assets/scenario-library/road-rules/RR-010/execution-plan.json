@@ -1,0 +1,68 @@
+{
+  "id": "RR-010",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "在容易发生危险的路段行驶",
+  "duration": 20,
+  "source": {
+    "sourceId": "curve_r100",
+    "sourceType": "scenario",
+    "sourceName": "curve_r100.xodr",
+    "sourceSha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f"
+  },
+  "originalSceneSha256": "2054dfa9b2154bd265765fe3ad9480484bdec53803765c8c7957cdce12a15a4e",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        520.8602797329848,
+        0,
+        2.9069906733303705
+      ],
+      "label": "急弯慢行"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "facility",
+      "id": "Atlas-急弯慢行",
+      "facility": "急弯慢行"
+    },
+    {
+      "kind": "curvature",
+      "minimumRadians": 0.25
+    },
+    {
+      "kind": "speed-limit",
+      "maximumKph": 30
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "0"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "内置曲线路段急弯子情况；在容易发生危险的路段行驶",
+  "sceneSha256": "e8b29f3ae67ed6bab5fb59bcec7aca6b6586a8337ad191e2e1134a93d6bb5ec8",
+  "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34"
+}

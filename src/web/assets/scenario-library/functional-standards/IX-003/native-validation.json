@@ -1,0 +1,82 @@
+{
+  "id": "IX-003",
+  "passed": true,
+  "ended": true,
+  "duration": 60,
+  "frames": 1201,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "48354a9639e0fb7b9b6a082fa7398bbfdc1bf066d2b9355e2035c945729f3fee"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "48354a9639e0fb7b9b6a082fa7398bbfdc1bf066d2b9355e2035c945729f3fee"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "48354a9639e0fb7b9b6a082fa7398bbfdc1bf066d2b9355e2035c945729f3fee"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "b70881884b621257b5d97f45e7a60d9f09ba800b12a434ee729170a28c6fec0e",
+    "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "88ae7c603db4194c3f58e8746dc48ae8d84f3fcc2ccdb7a8cc3d89f0a3766f4c"
+  },
+  "replaySha256": "71f5e87c421355a4e7d9877766de5ac42f9d64fe7ece97ae66f6e9a95858223c",
+  "diagnostics": [
+    "[] [warn] In Sun, intensity is deprecated in v1.1. Use illuminance instead, Accepting it anyway."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-165-02",
+  "requirementId": "RTC-2025007785-C-165",
+  "templateId": "rule-RR-076",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 40,
+    "printedPage": 36,
+    "table": "C.1",
+    "row": 25,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十一条",
+    "legalTextFragment": "机动车通过有交通信号灯控制的交叉路口，应当按照下列规定通行：（一）在划有导向车道的路口，按所需行进方向驶入导向车道；（二）准备进入环形路口的让已在路口内的机动车先行；（三）向左转弯时，靠路口中心点左侧转弯。转弯时开启转向灯，夜间行驶开启近光灯；（四）遇放行信号时，依次通过；（五）遇停止信号时，依次停在停止线以外。没有停止线的，停在路口以外；（六）向右转弯遇有同车道前车正在等候放行信号时，依次停车等候；（七）在没有方向指示信号灯的交叉路口，转弯的机动车让直行的车辆、行人先行。相对方向行驶的右转弯机动车让左转弯车辆先行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "无方向指示信号灯路口右转让左转",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-165/cases/02.xosc",
+  "map": "road-rules/RR-076/map.xodr",
+  "catalogs": [
+    "road-rules/RR-076/RuleActors.xosc"
+  ],
+  "sceneSha256": "6a04ac177f8aeaec7bf77098fb49339eb45b522a828c3864169b47bea7246ede",
+  "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+  "duration": 23
+}

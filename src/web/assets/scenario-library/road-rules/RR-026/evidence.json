@@ -1,0 +1,168 @@
+{
+  "id": "RR-026",
+  "title": "发生故障但不影响驾驶能力，将车辆移至不妨碍交通的地方停放",
+  "originalTitle": "发生故障但不影响驾驶能力，将车辆移至不妨碍交通的地方停放",
+  "subject": "motor",
+  "category": "故障、事故与应急处置",
+  "subcategory": "故障处置",
+  "outlineReference": "《法》第五十二条",
+  "lawIds": [
+    "law:52"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "条文对应通行要求；完整适用条件见原文",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "故障、事故与应急处置",
+    "故障处置",
+    "发生故障但不影响驾驶能力，将车辆移至不妨碍交通的地方停放"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:1.停车起步:5",
+        "score": 0.2637,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:1.停车起步:35",
+        "score": 0.2637,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-026",
+      "sceneSha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+      "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-026",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "parked-in-lane",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+          "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+          "planSha256": "b137efa822b6d33b2a7be2bca0518d3bf3d64d38038a8329d7468dc2028eb8e1"
+        },
+        "nativeEvidenceSha256": "755b3a9a96237d099dd47641d8864fc29c63c217372be841a3c05578786fc2ad"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_vehicleFault",
+            "type": "string",
+            "initialValue": "active",
+            "label": "车辆故障输入",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-026",
+        "passed": true,
+        "sceneSha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+        "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-026-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-026-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-026-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-026-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "发生故障但不影响驾驶能力，将车辆移至不妨碍交通的地方停放",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

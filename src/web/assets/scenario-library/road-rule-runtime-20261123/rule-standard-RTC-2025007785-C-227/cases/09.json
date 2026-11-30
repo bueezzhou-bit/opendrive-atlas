@@ -1,0 +1,140 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-227-09",
+  "requirementId": "RTC-2025007785-C-227",
+  "templateId": "rule-standard-RTC-2025007785-C-227",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 44,
+    "printedPage": 40,
+    "table": "C.1",
+    "row": 11,
+    "law": "安全法实施条例》",
+    "article": "第六十三条",
+    "legalTextFragment": "隔离设施的路段以及人行横道、施工地段，不得停车；（二）交叉路口、铁路道口、急弯路、宽度不足4米的窄路、桥梁、陡坡、隧道以及距离上述地点50米以内的路段，不得停车；（三）公共汽车站、急救站、加油站、消防栓或者消防队（站）门前以及距离上述地点30米以内的路段，除使用上述设施的以外，不得停车；（四）车辆停稳前不得开车门和上下人员，开关车门不得妨碍其他车辆和行人通行；（五）路边停车应当紧靠道路右侧，机动车驾驶人不得离车，上下人员或者装卸物品后，立即驶离；（六）城市公共汽车不得在站点以外的路段停车上下乘客。"
+  },
+  "title": "隧道邻近区域停车选位",
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-227/cases/09.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-227/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-227/RuleActors.xosc"
+  ],
+  "sceneSha256": "6f3ae95e24eb8b1600bc3cefa8a0f7ca5c6ff0908cea2a8f43d018808e10be8b",
+  "mapSha256": "8fb6b4373bfdf0e87e62b9df2423d3830729627bd228c682cc553480425838be",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-001",
+  "localPlan": {
+    "id": "RTC-2025007785-C-227",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "隧道邻近区域停车选位",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "058cfc479a7a2274b33fcb98b33521684454a03137631e74fc823e313e69af13",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "隧道区段（工程模型）"
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "隧道邻近区域停车选位"
+      },
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            30,
+            0,
+            -6
+          ],
+          [
+            80,
+            0,
+            -6
+          ],
+          [
+            80,
+            0,
+            6
+          ],
+          [
+            30,
+            0,
+            6
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "keep-lane",
+        "laneId": -1
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "隧道邻近区域停车选位：隧道及距其50米以内路段不得停车",
+    "sceneSha256": "d4d7af77528bf3a24296cdfff39a1a3d9e7c607b276d9e7235175e5e9d1bdbc6",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "6f3ae95e24eb8b1600bc3cefa8a0f7ca5c6ff0908cea2a8f43d018808e10be8b",
+    "mapSha256": "8fb6b4373bfdf0e87e62b9df2423d3830729627bd228c682cc553480425838be",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

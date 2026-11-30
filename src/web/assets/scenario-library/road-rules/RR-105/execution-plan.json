@@ -1,0 +1,80 @@
+{
+  "id": "RR-105",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "不得驶入高快速路",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "96f6de4343027caeef16eb0b4d705d84c17d06f0173ba795f1c82f50f4b378c9",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        65,
+        0,
+        5
+      ],
+      "label": "快速路入口禁止驶入"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {
+    "RuleState_restrictedRoadAhead": [
+      {
+        "time": 0,
+        "value": "expressway"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "kind": "facility",
+      "id": "Atlas-快速路入口禁止驶入",
+      "facility": "快速路入口禁止驶入"
+    },
+    {
+      "kind": "stationary",
+      "from": 15,
+      "to": 20
+    },
+    {
+      "kind": "before-road-boundary",
+      "roadId": "1",
+      "boundaryS": 65
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "城市道路至快速路入口的禁行输入子情况，入口以明确设施和道路属性记录，不把全路段误标成普通城市道路。",
+  "thresholdPending": true,
+  "sceneSha256": "0faf004fde1a781e53a36797d63ca1a2b00c951d5f099e9ef3f55108cf0ebaa2",
+  "mapSha256": "27cbac0f871aaf0d790445414cdaf6fafeb74350ad2b9f31f0f34061f17261ff"
+}

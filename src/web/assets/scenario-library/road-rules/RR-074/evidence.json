@@ -1,0 +1,194 @@
+{
+  "id": "RR-074",
+  "title": "右转遇前车等候放行",
+  "originalTitle": "右转遇前车等候放行",
+  "subject": "motor",
+  "category": "路口通行与优先权",
+  "subcategory": "信控路口通行",
+  "outlineReference": "《条例》第五十一条",
+  "lawIds": [
+    "regulation:51"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第六项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "路口通行与优先权",
+    "信控路口通行",
+    "右转遇前车等候放行"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:9.路口通行:86",
+        "score": 0.7884,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:9.路口通行:133",
+        "score": 0.7884,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "e775b8073fd8fbb75e11a563c2c78c79c9c4708db55a2e9dbc9be45f17336d97",
+    "mapSha256": "b3045d6dbe6d35056903d24c27091af50757cf9b27277052889597ae51ae04f9",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [
+      "AtlasEgoSignal"
+    ],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-074",
+      "sceneSha256": "e775b8073fd8fbb75e11a563c2c78c79c9c4708db55a2e9dbc9be45f17336d97",
+      "mapSha256": "b3045d6dbe6d35056903d24c27091af50757cf9b27277052889597ae51ae04f9",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-074",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "controlled-head-AtlasEgoSignal",
+            "pass": true,
+            "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+          },
+          {
+            "name": "movement",
+            "pass": true,
+            "detail": "使用实际 XYZ 样本对照连接段 20%/50%/80% 的车道几何、出口道路和首尾航向；交叠段保留内核最近道路编号，不伪改为设计连接段"
+          },
+          {
+            "name": "light",
+            "pass": true,
+            "detail": "读取 SE_GetObjectLightState 原生返回值"
+          },
+          {
+            "name": "facility-Atlas-前车等候右转",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "approach-stop",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "signal-AtlasEgoSignal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "e775b8073fd8fbb75e11a563c2c78c79c9c4708db55a2e9dbc9be45f17336d97",
+          "mapSha256": "b3045d6dbe6d35056903d24c27091af50757cf9b27277052889597ae51ae04f9",
+          "planSha256": "d63bce774f9344e9a306d1ebf237fb1580a6b1b44c1331cb8f85a4fa393cbfe0"
+        },
+        "nativeEvidenceSha256": "ab44401e3e4c0044371e4012cd3f6188d6b004882b376b350d191d77294d7e4c"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [
+        {
+          "signalId": "AtlasEgoSignal",
+          "roadId": "3",
+          "laneId": -1,
+          "kind": "round",
+          "actor": "Ego"
+        }
+      ],
+      "visual": {
+        "id": "RR-074",
+        "passed": true,
+        "sceneSha256": "e775b8073fd8fbb75e11a563c2c78c79c9c4708db55a2e9dbc9be45f17336d97",
+        "mapSha256": "b3045d6dbe6d35056903d24c27091af50757cf9b27277052889597ae51ae04f9",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-074-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-074-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-074-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-074-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "实际右转子情况；右转遇前车等候放行",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

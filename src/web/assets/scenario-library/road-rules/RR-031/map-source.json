@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m.xodr",
+  "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337",
+  "id": "RR-031",
+  "reason": "在停车泊位停放",
+  "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+  "sceneSha256": "c46bce40538ce918e30cfbd6381065fa1f4655c7294505cf39db01be69f79100",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

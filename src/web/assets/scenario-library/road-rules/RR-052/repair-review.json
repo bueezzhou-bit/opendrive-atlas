@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "id": "RR-052",
+  "sceneSha256": "a53c216524914754ab5dfaeeb57dc743c44689244d4054b2837cb76b8fee5364",
+  "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-052",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "rail-crossing",
+        "pass": true,
+        "detail": "真实 rail 车道与 crossing roadSection，对应同一主路里程；不使用空 railroad 标签充数"
+      },
+      {
+        "name": "cross-line",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "speed-limit",
+        "pass": true,
+        "detail": "按原生速度 m/s 换算 km/h 检查"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-052",
+    "passed": true,
+    "sceneSha256": "a53c216524914754ab5dfaeeb57dc743c44689244d4054b2837cb76b8fee5364",
+    "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-052-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-052-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-052-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "通过铁路平交道口，原生回放速度不超过 30 km/h",
+  "assumptions": [
+    "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。"
+  ],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

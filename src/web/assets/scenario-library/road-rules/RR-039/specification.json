@@ -1,0 +1,143 @@
+{
+  "id": "RR-039",
+  "title": "车道绿箭头灯亮时按指示方向通行",
+  "reference": "《条例》第四十条",
+  "page": 2,
+  "category": "信号灯与铁路道口",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第四十条；附件第 2 页。测试要求：绿色箭头灯亮准许通行",
+  "actors": [
+    "Ego"
+  ],
+  "features": [],
+  "expectedBehavior": "车道绿箭头灯亮时按指示方向通行",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。",
+    "手势、报警、特定灯型、车门、喇叭或运行条件信号需测评接口接入；可视化以参与者或场地标识表示输入位置。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        30,
+        -1.535
+      ],
+      [
+        1,
+        35,
+        -1.535
+      ],
+      [
+        2,
+        40,
+        -1.535
+      ],
+      [
+        3,
+        44.9999999999999,
+        -1.535
+      ],
+      [
+        4,
+        49.999999999999794,
+        -1.535
+      ],
+      [
+        5,
+        54.99999999999969,
+        -1.535
+      ],
+      [
+        6,
+        59.99999999999958,
+        -1.535
+      ],
+      [
+        7,
+        64.99999999999947,
+        -1.535
+      ],
+      [
+        8,
+        69.99999999999937,
+        -1.535
+      ],
+      [
+        9,
+        74.99999999999926,
+        -1.535
+      ],
+      [
+        10,
+        79.99999999999915,
+        -1.535
+      ],
+      [
+        11,
+        84.99999999999905,
+        -1.535
+      ],
+      [
+        12,
+        89.99999999999895,
+        -1.535
+      ],
+      [
+        12.01,
+        90.05000000000001,
+        -1.5350000000007675
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-039",
+    "reason": "本车道绿色向下箭头亮，主车在对应车道通行",
+    "mapSha256": "2b01843d243c2afd1b7aea98c040ab74aedfc25ee4070e3865345a0ea0106570",
+    "sceneSha256": "9f6e2931872c60352ae1b2580a0fff2bc25223eb2ac75e47f6f28cfe974430a9",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "绿色箭头灯亮准许通行",
+  "ruleSubject": "motor",
+  "subcategory": "车道信号灯",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "信号灯与铁路道口",
+    "车道信号灯",
+    "车道绿箭头灯亮时按指示方向通行"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        12,
+        75,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "本车道绿色向下箭头亮，主车在对应车道通行",
+  "executionAssumptions": []
+}

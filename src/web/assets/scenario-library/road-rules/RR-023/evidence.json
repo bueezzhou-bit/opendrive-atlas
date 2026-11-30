@@ -1,0 +1,190 @@
+{
+  "id": "RR-023",
+  "title": "遇行人正在通过人行横道",
+  "originalTitle": "遇行人正在通过人行横道",
+  "subject": "motor",
+  "category": "行人与非机动车避让",
+  "subcategory": "人行横道让行",
+  "outlineReference": "《法》第四十七条",
+  "lawIds": [
+    "law:47"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "条文对应通行要求；完整适用条件见原文",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "行人与非机动车避让",
+    "人行横道让行",
+    "遇行人正在通过人行横道"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:10.避让:7",
+        "score": 0.539,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:10.避让:28",
+        "score": 0.539,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:10.避让:11",
+        "score": 0.52,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": [
+      {
+        "key": "book-2:Sheet1:22",
+        "score": 0.7538,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:21",
+        "score": 0.7538,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:20",
+        "score": 0.7538,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ]
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "be70327d9de47d291743f56c38936add1e8195940ebc4c8763022bfc744f2aed",
+    "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-023",
+      "sceneSha256": "be70327d9de47d291743f56c38936add1e8195940ebc4c8763022bfc744f2aed",
+      "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-023",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-crosswalk",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "cross-line",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "be70327d9de47d291743f56c38936add1e8195940ebc4c8763022bfc744f2aed",
+          "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+          "planSha256": "ebfbd73c98b92264f86eee417ac2c9a04ac1d8995b8238f7d4055b8241923969"
+        },
+        "nativeEvidenceSha256": "21b747d6f6b865bf3beb3e146e3d1c17f1ce5513aa3d3f00a89ff23f3e3d6f89"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-023",
+        "passed": true,
+        "sceneSha256": "be70327d9de47d291743f56c38936add1e8195940ebc4c8763022bfc744f2aed",
+        "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-023-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-023-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-023-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-023-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "行人通过斑马线时主车停车，行人清空后再通过",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

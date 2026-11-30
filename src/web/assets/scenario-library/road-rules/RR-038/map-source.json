@@ -1,0 +1,27 @@
+{
+  "sourceId": "fabriksgatan_traffic_lights",
+  "sourceType": "scenario",
+  "sourceName": "fabriksgatan_traffic_lights.xodr",
+  "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+  "id": "RR-038",
+  "reason": "实际右转子情况；红灯右转不得妨碍被放行的车辆、行人",
+  "mapSha256": "2b5248076ba6c5ab3e9d1565b5c5a7d9d8db64994a1834b469f65f0acdafebb5",
+  "sceneSha256": "65726e73a901ad8a430e0550f4c3602e1d4d1f7076de3301ecdb3a0fc21c9a0a",
+  "roadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "laneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

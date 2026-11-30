@@ -1,0 +1,60 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-086",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stationary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "parked-in-lane",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "light",
+      "pass": true,
+      "detail": "读取 SE_GetObjectLightState 原生返回值"
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "c377e274dc2795c6c7e4e9f927ded03c35aceacfcd3fd97d22dce7e0839d140d",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "planSha256": "276e45bf03f842e7d29bfd007ab3efa358c053e3638b556e2a9b6e8fa75efe83"
+  },
+  "nativeEvidenceSha256": "4855cf8b8047cc41c4b5dd9b2a058a6af18c045e21b87d72bc3687fa1ad52687"
+}

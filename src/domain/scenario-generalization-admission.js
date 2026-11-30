@@ -29,7 +29,7 @@ function roadMatchWarnings(run,visible){
 export function evaluateGeneralizationAdmission(entry,{run,risk=entry?.risk,target=entry?.target}={}){
  const kind=entry?.kind,reasons=[],warnings=[],metrics={complexity:null,rarity:null,level:risk?.level??null,routeMatched:false,needsRoadCorrection:false,roadMatchStatus:'unverified'},visible=new Set(),reject=(code,message)=>{if(!reasons.some(reason=>reason.code===code))reasons.push({code,message});};
  const result=()=>({model:'generalization-admission-v3',kind:kind??null,accepted:reasons.length===0,reasons,warnings,metrics});
- if(kind==='nominal'){if(Array.isArray(run?.frames)){const names=new Set(run.frames.flatMap(frame=>(Array.isArray(frame?.states)?frame.states:[]).filter(state=>state?.visible).map(state=>state.name))),road=roadMatchWarnings(run,names);warnings.push(...road.warnings);for(const key of ['routeMatched','needsRoadCorrection','roadMatchStatus'])metrics[key]=road[key];}return result();}
+ if(kind==='nominal'){if(run&&run.ended!==true)reject('execution-incomplete','标称场景的参考执行未自然结束，不能计为运行达标。');if(run&&(!Array.isArray(run.frames)||run.frames.length<2))reject('execution-evidence-missing','缺少完整参考轨迹。');if(Array.isArray(run?.frames)){const names=new Set(run.frames.flatMap(frame=>(Array.isArray(frame?.states)?frame.states:[]).filter(state=>state?.visible).map(state=>state.name))),road=roadMatchWarnings(run,names);warnings.push(...road.warnings);for(const key of ['routeMatched','needsRoadCorrection','roadMatchStatus'])metrics[key]=road[key];}return result();}
  if(!['danger','edge'].includes(kind)){reject('unsupported-kind','未知泛化类型，不能加入最终结果。');return result();}
 
  const provenance=entry?.provenance,distributions=provenance?.distributions,values=entry?.values;
@@ -75,6 +75,7 @@ export function evaluateGeneralizationAdmission(entry,{run,risk=entry?.risk,targ
   if(!Number.isFinite(run.duration)||run.duration<=0||!Number.isFinite(previousTime)||previousTime-run.duration>1e-6||run.duration-previousTime>largestGap+1e-6)reject('execution-incomplete','执行时长与末帧覆盖不一致。');
  }
  const road=roadMatchWarnings(run,visible);warnings.push(...road.warnings);for(const key of ['routeMatched','needsRoadCorrection','roadMatchStatus'])metrics[key]=road[key];
+ if(target?.riskOptions?.baselineModel==='low-speed-signed-motion-v1'&&(risk?.baseline?.model!=='low-speed-signed-motion-v1'||risk.baseline.status!=='recorded'))reject('low-speed-baseline-unconfirmed','缺少独立低速带方向运动基准，请重新评估。');
  if(kind==='danger'){
   if(target?.riskOptions?.baselineModel==='unbraked-route-v1'&&(risk?.baseline?.model!=='unbraked-route-v1'||!['prepared','unchanged'].includes(risk.baseline.status)))reject('danger-unbraked-baseline-unconfirmed','缺少主车不减速沿路线行驶的同源基准，请重新评估。');
   const level=target?.level??entry?.targetLevel??'any';

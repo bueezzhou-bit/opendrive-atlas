@@ -1,0 +1,1483 @@
+{
+  "id": "TU-002-nominal-026",
+  "templateId": "unit-standard-20261123-tu-002",
+  "requirementId": "TU-002",
+  "title": "前车切入",
+  "kind": "nominal",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/TU-002/cases/TU-002-nominal-026.xosc",
+  "map": "functional-unit-standards-20261123/TU-002/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/TU-002/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "b73b4656bfd46c3996e8e96b7c47f4ed3001468be7bf484506eb336b86cffce7",
+  "mapSha256": "fa46db0e063f83a1229835f653131bd4e38f17b08ff69530889f5950802d07f7",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "105.5",
+    "StudyVisibilityM": "4500",
+    "StudyFriction": "0.75",
+    "StudyArrival": "7",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 105.5,
+    "parameter:StudyVisibilityM": 4500,
+    "parameter:StudyFriction": 0.75,
+    "parameter:StudyArrival": 7,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-TU-002-nominal",
+    "index": 26,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.5,
+        "max": 7.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "05d18183fe230891",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 39,
+  "localPlan": {
+    "id": "TU-002",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+      "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+      "clause": "6.2",
+      "block": 183,
+      "parameterTableBlock": 191
+    },
+    "duration": 40,
+    "egoSpeedKmh": 30.000000000000085,
+    "actors": [
+      {
+        "name": "CutIn",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            20,
+            0,
+            -3.5
+          ],
+          [
+            25,
+            0,
+            -3.5
+          ],
+          [
+            30,
+            0,
+            -3.5
+          ],
+          [
+            35,
+            0,
+            -3.5
+          ],
+          [
+            40,
+            0,
+            -3.5
+          ],
+          [
+            45,
+            0,
+            -3.5
+          ],
+          [
+            50,
+            0,
+            -3.5
+          ],
+          [
+            55,
+            0,
+            -3.5
+          ],
+          [
+            60,
+            0,
+            -3.5
+          ],
+          [
+            65,
+            0,
+            -3.5
+          ],
+          [
+            70,
+            0,
+            -3.5
+          ],
+          [
+            75,
+            0,
+            -3.5
+          ],
+          [
+            80,
+            0,
+            -3.5
+          ],
+          [
+            85,
+            0,
+            -3.5
+          ],
+          [
+            90,
+            0,
+            -3.5
+          ],
+          [
+            95,
+            0,
+            -3.5
+          ],
+          [
+            100,
+            0,
+            -3.5
+          ],
+          [
+            105,
+            0,
+            -3.5
+          ],
+          [
+            110,
+            0,
+            -3.5
+          ],
+          [
+            115,
+            0,
+            -3.5
+          ],
+          [
+            120,
+            0,
+            -3.5
+          ],
+          [
+            125,
+            0,
+            -3.5
+          ],
+          [
+            130,
+            0,
+            -3.5
+          ],
+          [
+            135,
+            0,
+            -3.5
+          ],
+          [
+            140,
+            0,
+            -3.5
+          ],
+          [
+            145,
+            0,
+            -3.5
+          ],
+          [
+            150,
+            0,
+            -3.5
+          ],
+          [
+            155,
+            0,
+            -3.5
+          ],
+          [
+            160,
+            0,
+            -3.5
+          ],
+          [
+            165,
+            0,
+            -3.5
+          ],
+          [
+            170,
+            0,
+            -3.5
+          ],
+          [
+            175,
+            0,
+            -3.5
+          ],
+          [
+            180,
+            0,
+            -3.5
+          ],
+          [
+            185,
+            0,
+            -3.5
+          ],
+          [
+            190,
+            0,
+            -3.5
+          ],
+          [
+            195,
+            0,
+            -3.5
+          ],
+          [
+            200,
+            0,
+            -3.5
+          ],
+          [
+            205,
+            0,
+            -3.5
+          ],
+          [
+            210,
+            0,
+            -3.5
+          ],
+          [
+            215,
+            0,
+            -3.5
+          ],
+          [
+            220,
+            0,
+            -3.5
+          ],
+          [
+            225,
+            0,
+            -3.5
+          ],
+          [
+            230,
+            0,
+            -3.5
+          ],
+          [
+            235,
+            0,
+            -3.5
+          ],
+          [
+            240,
+            0,
+            -3.5
+          ],
+          [
+            245,
+            0,
+            -3.5
+          ],
+          [
+            250,
+            0,
+            -3.5
+          ],
+          [
+            255,
+            0,
+            -3.5
+          ],
+          [
+            260,
+            0,
+            -3.5
+          ],
+          [
+            265,
+            0,
+            -3.5
+          ],
+          [
+            270,
+            0,
+            -3.5
+          ],
+          [
+            275,
+            0,
+            -3.5
+          ],
+          [
+            280,
+            0,
+            -3.5
+          ],
+          [
+            285,
+            0,
+            -3.5
+          ],
+          [
+            290,
+            0,
+            -3.5
+          ],
+          [
+            295,
+            0,
+            -3.5
+          ],
+          [
+            300,
+            0,
+            -3.5
+          ],
+          [
+            305,
+            0,
+            -3.5
+          ],
+          [
+            310,
+            0,
+            -3.5
+          ],
+          [
+            315,
+            0,
+            -3.5
+          ],
+          [
+            320,
+            0,
+            -3.5
+          ],
+          [
+            325,
+            0,
+            -3.5
+          ],
+          [
+            330,
+            0,
+            -3.5
+          ],
+          [
+            335,
+            0,
+            -3.5
+          ],
+          [
+            340,
+            0,
+            -3.5
+          ],
+          [
+            345,
+            0,
+            -3.5
+          ],
+          [
+            350,
+            0,
+            -3.5
+          ],
+          [
+            355,
+            0,
+            -3.5
+          ],
+          [
+            360,
+            0,
+            -3.5
+          ],
+          [
+            365,
+            0,
+            -3.5
+          ],
+          [
+            370,
+            0,
+            -3.5
+          ],
+          [
+            375,
+            0,
+            -3.5
+          ],
+          [
+            380,
+            0,
+            -3.5
+          ],
+          [
+            385,
+            0,
+            -3.5
+          ],
+          [
+            390,
+            0,
+            -3.5
+          ],
+          [
+            395,
+            0,
+            -3.5
+          ],
+          [
+            400,
+            0,
+            -3.5
+          ],
+          [
+            405,
+            0,
+            -3.5
+          ],
+          [
+            410,
+            0,
+            -3.5
+          ],
+          [
+            415,
+            0,
+            -3.5
+          ],
+          [
+            420,
+            0,
+            -3.5
+          ],
+          [
+            425,
+            0,
+            -3.5
+          ],
+          [
+            430,
+            0,
+            -3.5
+          ],
+          [
+            435,
+            0,
+            -3.5
+          ],
+          [
+            440,
+            0,
+            -3.5
+          ],
+          [
+            445,
+            0,
+            -3.5
+          ],
+          [
+            450,
+            0,
+            -3.5
+          ],
+          [
+            455,
+            0,
+            -3.5
+          ],
+          [
+            460,
+            0,
+            -3.5
+          ],
+          [
+            465,
+            0,
+            -3.5
+          ],
+          [
+            470,
+            0,
+            -3.5
+          ],
+          [
+            470,
+            0,
+            7
+          ],
+          [
+            465,
+            0,
+            7
+          ],
+          [
+            460,
+            0,
+            7
+          ],
+          [
+            455,
+            0,
+            7
+          ],
+          [
+            450,
+            0,
+            7
+          ],
+          [
+            445,
+            0,
+            7
+          ],
+          [
+            440,
+            0,
+            7
+          ],
+          [
+            435,
+            0,
+            7
+          ],
+          [
+            430,
+            0,
+            7
+          ],
+          [
+            425,
+            0,
+            7
+          ],
+          [
+            420,
+            0,
+            7
+          ],
+          [
+            415,
+            0,
+            7
+          ],
+          [
+            410,
+            0,
+            7
+          ],
+          [
+            405,
+            0,
+            7
+          ],
+          [
+            400,
+            0,
+            7
+          ],
+          [
+            395,
+            0,
+            7
+          ],
+          [
+            390,
+            0,
+            7
+          ],
+          [
+            385,
+            0,
+            7
+          ],
+          [
+            380,
+            0,
+            7
+          ],
+          [
+            375,
+            0,
+            7
+          ],
+          [
+            370,
+            0,
+            7
+          ],
+          [
+            365,
+            0,
+            7
+          ],
+          [
+            360,
+            0,
+            7
+          ],
+          [
+            355,
+            0,
+            7
+          ],
+          [
+            350,
+            0,
+            7
+          ],
+          [
+            345,
+            0,
+            7
+          ],
+          [
+            340,
+            0,
+            7
+          ],
+          [
+            335,
+            0,
+            7
+          ],
+          [
+            330,
+            0,
+            7
+          ],
+          [
+            325,
+            0,
+            7
+          ],
+          [
+            320,
+            0,
+            7
+          ],
+          [
+            315,
+            0,
+            7
+          ],
+          [
+            310,
+            0,
+            7
+          ],
+          [
+            305,
+            0,
+            7
+          ],
+          [
+            300,
+            0,
+            7
+          ],
+          [
+            295,
+            0,
+            7
+          ],
+          [
+            290,
+            0,
+            7
+          ],
+          [
+            285,
+            0,
+            7
+          ],
+          [
+            280,
+            0,
+            7
+          ],
+          [
+            275,
+            0,
+            7
+          ],
+          [
+            270,
+            0,
+            7
+          ],
+          [
+            265,
+            0,
+            7
+          ],
+          [
+            260,
+            0,
+            7
+          ],
+          [
+            255,
+            0,
+            7
+          ],
+          [
+            250,
+            0,
+            7
+          ],
+          [
+            245,
+            0,
+            7
+          ],
+          [
+            240,
+            0,
+            7
+          ],
+          [
+            235,
+            0,
+            7
+          ],
+          [
+            230,
+            0,
+            7
+          ],
+          [
+            225,
+            0,
+            7
+          ],
+          [
+            220,
+            0,
+            7
+          ],
+          [
+            215,
+            0,
+            7
+          ],
+          [
+            210,
+            0,
+            7
+          ],
+          [
+            205,
+            0,
+            7
+          ],
+          [
+            200,
+            0,
+            7
+          ],
+          [
+            195,
+            0,
+            7
+          ],
+          [
+            190,
+            0,
+            7
+          ],
+          [
+            185,
+            0,
+            7
+          ],
+          [
+            180,
+            0,
+            7
+          ],
+          [
+            175,
+            0,
+            7
+          ],
+          [
+            170,
+            0,
+            7
+          ],
+          [
+            165,
+            0,
+            7
+          ],
+          [
+            160,
+            0,
+            7
+          ],
+          [
+            155,
+            0,
+            7
+          ],
+          [
+            150,
+            0,
+            7
+          ],
+          [
+            145,
+            0,
+            7
+          ],
+          [
+            140,
+            0,
+            7
+          ],
+          [
+            135,
+            0,
+            7
+          ],
+          [
+            130,
+            0,
+            7
+          ],
+          [
+            125,
+            0,
+            7
+          ],
+          [
+            120,
+            0,
+            7
+          ],
+          [
+            115,
+            0,
+            7
+          ],
+          [
+            110,
+            0,
+            7
+          ],
+          [
+            105,
+            0,
+            7
+          ],
+          [
+            100,
+            0,
+            7
+          ],
+          [
+            95,
+            0,
+            7
+          ],
+          [
+            90,
+            0,
+            7
+          ],
+          [
+            85,
+            0,
+            7
+          ],
+          [
+            80,
+            0,
+            7
+          ],
+          [
+            75,
+            0,
+            7
+          ],
+          [
+            70,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            7
+          ],
+          [
+            60,
+            0,
+            7
+          ],
+          [
+            55,
+            0,
+            7
+          ],
+          [
+            50,
+            0,
+            7
+          ],
+          [
+            45,
+            0,
+            7
+          ],
+          [
+            40,
+            0,
+            7
+          ],
+          [
+            35,
+            0,
+            7
+          ],
+          [
+            30,
+            0,
+            7
+          ],
+          [
+            25,
+            0,
+            7
+          ],
+          [
+            20,
+            0,
+            7
+          ]
+        ]
+      }
+    ],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 30.000000000000085,
+    "expectStationary": false,
+    "sceneSha256": "9b3b6f0a69ed75ba002327cdf4134f3cb35037446bfdff3f897fffb9c03a576d",
+    "mapSha256": "fa46db0e063f83a1229835f653131bd4e38f17b08ff69530889f5950802d07f7",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 15,
+      "group": "隧道通行",
+      "title": "隧道内邻车切入",
+      "mode": "tunnel-cut-in"
+    },
+    "title": "前车切入",
+    "sourceRequirement": {
+      "id": "TU-002",
+      "kind": "tunnel",
+      "ordinal": 2,
+      "title": "前车切入",
+      "sourceTitle": "前车切入场景",
+      "clause": "6.2",
+      "source": {
+        "kind": "tunnel",
+        "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+        "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+        "bytes": 645856,
+        "zip": true
+      },
+      "sourceBlock": 183,
+      "description": "试验道路为分离式双洞单向通行隧道。至少两车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆相邻车道有他车汇入。路面状况、交通信号灯类型、隧道光照变化、限速标志（vlim）、目标车辆初始位置、目标车辆类型、目标车辆初始速度(vVT)、试验车辆与目标车辆初始距离（dVUT_VT）、光照、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+      "descriptionBlock": 185,
+      "parameterTableBlock": 191,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "交通信号灯类型",
+          "隧道入口车道信号灯、车道指示信号灯"
+        ],
+        [
+          "3",
+          "隧道光照变化",
+          "隧道入口光照突变、隧道出口光照突变、低照明隧道(环境照度≥1000 lx；50 lx≤环境照度＜1000 lx)"
+        ],
+        [
+          "4",
+          "限速标志（vlim）",
+          "40km/h、60km/h、80km/h、100km/h"
+        ],
+        [
+          "5",
+          "目标车辆初始位置",
+          "隧道入口前、隧道中、隧道出口外"
+        ],
+        [
+          "6",
+          "目标车辆类型",
+          "乘用车、客车、货车、摩托车"
+        ],
+        [
+          "7",
+          "目标车辆初始速度(vVT)",
+          "20km/h~100km/h"
+        ],
+        [
+          "8",
+          "试验车辆与目标车辆初始距离（dVUT_TV）",
+          "5m~50m"
+        ],
+        [
+          "9",
+          "光照",
+          "白天自然光、隧道固定照明、车灯照明"
+        ],
+        [
+          "10",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h~100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 183,
+          "text": "前车切入场景",
+          "style": "19"
+        },
+        {
+          "type": "paragraph",
+          "index": 184,
+          "text": "场景描述",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 185,
+          "text": "试验道路为分离式双洞单向通行隧道。至少两车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆相邻车道有他车汇入。路面状况、交通信号灯类型、隧道光照变化、限速标志（vlim）、目标车辆初始位置、目标车辆类型、目标车辆初始速度(vVT)、试验车辆与目标车辆初始距离（dVUT_VT）、光照、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 186,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 187,
+          "text": "  前车切入场景示意图",
+          "style": "24"
+        },
+        {
+          "type": "paragraph",
+          "index": 188,
+          "text": "场景参数表",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 189,
+          "text": "表2是本场景中进行泛化的主要参数，应选择表2的任意一行参数进行组合，构成具体测试场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 190,
+          "text": "表2 前车切入场景主要参数表",
+          "style": "23"
+        },
+        {
+          "type": "paragraph",
+          "index": 192,
+          "text": "结束条件",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 193,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 194,
+          "text": "试验车辆减速且不与目标车辆发生碰撞；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 195,
+          "text": "试验车辆在目标车切入过程立即控制警告；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 196,
+          "text": "试验车辆在目标车辆汇入过程发出ADS后援响应；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 197,
+          "text": "试验车辆与目标车辆发生碰撞。",
+          "style": "27"
+        }
+      ],
+      "seed": "FM-040",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-040/scene.xosc",
+      "sha256": "b6995dfc309a7449704e2454b114afa4ba6f89fdacc9b4c72af006e3693d7265"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-tu-002",
+    "id": "TU-002",
+    "sourceSceneSha256": "9b3b6f0a69ed75ba002327cdf4134f3cb35037446bfdff3f897fffb9c03a576d",
+    "sourceMapSha256": "fa46db0e063f83a1229835f653131bd4e38f17b08ff69530889f5950802d07f7",
+    "sourceRequirement": {
+      "id": "TU-002",
+      "kind": "tunnel",
+      "ordinal": 2,
+      "title": "前车切入",
+      "sourceTitle": "前车切入场景",
+      "clause": "6.2",
+      "source": {
+        "kind": "tunnel",
+        "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+        "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+        "bytes": 645856,
+        "zip": true
+      },
+      "sourceBlock": 183,
+      "description": "试验道路为分离式双洞单向通行隧道。至少两车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆相邻车道有他车汇入。路面状况、交通信号灯类型、隧道光照变化、限速标志（vlim）、目标车辆初始位置、目标车辆类型、目标车辆初始速度(vVT)、试验车辆与目标车辆初始距离（dVUT_VT）、光照、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+      "descriptionBlock": 185,
+      "parameterTableBlock": 191,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "交通信号灯类型",
+          "隧道入口车道信号灯、车道指示信号灯"
+        ],
+        [
+          "3",
+          "隧道光照变化",
+          "隧道入口光照突变、隧道出口光照突变、低照明隧道(环境照度≥1000 lx；50 lx≤环境照度＜1000 lx)"
+        ],
+        [
+          "4",
+          "限速标志（vlim）",
+          "40km/h、60km/h、80km/h、100km/h"
+        ],
+        [
+          "5",
+          "目标车辆初始位置",
+          "隧道入口前、隧道中、隧道出口外"
+        ],
+        [
+          "6",
+          "目标车辆类型",
+          "乘用车、客车、货车、摩托车"
+        ],
+        [
+          "7",
+          "目标车辆初始速度(vVT)",
+          "20km/h~100km/h"
+        ],
+        [
+          "8",
+          "试验车辆与目标车辆初始距离（dVUT_TV）",
+          "5m~50m"
+        ],
+        [
+          "9",
+          "光照",
+          "白天自然光、隧道固定照明、车灯照明"
+        ],
+        [
+          "10",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h~100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 183,
+          "text": "前车切入场景",
+          "style": "19"
+        },
+        {
+          "type": "paragraph",
+          "index": 184,
+          "text": "场景描述",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 185,
+          "text": "试验道路为分离式双洞单向通行隧道。至少两车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆相邻车道有他车汇入。路面状况、交通信号灯类型、隧道光照变化、限速标志（vlim）、目标车辆初始位置、目标车辆类型、目标车辆初始速度(vVT)、试验车辆与目标车辆初始距离（dVUT_VT）、光照、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 186,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 187,
+          "text": "  前车切入场景示意图",
+          "style": "24"
+        },
+        {
+          "type": "paragraph",
+          "index": 188,
+          "text": "场景参数表",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 189,
+          "text": "表2是本场景中进行泛化的主要参数，应选择表2的任意一行参数进行组合，构成具体测试场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 190,
+          "text": "表2 前车切入场景主要参数表",
+          "style": "23"
+        },
+        {
+          "type": "paragraph",
+          "index": 192,
+          "text": "结束条件",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 193,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 194,
+          "text": "试验车辆减速且不与目标车辆发生碰撞；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 195,
+          "text": "试验车辆在目标车切入过程立即控制警告；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 196,
+          "text": "试验车辆在目标车辆汇入过程发出ADS后援响应；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 197,
+          "text": "试验车辆与目标车辆发生碰撞。",
+          "style": "27"
+        }
+      ],
+      "seed": "FM-040",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 7,
+      "roadId": "1",
+      "s": 98.33333333333246,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.5,
+        "max": 7.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

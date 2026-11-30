@@ -1,0 +1,48 @@
+{
+  "id": "FM-074",
+  "title": "路侧停车位 · 巡航避让横穿人员",
+  "unitId": "fu-20260524-023",
+  "mode": "park-cruise",
+  "contexts": [
+    "停车场巡航",
+    "路侧停车位"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "parking-cruise-waits-for-crossing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "7b376f456f1651fac6d1620b895bd75077d8bed7d657cf9ded66eeaad0c641f7",
+  "mapSha256": "672c2994063e03b7a1a40b8c08cb86bda18b27653f31014d1dfde7c40b042a4e",
+  "planSha256": "9d7a3ffbbe0255da9b5a9613c07a5a693cb8d14eeb5642be061f7540d47669c9",
+  "replaySha256": "dbdffe1d105fd8750c77b11371a27b3410704cc218db7833fae038c0dc8a3691",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

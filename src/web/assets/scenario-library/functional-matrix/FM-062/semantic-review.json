@@ -1,0 +1,37 @@
+{
+  "id": "FM-062",
+  "title": "环道内行人先行横穿",
+  "unitId": "fu-20260524-017",
+  "mode": "round-pedestrian",
+  "contexts": [
+    "环岛通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "8e1240b0a036241f64433f5088999d2af7c9b7fce661e8f8f5062d73c3a27ad0",
+  "mapSha256": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6",
+  "planSha256": "77275f4622e7e202c63dd365193e9b1dc2df630dc8479e6c00e70471485d95a4",
+  "replaySha256": "22edf0e8acb64821c7ae04e2672a9d10eabbf1b3a7cc2cca1c0fbec088867a08",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

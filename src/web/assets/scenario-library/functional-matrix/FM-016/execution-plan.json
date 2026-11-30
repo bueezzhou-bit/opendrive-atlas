@@ -1,0 +1,64 @@
+{
+  "id": "FM-016",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000000085,
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {
+    "RuleState_roadMessage": [
+      {
+        "time": 0,
+        "value": "none"
+      },
+      {
+        "time": 5,
+        "value": "closed-ahead-local"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_roadMessage": "封路消息输入"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 30.000000000000085,
+  "expectStationary": false,
+  "sceneSha256": "64980dcf2fb32170426c6ef0b996712ac70236a828a812433add6aecb9a38bb7",
+  "mapSha256": "81f48b352ec08e57c0f0580d3a5bf48f9dd50cbe6a93784fbb3ba0dc653675d6",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 38,
+    "group": "城市快速路通行",
+    "title": "前方封路消息与停车",
+    "mode": "message-stop"
+  }
+}

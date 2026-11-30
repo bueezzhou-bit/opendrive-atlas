@@ -1,6 +1,6 @@
 # OpenDRIVE Atlas
 
-本地单用户的 OpenDRIVE 路网编辑、三维检查、车道级路径规划和 OpenSCENARIO 动态场景工作台。实际工程为本目录，与 OpenX Generate 分开维护。
+本地单用户的 OpenDRIVE 路网编辑、三维检查、车道级路径规划和 OpenSCENARIO 动态场景工作台。
 
 ## 启动
 
@@ -18,6 +18,10 @@
 
 ## 文档
 
+- [当前操作与交付基线](docs/current-operations.md)：启动与复用后台、数据保存、任务恢复、当前算法口径及可复现程序快照。
+- [开发契约与验证矩阵](docs/development-contracts.md)：统计分母、派生状态失效、任务恢复、备份演练、导出回放与性能测量边界。
+- [优化建议清单](docs/optimization-backlog.md)：按优先级整理现有能力的改进范围、依据与验收方式；清单不代表已经实施。
+- [项目全景解析](docs/project-analysis.md)、[完整模块与文档索引](docs/project-module-index.md)：架构、功能链路、数据契约和维护重点；其中本机审计附件不随仓库发布。
 - [场景库与归档](docs/scenario-library.md)、[场景泛化](docs/scenario-generalization.md)、[结果分析](docs/generalization-results.md)、[项目版本与持久任务](docs/project-versions-and-tasks.md)。
 
 - [跨设备部署手册](docs/deployment-windows.md)：GitHub 克隆、依赖校验、Windows 原生执行、启动、更新及数据迁移。
@@ -26,6 +30,14 @@
 - 专题：[模板](docs/structure-templates.md)、[路径规划](docs/route-planning.md)、[动态场景](docs/dynamic-scenarios.md)、[依赖自动读取](docs/scenario-dependency-import.md)、[大地图加载](docs/large-map-loading.md)。
 
 `docs/VALIDATION.md` 是早期历史记录，不能替代当前手册和实际测试结果。初始交付包的旧 `MANIFEST.sha256` 已退出当前工程，不再用旧清单验证不断更新的工作目录。
+
+固定当前工作树可运行 `node scripts/project-baseline.mjs --output output/<新的目录名>`；用 `--verify <基线目录>` 核对全部文件与 SHA-256。生成的 `atlas-baseline.json` 固定交付字节，排除用户数据与私有配置，不能替代数据备份；它与早期退出使用的 MANIFEST 无关。
+
+## 当前版本能力与发布范围
+
+包含地图合并分组、定位配准和分组 XODR 导出，场景模板与参数化生成、标签树及中英检索键、三性代理评估与测试方法建议，以及场景联动的程序天空、昼夜、雨雪雾、路面湿润与覆雪、四档显示模式。天气与测试分配建议均保留其工程适用边界，不代表物理精度或符合性认证。
+
+源码、内置场景定义与依赖、模型贴图、模板标签字典、许可证及可复用测试随仓库提供。模板标签使用独立随包清单；本机归档的逐例标签、后台评估缓存、历史备份、导出包、截图和运行数据库不进入 Git。具体测试场景的归档记录与数据迁移按部署手册单独处理。标准来源中的 `external-source/` 是文档名溯源标识，不是缺失的运行依赖；原始外部标准附件不随代码发布。
 
 ## 验证和部署边界
 

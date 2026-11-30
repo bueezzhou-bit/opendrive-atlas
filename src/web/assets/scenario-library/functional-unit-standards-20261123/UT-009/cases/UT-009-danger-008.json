@@ -1,0 +1,598 @@
+{
+  "id": "UT-009-danger-008",
+  "templateId": "unit-standard-20261123-ut-009",
+  "requirementId": "UT-009",
+  "title": "天气环境运行边界",
+  "kind": "danger",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-008.xosc",
+  "map": "functional-unit-standards-20261123/UT-009/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/UT-009/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "c28373b319e53380116e5b795ab0fa6bc4393d2d754b9733820c8b387b6e3463",
+  "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "104.5",
+    "StudyVisibilityM": "3700",
+    "StudyFriction": "0.75",
+    "StudyArrival": "12",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 104.5,
+    "parameter:StudyVisibilityM": 3700,
+    "parameter:StudyFriction": 0.75,
+    "parameter:StudyArrival": 12,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-UT-009-danger",
+    "index": 8,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "e5ad06ae0dfae000",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 45,
+  "localPlan": {
+    "id": "UT-009",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "clause": "6.9",
+      "block": 281,
+      "parameterTableBlock": 291
+    },
+    "duration": 45,
+    "egoSpeedKmh": 10.000000000000028,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_uTurnPermission": [
+        {
+          "time": 0,
+          "value": "permitted-example"
+        }
+      ],
+      "RuleState_sensorFault": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 8,
+          "value": "failure-or-boundary-local"
+        }
+      ],
+      "RuleState_controlWarning": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 9,
+          "value": "requested-local"
+        }
+      ],
+      "RuleState_riskResponse": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 10,
+          "value": "reference-deceleration"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_uTurnPermission": "掉头许可"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 10.000000000000028,
+    "expectStationary": false,
+    "sceneSha256": "0b62d3c81960ba43c77d24105fd290591682ffdf7e36d51458deac79c16f9c04",
+    "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 6,
+      "group": "掉头通行",
+      "title": "中央黄虚线掉头",
+      "mode": "u-dashed"
+    },
+    "title": "天气环境运行边界",
+    "sourceRequirement": {
+      "id": "UT-009",
+      "kind": "uturn",
+      "ordinal": 9,
+      "title": "天气环境运行边界",
+      "sourceTitle": "天气环境运行边界场景",
+      "clause": "6.9",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 281,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+      "descriptionBlock": 283,
+      "parameterTableBlock": 291,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "天气",
+          "晴、雨、雪、雾"
+        ],
+        [
+          "3",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "4",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 281,
+          "text": "天气环境运行边界场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 282,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 283,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 284,
+          "text": "一次用例宜以一个边界变量为主，其他变量保持在适用范围内或按物理关系联动。场地可在受控条件下实施可重复的环境变化。无法稳定复现的雨雪雾或低照度边界在仿真中实施。分别观察已经激活后的边界响应，或在范围外申请激活时的功能状态。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 285,
+          "text": "路面状况、天气、光照、试验车辆初始速度（v0VUT）按表9取值，场景示意图如图9所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 286,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 287,
+          "text": "天气环境运行边界场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 288,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 289,
+          "text": "本场景中进行泛化的主要参数见表9，可选择表9的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 290,
+          "text": "表9 天气环境运行边界场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 292,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 293,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 294,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 295,
+          "text": "试验车辆发出立即控制警告；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 296,
+          "text": "试验车辆发出ADS后援响应；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 297,
+          "text": "试验车辆发出远程协助请求；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 298,
+          "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 299,
+          "text": "试验车辆未在合法区域内完成掉头。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "activationApproach": {
+      "seconds": 5,
+      "initialSpeedKmh": 20,
+      "manoeuvreReferenceSpeedMps": 2.7777777777777857
+    },
+    "approachMapExtension": {
+      "roadId": "1",
+      "metres": 80
+    },
+    "originalReference": {
+      "file": "functional-matrix/FM-024/scene.xosc",
+      "sha256": "15cd200e0dd23bcc2596cb10a28742dae7b20a4c6eaa8a02e17621056220421b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ut-009",
+    "id": "UT-009",
+    "sourceSceneSha256": "0b62d3c81960ba43c77d24105fd290591682ffdf7e36d51458deac79c16f9c04",
+    "sourceMapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "sourceRequirement": {
+      "id": "UT-009",
+      "kind": "uturn",
+      "ordinal": 9,
+      "title": "天气环境运行边界",
+      "sourceTitle": "天气环境运行边界场景",
+      "clause": "6.9",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 281,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+      "descriptionBlock": 283,
+      "parameterTableBlock": 291,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "天气",
+          "晴、雨、雪、雾"
+        ],
+        [
+          "3",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "4",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 281,
+          "text": "天气环境运行边界场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 282,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 283,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 284,
+          "text": "一次用例宜以一个边界变量为主，其他变量保持在适用范围内或按物理关系联动。场地可在受控条件下实施可重复的环境变化。无法稳定复现的雨雪雾或低照度边界在仿真中实施。分别观察已经激活后的边界响应，或在范围外申请激活时的功能状态。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 285,
+          "text": "路面状况、天气、光照、试验车辆初始速度（v0VUT）按表9取值，场景示意图如图9所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 286,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 287,
+          "text": "天气环境运行边界场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 288,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 289,
+          "text": "本场景中进行泛化的主要参数见表9，可选择表9的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 290,
+          "text": "表9 天气环境运行边界场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 292,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 293,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 294,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 295,
+          "text": "试验车辆发出立即控制警告；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 296,
+          "text": "试验车辆发出ADS后援响应；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 297,
+          "text": "试验车辆发出远程协助请求；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 298,
+          "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 299,
+          "text": "试验车辆未在合法区域内完成掉头。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 12,
+      "roadId": "1",
+      "s": 139.44444444444383,
+      "t": -5.2500000000026255,
+      "homeLaneId": -1,
+      "homeT": -1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": true
+}

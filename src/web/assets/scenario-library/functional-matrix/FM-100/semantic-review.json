@@ -1,0 +1,37 @@
+{
+  "id": "FM-100",
+  "title": "系统禁用功能 · 分级警告输入",
+  "unitId": "fu-20260524-028",
+  "mode": "disable-warning",
+  "contexts": [
+    "风险控制"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "b2998b422e7584cd8dd9787c5b59658941f78f5d11c8e9a2dfe61e1980989fa1",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "73b1d1974cd6b4323554b90ce7d715244ead9c732da1c1df96ad5bb1ae0ec132",
+  "replaySha256": "f9538e421762250cbdaf16ea566f5247d70cbb47670b37aa37d8952bd713bd19",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

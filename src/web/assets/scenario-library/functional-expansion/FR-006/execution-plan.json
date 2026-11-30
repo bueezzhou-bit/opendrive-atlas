@@ -1,0 +1,41 @@
+{
+  "id": "FR-006",
+  "scope": "engineering-reference",
+  "source": {
+    "file": "derived-u-turn",
+    "sha256": "72dfb3d5cd8d9930a68f04d3c61a237d6e5253231679eb051812c0bc7272c250"
+  },
+  "egoSpeedKmh": 10,
+  "duration": 18,
+  "facilities": [],
+  "controls": [],
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "localStates": {},
+  "environments": [
+    {
+      "time": 0,
+      "night": false,
+      "visibility": 10000,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考动作；未接入被测系统。",
+    "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+  ],
+  "sceneSha256": "84c26e807263b5aaf43695be6f52850a0bfc08c6bd2e092aa82e4459eb015a56",
+  "mapSha256": "8141e096f8f9ed546aa49ac7d0a47ea53fc7c3875bd1d0a5e81733eba1594916",
+  "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+}

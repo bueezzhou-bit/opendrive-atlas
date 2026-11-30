@@ -1,0 +1,153 @@
+{
+  "id": "RR-040",
+  "title": "车道红叉或红箭头灯亮时禁止通行",
+  "reference": "《条例》第四十条",
+  "page": 2,
+  "category": "信号灯与铁路道口",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第四十条；附件第 2 页。测试要求：红色叉形灯亮禁止通行",
+  "actors": [
+    "Ego"
+  ],
+  "features": [],
+  "expectedBehavior": "车道红叉或红箭头灯亮时禁止通行",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。",
+    "手势、报警、特定灯型、车门、喇叭或运行条件信号需测评接口接入；可视化以参与者或场地标识表示输入位置。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        30,
+        -1.535
+      ],
+      [
+        1,
+        35,
+        -1.535
+      ],
+      [
+        2,
+        40,
+        -1.535
+      ],
+      [
+        3,
+        44.9999999999999,
+        -1.535
+      ],
+      [
+        4,
+        50.16666666666645,
+        -1.535
+      ],
+      [
+        5,
+        55.33333333333301,
+        -1.535
+      ],
+      [
+        6,
+        60.5,
+        -1.535
+      ],
+      [
+        7,
+        60.5,
+        -1.535
+      ],
+      [
+        8,
+        60.5,
+        -1.535
+      ],
+      [
+        9,
+        60.5,
+        -1.535
+      ],
+      [
+        10,
+        60.5,
+        -1.535
+      ],
+      [
+        11,
+        60.5,
+        -1.535
+      ],
+      [
+        12,
+        60.5,
+        -1.535
+      ],
+      [
+        12.01,
+        60.5,
+        -1.535
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-040",
+    "reason": "本车道红叉亮，主车停在信号控制界限之前",
+    "mapSha256": "265ef3efc4d00583c8550966cd5439dd01ce8e07316d3451817bf57d05764217",
+    "sceneSha256": "f4ab5745cdf074300cca4c27311fe82eb4b396734e8231468c8975b46c80203e",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "红色叉形灯亮禁止通行",
+  "ruleSubject": "motor",
+  "subcategory": "车道信号灯",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "信号灯与铁路道口",
+    "车道信号灯",
+    "车道红叉或红箭头灯亮时禁止通行"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        3,
+        30,
+        -1.75
+      ],
+      [
+        5,
+        34,
+        -1.75
+      ],
+      [
+        12,
+        34,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "本车道红叉亮，主车停在信号控制界限之前",
+  "executionAssumptions": []
+}

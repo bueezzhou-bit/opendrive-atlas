@@ -1,3 +1,4 @@
+import {LOW_SPEED_BASELINE_MODEL,LOW_SPEED_LIMIT_MPS} from './scenario-low-speed-risk.js';
 import {riskBaselineMetadata,UNBRAKED_BASELINE_MODEL} from './scenario-risk-baseline.js';
 const EPS=1e-9;
 const angle=value=>Math.atan2(Math.sin(value),Math.cos(value));
@@ -38,12 +39,13 @@ export function createScenarioRiskDiagnostic(run,risk,{lead=2}={}){
  const entities=run.entities.filter(e=>!e.referenceOnly&&e.category!=='landmark');
  if(!entities.some(e=>e.name===run.ego)||entities.some(e=>!finiteVector(e.center)||!['length','width','height'].every(k=>Number.isFinite(e.dimensions?.[k])&&e.dimensions[k]>0)))throw Error('车辆包围盒信息不完整');
  const tracks=new Map(entities.map(e=>[e.name,sourceTrack(run.frames,e.name)])),entity=entities.find(e=>e.name===run.ego),start=run.frames[0].time,end=run.frames.at(-1).time;
- const modes=[{id:'baseline',label:'不减速基准',track:tracks.get(run.ego),collisionTime:risk?.firstCollisionTime,collisionActors:risk?.collisions?.[0]?.actors??[]}];
+ const baselineModel=run?.riskBaseline?.model??risk?.baseline?.model;
+ const modes=[{id:'baseline',label:baselineModel===LOW_SPEED_BASELINE_MODEL?'低速原始带方向运动':baselineModel==='recorded-ego-motion-v1'?'已记录参考运动（保留原减速）':'不减速基准',track:tracks.get(run.ego),collisionTime:risk?.firstCollisionTime,collisionActors:risk?.collisions?.[0]?.actors??[]}];
  for(const [id,label,evidence]of [['full','全力制动',risk],['moderate','3 m/s² 制动',risk?.comparison]]){
   const trial=evidence?.trials?.find(t=>Math.abs(t.lead-lead)<1e-8),commandTime=risk?.firstCollisionTime-lead,options=evidence?.options;
   let track=null,reason='缺少该提前量的完整试验';
   if(trial?.available&&typeof trial.avoided==='boolean'&&Number.isFinite(commandTime)&&commandTime>=start&&options&&Math.abs(trial.commandTime-commandTime)<1e-7&&Math.abs(trial.effectiveBrakeTime-commandTime-options.reactionTime)<1e-7){
-   const candidate=brakeTrack(tracks.get(run.ego),entity,commandTime,options);
+   const candidate=brakeTrack(tracks.get(run.ego),entity,commandTime,{...options,restrictDirection:run?.riskBaseline?.model===LOW_SPEED_BASELINE_MODEL});
    if(!candidate.diagnostic){track=candidate;reason='';}else reason=candidate.diagnostic;
   }
   modes.push({id,label,track,reason,commandTime,effectiveBrakeTime:trial?.effectiveBrakeTime,stopTime:track?track.effectiveBrakeTime+track.stoppingTime:null,stoppingDistance:track?.stoppingDistance,collisionTime:trial?.collisionTime,collisionActors:trial?.collisionActors??[],avoided:trial?.avoided});
@@ -74,7 +76,20 @@ function sourceTrack(frames,name){
   if(!first.state||!next?.state||next.state.jump||first.state.visible!==next.state.visible)return 0;
   const duration=next.time-first.time,linear=norm(sub(next.state.position,first.state.position))/duration,rotation=['heading','pitch','roll'].reduce((sum,key)=>sum+Math.abs(angle((next.state[key]??0)-(first.state[key]??0))),0)/duration;
   return linear+radius*rotation;
+ },motionBound(start,end,radius){
+  const index=indexAt(times,(start+end)/2),first=samples[index],next=samples[index+1];
+  if(!first?.state||!next?.state||start<first.time-EPS||end>next.time+EPS)return null;
+  if(next.state.jump||first.state.visible!==next.state.visible)return {from:[0,0,0],to:[0,0,0],rotation:0};
+  const duration=next.time-first.time,velocity=sub(next.state.position,first.state.position).map(v=>v/duration),rotation=radius*['heading','pitch','roll'].reduce((sum,key)=>sum+Math.abs(angle((next.state[key]??0)-(first.state[key]??0))),0)/duration;
+  return {from:velocity,to:velocity,rotation};
  }};
+}
+
+function pairMotionBound(pair,start,end){
+ const a=pair.ego.motionBound?.(start,end,pair.egoEntity.radius),b=pair.target.motionBound?.(start,end,pair.targetEntity.radius);
+ // On a common interpolation interval, relative affine velocity removes common
+ // translation exactly. Angular corner motion still adds conservatively.
+ return a&&b?Math.max(norm(sub(a.from,b.from)),norm(sub(a.to,b.to)))+a.rotation+b.rotation:pair.ego.bound(start,end,pair.egoEntity.radius)+pair.target.bound(start,end,pair.targetEntity.radius);
 }
 
 /** A bounded continuous-time test: a separating midpoint axis and point-speed bound prove clearance.
@@ -84,7 +99,7 @@ function sweep(pair,start,end,budget,options){
  if(++budget.checks>options.maxChecks){budget.exhausted=true;return {unknown:true,interval:[start,end],reason:'check-budget'};}
  const sa=pair.ego.at(middle),sb=pair.target.at(middle);
  if(!sa?.visible||!sb?.visible)return null;
- const gap=separation(boxFor(sa,pair.egoEntity),boxFor(sb,pair.targetEntity)),bound=pair.ego.bound(start,end,pair.egoEntity.radius)+pair.target.bound(start,end,pair.targetEntity.radius);
+ const gap=separation(boxFor(sa,pair.egoEntity),boxFor(sb,pair.targetEntity)),bound=pairMotionBound(pair,start,end);
  if(gap>bound*dt/2+EPS)return null;
  if(dt<=options.timeTolerance){
   if(gap<=EPS)return {time:middle,interval:[start,end]};
@@ -130,14 +145,17 @@ function brakeTrack(source,entity,commandTime,options){
  if(!next?.state||next.state.jump||!next.state.visible)return {diagnostic:'ego-brake-path-unavailable'};
  const speed=norm(sub(next.state.position,current.state.position))/(next.time-current.time),reported=Math.abs(initial.speed);
  if(Math.abs(speed-reported)>Math.max(2,reported*.35))return {diagnostic:'ego-path-speed-disagreement'};
+ const delta=sub(next.state.position,current.state.position),alignment=delta[0]*Math.cos(initial.heading)-delta[2]*Math.sin(initial.heading),direction=Math.abs(initial.speed)<.05?(Math.abs(alignment)>EPS?Math.sign(alignment):0):Math.sign(initial.speed);
+ if(options.restrictDirection){const reaction=samples.filter(p=>p.time>=commandTime-EPS&&p.time<=effectTime+EPS&&Math.abs(p.state?.speed??0)>=.05).map(p=>Math.sign(p.state.speed));if(new Set(reaction).size>1)return {diagnostic:'low-speed-direction-change-during-reaction'};}
  const points=[{time:effectTime,state:initial,distance:0}];
  for(let i=index+1;i<samples.length;i++){
   const sample=samples[i],previous=samples[i-1];
+  if(options.restrictDirection&&direction&&Math.abs(sample.state?.speed??0)>=.05&&Math.sign(sample.state.speed)!==direction)break;
   if(!sample.state||sample.state.jump||!sample.state.visible||!previous.state?.visible)return {diagnostic:'ego-brake-path-discontinuity'};
   points.push({...sample,distance:points.at(-1).distance+norm(sub(sample.state.position,points.at(-1).state.position))});
  }
  const stoppingTime=speed/options.deceleration,stoppingDistance=speed*stoppingTime/2,available=points.at(-1).distance,remaining=source.times.at(-1)-effectTime,tau=Math.min(Math.max(0,remaining),stoppingTime),required=speed*tau-options.deceleration*tau*tau/2;
- if(required>available+1e-7)return {diagnostic:'ego-brake-path-exhausted'};
+ if(required>available+1e-7)return {diagnostic:options.restrictDirection?'low-speed-stop-crosses-direction-boundary':'ego-brake-path-exhausted'};
  const distances=points.map(point=>point.distance),knots=[commandTime,effectTime,effectTime+stoppingTime].filter(time=>time>source.times[0]&&time<source.times.at(-1));
  for(const point of points)if(point.distance>EPS&&point.distance<stoppingDistance-EPS){const time=effectTime+(speed-Math.sqrt(Math.max(0,speed*speed-2*options.deceleration*point.distance)))/options.deceleration;if(time<source.times.at(-1))knots.push(time);}
  const stationAt=time=>{const dt=Math.max(0,Math.min(stoppingTime,time-effectTime));return speed*dt-options.deceleration*dt*dt/2;};
@@ -149,11 +167,20 @@ function brakeTrack(source,entity,commandTime,options){
   if(time<=effectTime+EPS)return source.at(time);
   if(speed<=EPS)return {...initial,visible:source.at(time)?.visible??false,jump:source.at(time)?.jump??false,speed:0};
   const i=segmentAt(time),a=points[i],b=points[i+1],span=b.distance-a.distance,u=span>EPS?Math.max(0,Math.min(1,(stationAt(time)-a.distance)/span)):0,pose=sourcePose(a,b,a.time+(b.time-a.time)*u),live=source.at(time);
-  return {...pose,visible:live?.visible??false,jump:live?.jump??false,speed:Math.max(0,speed-options.deceleration*(time-effectTime))};
+  return {...pose,visible:live?.visible??false,jump:live?.jump??false,speed:(options.restrictDirection?(direction||1):1)*Math.max(0,speed-options.deceleration*(time-effectTime))};
  },bound(start,end,radius){
   if((start+end)/2<=effectTime)return source.bound(start,end,radius);
   const i=segmentAt((start+end)/2),a=points[i],b=points[i+1],span=b.distance-a.distance,maxSpeed=Math.max(0,speed-options.deceleration*Math.max(0,start-effectTime)),rotation=['heading','pitch','roll'].reduce((sum,key)=>sum+Math.abs(angle((b.state[key]??0)-(a.state[key]??0))),0);
   return maxSpeed*(1+(span>EPS?radius*rotation/span:0));
+ },motionBound(start,end,radius){
+  if(end<=effectTime+EPS)return source.motionBound?.(start,end,radius)??null;
+  if(start<effectTime-EPS)return null;
+  const i=segmentAt((start+end)/2);
+  if(segmentAt(start+EPS)!==i||segmentAt(Math.max(start,end-EPS))!==i)return null;
+  const a=points[i],b=points[i+1],span=b.distance-a.distance;
+  if(span<=EPS)return {from:[0,0,0],to:[0,0,0],rotation:0};
+  const direction=sub(b.state.position,a.state.position).map(v=>v/span),fromSpeed=Math.max(0,speed-options.deceleration*Math.max(0,start-effectTime)),toSpeed=Math.max(0,speed-options.deceleration*Math.max(0,end-effectTime)),rotation=radius*fromSpeed*['heading','pitch','roll'].reduce((sum,key)=>sum+Math.abs(angle((b.state[key]??0)-(a.state[key]??0))),0)/span;
+  return {from:direction.map(v=>v*fromSpeed),to:direction.map(v=>v*toSpeed),rotation};
  }};
 }
 
@@ -161,7 +188,7 @@ const defaults={deceleration:8,reactionTime:0,leadMin:.8,leadMax:2.2,leadStep:.1
 
 /** Geometric counterfactual under a user-configurable kinematic model; not a crash or safety certificate. */
 function evaluateSingleScenarioRisk(run,configuration={},preparation=null){
- const options={...defaults,...configuration},diagnostics=[],assumptions=[
+ const options={...defaults,...configuration,restrictDirection:run?.riskBaseline?.model===LOW_SPEED_BASELINE_MODEL},diagnostics=[],assumptions=[
   'Engineering heuristic only; no tyre, road-friction, actuator, impact, perception or driver model.',
   'Visible non-reference actors are collision participants; hidden and reference-only actors are excluded.',
   'Native bounding-box dimensions, centre offsets and heading/pitch/roll define solid oriented boxes; touching counts as collision.',
@@ -172,7 +199,10 @@ function evaluateSingleScenarioRisk(run,configuration={},preparation=null){
  const reportedOptions=Object.fromEntries(Object.keys(defaults).map(key=>[key,Number.isFinite(options[key])?options[key]:null]));
  const result={status:'inconclusive',baseline:riskBaselineMetadata(run),baselineCollision:null,firstCollisionTime:null,collisions:[],level:'unknown',requiredLeadTime:null,trials:[],assumptions,diagnostics,options:reportedOptions,coverage:{start:null,end:null,naturalEnd:run?.ended===true,checks:0,uncertainIntervals:[]}};
  const invalid=code=>{diagnostics.push(code);return result;};
- if(run?.riskBaseline&&(result.baseline.model!==UNBRAKED_BASELINE_MODEL||!['prepared','unchanged'].includes(result.baseline.status)))return invalid('unbraked-baseline-unavailable');
+ if(run?.riskBaseline&&!((result.baseline.model===UNBRAKED_BASELINE_MODEL&&['prepared','unchanged'].includes(result.baseline.status))||(result.baseline.model===LOW_SPEED_BASELINE_MODEL&&result.baseline.status==='recorded'&&run.riskBaseline.observedMaximumSpeedMps<=run.riskBaseline.maximumSpeedMps)))return invalid(result.baseline.model===LOW_SPEED_BASELINE_MODEL?'low-speed-baseline-unavailable':'unbraked-baseline-unavailable');
+ if(result.baseline.model===LOW_SPEED_BASELINE_MODEL&&(!Array.isArray(run?.frames)||run.riskBaseline.maximumSpeedMps!==LOW_SPEED_LIMIT_MPS||run.frames.some(f=>{const s=f.states?.find(s=>s.name===run.ego);return !s||!s.visible||s.jump||!Number.isFinite(s.speed)||Math.abs(s.speed)>LOW_SPEED_LIMIT_MPS+1e-5;})))return invalid('low-speed-evidence-invalid');
+ if(configuration.baselineModel===LOW_SPEED_BASELINE_MODEL&&result.baseline.model!==LOW_SPEED_BASELINE_MODEL)return invalid('required-low-speed-baseline-missing');
+ if(result.baseline.model===LOW_SPEED_BASELINE_MODEL)assumptions.push('Independent low-speed signed-motion model; original deceleration, standstill and reverse gear are retained. Braking is refused if its reaction/stopping path crosses a direction transition. Not comparable to the forward unbraked envelope.');
  if(configuration.baselineModel===UNBRAKED_BASELINE_MODEL&&result.baseline.model!==UNBRAKED_BASELINE_MODEL)return invalid('required-unbraked-baseline-missing');
  if(result.baseline.model===UNBRAKED_BASELINE_MODEL)assumptions.push('Baseline Ego retains recorded acceleration and launch with a nondecreasing speed envelope along the known spatial path/planned route. Source Ego deceleration is removed only in this explicit danger baseline; targets keep their recorded timing. Preview and exported replay use these same dense baseline poses.');
  if(!Number.isFinite(options.deceleration)||options.deceleration<=0||options.deceleration>100||!Number.isFinite(options.reactionTime)||options.reactionTime<0||options.reactionTime>30||!Number.isFinite(options.leadMin)||options.leadMin<=0||!Number.isFinite(options.leadMax)||options.leadMax<options.leadMin||options.leadMax>10||!Number.isFinite(options.leadStep)||options.leadStep<=0||(options.leadMax-options.leadMin)/options.leadStep>100||!Number.isFinite(options.maxSampleGap)||options.maxSampleGap<=0||!Number.isFinite(options.timeTolerance)||options.timeTolerance<=0||options.timeTolerance>.1||!Number.isInteger(options.maxChecks)||options.maxChecks<1||options.maxChecks>5000000)return invalid('invalid-options');
@@ -189,7 +219,11 @@ function evaluateSingleScenarioRisk(run,configuration={},preparation=null){
   const names=new Set();
   for(const entity of run.entities){if(typeof entity?.name!=='string'||!entity.name||names.has(entity.name))return invalid('invalid-entity-identity');names.add(entity.name);}
   const entities=run.entities.filter(entity=>!entity.referenceOnly&&entity.category!=='landmark'),egoEntity=entities.find(entity=>entity.name===run.ego),targets=entities.filter(entity=>entity.name!==run.ego);
-  if(!egoEntity||!targets.length)return invalid('missing-ego-or-target');
+  if(!egoEntity)return invalid('missing-ego-or-target');
+  if(!targets.length){
+   result.coverage.declaredTargetActors=0;
+   assumptions.push('No target actors are declared. The pairwise collision result excludes road boundaries, traffic-rule, perception and unmodelled obstacles.');
+  }
   const validated=entities.map(entity=>({...entity,center:Array.isArray(entity.center)?[...entity.center]:null,dimensions:{...entity.dimensions}}));
   let geometryMissing=false;
   for(const entity of validated){if(!finiteVector(entity.center)||!['length','width','height'].every(key=>Number.isFinite(entity.dimensions[key])&&entity.dimensions[key]>0)){diagnostics.push('missing-or-invalid-bounding-box:'+entity.name);geometryMissing=true;}else entity.radius=norm(entity.center)+norm([entity.dimensions.length/2,entity.dimensions.width/2,entity.dimensions.height/2]);}
@@ -229,7 +263,7 @@ function evaluateSingleScenarioRisk(run,configuration={},preparation=null){
   if(commandTime<start-EPS){trial.diagnostics.push('brake-before-observed-start');continue;}
   if(budget.exhausted){trial.diagnostics.push('check-budget');continue;}
   if(trial.effectiveBrakeTime>=result.firstCollisionTime){trial.available=true;trial.avoided=false;trial.collisionTime=result.firstCollisionTime;trial.diagnostics.push('reaction-finishes-after-baseline-collision');continue;}
-  const braked=brakeTrack(tracks.get(run.ego).track,ego.entity,commandTime,options);
+  const braked=brakeTrack(tracks.get(run.ego).track,ego.entity,commandTime,{...options,restrictDirection:run?.riskBaseline?.model===LOW_SPEED_BASELINE_MODEL});
   if(braked.diagnostic){trial.diagnostics.push(braked.diagnostic);continue;}
   trial.available=true;trial.initialSpeed=braked.speed;trial.stoppingTime=braked.stoppingTime;trial.stoppingDistance=braked.stoppingDistance;
   const knots=[...new Set([...times,...braked.knots])].sort((a,b)=>a-b),tested=inspectPairs(braked,targetTracks,knots,budget,options);
@@ -249,7 +283,7 @@ function evaluateSingleScenarioRisk(run,configuration={},preparation=null){
 /** Retain full-brake admission evidence and separately evaluate the same run at 3 m/s². */
 export function evaluateScenarioRisk(run,configuration={}){
  const preparation={},result=evaluateSingleScenarioRisk(run,configuration,preparation),deceleration=result.options.deceleration;
- const comparisonOptions={...result.options,deceleration:3};
+ const comparisonOptions={...result.options,deceleration:3,...(configuration.baselineModel?{baselineModel:configuration.baselineModel}:{})};
  let comparison;
  if(!Number.isFinite(deceleration)||deceleration<3){
   comparison={status:'inconclusive',baselineCollision:result.baselineCollision,firstCollisionTime:result.firstCollisionTime,collisions:[],level:'unknown',requiredLeadTime:null,trials:[],assumptions:[...result.assumptions],diagnostics:['full-deceleration-below-comparison-or-invalid'],options:comparisonOptions,coverage:{...result.coverage,checks:0,uncertainIntervals:[]}};
@@ -273,7 +307,7 @@ export function createScenarioBrakingPreview(run,risk,{lead=2}={}){
  if(!trial?.available||typeof trial.avoided!=='boolean'||!Number.isFinite(trial.commandTime)||!Number.isFinite(trial.effectiveBrakeTime)||!options||!Number.isFinite(options.deceleration)||options.deceleration<=0||!Number.isFinite(options.reactionTime)||options.reactionTime<0)return unavailable('braking-trial-unavailable');
  const commandTime=collision-lead,effectiveBrakeTime=commandTime+options.reactionTime;
  if(Math.abs(trial.commandTime-commandTime)>1e-7||Math.abs(trial.effectiveBrakeTime-effectiveBrakeTime)>1e-7||commandTime<run.frames[0].time||effectiveBrakeTime>=run.frames.at(-1).time)return unavailable('braking-timing-mismatch');
- const source=sourceTrack(run.frames,run.ego),entity=run.entities.find(item=>item.name===run.ego),braked=brakeTrack(source,entity,commandTime,options);
+ const source=sourceTrack(run.frames,run.ego),entity=run.entities.find(item=>item.name===run.ego),braked=brakeTrack(source,entity,commandTime,{...options,restrictDirection:run?.riskBaseline?.model===LOW_SPEED_BASELINE_MODEL});
  if(braked.diagnostic)return unavailable(braked.diagnostic);
  // Include spatial and brake boundaries. Bound interpolation of constant deceleration
  // to a 20 ms interval, rather than using the baseline's coarse frame intervals.

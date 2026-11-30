@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m_signs",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m_signs.xodr",
+  "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+  "id": "RR-068",
+  "reason": "在铁路平交道口保持前进行驶，不倒车",
+  "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+  "sceneSha256": "8a8a273ad4c14e462bfc803232f62d8b50ed73960e9288197245fc8de3aa7711",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

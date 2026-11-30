@@ -8,8 +8,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "test": "node --test",
+    "start": "node scripts/start-atlas.mjs",
+    "shortcut": "node scripts/install-desktop-shortcut.mjs",
+    "test": "node --test --test-concurrency=4 tests/*.test.js",
     "audit:repo": "node scripts/check-repository.mjs --staged",
     "check:deployment": "node scripts/check-deployment.mjs"
   }

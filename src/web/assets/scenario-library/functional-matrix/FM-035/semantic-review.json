@@ -1,0 +1,37 @@
+{
+  "id": "FM-035",
+  "title": "信号控制左转与横向交通交互",
+  "unitId": "fu-20260524-012",
+  "mode": "junction",
+  "contexts": [
+    "路口通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "ce30ac8200f4d1e865fb8ab2f7aed68c6a3df3f5eccddcc14ec76f8eaea78b54",
+  "mapSha256": "706ab9ff2adb4f79c1e6ffcdedb56ae9926550e940c84c9fc08d53b7131f8812",
+  "planSha256": "693a46a0582c7fa43034bb0a220588e39f85dbf54fcfa2a7601c2cd3030404ef",
+  "replaySha256": "4c0e16acfc0abb6645f306b2d6779e52411333bdee60549b44b86d526368e772",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

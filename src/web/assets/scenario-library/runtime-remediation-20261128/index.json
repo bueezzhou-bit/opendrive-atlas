@@ -1,0 +1,278 @@
+{
+  "entries": [],
+  "runtimeAnnotations": {
+    "esmini-lane_change_simple": {
+      "importable": false,
+      "issues": [
+        "180秒内关键动作/场景未自然闭合；并行Teleport修正仍未消除结束条件等待。保留原始动作，不用定时停止伪装运行完成。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "180秒内关键动作/场景未自然闭合；并行Teleport修正仍未消除结束条件等待。保留原始动作，不用定时停止伪装运行完成。",
+        "nativeError": "Native execution incomplete or lacks natural end"
+      }
+    },
+    "esmini-acc-test": {
+      "importable": false,
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      }
+    },
+    "esmini-alks-test": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-alks_r157_cut_in_quick_brake": {
+      "importable": false,
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      }
+    },
+    "esmini-controller_test": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-cut-in_interactive": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-cut-in_parameter_set": {
+      "importable": false,
+      "issues": [
+        "原文件是参数分布，详情中可绑定基础切入并批量运行。",
+        "该文件仅定义参数分布，需绑定基础XOSC后执行，不能单独作为动态场景。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "该文件仅定义参数分布，需绑定基础XOSC后执行，不能单独作为动态场景。",
+        "nativeError": "Cannot read properties of null (reading 'startsWith')"
+      }
+    },
+    "esmini-cut-in_sumo": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-distance_test": {
+      "importable": false,
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      }
+    },
+    "esmini-follow_ghost": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-follow_reference": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-highway_merge_advanced": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-ltap-od": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-parking_lot": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "该示例依赖交互驾驶控制器和三维停车场；未声明道路XODR，当前自动参考执行不能替代交互驾驶。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "该示例依赖交互驾驶控制器和三维停车场；未声明道路XODR，当前自动参考执行不能替代交互驾驶。",
+        "nativeError": "Cannot read properties of null (reading 'startsWith')"
+      }
+    },
+    "esmini-sumo-test": {
+      "importable": false,
+      "issues": [
+        "场景含自定义控制器；无法保证其行为，请使用内置标准动作",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景含自定义控制器；无法保证其行为，请使用内置标准动作"
+      }
+    },
+    "esmini-swarm": {
+      "importable": false,
+      "issues": [
+        "群体交通流生成的参与者使用当前回放内核受限的控制器",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "预览不支持外部/自定义控制器"
+      }
+    },
+    "esmini-synchronize": {
+      "importable": false,
+      "issues": [
+        "不加载外部控制器目录",
+        "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。"
+      ],
+      "runtimeReview": {
+        "status": "blocked",
+        "reason": "缺少已接入且可验证的外部/自定义控制器或SUMO环境；当前原生桥明确阻止静默加载，未用替代轨迹冒充。",
+        "nativeError": "场景调用了控制器目录，本机执行不加载外部控制器"
+      }
+    },
+    "esmini-trailer_connect": {
+      "executionScenario": "runtime-remediation-20261128/esmini-trailer_connect.xosc",
+      "map": "runtime-remediation-20261128/esmini-trailer_connect.xodr",
+      "importable": true,
+      "executionValidated": true,
+      "referenceReplay": {
+        "file": "runtime-remediation-20261128/esmini-trailer_connect.replay.json.gz",
+        "format": "gzip"
+      },
+      "road": "世界坐标参考面（未声明道路几何）",
+      "issues": [
+        "已验证原始世界坐标动作；补充的XODR仅提供笛卡尔坐标参考，不声明停车场道路、路面附着或完整铰接动力学。"
+      ],
+      "runtimeReview": {
+        "status": "verified-coordinate-reference",
+        "nativeDuration": 18.97,
+        "scope": "Explicit Cartesian-only backdrop for authored world-position motion; no parking-lot road geometry or terrain equivalence claimed"
+      }
+    },
+    "esmini-truck_with_rotating_axle": {
+      "executionScenario": "runtime-remediation-20261128/esmini-truck_with_rotating_axle.xosc",
+      "map": "runtime-remediation-20261128/esmini-truck_with_rotating_axle.xodr",
+      "importable": true,
+      "executionValidated": true,
+      "referenceReplay": {
+        "file": "runtime-remediation-20261128/esmini-truck_with_rotating_axle.replay.json.gz",
+        "format": "gzip"
+      },
+      "road": "世界坐标参考面（未声明道路几何）",
+      "issues": [
+        "已验证原始世界坐标动作；补充的XODR仅提供笛卡尔坐标参考，不声明停车场道路、路面附着或完整铰接动力学。"
+      ],
+      "runtimeReview": {
+        "status": "verified-coordinate-reference",
+        "nativeDuration": 38.01,
+        "scope": "Explicit Cartesian-only backdrop for authored world-position motion; no parking-lot road geometry or terrain equivalence claimed"
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "runtime-remediation-20261128/esmini-trailer_connect.xosc",
+      "bytes": 5831,
+      "sha256": "e32545c99e54436f2f34b5d844a112c6468235173995cb1cf86bf43298749375"
+    },
+    {
+      "file": "runtime-remediation-20261128/esmini-trailer_connect.xodr",
+      "bytes": 207,
+      "sha256": "0099c1ade8c00fd52a13191b4cd21e1130f4e224a0bb04d71a54b8e1c0ed4cf8"
+    },
+    {
+      "file": "runtime-remediation-20261128/esmini-trailer_connect.replay.json.gz",
+      "bytes": 20666,
+      "sha256": "861c5832797f1b491ef42d66e38d16e7c9f37d2266ba13e6a39a93070d97db38"
+    },
+    {
+      "file": "runtime-remediation-20261128/esmini-truck_with_rotating_axle.xosc",
+      "bytes": 2463,
+      "sha256": "65b83788c21a2a84f41deac490146b043a3c66e16953c71be119ef8edb7b6860"
+    },
+    {
+      "file": "runtime-remediation-20261128/esmini-truck_with_rotating_axle.xodr",
+      "bytes": 207,
+      "sha256": "0099c1ade8c00fd52a13191b4cd21e1130f4e224a0bb04d71a54b8e1c0ed4cf8"
+    },
+    {
+      "file": "runtime-remediation-20261128/esmini-truck_with_rotating_axle.replay.json.gz",
+      "bytes": 151787,
+      "sha256": "1232194fe9f92023a8b4ed6cc5597af867e53929c11d795e4c2ea5a765af76a3"
+    }
+  ]
+}

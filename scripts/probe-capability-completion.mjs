@@ -1,0 +1,17 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import {createAtlasServer} from '../src/server.js';
+import {prepareUnbrakedRiskRun} from '../src/domain/scenario-risk-baseline.js';
+import {prepareLowSpeedRiskRun} from '../src/domain/scenario-low-speed-risk.js';
+import {evaluateScenarioRisk} from '../src/domain/scenario-risk.js';
+import {brakingReferenceOutcome} from '../src/domain/scenario-braking-comparison.js';
+
+const [stage,output,...args]=process.argv.slice(2),ids=args.filter(a=>!a.startsWith('--')),index=JSON.parse(await readFile(path.join(stage,'index.json'),'utf8'));
+await mkdir(path.dirname(output),{recursive:true});process.env.ATLAS_SCENARIO_TEMP_DIR=path.join(path.dirname(output),'probe-native');
+const app=createAtlasServer({dataDirectory:null});await new Promise(r=>app.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+app.address().port;
+const post=async(p,body)=>{const r=await fetch(base+p,{method:'POST',body}),v=await r.json();if(!r.ok)throw Error(v.error);return v;},results=[];
+try{for(const e of index.entries.filter(e=>!ids.length||ids.includes(e.standardCaseId))){const dir=path.join(stage,e.standardCaseId),plan=JSON.parse(await readFile(dir+'/execution-plan.json')),xml=await readFile(dir+'/scene.xosc','utf8'),catalog=await readFile(dir+'/FunctionalActors.xosc','utf8'),route=JSON.parse(await readFile(dir+'/route.json')),low=plan.sourceRecipe.lowSpeedModel,{token}=await post('/api/scenario/map',await readFile(dir+'/map.xodr','utf8')),time=plan.trafficInterference.anchor?.time;
+ const [sf,timing,offset]=plan.generalization.dimensions,parameters=low?[sf.min,Math.round((sf.min+sf.max)/2*20)/20,sf.max].map(SpeedFactor=>({SpeedFactor,IntrusionTime:Math.round(Math.max(timing.min,Math.min(timing.max,time/SpeedFactor))*20)/20,IntrusionOffset:0})):[{SpeedFactor:1,HazardGap:650},{SpeedFactor:1.8,HazardGap:200},{SpeedFactor:2.5,HazardGap:80}];
+ if(low&&args.includes('--safe-only'))parameters.splice(0,parameters.length,...[offset.min,offset.max].map(IntrusionOffset=>({SpeedFactor:sf.min,IntrusionTime:timing.max,IntrusionOffset})));
+ for(const p of parameters){const result={id:e.standardCaseId,parameters:p};try{let run=await post('/api/scenario/compile',JSON.stringify({xml,mapToken:token,catalogs:[catalog],parameters:{...p,TrafficInterference:true},duration:plan.duration+.1,terminationPolicy:'stop-trigger'}));run={...run,ego:'Ego',adaptation:{source:'edited-source'}};run=low?prepareLowSpeedRiskRun(run):prepareUnbrakedRiskRun(run,{route});const risk=evaluateScenarioRisk(run,plan.riskOptions);Object.assign(result,{ended:run.ended,baseline:run.riskBaseline,status:risk.status,braking:brakingReferenceOutcome(risk,2),diagnostics:risk.diagnostics,maximumSpeed:Math.max(...run.frames.map(f=>Math.abs(f.states.find(s=>s.name==='Ego').speed))),collisionTime:risk.firstCollisionTime});delete result.baseline.sourceProfile;await writeFile(dir+'/probe-'+parameters.indexOf(p)+'.json',JSON.stringify({parameters:p,risk}));}catch(error){result.error=error.stack;}results.push(result);await writeFile(output,JSON.stringify(results,null,2));console.log(JSON.stringify({id:result.id,parameters:p,model:result.baseline?.model,baselineStatus:result.baseline?.status,status:result.status,braking:result.braking?.state,diagnostics:result.baseline?.diagnostics,error:result.error}));}}
+}finally{await new Promise(r=>app.close(r));await app.cleanup;}

@@ -1,0 +1,176 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-257",
+  "templateId": "rule-standard-RTC-2025007785-C-257",
+  "title": "高速公路能见度小于50米行驶",
+  "category": "特殊环境应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十一条",
+    "legalTextFragment": "机动车在高速公路上行驶，遇有雾、雨、雪、沙尘、冰雹等低能见度气象条件时，应当遵守下列规定：（一）能见度小于200米时，开启雾灯、近光灯、示廓灯和前后位灯，车速不得超过每小时60公里，与同车道前车保持100米以上的距离；（二）能见度小于100米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时40公里，与同车道前车保持50米以上的距离；（三）能见度小于50米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时20公里，并从最近的出口尽快驶离高速公路。遇有前款规定情形时，高速公路管理部门应当通过显示屏等方式发布速度限制、保持车距等提示信息。"
+  },
+  "existingReference": null,
+  "executionStatus": "model-binding-pending",
+  "bindingReason": "尚无该细分条目的经核对专属运行条件，需绑定道路设施、参与者、模型和判据；不复用相似标题冒充覆盖",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-257-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/01.json",
+      "parameters": {
+        "initialSpeedKmh": 10,
+        "observationSeconds": 20,
+        "triggerDelaySeconds": 1,
+        "visibilityM": 20,
+        "engineeringFrictionCoefficient": 0.25,
+        "engineeringLeadGapM": 20,
+        "engineeringRelativeSpeedKmh": -9
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/02.json",
+      "parameters": {
+        "initialSpeedKmh": 12,
+        "observationSeconds": 21,
+        "triggerDelaySeconds": 1.2,
+        "visibilityM": 35,
+        "engineeringFrictionCoefficient": 0.3,
+        "engineeringLeadGapM": 32,
+        "engineeringRelativeSpeedKmh": -7
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/03.json",
+      "parameters": {
+        "initialSpeedKmh": 14,
+        "observationSeconds": 22,
+        "triggerDelaySeconds": 1.4,
+        "visibilityM": 49,
+        "engineeringFrictionCoefficient": 0.35,
+        "engineeringLeadGapM": 44,
+        "engineeringRelativeSpeedKmh": -5
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/04.json",
+      "parameters": {
+        "initialSpeedKmh": 16,
+        "observationSeconds": 23,
+        "triggerDelaySeconds": 1.6,
+        "visibilityM": 70,
+        "engineeringFrictionCoefficient": 0.4,
+        "engineeringLeadGapM": 56,
+        "engineeringRelativeSpeedKmh": -3
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/05.json",
+      "parameters": {
+        "initialSpeedKmh": 18,
+        "observationSeconds": 24,
+        "triggerDelaySeconds": 1.8,
+        "visibilityM": 99,
+        "engineeringFrictionCoefficient": 0.45,
+        "engineeringLeadGapM": 68,
+        "engineeringRelativeSpeedKmh": -1
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/06.json",
+      "parameters": {
+        "initialSpeedKmh": 20,
+        "observationSeconds": 25,
+        "triggerDelaySeconds": 2,
+        "visibilityM": 150,
+        "engineeringFrictionCoefficient": 0.5,
+        "engineeringLeadGapM": 80,
+        "engineeringRelativeSpeedKmh": 1
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/07.json",
+      "parameters": {
+        "initialSpeedKmh": 22,
+        "observationSeconds": 26,
+        "triggerDelaySeconds": 2.2,
+        "visibilityM": 199,
+        "engineeringFrictionCoefficient": 0.55,
+        "engineeringLeadGapM": 92,
+        "engineeringRelativeSpeedKmh": 3
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/08.json",
+      "parameters": {
+        "initialSpeedKmh": 24,
+        "observationSeconds": 27,
+        "triggerDelaySeconds": 2.4,
+        "visibilityM": 250,
+        "engineeringFrictionCoefficient": 0.6,
+        "engineeringLeadGapM": 104,
+        "engineeringRelativeSpeedKmh": 5
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/09.json",
+      "parameters": {
+        "initialSpeedKmh": 26,
+        "observationSeconds": 28,
+        "triggerDelaySeconds": 2.6,
+        "visibilityM": 350,
+        "engineeringFrictionCoefficient": 0.65,
+        "engineeringLeadGapM": 116,
+        "engineeringRelativeSpeedKmh": 7
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-257-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-257/cases/10.json",
+      "parameters": {
+        "initialSpeedKmh": 28,
+        "observationSeconds": 29,
+        "triggerDelaySeconds": 2.8,
+        "visibilityM": 500,
+        "engineeringFrictionCoefficient": 0.7,
+        "engineeringLeadGapM": 128,
+        "engineeringRelativeSpeedKmh": 9
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    }
+  ]
+}

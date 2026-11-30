@@ -1,0 +1,105 @@
+{
+  "id": "RR-100",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "交叉路口、铁路道口、急弯路、宽度不足4米的窄路、桥梁、陡坡、隧道、及距其50米以内路段不得停车",
+  "source": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+  },
+  "originalSceneSha256": "0d850a269d47a39138cd182df1ddb19423037126853b604290af98706b12ea6e",
+  "duration": 12,
+  "facilities": [
+    {
+      "kind": "rail",
+      "points": [
+        [
+          79.2825,
+          0,
+          38
+        ],
+        [
+          79.2825,
+          0,
+          -38
+        ]
+      ]
+    },
+    {
+      "kind": "rail",
+      "points": [
+        [
+          80.7175,
+          0,
+          38
+        ],
+        [
+          80.7175,
+          0,
+          -38
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "position": [
+        80,
+        0,
+        0
+      ],
+      "label": "铁路平交道口"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "rail-crossing",
+      "roadId": "1",
+      "crossS": 80
+    },
+    {
+      "kind": "cross-line",
+      "roadId": "1",
+      "lineS": 80,
+      "laneId": -1
+    },
+    {
+      "kind": "no-stopping-zone",
+      "roadId": "1",
+      "fromS": 30,
+      "toS": 130
+    }
+  ],
+  "assumptions": [
+    "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。"
+  ],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "railroad-not-declared",
+      "message": "测试要求含铁路道口，但当前地图未声明铁路拓扑；需核对具体子用例并补齐道口设施。"
+    }
+  ],
+  "railCrossing": {
+    "roadId": "900001",
+    "mainRoadId": "1",
+    "mainS": 80,
+    "railS": 40,
+    "gauge": 1.435
+  },
+  "selectedCase": "在铁路道口及两侧 50 m 范围内连续通行，不停车",
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "sceneSha256": "02ee41384dc8d1f83afda08f69e9cbee9124b23da5fe3fd4c079e7f64b8b5ae3",
+  "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89"
+}

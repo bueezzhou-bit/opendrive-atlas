@@ -1,3 +1,4 @@
+import {quantizeGeneralizationValue} from './scenario-sampling-grid.js';
 import {MAX_GENERALIZATION_ENTRIES,MAX_GENERALIZATION_ATTEMPTS} from './scenario-generalization-budget.js';
 import {generalizationSearchSpace,generateScenarioVariants} from './scenario-generalization.js';
 import {brakingReferenceOutcome} from './scenario-braking-comparison.js';
@@ -57,6 +58,7 @@ function proposal(config,state,index){
   const ordered=preserve?[...existing,...eligible.filter(d=>!existing.includes(d)).map(d=>({d,key:random()})).sort((a,b)=>a.key-b.key).map(item=>item.d)]:eligible.map(d=>({d,key:random()})).sort((a,b)=>a.key-b.key).map(item=>item.d);
   for(const d of ordered.slice(0,config.complexity)){const ends=boundaryValues(d);values[d.id]=preserve&&(base.values[d.id]===d.min||base.values[d.id]===d.max)?base.values[d.id]:ends[Math.floor(random()*ends.length)];}
  }
+ for(const d of config.dimensions)values[d.id]=quantizeGeneralizationValue(values[d.id],d);
  return {values,method,parentId:base?.id??null};
 }
 function proximity(run){

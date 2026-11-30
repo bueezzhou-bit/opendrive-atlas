@@ -1,0 +1,77 @@
+{
+  "id": "RR-029",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "避让进行作业的道路养护车辆、工程作业车",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "459f2d793bad4be6b85a6090aa91bf7d735ee768eb185305014d8d52e611c097",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        55,
+        0,
+        5
+      ],
+      "label": "前方养护作业"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {
+    "RuleState_workInProgress": [
+      {
+        "time": 0,
+        "value": "active"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "kind": "stationary",
+      "from": 15,
+      "to": 20
+    },
+    {
+      "kind": "actor-gap",
+      "actor": "WorkVehicle",
+      "minimum": 1
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-前方养护作业",
+      "facility": "前方养护作业"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "前方养护作业车辆占道，主车减速并停在作业车辆后方。",
+  "sceneSha256": "3256b75aba450616e84d3f788ec5219b511beef63ce13ad468512c96f38cef58",
+  "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d"
+}

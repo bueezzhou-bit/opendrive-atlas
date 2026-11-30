@@ -1,0 +1,58 @@
+{
+  "id": "FM-087",
+  "title": "地下停车场 · 泊出遇行人停车",
+  "unitId": "fu-20260524-020",
+  "mode": "park-out-wait",
+  "contexts": [
+    "车位泊出",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "parking-yield-has-approach-wait-and-resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pedestrian-crosses-exit-path",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "5fc10641f3ad1846c07a9290006cb5444d2986bdba91738bc4012bcc151a36ac",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "a4fcc13a129d67f9b3d55033d6d51977fbd04d3f9e2c89cf6e9bf2e0ffb4d0c4",
+  "replaySha256": "a0afc6197590fe25b227710add77af909ca82624b74382db53c30c1ef24a4ff3",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

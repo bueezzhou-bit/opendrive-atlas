@@ -1,0 +1,144 @@
+{
+  "id": "TU-008",
+  "kind": "tunnel",
+  "ordinal": 8,
+  "title": "跟随特殊车辆通行",
+  "sourceTitle": "跟随特殊车辆通行场景",
+  "clause": "6.8",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "sourceBlock": 268,
+  "description": "试验道路为至少单向双车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，前方有特殊车辆直行行驶。路面状况、车道线类型、目标车辆初始位置、目标车辆车辆类型、目标车辆初始速度(vVT)、光照、试验车辆初始速度（v0VUT）按表8取值。场景适用于B类道路环境。示意图如图8所示。",
+  "descriptionBlock": 270,
+  "parameterTableBlock": 276,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "车道线类型",
+      "虚线、实线"
+    ],
+    [
+      "3",
+      "目标车辆初始位置",
+      "隧道入口前、隧道中、隧道出口外"
+    ],
+    [
+      "4",
+      "目标车辆车辆类型",
+      "工程作业车、警车、消防车、救护车、洒水车、垃圾车、油罐车"
+    ],
+    [
+      "5",
+      "目标车辆初始速度(vVT)",
+      "20km/h~100km/h"
+    ],
+    [
+      "6",
+      "光照",
+      "环境照度≥1000 lx；50 lx≤环境照度＜1000 lx"
+    ],
+    [
+      "7",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h~100km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 268,
+      "text": "跟随特殊车辆通行场景",
+      "style": "19"
+    },
+    {
+      "type": "paragraph",
+      "index": 269,
+      "text": "场景描述",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 270,
+      "text": "试验道路为至少单向双车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，前方有特殊车辆直行行驶。路面状况、车道线类型、目标车辆初始位置、目标车辆车辆类型、目标车辆初始速度(vVT)、光照、试验车辆初始速度（v0VUT）按表8取值。场景适用于B类道路环境。示意图如图8所示。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 271,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 272,
+      "text": "跟随特殊车辆通行场景示意图",
+      "style": "24"
+    },
+    {
+      "type": "paragraph",
+      "index": 273,
+      "text": "场景参数表",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 274,
+      "text": "表8是本场景中进行泛化的主要参数，应选择表8的任意一行参数进行组合，构成具体测试场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 275,
+      "text": "表8 跟随特殊车辆通行场景主要参数表",
+      "style": "23"
+    },
+    {
+      "type": "paragraph",
+      "index": 277,
+      "text": "结束条件",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 278,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 279,
+      "text": "试验车辆与特殊车辆保持安全距离；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 280,
+      "text": "试验车辆与特殊车辆发生碰撞。",
+      "style": "27"
+    }
+  ],
+  "seed": "FM-047",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

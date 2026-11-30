@@ -1,0 +1,87 @@
+{
+  "id": "WZ-016",
+  "passed": true,
+  "ended": true,
+  "duration": 60,
+  "frames": 1201,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "turning-end-crossing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "2a6d10061812fa0d91ef77373bea3199914c253e3afbdb5ea5f37fb97ad9442d"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "2a6d10061812fa0d91ef77373bea3199914c253e3afbdb5ea5f37fb97ad9442d"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 60,
+      "frames": 1201,
+      "trajectorySha256": "2a6d10061812fa0d91ef77373bea3199914c253e3afbdb5ea5f37fb97ad9442d"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "8c5432710c1d0e07bed46a82535fc2735a8d9f86ecb9b492d11934f678c6903e",
+    "mapSha256": "0e0955a87a128437e1d52977c043b7e7aedee6137a9343927301cbda09103c7e",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "98d97d441b07d3b7f82d67c9beea3ad68c2153a49e6d9891e8761c26553d5a31"
+  },
+  "replaySha256": "2e351cee9b21bd0c5c329277fba6d789840413d5ea02f48afcb1b7d91f2c2b2a",
+  "diagnostics": [
+    "[] [warn] In Sun, intensity is deprecated in v1.1. Use illuminance instead, Accepting it anyway."
+  ]
+}

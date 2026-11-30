@@ -1,0 +1,99 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-025-02",
+  "requirementId": "RTC-LEGACY-RR-025",
+  "templateId": "rule-RR-025",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "ab9340fc4bfb31d26ec9a9e1d7dd19af763c6060ad360c7e0971c3ad0d694e19",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-025",
+    "legalTextFragment": "《法》第五十二条"
+  },
+  "title": "突发故障后的双闪警示",
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-025/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-025/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-025/RuleActors.xosc"
+  ],
+  "sceneSha256": "8625a09a6b7624f7729a21cb711bb568e172cf544808c0ad891dc1b5fbcdac71",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-025",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-025",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "突发故障后的双闪警示",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "cf2c3014b06404f8168d21cd9081daf4c15f4f8863ae5bcc52a65d9f11c5ef2b",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_vehicleFault": [
+        {
+          "time": 0,
+          "value": "none"
+        },
+        {
+          "time": 3,
+          "value": "active"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "fault-warning-delay",
+        "maximumSeconds": 0.1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "selectedCase": "突发故障后的双闪警示：发生故障立即开启危险报警闪光灯",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "ab9340fc4bfb31d26ec9a9e1d7dd19af763c6060ad360c7e0971c3ad0d694e19",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "8625a09a6b7624f7729a21cb711bb568e172cf544808c0ad891dc1b5fbcdac71",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

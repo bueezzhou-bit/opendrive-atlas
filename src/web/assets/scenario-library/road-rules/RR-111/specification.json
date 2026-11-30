@@ -1,0 +1,156 @@
+{
+  "id": "RR-111",
+  "title": "恶劣天气靠边停车",
+  "reference": "遇恶劣天气，超过设计运行条件的，应尽快靠边停车，且不妨碍交通安全",
+  "page": 4,
+  "category": "故障、事故与应急处置",
+  "sourceSection": "无人快递车试点细则",
+  "explanation": "遇恶劣天气，超过设计运行条件的，应尽快靠边停车，且不妨碍交通安全；附件第 4 页。测试要求：恶劣天气靠边停车",
+  "actors": [
+    "Ego"
+  ],
+  "features": [],
+  "expectedBehavior": "恶劣天气靠边停车",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。",
+    "手势、报警、特定灯型、车门、喇叭或运行条件信号需测评接口接入；可视化以参与者或场地标识表示输入位置。",
+    "特殊天气、坡度、窄桥和漫水等条件需进一步布置对应环境与物理参数。当前地图为参考轨迹承载路面。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.535
+      ],
+      [
+        1,
+        20,
+        -1.535
+      ],
+      [
+        2,
+        25,
+        -1.535
+      ],
+      [
+        3,
+        29.9999999999999,
+        -1.535
+      ],
+      [
+        4,
+        32.99999999999987,
+        -1.906093749999973
+      ],
+      [
+        5,
+        35.99999999999981,
+        -2.7224999999999446
+      ],
+      [
+        6,
+        36.999999999999915,
+        -3.538906249999942
+      ],
+      [
+        7,
+        38,
+        -3.91
+      ],
+      [
+        8,
+        38,
+        -3.91
+      ],
+      [
+        9,
+        38,
+        -3.91
+      ],
+      [
+        10,
+        38,
+        -3.91
+      ],
+      [
+        11,
+        38,
+        -3.91
+      ],
+      [
+        12,
+        38,
+        -3.91
+      ],
+      [
+        12.01,
+        38,
+        -3.91
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-111",
+    "reason": "停车与路侧空间",
+    "mapSha256": "48f5c1f05042540db632666ec6e260cf24f1b6b3539e7d93374447add35b4c59",
+    "sceneSha256": "d659fbb5de69dcd095b95064211357bef23d41a1acf489bad375c1e75b58ffac",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "恶劣天气靠边停车",
+  "ruleSubject": "delivery",
+  "subcategory": "超出设计运行条件处置",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "故障、事故与应急处置",
+    "超出设计运行条件处置",
+    "恶劣天气靠边停车"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        3,
+        30,
+        -1.75
+      ],
+      [
+        5,
+        34,
+        -1.75
+      ],
+      [
+        12,
+        34,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "恶劣天气靠边停车",
+  "executionAssumptions": [
+    "示例 ODD 最低能见度为 50 m；t=3 s 雾能见度降至 20 m，构造越界输入。阈值不代表指定装备能力。"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "FM-011",
+  "title": "前车减速与安全跟停",
+  "unitId": "fu-20260524-002",
+  "mode": "follow-stop",
+  "contexts": [
+    "城市快速路通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "declared-divided-road-environment",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "34bb65b7088ff05d20e0db4ce7454001e4e006c29e93cbf5f988740021617582",
+  "mapSha256": "81f48b352ec08e57c0f0580d3a5bf48f9dd50cbe6a93784fbb3ba0dc653675d6",
+  "planSha256": "50b9d67bb6cee59de267d15e2e9c32a43fd68239401603dad20a65b343bfd980",
+  "replaySha256": "3ed930a03ef75ed581d57bd6f38aaefb360b78c09e353d3e7be33c8fcd3393ab",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

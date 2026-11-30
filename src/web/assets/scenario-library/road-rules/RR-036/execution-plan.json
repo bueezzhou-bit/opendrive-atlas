@@ -1,0 +1,105 @@
+{
+  "id": "RR-036",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "红灯亮时禁止通行",
+  "source": {
+    "id": "RR-036",
+    "sourceType": "scenario",
+    "sourceId": "fabriksgatan_traffic_lights",
+    "sourceName": "fabriksgatan_traffic_lights.xodr",
+    "reason": "内置信控路口",
+    "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+    "compatibility": [],
+    "mapSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+    "roadIds": [
+      "2",
+      "14",
+      "0"
+    ],
+    "laneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "routeLength": 80.02194797004003,
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-11"
+  },
+  "originalSceneSha256": "e2b8c3b1e44d6325b9a190f4f3e22d1d32c25d3af6853bcd263b7de85d573ca9",
+  "duration": 12,
+  "facilities": [
+    {
+      "kind": "stop-line",
+      "points": [
+        [
+          12.686793840780249,
+          0,
+          7.719878548183874
+        ],
+        [
+          12.240984944922937,
+          0,
+          4.6824200005861485
+        ]
+      ]
+    }
+  ],
+  "environments": [],
+  "controls": [
+    {
+      "signalId": "1",
+      "roadId": "3",
+      "laneId": -1,
+      "stopS": 108.5,
+      "kind": "round",
+      "nativeType": "1000001",
+      "position": [
+        13.316543530339246,
+        0,
+        8.56741340203965
+      ]
+    }
+  ],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "signal",
+      "id": "1",
+      "state": "on;off;off"
+    },
+    {
+      "kind": "stop-before-line",
+      "roadId": "3",
+      "lineS": 108.5,
+      "laneId": -1
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "signal-outside-route",
+      "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+    }
+  ],
+  "selectedCase": "停止线前停车等候",
+  "routeRoadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "routeLaneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "sceneSha256": "a6a285f01830c8126f45d393b1042d862e434b4a8f5421877cc4af40c05dbf02",
+  "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5"
+}

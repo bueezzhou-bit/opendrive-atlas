@@ -1,0 +1,151 @@
+{
+  "id": "RA-011",
+  "kind": "ramp",
+  "ordinal": 11,
+  "title": "匝道内与大型车辆并行和超越",
+  "sourceTitle": "匝道内与大型车辆并行和超越场景",
+  "clause": "6.11",
+  "source": {
+    "kind": "ramp",
+    "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+    "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+    "bytes": 898377,
+    "zip": true
+  },
+  "sourceBlock": 305,
+  "description": "试验道路为设有允许超越观测路段的同向双车道匝道。路段沿两车道分界线测得的长度为500m，弯道半径为120m。试验车辆（VUT）在左侧车道激活系统并以初始速度（v0VUT）稳定行驶，大型目标车辆（TV）在右侧车道以初始速度稳定行驶（v0TV），试验车辆加速直到大于目标车辆的速度并超越目标车辆。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始车速（v0TV）和匝道限速按表11取值，场景适用于A类道路环境和B类道路环境。示意图如图11所示。",
+  "descriptionBlock": 307,
+  "parameterTableBlock": 314,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "天气",
+      "晴朗、雨（1级）、雾（1级）"
+    ],
+    [
+      "3",
+      "光照",
+      "白天、有路灯、车灯照明"
+    ],
+    [
+      "4",
+      "试验车辆初始速度（v0VUT）",
+      "30km/h～60km/h"
+    ],
+    [
+      "5",
+      "目标车辆初始车速（v0TV）",
+      "30km/h～50km/h"
+    ],
+    [
+      "6",
+      "匝道限速",
+      "40km/h、50km/h、60km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 305,
+      "text": "6.11匝道内与大型车辆并行和超越场景",
+      "style": "aff0"
+    },
+    {
+      "type": "paragraph",
+      "index": 306,
+      "text": "6.11.1场景描述",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 307,
+      "text": "试验道路为设有允许超越观测路段的同向双车道匝道。路段沿两车道分界线测得的长度为500m，弯道半径为120m。试验车辆（VUT）在左侧车道激活系统并以初始速度（v0VUT）稳定行驶，大型目标车辆（TV）在右侧车道以初始速度稳定行驶（v0TV），试验车辆加速直到大于目标车辆的速度并超越目标车辆。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始车速（v0TV）和匝道限速按表11取值，场景适用于A类道路环境和B类道路环境。示意图如图11所示。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 308,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 309,
+      "text": "图11 匝道内与大型车辆并行和超越场景示意图",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 310,
+      "text": "6.11.2场景参数表",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 311,
+      "text": "表11是本场景中进行泛化的主要参数。模拟仿真试验可选择表11的任意一行参数进行组合，构成具体试验场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 313,
+      "text": "表11 匝道内与大型车辆并行和超越场景主要参数表",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 315,
+      "text": "6.11.3结束条件",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 316,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 317,
+      "text": "a) 试验车辆超越目标车并行驶150m且未与道路设施或目标车辆发生碰撞；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 318,
+      "text": "b) 试验车辆遇到目标车前发出立即控制警告；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 319,
+      "text": "c) 试验车辆遇到目标车前发出ADS后援响应；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 320,
+      "text": "d) 试验车辆与道路设施或目标车辆发生碰撞。",
+      "style": ""
+    }
+  ],
+  "seed": "FM-056",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

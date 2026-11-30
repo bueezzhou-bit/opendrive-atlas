@@ -1,0 +1,111 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-023-04",
+  "requirementId": "RTC-2025007785-C-023",
+  "templateId": "rule-standard-RTC-2025007785-C-023",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 12,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十三条",
+    "legalTextFragment": "同车道行驶的机动车，后车应当与前车保持足以采取紧急制动措施的安全距离。有下列情形之一的，不得超车：（一）前车正在左转弯、掉头、超车的；（二）与对面来车有会车可能的；（三）前车为执行紧急任务的警车、消防车、救护车、工程救险车的；（四）行经铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大的路段等没有超车条件的。"
+  },
+  "title": "前车超车时的跟随决策",
+  "parameters": {
+    "RuleSpeedFactor": 0.94
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-023/cases/04.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-023/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-023/RuleActors.xosc"
+  ],
+  "sceneSha256": "edd5a3d5be579f457baecbc05184072cd9c65ceb258bd672c360a3be19d010c9",
+  "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-057",
+  "localPlan": {
+    "id": "RTC-2025007785-C-023",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "前车超车时的跟随决策",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "50232bc5fc2fc2cf0d0c5c4d3faee116dc71faeb757c46e7e346449d881f04ca",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "overtake-complete",
+        "actor": "LeadVehicle"
+      },
+      {
+        "kind": "lane-change",
+        "from": -2,
+        "to": -1
+      },
+      {
+        "kind": "return-lane",
+        "laneId": -2,
+        "after": 15
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "LeadVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "前车超车时的跟随决策；前车执行实际机动，主车在其后方减速停车等待",
+    "sceneSha256": "758250885c72574b337e3a73fca252d2b3182fffc8acf036dbe43e15845c8045",
+    "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "edd5a3d5be579f457baecbc05184072cd9c65ceb258bd672c360a3be19d010c9",
+    "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

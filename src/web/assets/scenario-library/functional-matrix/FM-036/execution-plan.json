@@ -1,0 +1,77 @@
+{
+  "id": "FM-036",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-standards/IX-001",
+    "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 29.999999999999982,
+  "actors": [
+    {
+      "name": "Traffic",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [
+    {
+      "signalId": "EgoSignal",
+      "roadId": "3",
+      "laneId": -1,
+      "stopS": 108.5,
+      "kind": "round",
+      "position": [
+        12.49511053702401,
+        0,
+        6.413870312734689
+      ],
+      "initial": "on;off;off",
+      "change": [
+        12,
+        "off;off;on"
+      ]
+    }
+  ],
+  "facilities": [],
+  "localStates": {},
+  "stateLabels": {},
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 29.999999999999982,
+  "expectStationary": false,
+  "sceneSha256": "77045b99a7bc505bba73c8be2d2aded8d89d62f69590fbd88e6eb6efb6d73f36",
+  "mapSha256": "706ab9ff2adb4f79c1e6ffcdedb56ae9926550e940c84c9fc08d53b7131f8812",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 12,
+    "group": "路口通行",
+    "title": "信号控制右转与横向交通交互",
+    "mode": "junction",
+    "turn": "right",
+    "light": true
+  }
+}

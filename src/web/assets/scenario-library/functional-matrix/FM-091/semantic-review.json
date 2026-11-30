@@ -1,0 +1,43 @@
+{
+  "id": "FM-091",
+  "title": "停车场入口闸机凭证确认",
+  "unitId": "fu-20260524-024",
+  "mode": "gate-pay",
+  "contexts": [
+    "停车场闸机",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate-and-signal-present",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "1b0cba8e41e7146b8f08d38166c427d57ee2151139182d8aaf01bf2136692454",
+  "mapSha256": "da69710e3ee21fd54922e5eb29d138ef7cbb05e58eed8e8168cbd1e76b487062",
+  "planSha256": "9a6e06c66405bead38fa845c341ecdee2dd58e00c565f2f70a87fece9f19e191",
+  "replaySha256": "9cafb6367559b062ce136c500ef82b2601b968b08cc2c7254fbc0b1ecfc0f0e0",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

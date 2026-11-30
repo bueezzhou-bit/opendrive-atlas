@@ -35,6 +35,33 @@ test('a complete run without geometric baseline collision is not classified dang
  const risk=evaluateScenarioRisk(rearEnd({targetZ:5}));assert.equal(risk.status,'evaluated');assert.equal(risk.level,'none');assert.equal(risk.baselineCollision,false);assert.equal(risk.trials.length,0);
 });
 
+test('a complete single-actor run evaluates an explicitly empty collision-pair set',()=>{
+ const run=rearEnd();run.entities=run.entities.slice(0,1);for(const frame of run.frames)frame.states=frame.states.slice(0,1);
+ const risk=evaluateScenarioRisk(run);
+ assert.equal(risk.status,'evaluated');assert.equal(risk.baselineCollision,false);
+ assert.equal(risk.coverage.declaredTargetActors,0);assert.equal(risk.level,'none');
+ assert(risk.assumptions.some(s=>s.includes('unmodelled obstacles')));
+ const incomplete=structuredClone(run);incomplete.ended=false;
+ assert.equal(evaluateScenarioRisk(incomplete).status,'inconclusive');
+ const missing=structuredClone(run);missing.frames[2].states=[];
+ assert.equal(evaluateScenarioRisk(missing).status,'inconclusive');
+ const invalid=structuredClone(run);delete invalid.entities[0].dimensions;
+ assert.equal(evaluateScenarioRisk(invalid).status,'inconclusive');
+});
+
+test('slow rear closure in a moving traffic stream retains a bounded first collision and braking failure',()=>{
+ const hit=10.013,gap=4+.8*hit,run={ego:'Ego',ended:true,duration:25,entities:[entity('Ego'),entity('Follower')],frames:Array.from({length:501},(_,i)=>{const t=i/20;return {time:t,states:[state('Ego',10*t,{speed:10}),state('Follower',-gap+10.8*t,{speed:10.8})]};})};
+ const risk=evaluateScenarioRisk(run,{deceleration:6,reactionTime:.2});
+ assert.equal(risk.status,'evaluated');assert.equal(risk.baselineCollision,true);
+ assert(Math.abs(risk.firstCollisionTime-hit)<=.001);
+ assert.equal(risk.coverage.uncertainIntervals.length,0);
+ assert(risk.trials.every(t=>t.available&&t.avoided===false));
+ // Adding common translation cannot alter baseline OBB contact time.
+ const shifted=structuredClone(run);for(const f of shifted.frames)for(const s of f.states){s.position[0]+=30*f.time;s.speed+=30;}
+ const translated=evaluateScenarioRisk(shifted,{deceleration:6,reactionTime:.2});
+ assert(Math.abs(translated.firstCollisionTime-risk.firstCollisionTime)<=.001);
+});
+
 test('braking before the captured start is unavailable, never credited as avoidance',()=>{
  const risk=evaluateScenarioRisk(rearEnd({collision:.5,duration:3}));
  assert.equal(risk.baselineCollision,true);assert.equal(risk.status,'inconclusive');assert.equal(risk.level,'unknown');assert.equal(risk.requiredLeadTime,null);

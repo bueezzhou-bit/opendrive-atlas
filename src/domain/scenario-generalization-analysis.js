@@ -1,3 +1,4 @@
+import {canonicalAnalysisUnit} from './scenario-analysis-units.js';
 import {MAX_GENERALIZATION_ENTRIES} from './scenario-generalization-budget.js';
 import {brakingReferenceOutcome} from './scenario-braking-comparison.js';
 
@@ -24,7 +25,7 @@ function groupLabel(group,index){
 }
 function dimension(input){
  if(!input||typeof input!=='object'||typeof input.id!=='string'||!input.id||input.id.length>8192||!finite(input.min)||!finite(input.max)||input.min>input.max)throw Error('分析参数需要唯一标识及有效设定范围。');
- const result={id:input.id,label:string(input.label,input.id),unit:string(input.unit),integer:input.integer===true,min:input.min,max:input.max,distribution:string(input.distribution,'unknown')};
+ const result={id:input.id,label:string(input.label,input.id),unit:canonicalAnalysisUnit(string(input.unit)),integer:input.integer===true,min:input.min,max:input.max,distribution:string(input.distribution,'unknown')};
  if(result.integer&&(!Number.isSafeInteger(result.min)||!Number.isSafeInteger(result.max)))throw Error('整数参数的分析范围需要安全整数。');
  if(input.distributionFingerprint!==undefined){if(typeof input.distributionFingerprint!=='string'||!input.distributionFingerprint||input.distributionFingerprint.length>256)throw Error('分析分布指纹无效。');result.distributionFingerprint=input.distributionFingerprint;}
  if(input.empiricalSupportCount!==undefined){if(!Number.isInteger(input.empiricalSupportCount)||input.empiricalSupportCount<0||input.empiricalSupportCount>1024)throw Error('经验分布支持数量无效。');result.empiricalSupportCount=input.empiricalSupportCount;}
@@ -51,6 +52,7 @@ function record(entry){
  const modelKeys=['deceleration','reactionTime','leadMin','leadMax','leadStep','maxSampleGap','timeTolerance','maxChecks'],comparison=entry.risk?.comparison,model=risk&&typeof risk==='object'?{baseline:{model:string(entry.risk?.baseline?.model,'recorded-ego-motion-v1'),speedPolicy:string(entry.risk?.baseline?.speedPolicy,'recorded-timed-motion')},...Object.fromEntries(modelKeys.filter(key=>finite(risk[key])).map(key=>[key,risk[key]])),comparison:comparison?{model:string(comparison.model),deceleration:scalar(comparison.deceleration),options:Object.fromEntries(modelKeys.filter(key=>finite(comparison.options?.[key])).map(key=>[key,comparison.options[key]]))}:{model:'legacy-single-braking'}}:null;
  const coveragePlan=entry.coveragePlan;if(coveragePlan&&(coveragePlan.model!=='pairwise-bins-v1'||!Number.isInteger(coveragePlan.bins)||coveragePlan.bins<2||coveragePlan.bins>12||!finite(coveragePlan.target)||coveragePlan.target<=0||coveragePlan.target>1||!Array.isArray(coveragePlan.criticalDimensions)||![0,3].includes(coveragePlan.criticalDimensions.length)||new Set(coveragePlan.criticalDimensions).size!==coveragePlan.criticalDimensions.length||coveragePlan.criticalDimensions.some(id=>!dimensions.some(d=>d.id===id))))throw Error('组合覆盖目标快照无效');
  const configuration={source:string(entry.sourceFingerprint)||'unknown-source:'+entry.id,sourceRevision:scalar(entry.sourceRevision),mapRevision:scalar(entry.mapRevision),routeRevision:scalar(entry.routeRevision),dimensions:dimensions.map(({label,...d})=>d),constraints,unknownConstraintBatch:constraints===null?string(entry.batchId)||entry.id:null,unknownDistributionBatch:dimensions.some(d=>d.distribution==='empirical'&&!d.values&&!d.distributionFingerprint)?string(entry.batchId)||entry.id:null,riskModel:model,coveragePlan:coveragePlan?{model:coveragePlan.model,bins:coveragePlan.bins,target:coveragePlan.target,criticalDimensions:[...coveragePlan.criticalDimensions].sort()}:null};
+ if(entry.functional?.evaluation?.policyVersion===3)configuration.classification={model:'dual-braking-exclusive-v2',planId:string(entry.functional.planId)};
  // Label changes do not change parameter semantics. Units, model and revisions do.
  const key=stable(configuration),groupId='group-'+hash(key)+hash(key,2246822519);
  return {entry,dimensions,constraints,key,groupId};
@@ -103,12 +105,12 @@ function jointDistribution(records,axes,bins){
 }
 // Parameter coverage is independent of braking models and sampling distributions.
 // Use saved configured bounds, never observed extrema, for a common comparison grid.
-function aggregateDimensions(records,warnings){
- const definitions=new Map();for(const item of records)for(const d of item.dimensions){if(!definitions.has(d.id))definitions.set(d.id,[]);definitions.get(d.id).push({d,source:string(item.entry.sourceFingerprint)||'unknown:'+item.entry.id});}
- const result=[];for(const [id,items]of definitions){const first=items[0].d;if(items.some(item=>item.source!==items[0].source||item.d.unit!==first.unit||item.d.integer!==first.integer)){warnings.push(`参数“${first.label}”存在来源或单位冲突，未混入统一网格；可选择原分析组查看。`);continue;}
+function aggregateDimensions(records,warn){
+ const definitions=new Map();for(const item of records)for(const d of item.dimensions){if(!definitions.has(d.id))definitions.set(d.id,[]);definitions.get(d.id).push({d,groupId:item.groupId,source:string(item.entry.sourceFingerprint)||'unknown:'+item.entry.id});}
+ const result=[];for(const [id,items]of definitions){const first=items[0].d;if(items.some(item=>item.source!==items[0].source||item.d.unit!==first.unit||item.d.integer!==first.integer)){const variants=[...new Map(items.map(({d,source})=>[stable({source,unit:d.unit,integer:d.integer}),{source,unit:d.unit,integer:d.integer}])).values()];warn('parameter-conflict',`参数“${first.label}”存在来源或单位冲突，未混入统一网格；可选择原分析组查看。`,{parameterId:id,label:first.label,groupIds:[...new Set(items.map(item=>item.groupId))],variants:variants.slice(0,12),variantCount:variants.length});continue;}
   const min=Math.min(...items.map(item=>item.d.min)),max=Math.max(...items.map(item=>item.d.max)),mixed=items.some(item=>stable(item.d)!==stable(first));result.push({...first,id,min,max,distribution:mixed?'mixed':first.distribution,aggregation:'configured-envelope'});
  }
- if(result.length>12)warnings.push('跨组参数超过 12 个，当前展示前 12 个；其余参数可选择原分析组查看。');return result.slice(0,12).sort((a,b)=>compareText(a.id,b.id));
+ if(result.length>12)warn('dimension-limit','跨组参数超过 12 个，当前展示前 12 个；其余参数可选择原分析组查看。');return result.slice(0,12).sort((a,b)=>compareText(a.id,b.id));
 }
 function riskStatistics(records){
  const riskCounts=Object.fromEntries(levels.map(level=>[level,0])),brakingCounts=Object.fromEntries(['red','orange','green','none','unknown'].map(level=>[level,0])),complexityCounts=Object.create(null),rarities=[];
@@ -135,18 +137,23 @@ export function analyzePreparedGeneralization(prepared,options={}){
  const scope=records.filter(({entry})=>(statusFilter==='all'||status(entry)===statusFilter)&&(inclusionFilter==='all'||inclusion(entry)===inclusionFilter)&&(batch==='all'||String(entry.batchId??'unbatched')===String(batch))),filtered=scope.filter(({entry})=>kind==='all'||entry.kind===kind);
  const groupMap=new Map();for(const item of filtered){if(!groupMap.has(item.key))groupMap.set(item.key,{id:item.groupId,records:[]});groupMap.get(item.key).records.push(item);}
  const groups=[...groupMap.values()].map((group,index)=>({id:group.id,label:groupLabel(group,index),count:group.records.length})),requestedGroup=options.groupId??'all',groupId=options.fallbackGroup===true&&requestedGroup!=='all'&&!groups.some(g=>g.id===requestedGroup)?'all':requestedGroup;
- const cohort=groupId==='all'?filtered:filtered.filter(item=>item.groupId===groupId),currentGroups=new Set(cohort.map(item=>item.groupId)),comparable=currentGroups.size===1,warnings=[];
- if(currentGroups.size>1)warnings.push('跨组统计使用同源、同单位参数的原设定范围并集作为统一分析区间；分布是最终结果的观测频数，不代表原采样分布或生成目标达标率。不同制动模型的结论仍保留在原记录中。');
- if(!cohort.length)warnings.push('当前筛选没有可分析的结果。');
- if(cohort.some(item=>item.constraints===null))warnings.push('部分批次未保存完整组合约束；网格仅表示设定范围，不代表已验证的可行参数空间。');
- if(cohort.some(({entry})=>entry.provenance?.search))warnings.push('反馈搜索及准入筛选改变了抽样分布；观测频数不代表真实交通或事故发生概率。');
- const definitionScope=groupId==='all'?scope:scope.filter(item=>item.groupId===groupId),definitions=groupId==='all'?aggregateDimensions(definitionScope,warnings):(definitionScope[0]?.dimensions??[]),ranges=options.ranges??{};if(!ranges||typeof ranges!=='object'||Array.isArray(ranges)||Object.keys(ranges).length>12)throw Error('自定义分析范围最多 12 项。');
- const dimensions=definitions.map(d=>ranged(d,ranges));if(comparable&&!dimensions.length)warnings.push('该分析组缺少已保存的采样维度和设定范围，不能从观测最小最大值反推覆盖分母。');
+ const cohort=groupId==='all'?filtered:filtered.filter(item=>item.groupId===groupId),currentGroups=new Set(cohort.map(item=>item.groupId)),comparable=currentGroups.size===1,warnings=[],issues=[];
+ const warn=(code,message,details={})=>{warnings.push(message);issues.push({code,message,...details});};
+ const unitAliases=new Map();for(const {entry}of cohort)for(const d of entry.dimensions){const original=string(d.unit),canonical=canonicalAnalysisUnit(original);if(original!==canonical)unitAliases.set(original,canonical);}if(unitAliases.size)warn('unit-aliases','明确等价的单位写法已自动统一用于本页统计；原场景文件和参数数值保持不变。',{aliases:[...unitAliases].map(([from,to])=>({from,to}))});
+ if(currentGroups.size>1)warn('cross-group','跨组统计使用同源、同单位参数的原设定范围并集作为统一分析区间；分布是最终结果的观测频数，不代表原采样分布或生成目标达标率。不同制动模型的结论仍保留在原记录中。');
+ if(!cohort.length)warn('empty-filter','当前筛选没有可分析的结果。');
+ if(cohort.some(item=>item.constraints===null))warn('missing-constraints','部分批次未保存完整组合约束；网格仅表示设定范围，不代表已验证的可行参数空间。');
+ if(cohort.some(({entry})=>entry.provenance?.search))warn('feedback-frequency','反馈搜索及准入筛选改变了抽样分布；观测频数不代表真实交通或事故发生概率。');
+ const definitionScope=groupId==='all'?scope:scope.filter(item=>item.groupId===groupId),definitions=groupId==='all'?aggregateDimensions(definitionScope,warn):(definitionScope[0]?.dimensions??[]),ranges=options.ranges??{};if(!ranges||typeof ranges!=='object'||Array.isArray(ranges)||Object.keys(ranges).length>12)throw Error('自定义分析范围最多 12 项。');
+ const dimensions=definitions.map(d=>ranged(d,ranges));if(comparable&&!dimensions.length)warn('missing-dimensions','该分析组缺少已保存的采样维度和设定范围，不能从观测最小最大值反推覆盖分母。');
  let axisIds=options.axes??dimensions.slice(0,2).map(d=>d.id);if(options.resolveAxes===true){const requested=Array.isArray(options.axes)?options.axes:[],used=new Set(),count=options.axisCount===3?3:2;axisIds=Array.from({length:Math.min(count,dimensions.length)},(_,i)=>{const chosen=dimensions.find(d=>d.id===requested[i]&&!used.has(d.id))??dimensions.find(d=>!used.has(d.id));used.add(chosen.id);return chosen.id;});}if(!Array.isArray(axisIds)||axisIds.length>3||new Set(axisIds).size!==axisIds.length||axisIds.some(id=>typeof id!=='string'))throw Error('联合分布需要至多三个不同参数。');
  const byId=new Map(dimensions.map(d=>[d.id,d]));if(axisIds.some(id=>!byId.has(id)))throw Error('联合分布包含当前分析组不存在或语义冲突的参数。');
  const marginalReports=dimensions.map(d=>marginal(cohort,d,bins,boundaryRatio)),joint=jointDistribution(cohort,axisIds.map(id=>byId.get(id)),bins),categories=[...kinds].map(kind=>{const rows=cohort.filter(item=>item.entry.kind===kind);return {kind,summary:summary(rows),marginal:dimensions.map(d=>marginal(rows,d,bins,boundaryRatio)),joint:jointDistribution(rows,axisIds.map(id=>byId.get(id)),bins)};});
- if(joint){warnings.push('联合指标为预设矩形范围的网格占用率；空网格可能受约束限制，不能直接认定为待补齐的可行场景。');if(joint.sampleCount<joint.total)warnings.push('参与联合分析的样本数少于网格数，请结合样本量和分箱数量解读稀疏区域。');}
- if(marginalReports.some(item=>item.missing||item.outOfRange))warnings.push('缺失、无效或超出分析范围的取值已单独计数，未夹入边界分箱。');
+ if(joint){warn('rectangular-grid','联合指标为预设矩形范围的网格占用率；空网格可能受约束限制，不能直接认定为待补齐的可行场景。');if(joint.sampleCount<joint.total)warn('sparse-grid','参与联合分析的样本数少于网格数，请结合样本量和分箱数量解读稀疏区域。');}
+ if(marginalReports.some(item=>item.missing||item.outOfRange)){
+  const affected=new Set(),parameters=marginalReports.filter(item=>item.missing||item.outOfRange).map(d=>{for(const {entry}of cohort){const index=binIndex(own(entry.values,d.id)?entry.values[d.id]:undefined,d,bins);if(index===null||index<0)affected.add(entry.id);}return {id:d.id,label:d.label,missing:d.missing,outOfRange:d.outOfRange};});
+  warn('invalid-values','缺失、无效或超出分析范围的取值已单独计数，未夹入边界分箱。',{parameters,affectedIds:[...affected],customRanges:Object.keys(ranges).length>0});
+ }
  let displayed=cohort.map(item=>item.entry);const selection=options.selection;
  if(selection!==undefined&&selection!==null){
   if(selection.kind!==undefined){if(!kinds.has(selection.kind))throw Error('图表场景类型筛选无效。');displayed=displayed.filter(entry=>entry.kind===selection.kind);}
@@ -154,7 +161,7 @@ export function analyzePreparedGeneralization(prepared,options={}){
   else if(typeof selection.dimensionId==='string'&&Number.isInteger(selection.bin)){const report=marginalReports.find(item=>item.id===selection.dimensionId);if(!report||selection.bin<0||selection.bin>=report.bins)throw Error('分箱筛选不属于当前分析参数。');ids=new Set(report.entryIds[selection.bin]);}
   else throw Error('图表筛选无效。');displayed=displayed.filter(entry=>ids.has(entry.id));
  }
- return {groups,groupId,entries:displayed,cohortEntries:cohort.map(item=>item.entry),dimensions,summary:summary(cohort),marginal:marginalReports,joint,categories,...riskStatistics(cohort),warnings};
+ return {groups,groupId,entries:displayed,cohortEntries:cohort.map(item=>item.entry),dimensions,summary:summary(cohort),marginal:marginalReports,joint,categories,...riskStatistics(cohort),warnings,issues};
 }
 
 

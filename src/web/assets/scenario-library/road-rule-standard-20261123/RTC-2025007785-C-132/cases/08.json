@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-132-08",
+  "requirementId": "RTC-2025007785-C-132",
+  "templateId": "rule-RR-062",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 39,
+    "printedPage": 35,
+    "table": "C.1",
+    "row": 10,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十八条",
+    "legalTextFragment": "在没有中心隔离设施或者没有中心线的道路上，机动车遇相对方向来车时应当遵守下列规定：（一）减速靠右行驶，并与其他车辆、行人保持必要的安全距离；（二）在有障碍的路段，无障碍的一方先行；但有障碍的一方已驶入障碍路段而无障碍的一方未驶入时，有障碍的一方先行；（三）在狭窄的坡路，上坡的一方先行；但下坡的一方已行至中途而上坡的一方未上坡时，下坡的一方先行；（四）在狭窄的山路，不靠山体的一方先行；（五）夜间会车应当在距相对方向来车150米以外改用近光灯，在窄路、窄桥与非机动车会车时应当使用近光灯。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "夜间会车",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-132/cases/08.xosc",
+  "map": "road-rules/RR-062/map.xodr",
+  "catalogs": [
+    "road-rules/RR-062/RuleActors.xosc"
+  ],
+  "sceneSha256": "9a5b0a8f9a79a4926468883b7f335987aa4ce747b80fa4f7c59150a13df8fb89",
+  "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+  "duration": 26,
+  "compatibilityNote": "tailLights requires OpenSCENARIO 1.4; original source retained unchanged"
+}

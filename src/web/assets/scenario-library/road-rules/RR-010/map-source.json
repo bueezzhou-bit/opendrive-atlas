@@ -1,0 +1,23 @@
+{
+  "sourceId": "curve_r100",
+  "sourceType": "scenario",
+  "sourceName": "curve_r100.xodr",
+  "sourceSha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f",
+  "id": "RR-010",
+  "reason": "内置曲线路段急弯子情况；在容易发生危险的路段行驶",
+  "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+  "sceneSha256": "e8b29f3ae67ed6bab5fb59bcec7aca6b6586a8337ad191e2e1134a93d6bb5ec8",
+  "roadIds": [
+    "0"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

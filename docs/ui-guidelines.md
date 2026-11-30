@@ -22,3 +22,11 @@ For future UI changes, inspect the affected page with representative content at 
 
 
 Library cards use equal visual/information tracks at each selected card size. The asset dashboard uses two compact summary groups: 28 px total numerals, 11 px secondary counts and 10 px state notes. Chart title, toggles and 28/30 px interval selector share a row when space permits; legend and groups wrap on narrow screens. Keep summary and the complete 200 px plot in the desktop first viewport, with the inventory table continuing below. Do not return to separate full-size cards or vertical large numerals for every subcount.
+
+## Right-side tool defaults
+
+道路编辑、绘制与移动、导入模板、GIS、场景编辑每次从入口新打开时默认吸附右侧。仍可手动取消吸附或拖动；恢复浮动的窗口须置于其余吸附窗口上方。关闭后再次打开恢复默认吸附。已以隔离浏览器验证五个入口、标签切换、浮动与重开，以及桌面/390px边界；证据为 D:/Atlas-runtime/database-20261101/default-docking-ui.mjs 和 default-docking.png。
+
+## Analysis guidance
+
+Analysis hints start collapsed as a compact summary. Group repeated parameter conflicts into one actionable card, with bounded source/unit evidence, original-group selection and explicit manual steps. Distinguish statistical cautions from damaged scenarios. Exact declared unit aliases can be normalized for statistics; unknown units, source changes and different scales cannot be guessed or silently merged. Affected-row filters, restoring configured analysis bounds and changing view bins affect only the current analysis. They do not repair archived inputs or change generation targets. Keep original records and genuine evidence gaps visible.

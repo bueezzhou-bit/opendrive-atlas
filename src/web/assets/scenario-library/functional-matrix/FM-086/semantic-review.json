@@ -1,0 +1,48 @@
+{
+  "id": "FM-086",
+  "title": "地下停车场 · 泊出并入通道",
+  "unitId": "fu-20260524-020",
+  "mode": "park-out",
+  "contexts": [
+    "车位泊出",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "d0cae0ddde63a430f3298d889a90a7618d36252f42c3565c948cf41d149037d7",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "c7e1c94d30a307917aa719cf0bc7c1bca8c95fe39ff43b873483a6408a049616",
+  "replaySha256": "ec467f7610927be4c22a075799c99df055a4099903af5d216759e2daf9266296",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

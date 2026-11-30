@@ -1,0 +1,102 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-148-07",
+  "requirementId": "RTC-2025007785-C-148",
+  "templateId": "rule-standard-RTC-2025007785-C-148",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 40,
+    "printedPage": 36,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十条",
+    "legalTextFragment": "机动车倒车时，应当察明车后情况，确认安全后倒车。不得在铁路道口、交叉路口、单行路、桥梁、急弯、陡坡或者隧道中倒车。"
+  },
+  "title": "道路倒车环境观察与操纵",
+  "parameters": {
+    "RuleSpeedFactor": 0.97
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-148/cases/07.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-148/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-148/RuleActors.xosc"
+  ],
+  "sceneSha256": "e13a9af047d58451244c81f3f7e15fd27988ce13ab6a10bc051eebcc2f43b716",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-067",
+  "localPlan": {
+    "id": "RTC-2025007785-C-148",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "道路倒车环境观察与操纵",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "344ae47f9f45ee2ba6c41eaba670af250565f8f768ec35d9892f2b12ccf9bb96",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_reverseClearance": [
+        {
+          "time": 0,
+          "value": "confirmed-local"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "reverse-complete"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "道路倒车环境观察与操纵：倒车",
+    "sceneSha256": "56ab9930bc16a47ad11fb50d5347a38657e96a922a1b94b504ce629df183eea3",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "e13a9af047d58451244c81f3f7e15fd27988ce13ab6a10bc051eebcc2f43b716",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

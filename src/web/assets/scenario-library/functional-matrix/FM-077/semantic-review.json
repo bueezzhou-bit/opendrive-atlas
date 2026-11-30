@@ -1,0 +1,48 @@
+{
+  "id": "FM-077",
+  "title": "露天停车场 · 斜列车位泊入",
+  "unitId": "fu-20260524-019",
+  "mode": "park-angle",
+  "contexts": [
+    "车位泊入",
+    "露天停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "whole-car-inside-oriented-target-bay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "255be65da101b98455fa4e9dde226ab79e1e67b154fa9acdb0ede88e3996664f",
+  "mapSha256": "4a0fee49114308892d0b26f632ccc64fdf621a82bd41111db96c2d2970d152ba",
+  "planSha256": "378300fabd6b23731528678d2d38e22d88ff7031bfd5145225180c5b93b1c2bd",
+  "replaySha256": "dcc91e95a48138f0d92d5a29da58f77a18cf1ed506596a3aa1d7acb0b1e45d42",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

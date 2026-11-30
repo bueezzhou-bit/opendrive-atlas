@@ -1,0 +1,31 @@
+{
+  "scope": "24 input replays reviewed across three contact sheets; original state inputs and stationary obstacles visible",
+  "ids": [
+    "FC-002-006",
+    "FC-029-003",
+    "FC-029-004",
+    "FC-030-001",
+    "FC-030-002",
+    "FC-030-003",
+    "FC-030-004",
+    "FC-030-005",
+    "FC-031-002",
+    "FC-031-003",
+    "FC-032-003",
+    "FC-036-001",
+    "FC-036-002",
+    "FC-036-003",
+    "FC-029-001",
+    "FC-029-002",
+    "FC-031-001",
+    "FC-032-001",
+    "FC-032-002",
+    "FC-033-001",
+    "FC-033-002",
+    "FC-034-001",
+    "FC-035-001",
+    "FC-035-002"
+  ],
+  "reviewedAt": "2026-11-15T21:48:51.6781118+08:00",
+  "passed": true
+}

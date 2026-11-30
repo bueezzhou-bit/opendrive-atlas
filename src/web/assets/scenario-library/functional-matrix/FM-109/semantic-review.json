@@ -1,0 +1,37 @@
+{
+  "id": "FM-109",
+  "title": "转向干预输入",
+  "unitId": "fu-20260524-032",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "4d9e8e43ee4196f276c70be6801a97be7de5e5220596512cebb054f4d5f6c2ab",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "7975fb8096a39dda96e5075c7572ada696db92c1b80387f5908430738886ba96",
+  "replaySha256": "84b2780ee26a23747f508b1f358638be383ad04bffe4cda9ad6cb834006ea641",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

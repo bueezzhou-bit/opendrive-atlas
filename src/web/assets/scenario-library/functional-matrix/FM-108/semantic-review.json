@@ -1,0 +1,37 @@
+{
+  "id": "FM-108",
+  "title": "制动干预输入",
+  "unitId": "fu-20260524-032",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "d892bcf80e059b06b1e60371cb3761d0149d1d757f6c81e9fd3be4e757d894e7",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "c32003851252d1868e1875915cd045b2d3b1e34797c80fdd81eaaa2d43b8bb05",
+  "replaySha256": "18923c2efc3c3ccedbbcb814a2ebc5874cfb2b56add6186339d7e7ff0bd098c7",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

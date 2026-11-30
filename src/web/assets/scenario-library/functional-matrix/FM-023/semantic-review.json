@@ -1,0 +1,37 @@
+{
+  "id": "FM-023",
+  "title": "路口开口掉头",
+  "unitId": "fu-20260524-006",
+  "mode": "u-junction",
+  "contexts": [
+    "掉头通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "6c38513e61b4a5eb994e8d9af7da753ecb2e4ab4b303934265c7147bf355a335",
+  "mapSha256": "8e69c6ffbad5bfbc086b56ba4fd7d16a6adc228382ad9d15b49833c87f399b0c",
+  "planSha256": "0c0416f42e83b22402e6292758403f945a17cc40d6b2d2476f44512ca7b9b5af",
+  "replaySha256": "9ca3c667b02fd8f21aaba539af06fb3c8a562d236af2847f35f5673413e7736e",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

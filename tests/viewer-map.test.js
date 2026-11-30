@@ -5,6 +5,14 @@ import { readMapStream, sampleViewerRoad, surfacePoint } from '../src/domain/vie
 
 const road='<road id="1" name="测试 &amp; 曲线" length="20" junction="-1"><planView><geometry s="0" x="1000000" y="2000000" hdg="0" length="20"><paramPoly3 aU="0" bU="20" cU="0" dU="0" aV="0" bV="0" cV="0" dV="0" pRange="normalized"/></geometry></planView><elevationProfile><elevation s="0" a="100" b="0.1" c="0" d="0"/></elevationProfile><lateralProfile/><lanes><laneOffset s="0" a="1" b="0" c="0" d="0"/><laneSection s="0"><right><lane id="-1" type="driving"><width sOffset="0" a="3" b="0.1" c="0" d="0"/><roadMark sOffset="0" type="solid" color="white"/></lane></right></laneSection></lanes><objects/><signals/></road>';
 async function* chunks(text,size=19){for(let i=0;i<text.length;i+=size)yield text.slice(i,i+size);}
+
+test('road surface normals face above both lane sides regardless of heading or driving rule',async()=>{
+ for(const rule of ['RHT','LHT'])for(const heading of [0,Math.PI/2,Math.PI]){
+  const xml=`<OpenDRIVE><road id="normal" rule="${rule}" length="20" junction="-1"><planView><geometry s="0" x="0" y="0" hdg="${heading}" length="20"><line/></geometry></planView><elevationProfile><elevation s="0" a="0" b=".03" c="0" d="0"/></elevationProfile><lateralProfile><superelevation s="0" a=".1" b="0" c="0" d="0"/></lateralProfile><lanes><laneSection s="0"><left><lane id="1" type="driving"><width sOffset="0" a="3" b="0" c="0" d="0"/></lane></left><center><lane id="0" type="none"/></center><right><lane id="-1" type="driving"><width sOffset="0" a="3" b="0" c="0" d="0"/></lane></right></laneSection></lanes></road></OpenDRIVE>`;
+  let road;await readMapStream(chunks(xml),r=>road=r);const mesh=sampleViewerRoad(road,2);
+  for(let i=0;i<mesh.positions.length;i+=9){const p=mesh.positions,u=[0,1,2].map(k=>p[i+3+k]-p[i+k]),v=[0,1,2].map(k=>p[i+6+k]-p[i+k]);assert(u[2]*v[0]-u[0]*v[2]>0,`${rule} heading ${heading}, triangle ${i/9}`);}
+ }
+});
 test('stream parser waits for mesh consumers and propagates their failures',async()=>{
  const events=[];
  await readMapStream(chunks(`<OpenDRIVE>${road}${road.replace('id="1"','id="2"')}</OpenDRIVE>`,100000),async r=>{

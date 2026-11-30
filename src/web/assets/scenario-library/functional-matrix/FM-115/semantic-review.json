@@ -1,0 +1,37 @@
+{
+  "id": "FM-115",
+  "title": "决策状态变化输入",
+  "unitId": "fu-20260524-035",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "ae6051fd86aeba3176e756c5557507419bab9d67832965ed370d8f99023c180c",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "04c4304674fe7285880d01b379bfce752abf67bb078bfa89f30a40aba6a07450",
+  "replaySha256": "0467e3832aa2575b3c93187cd78cbf2f55a6a78f48ed41de46eea7232657d012",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

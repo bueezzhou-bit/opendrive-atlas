@@ -1,3 +1,4 @@
+import {signalProgramColor} from '../domain/scenario-signals.js';
 const keys=['red','yellow','green'];
 const names={red:'红灯',yellow:'黄灯',green:'绿灯'};
 
@@ -10,7 +11,7 @@ export function sourceSignalTimeline(run,id){
   if(changes.at(-1)?.start===frame.time)changes.pop();changes.push({start:frame.time,state});
  }
  if(!changes.length||changes[0].start>0)changes.unshift({start:0,state:undefined});
- return changes.map((change,index)=>{const color=run.signalProgram?.colors?.[change.state],colors=color?keys.filter(k=>color[k]===true):[],flashing=color?colors.filter(k=>color.flashing?.includes(k)):[],unknown=!color;
+ return changes.map((change,index)=>{const color=signalProgramColor(run.signalProgram,id,change.state),colors=color?keys.filter(k=>color[k]===true):[],flashing=color?colors.filter(k=>color.flashing?.includes(k)):[],unknown=!color;
   return {start:change.start,duration:(changes[index+1]?.start??end)-change.start,colors,flashing,unknown,state:change.state,
    label:unknown?(change.state===undefined?'未记录':`未识别：${change.state}`):colors.length?colors.map(k=>names[k]+(flashing.includes(k)?'闪烁':'')).join(' + '):'全灭',period:flashing.length?1:null};
  }).filter(phase=>phase.duration>1e-8);

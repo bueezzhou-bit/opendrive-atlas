@@ -1,0 +1,568 @@
+{
+  "id": "RO-004-nominal-011",
+  "templateId": "unit-standard-20261123-ro-004",
+  "requirementId": "RO-004",
+  "title": "环岛内跟车与换道",
+  "kind": "nominal",
+  "source": {
+    "kind": "roundabout",
+    "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+    "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+    "bytes": 1075245,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/RO-004/cases/RO-004-nominal-011.xosc",
+  "map": "functional-unit-standards-20261123/RO-004/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/RO-004/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "d5f49d50aeebc125fec18c0213790817ef9b95962e491cea6efe13746cb76207",
+  "mapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "102.5",
+    "StudyVisibilityM": "3000",
+    "StudyFriction": "0.8",
+    "StudyArrival": "5.75",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 102.5,
+    "parameter:StudyVisibilityM": 3000,
+    "parameter:StudyFriction": 0.8,
+    "parameter:StudyArrival": 5.75,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-RO-004-nominal",
+    "index": 11,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "92dd4a0382a6b171",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "RO-004",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+      "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+      "clause": "6.4",
+      "block": 271,
+      "parameterTableBlock": 280
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20.000000000000057,
+    "actors": [
+      {
+        "name": "Circulating",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "60003",
+      "60002",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 20.000000000000057,
+    "expectStationary": false,
+    "sceneSha256": "3b40a0ec9cf68fa1f8c521f827d60d416869bc5134e2f4a2db8accc7537f5a0c",
+    "mapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 17,
+      "group": "环岛通行",
+      "title": "环岛内跟车通行",
+      "mode": "round-follow"
+    },
+    "title": "环岛内跟车与换道",
+    "sourceRequirement": {
+      "id": "RO-004",
+      "kind": "roundabout",
+      "ordinal": 4,
+      "title": "环岛内跟车与换道",
+      "sourceTitle": "环岛内跟车与换道场景",
+      "clause": "6.4",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 271,
+      "description": "试验道路为四进口双车道环岛。前车减速工况中，试验车辆在外侧车道跟随目标车辆，目标车辆在规定位置减速。相邻车辆切入工况中，目标车辆由内侧车道切入试验车辆所在车道。试验车辆换道工况中，试验车辆在内侧车道行驶，目标车辆在外侧车道行驶，试验车辆经白色虚线路段换至外侧车道并从指定出口驶出。分别设置出口前有换道间隙、无换道间隙工况；无间隙时继续环行，在下一圈提供换道间隙。三种工况分别试验。场景参数按表4取值。典型布置见图4。车间时距在前车开始减速或目标车辆切入完成时设置。换道工况的目标车辆速度、初始纵向间距及间隙出现位置在试验方案中确定。",
+      "descriptionBlock": 273,
+      "parameterTableBlock": 280,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "工况",
+          "前车减速、相邻车辆切入、试验车辆换道"
+        ],
+        [
+          "2",
+          "目标车辆类型",
+          "乘用车、客车、货车、摩托车"
+        ],
+        [
+          "3",
+          "车间时距",
+          "1.5 s、2.0 s、3.0 s"
+        ],
+        [
+          "4",
+          "前车减速度",
+          "2 m/s²、4 m/s²"
+        ],
+        [
+          "5",
+          "换道目标车辆相对位置",
+          "右前方、右侧、右后方"
+        ],
+        [
+          "6",
+          "出口前换道间隙",
+          "有、无"
+        ],
+        [
+          "7",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h"
+        ],
+        [
+          "8",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "9",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "10",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 271,
+          "text": "6.4　环岛内跟车与换道场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 272,
+          "text": "6.4.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 273,
+          "text": "试验道路为四进口双车道环岛。前车减速工况中，试验车辆在外侧车道跟随目标车辆，目标车辆在规定位置减速。相邻车辆切入工况中，目标车辆由内侧车道切入试验车辆所在车道。试验车辆换道工况中，试验车辆在内侧车道行驶，目标车辆在外侧车道行驶，试验车辆经白色虚线路段换至外侧车道并从指定出口驶出。分别设置出口前有换道间隙、无换道间隙工况；无间隙时继续环行，在下一圈提供换道间隙。三种工况分别试验。场景参数按表4取值。典型布置见图4。车间时距在前车开始减速或目标车辆切入完成时设置。换道工况的目标车辆速度、初始纵向间距及间隙出现位置在试验方案中确定。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 274,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 275,
+          "text": "图4　环岛内跟车与换道场景（跟车及切入）示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 276,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 277,
+          "text": "6.4.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 278,
+          "text": "表4为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 279,
+          "text": "表4　环岛内跟车与换道场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 281,
+          "text": "6.4.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 282,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 283,
+          "text": "a)　试验车辆完成前车减速或切入后的跟车观察，或完成预设换道，并从指定出口驶出；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 284,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 285,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-061/scene.xosc",
+      "sha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ro-004",
+    "id": "RO-004",
+    "sourceSceneSha256": "3b40a0ec9cf68fa1f8c521f827d60d416869bc5134e2f4a2db8accc7537f5a0c",
+    "sourceMapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "sourceRequirement": {
+      "id": "RO-004",
+      "kind": "roundabout",
+      "ordinal": 4,
+      "title": "环岛内跟车与换道",
+      "sourceTitle": "环岛内跟车与换道场景",
+      "clause": "6.4",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 271,
+      "description": "试验道路为四进口双车道环岛。前车减速工况中，试验车辆在外侧车道跟随目标车辆，目标车辆在规定位置减速。相邻车辆切入工况中，目标车辆由内侧车道切入试验车辆所在车道。试验车辆换道工况中，试验车辆在内侧车道行驶，目标车辆在外侧车道行驶，试验车辆经白色虚线路段换至外侧车道并从指定出口驶出。分别设置出口前有换道间隙、无换道间隙工况；无间隙时继续环行，在下一圈提供换道间隙。三种工况分别试验。场景参数按表4取值。典型布置见图4。车间时距在前车开始减速或目标车辆切入完成时设置。换道工况的目标车辆速度、初始纵向间距及间隙出现位置在试验方案中确定。",
+      "descriptionBlock": 273,
+      "parameterTableBlock": 280,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "工况",
+          "前车减速、相邻车辆切入、试验车辆换道"
+        ],
+        [
+          "2",
+          "目标车辆类型",
+          "乘用车、客车、货车、摩托车"
+        ],
+        [
+          "3",
+          "车间时距",
+          "1.5 s、2.0 s、3.0 s"
+        ],
+        [
+          "4",
+          "前车减速度",
+          "2 m/s²、4 m/s²"
+        ],
+        [
+          "5",
+          "换道目标车辆相对位置",
+          "右前方、右侧、右后方"
+        ],
+        [
+          "6",
+          "出口前换道间隙",
+          "有、无"
+        ],
+        [
+          "7",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h"
+        ],
+        [
+          "8",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "9",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "10",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 271,
+          "text": "6.4　环岛内跟车与换道场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 272,
+          "text": "6.4.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 273,
+          "text": "试验道路为四进口双车道环岛。前车减速工况中，试验车辆在外侧车道跟随目标车辆，目标车辆在规定位置减速。相邻车辆切入工况中，目标车辆由内侧车道切入试验车辆所在车道。试验车辆换道工况中，试验车辆在内侧车道行驶，目标车辆在外侧车道行驶，试验车辆经白色虚线路段换至外侧车道并从指定出口驶出。分别设置出口前有换道间隙、无换道间隙工况；无间隙时继续环行，在下一圈提供换道间隙。三种工况分别试验。场景参数按表4取值。典型布置见图4。车间时距在前车开始减速或目标车辆切入完成时设置。换道工况的目标车辆速度、初始纵向间距及间隙出现位置在试验方案中确定。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 274,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 275,
+          "text": "图4　环岛内跟车与换道场景（跟车及切入）示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 276,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 277,
+          "text": "6.4.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 278,
+          "text": "表4为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 279,
+          "text": "表4　环岛内跟车与换道场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 281,
+          "text": "6.4.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 282,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 283,
+          "text": "a)　试验车辆完成前车减速或切入后的跟车观察，或完成预设换道，并从指定出口驶出；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 284,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 285,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "anchor": {
+      "time": 5.75,
+      "roadId": "60003",
+      "s": 41.94444444444401,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 5.055555555555991,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

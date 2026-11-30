@@ -1,5 +1,9 @@
 # Scenario library
 
+For the source-backed Chinese label display, English JSON keys, complete per-case sidecars and bundle export workflow, see [场景标签、中英对照与导出说明](scenario-tagging-20261124.md).
+
+For the approved engineering trait scores, generic simulation/physical recommendations, automatic assessment and JSON export, see [三性与测试方式评估](scenario-assessment-20261125-results.md).
+
 The library follows the Atlas editor's typography, brand glyph, colors and 62 px header. The former built-in-example select is now a library button. Following the user's density correction, the selector now controls actual card size (compact/standard/large), not page quantity. Compact is the default; columns adapt to viewport width. Cards reserve half their height for the schematic and half for description, tags and actions. Desktop compact/standard/large heights are 256/280/312 px, and narrow-screen heights are 264/288/320 px; the taller schematic means fewer complete rows fit at once. The sidebar is 150 px and the footer 38 px. Pagination is an independent 48-row rendering window, preserving all records and selections. Narrow windows adapt to one column.
 
 The shell fills the viewport without document scrolling. Only the focusable card-results region, including its pagination, scrolls vertically; the header, category area, search/filter controls, result count and footer stay fixed in their layout tracks. Filtering and page changes reset only this region. Wheel scrolling is contained, and keyboard PageDown works when the region is focused.
@@ -69,3 +73,38 @@ Validation uses isolated browser storage and explicitly synthetic archived scene
 ### 场景库导入前置条件（2026-10-31）
 
 从场景库向主页导入模板时，主页须已加载目标道路地图并完成主车路线规划。缺少地图或已规划路线时，场景库弹出对应提示，保持选中模板和主页原场景不变。异步读取模板后、替换源场景前再次核对目标地图和路线；目标发生变化则拒绝本次导入。此条件适用于场景库底部及详情中的导入入口，不改变手动导入本地 XOSC 的既有流程。
+
+## 持久补算统一入口（2026-11-01）
+
+模板具体场景页将“继续适配与评估”和“提交持久补算任务”合并为一个按钮，默认保存输入快照并提交持久任务，不再在本页启动临时补算。范围仍为当前模板、类型与搜索条件的全部分页；完成项跳过，已记录配置优先、缺失配置使用明确填写的补算设置。提交期间禁用重复点击；没有待补算项时禁用入口，参数无效时不提交。
+
+提交成功后显示任务编号及任务中心入口，关闭列表页不影响后台执行。快照保存和提交期间需等待成功提示；进度、暂停/继续、失败重试与结果同步在任务中心操作。页面不将尚未确认提交的任务显示为已执行。
+
+验证：8项相关后台回归通过。隔离浏览器与真实esmini流程验证单按钮、筛选、校验、重复点击保护、设置传递，以及提交后关闭列表页仍完成选中范围的适配和双制动评估、生成结果版本。证据：D:/Atlas-runtime/database-20261101/single-recovery-evidence.json、single-recovery-ui.log、single-recovery-regression.log、single-persistent-recovery.png。
+
+## 具体场景删除
+
+具体场景表格的每行操作提供“删除”。确认后，该记录从有效场景列表、模板数量、批次统计和积累趋势中移除；取消则保持不变。操作列固定在右侧，窄屏仍可使用预览、导出和删除。
+
+删除通过本机数据库的版本校验和事务提交，保留删除标记及原始资源，不等于释放磁盘空间。源模板、地图和已保存项目版本保留。过期补算、任务结果同步和自动归档不能重新收录同一已删除记录；其他未删除场景可继续保存。此入口暂不提供撤销。
+
+后台必须支持 `assetDeletion` 能力，旧服务不会仅在浏览器中执行删除。需先保存当前工作，再更新后台服务。验证使用隔离数据，未删除用户现有场景：616项回归通过；浏览器检查覆盖确认/取消、统计更新、新浏览器同步、过期写回保护及窄屏操作列。证据：D:/Atlas-runtime/database-20261101/delete-full-tests.log、delete-ui.log、delete-ui-evidence.json。
+
+
+## 四功能单元标准系列
+
+2026-11-24完成隧道、掉头、环岛、匝道四份附件的50个模板和2500例具体场景入库，每模板标称30例、危险10例、边缘10例。标签筛选“四功能单元标准系列”，可在详情核对标准原参数表、配置采样域和本次实际取值；点“场景50”进入具体场景看板。三类为工程模型分类，不表示真实ADS符合性通过。
+
+长回放的泛化参数改为分批展开，保留全部源维度；可点“继续展开参数”访问后续字段，恢复项目时会同时恢复首批之外的已保存配置。完整验证、模型边界、D盘分级场景包和使用步骤见[验收记录](functional-unit-standards-20261123-results.md)。
+
+## 功能单元与多轮自动泛化
+
+2026-11-24完成其余234个功能模板复核，为94个模板补齐940例危险场景；当前284个有效功能模板逐个达到至少标称30例、危险10例、边缘10例，合格具体场景共16345例。保留原有记录和模板标识，5个道闸源场景通过补充运行入口修复。数量、原生执行、可视化、数据保全及模型边界见[本轮检查记录](functional-review-20261124-results.md)。
+
+### 分类分层管理
+
+“管理”窗口先选择自定义、功能场景或道路通行规定场景。自定义选择模板子类；功能场景先选功能大类，再选已建立的模板子类；交规场景先选机动车或无人配送车，再选大类及子类，也可在子类选择器中选择“管理当前大类”。窗口显示完整分类路径及受影响模板数量。
+
+重命名和删除迁移按完整分支匹配，同名分类在不同板块、适用对象或上级分类下互不影响。迁移目标限于同一层级、同一分支；删除仅移除分类并迁移模板，保留原始场景文件、测试项编号、条文依据及归档。功能模板的分类操作不改变主功能单元标识。分类修改通过本地数据库同步，并保留已有分类设置的兼容性。
+
+模板卡片和详情提供“自动泛化”；模板具体场景页提供功能归属、标准标签和最近任务的累计缺口。四步配置后提交持久任务，后台空闲自动执行设置的有限轮数。数量/时间预算均为单轮上限，目标达成提前结束，轮数用尽可追加轮数继续原任务。正式结果自动写入本机数据库，候选和失败项在任务明细中保留。标准化描述另存，原描述与自定义标签保留。功能单元统计入口在自动泛化页；可按主归属或包含关联单元统计、按功能过滤场景列表。详见[流程与实现说明](functional-generalization-design.md)。

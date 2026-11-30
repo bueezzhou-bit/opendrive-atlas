@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-259-05",
+  "requirementId": "RTC-2025007785-C-259",
+  "templateId": "rule-standard-RTC-2025007785-C-259",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十二条",
+    "legalTextFragment": "机动车在高速公路上行驶，不得有下列行为：（一）倒车、逆行、穿越中央分隔带掉头或者在车道内停车；（二）在匝道、加速车道或者减速车道上超"
+  },
+  "parameters": {
+    "initialSpeedKmh": 18,
+    "observationSeconds": 24,
+    "triggerDelaySeconds": 1.8,
+    "engineeringLeadGapM": 68,
+    "engineeringRelativeSpeedKmh": -1
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "高速公路不得逆行；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "前车、相邻车辆和道路通行条件"
+  ]
+}

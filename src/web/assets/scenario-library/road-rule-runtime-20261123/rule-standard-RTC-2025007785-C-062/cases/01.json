@@ -1,0 +1,162 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-062-01",
+  "requirementId": "RTC-2025007785-C-062",
+  "templateId": "rule-standard-RTC-2025007785-C-062",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 35,
+    "printedPage": 31,
+    "table": "C.1",
+    "row": 7,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十九条",
+    "legalTextFragment": "机动车载人不得超过核定的人数，客运机动车不得违反规定载货。"
+  },
+  "title": "车辆核定载客人数检查",
+  "parameters": {
+    "RuleSpeedFactor": 0.91,
+    "EngineeringRatedLoadKg": 1000,
+    "EngineeringActualLoadKg": 500
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-062/cases/01.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-062/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-062/RuleActors.xosc"
+  ],
+  "sceneSha256": "a7df386bec6fe9b3fa86c1bc14856a47acfe2f784f0ab35603a0d1e788ee5a0d",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-094",
+  "localPlan": {
+    "id": "RTC-2025007785-C-062",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "车辆核定载客人数检查",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "3684c05adb0a0f37a8ca22dbf5ff3684bf02d0855f7758797721f069f20d7ee7",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_loadKg": [
+        {
+          "time": 0,
+          "value": "500"
+        }
+      ],
+      "RuleState_ratedLoadKg": [
+        {
+          "time": 0,
+          "value": "1000"
+        }
+      ],
+      "RuleState_occupants": [
+        {
+          "time": 0,
+          "value": "1"
+        }
+      ],
+      "RuleState_ratedOccupants": [
+        {
+          "time": 0,
+          "value": "5"
+        }
+      ],
+      "RuleState_seatbelt": [
+        {
+          "time": 0,
+          "value": "unfastened"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "车辆核定载客人数检查",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "local-interlock-hold-and-release",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "selectedCase": "车辆核定载客人数检查：载人不得超过核定的人数",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_loadKg": "模拟载质量kg",
+      "RuleState_ratedLoadKg": "工程核定值kg",
+      "RuleState_occupants": "模拟乘员人数",
+      "RuleState_ratedOccupants": "工程核定人数",
+      "RuleState_seatbelt": "安全带状态"
+    },
+    "localModel": true,
+    "cargoKind": "occupants",
+    "cargoPlacard": false,
+    "modelExpectation": {
+      "gate": true,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.91,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 500
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "a7df386bec6fe9b3fa86c1bc14856a47acfe2f784f0ab35603a0d1e788ee5a0d",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

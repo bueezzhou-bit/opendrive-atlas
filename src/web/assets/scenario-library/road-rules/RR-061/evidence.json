@@ -1,0 +1,174 @@
+{
+  "id": "RR-061",
+  "title": "狭窄坡路、山路会车",
+  "originalTitle": "狭窄坡路、山路会车",
+  "subject": "motor",
+  "category": "会车与道路避障",
+  "subcategory": "会车通行优先权",
+  "outlineReference": "《条例》第四十八条",
+  "lawIds": [
+    "regulation:48"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第三项、第四项（具体坡路或山路条件不同）",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "会车与道路避障",
+    "会车通行优先权",
+    "狭窄坡路、山路会车"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:7.会车:15",
+        "score": 0.7286,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:7.会车:11",
+        "score": 0.7286,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:7.会车:9",
+        "score": 0.6811,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+    "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-061",
+      "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+      "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-061",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "downhill",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "speed-limit",
+            "pass": true,
+            "detail": "按原生速度 m/s 换算 km/h 检查"
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+          "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+          "planSha256": "fe9049a53b43ba7b415f450dff7ceb22e222297a686baf8b6fceb7d98ed77e5e"
+        },
+        "nativeEvidenceSha256": "68e052be31a225b3e1bd926b037cf82563aaed954d01a1ebdd450649683dc3ec"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-061",
+        "passed": true,
+        "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+        "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-061-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-061-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-061-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-061-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "狭窄坡路中，上坡车辆已在坡中，下坡主车停车让其先行；不覆盖下坡车已行至中途等例外子情况。",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

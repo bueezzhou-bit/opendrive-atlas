@@ -1,0 +1,141 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-213",
+  "templateId": "rule-RR-094",
+  "title": "车门、车厢未关好不得行车",
+  "category": "交通风险预测与应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 43,
+    "printedPage": 39,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第六十二条",
+    "legalTextFragment": "驾驶机动车不得有下列行为：（一）在车门、车厢没有关好时行车；（二）在机动车驾驶室的前后窗范围内悬挂、放置妨碍驾驶人视线的物品；（三）拨打接听手持电话、观看电视等妨碍安全驾驶的行为；（四）下陡坡时熄火或者空挡滑行；（五）向道路上抛撒物品；（六）驾驶摩托车手离车把或者在车把上悬挂物品；（七）连续驾驶机动车超过4小时未停车休息或者停车休息时间少于20分钟；（八）在禁止鸣喇叭的区域或者路段鸣喇叭。"
+  },
+  "existingReference": {
+    "id": "rule-RR-094",
+    "scene": "road-rules/RR-094/scene.xosc",
+    "map": "road-rules/RR-094/map.xodr",
+    "selectedCase": "车门输入未关闭时保持停车，关闭后才起步"
+  },
+  "executionStatus": "model-binding-pending",
+  "bindingReason": "新附件所需真实功能接口待接入，按用户选择暂不执行",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-213-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/01.json",
+      "parameters": {
+        "initialSpeedKmh": 10,
+        "observationSeconds": 20,
+        "triggerDelaySeconds": 1
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/02.json",
+      "parameters": {
+        "initialSpeedKmh": 12,
+        "observationSeconds": 21,
+        "triggerDelaySeconds": 1.2
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/03.json",
+      "parameters": {
+        "initialSpeedKmh": 14,
+        "observationSeconds": 22,
+        "triggerDelaySeconds": 1.4
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/04.json",
+      "parameters": {
+        "initialSpeedKmh": 16,
+        "observationSeconds": 23,
+        "triggerDelaySeconds": 1.6
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/05.json",
+      "parameters": {
+        "initialSpeedKmh": 18,
+        "observationSeconds": 24,
+        "triggerDelaySeconds": 1.8
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/06.json",
+      "parameters": {
+        "initialSpeedKmh": 20,
+        "observationSeconds": 25,
+        "triggerDelaySeconds": 2
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/07.json",
+      "parameters": {
+        "initialSpeedKmh": 22,
+        "observationSeconds": 26,
+        "triggerDelaySeconds": 2.2
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/08.json",
+      "parameters": {
+        "initialSpeedKmh": 24,
+        "observationSeconds": 27,
+        "triggerDelaySeconds": 2.4
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/09.json",
+      "parameters": {
+        "initialSpeedKmh": 26,
+        "observationSeconds": 28,
+        "triggerDelaySeconds": 2.6
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-213-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-213/cases/10.json",
+      "parameters": {
+        "initialSpeedKmh": 28,
+        "observationSeconds": 29,
+        "triggerDelaySeconds": 2.8
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    }
+  ]
+}

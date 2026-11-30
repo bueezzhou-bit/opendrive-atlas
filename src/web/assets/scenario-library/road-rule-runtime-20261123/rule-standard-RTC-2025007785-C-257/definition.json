@@ -1,0 +1,117 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-257",
+  "templateId": "rule-standard-RTC-2025007785-C-257",
+  "title": "高速极低能见度行驶与驶离决策",
+  "category": "特殊环境应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十一条",
+    "legalTextFragment": "机动车在高速公路上行驶，遇有雾、雨、雪、沙尘、冰雹等低能见度气象条件时，应当遵守下列规定：（一）能见度小于200米时，开启雾灯、近光灯、示廓灯和前后位灯，车速不得超过每小时60公里，与同车道前车保持100米以上的距离；（二）能见度小于100米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时40公里，与同车道前车保持50米以上的距离；（三）能见度小于50米时，开启雾灯、近光灯、示廓灯、前后位灯和危险报警闪光灯，车速不得超过每小时20公里，并从最近的出口尽快驶离高速公路。遇有前款规定情形时，高速公路管理部门应当通过显示屏等方式发布速度限制、保持车距等提示信息。"
+  },
+  "sourceRequirement": "高速公路能见度小于50米行驶",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-257-01",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-02",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-03",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-04",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-05",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-06",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-07",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-08",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-09",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-257-10",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-257/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

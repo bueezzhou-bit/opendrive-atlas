@@ -1,0 +1,112 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-053-01",
+  "requirementId": "RTC-LEGACY-RR-053",
+  "templateId": "rule-RR-053",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "229c9f3865b713f67168295a8ad9e6b4a577be0478414b06fab713e608e90dc0",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-053",
+    "legalTextFragment": "《条例》第四十六条"
+  },
+  "title": "急弯与狭窄道路组合通行",
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-053/cases/01.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-053/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-053/RuleActors.xosc"
+  ],
+  "sceneSha256": "1ceaff9edc4eaf81c288802492ca1a641b197ea3ce962e0c33dd35d8781223d8",
+  "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-053",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-053",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "急弯与狭窄道路组合通行",
+    "duration": 20,
+    "source": {
+      "sourceId": "curve_r100",
+      "sourceType": "scenario",
+      "sourceName": "curve_r100.xodr",
+      "sourceSha256": "d0a47daae20080d9def760f1860b1aca2b8c33607de8ff75d0a039ec703dab6f"
+    },
+    "originalSceneSha256": "b1fd0b5c6c0fc97d6764305aac75a358cd9de7cfa9fc831f73f605d29a1acc2d",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          520.8602797329848,
+          0,
+          2.9069906733303705
+        ],
+        "label": "急弯慢行"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-急弯慢行",
+        "facility": "急弯慢行"
+      },
+      {
+        "kind": "curvature",
+        "minimumRadians": 0.25
+      },
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "急弯与狭窄道路组合通行：通过急弯路、窄路、窄桥",
+    "sceneSha256": "229c9f3865b713f67168295a8ad9e6b4a577be0478414b06fab713e608e90dc0",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "1ceaff9edc4eaf81c288802492ca1a641b197ea3ce962e0c33dd35d8781223d8",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

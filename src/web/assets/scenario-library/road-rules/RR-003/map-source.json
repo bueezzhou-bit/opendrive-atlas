@@ -1,0 +1,27 @@
+{
+  "sourceId": "fabriksgatan_traffic_lights",
+  "sourceType": "scenario",
+  "sourceName": "fabriksgatan_traffic_lights.xodr",
+  "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+  "id": "RR-003",
+  "reason": "信号灯为绿、交警给出停止指令，主车在停止线前等待",
+  "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+  "sceneSha256": "941958897b376ebc2a92c6c3750e1302832c3c9942b77fba1e7e8bf50c239113",
+  "roadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "laneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

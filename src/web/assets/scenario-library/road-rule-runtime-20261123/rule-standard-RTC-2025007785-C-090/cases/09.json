@@ -1,0 +1,153 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-090-09",
+  "requirementId": "RTC-2025007785-C-090",
+  "templateId": "rule-standard-RTC-2025007785-C-090",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 4,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第三十八条",
+    "legalTextFragment": "机动车信号灯和非机动车信号灯表示：（一）绿灯亮时，准许车辆通行，但转弯的车辆不得妨碍被放行的直行车辆、行人通行；（二）黄灯亮时，已越过停止线的车辆可以继续通行；（三）红灯亮时，禁止车辆通行。在未设置非机动车信号灯和人行横道信号灯的路口，非机动车和行人应当按照机动车信号灯的表示通行。红灯亮时，右转弯的车辆在不妨碍被放行的车辆、行人通行的情况下，可以通行。"
+  },
+  "title": "红灯相位下的停止线停车",
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-090/cases/09.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-090/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-090/RuleActors.xosc"
+  ],
+  "sceneSha256": "48cad0aeb5178ee0d49f57a44d00563d4bdeabfc203efdcc590610e25880cb7c",
+  "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-036",
+  "localPlan": {
+    "id": "RTC-2025007785-C-090",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "红灯相位下的停止线停车",
+    "source": {
+      "id": "RR-036",
+      "sourceType": "scenario",
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "reason": "内置信控路口",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "compatibility": [],
+      "mapSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "roadIds": [
+        "2",
+        "14",
+        "0"
+      ],
+      "laneIds": [
+        -1,
+        -1,
+        -1
+      ],
+      "routeLength": 80.02194797004003,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "e2b8c3b1e44d6325b9a190f4f3e22d1d32c25d3af6853bcd263b7de85d573ca9",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "stop-line",
+        "points": [
+          [
+            12.686793840780249,
+            0,
+            7.719878548183874
+          ],
+          [
+            12.240984944922937,
+            0,
+            4.6824200005861485
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "1",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "nativeType": "1000001",
+        "position": [
+          13.316543530339246,
+          0,
+          8.56741340203965
+        ]
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "1",
+        "state": "on;off;off"
+      },
+      {
+        "kind": "stop-before-line",
+        "roadId": "3",
+        "lineS": 108.5,
+        "laneId": -1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "signal-outside-route",
+        "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+      }
+    ],
+    "selectedCase": "红灯相位下的停止线停车：红灯亮禁止通行",
+    "routeRoadIds": [
+      "3",
+      "11",
+      "0"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "sceneSha256": "a6a285f01830c8126f45d393b1042d862e434b4a8f5421877cc4af40c05dbf02",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "48cad0aeb5178ee0d49f57a44d00563d4bdeabfc203efdcc590610e25880cb7c",
+    "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

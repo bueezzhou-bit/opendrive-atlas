@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-117-07",
+  "requirementId": "RTC-2025007785-C-117",
+  "templateId": "rule-RR-054",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 38,
+    "printedPage": 34,
+    "table": "C.1",
+    "row": 15,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十六条",
+    "legalTextFragment": "机动车行驶中遇有下列情形之一的，最高行驶速度不得超过每小时30公里，其中拖拉机、电瓶车、轮式专用机械车不得超过每小时15公里：（一）进出非机动车道，通过铁路道口、急弯路、窄路、窄桥时；（二）掉头、转弯、下陡坡时；（三）遇雾、雨、雪、沙尘、冰雹，能见度在50米以内时；（四）在冰雪、泥泞的道路上行驶时；（五）牵引发生故障的机动车时。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.97
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "下陡坡",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-117/cases/07.xosc",
+  "map": "road-rules/RR-054/map.xodr",
+  "catalogs": [
+    "road-rules/RR-054/RuleActors.xosc"
+  ],
+  "sceneSha256": "cd9ecec181c25f5fe5d525628008f45532013eb390eec9344946d66afb4bbe97",
+  "mapSha256": "5709e548b36cfaac8939a2f379b6a8a87b388f1e6aa9e2e9875b01bcad9e2306",
+  "duration": 22
+}

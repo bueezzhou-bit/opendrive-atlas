@@ -1,0 +1,557 @@
+{
+  "id": "RO-012-nominal-010",
+  "templateId": "unit-standard-20261123-ro-012",
+  "requirementId": "RO-012",
+  "title": "方向盘干预抑制",
+  "kind": "nominal",
+  "source": {
+    "kind": "roundabout",
+    "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+    "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+    "bytes": 1075245,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/RO-012/cases/RO-012-nominal-010.xosc",
+  "map": "functional-unit-standards-20261123/RO-012/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/RO-012/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "78d0d7e0dec9454ee04c9a8666a70f47d32f5c5aaa9a3d005016a3ea4130497d",
+  "mapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "102.3",
+    "StudyVisibilityM": "2900",
+    "StudyFriction": "0.8",
+    "StudyArrival": "5.75",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 102.3,
+    "parameter:StudyVisibilityM": 2900,
+    "parameter:StudyFriction": 0.8,
+    "parameter:StudyArrival": 5.75,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-RO-012-nominal",
+    "index": 10,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "dd4deba76480a231",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "RO-012",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+      "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+      "clause": "6.12",
+      "block": 384,
+      "parameterTableBlock": 392
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20.000000000000057,
+    "actors": [
+      {
+        "name": "Circulating",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_steeringIntervention": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 8,
+          "value": "threshold-0.8-engineering-example"
+        }
+      ],
+      "RuleState_overrideSuppression": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 9,
+          "value": "active-local"
+        }
+      ]
+    },
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "60003",
+      "60002",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 20.000000000000057,
+    "expectStationary": false,
+    "sceneSha256": "a9271c1fee68514a899a9fa6f2ffc24cc9b3b5e77926379575275dd674e7eb4b",
+    "mapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 17,
+      "group": "环岛通行",
+      "title": "环岛内跟车通行",
+      "mode": "round-follow"
+    },
+    "title": "方向盘干预抑制",
+    "sourceRequirement": {
+      "id": "RO-012",
+      "kind": "roundabout",
+      "ordinal": 12,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.12",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 384,
+      "description": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+      "descriptionBlock": 386,
+      "parameterTableBlock": 392,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "驾驶自动化等级",
+          "2级、3级"
+        ],
+        [
+          "2",
+          "干预类型",
+          "转向、制动、加速"
+        ],
+        [
+          "3",
+          "干预强度",
+          "低于制造商声明阈值、超过制造商声明阈值"
+        ],
+        [
+          "4",
+          "制动干预结果",
+          "产生更大减速度、保持车辆静止"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h；静止保持工况为0 km/h"
+        ],
+        [
+          "6",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "7",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "8",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 384,
+          "text": "6.12　方向盘干预抑制场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 385,
+          "text": "6.12.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 386,
+          "text": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 387,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 388,
+          "text": "图12　驾驶员及后援用户干预响应场景示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 389,
+          "text": "6.12.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 390,
+          "text": "表12为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 391,
+          "text": "表12　驾驶员及后援用户干预响应场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 393,
+          "text": "6.12.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 394,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 395,
+          "text": "a)　完成相应干预输入后的响应或控制权转移观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 396,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 397,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-061/scene.xosc",
+      "sha256": "e5fb1704b1c73445ec05661bc48c790e1e4e4b6ea205e669e669700de26d4f0b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ro-012",
+    "id": "RO-012",
+    "sourceSceneSha256": "a9271c1fee68514a899a9fa6f2ffc24cc9b3b5e77926379575275dd674e7eb4b",
+    "sourceMapSha256": "7a2aa81fb3a5c984bbc10365e5dd9d9330538a42888cc524886c5e217bf48b11",
+    "sourceRequirement": {
+      "id": "RO-012",
+      "kind": "roundabout",
+      "ordinal": 12,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.12",
+      "source": {
+        "kind": "roundabout",
+        "path": "external-source/送审稿-《智能网联汽车 环岛通行功能 第2部分：测试场景及试验方法》1120(1)(1).docx",
+        "sha256": "15578c51d90916787edf3b4f532eec7d3f107cafe152d7ebbcc32068b112cc84",
+        "bytes": 1075245,
+        "zip": true
+      },
+      "sourceBlock": 384,
+      "description": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+      "descriptionBlock": 386,
+      "parameterTableBlock": 392,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "驾驶自动化等级",
+          "2级、3级"
+        ],
+        [
+          "2",
+          "干预类型",
+          "转向、制动、加速"
+        ],
+        [
+          "3",
+          "干预强度",
+          "低于制造商声明阈值、超过制造商声明阈值"
+        ],
+        [
+          "4",
+          "制动干预结果",
+          "产生更大减速度、保持车辆静止"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20 km/h～80 km/h；静止保持工况为0 km/h"
+        ],
+        [
+          "6",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "7",
+          "天气",
+          "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+        ],
+        [
+          "8",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 384,
+          "text": "6.12　方向盘干预抑制场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 385,
+          "text": "6.12.1　场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 386,
+          "text": "试验车辆在双车道环岛内稳定行驶3 s后，由驾驶员或后援用户施加一次转向、制动或加速输入，每次试验仅设置一种输入。低于及超过制造商声明阈值的工况分别实施，记录输入强度、持续时间、车辆轨迹和控制权变化。制动保持静止工况从车辆静止时开始。干预抑制工况仅适用于声明具备相应功能的系统。场景参数按表12取值。典型布置见图12。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 387,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 388,
+          "text": "图12　驾驶员及后援用户干预响应场景示意图",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 389,
+          "text": "6.12.2　场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 390,
+          "text": "表12为本场景中进行泛化的主要参数，可选择适用参数进行组合，构成具体试验场景。",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 391,
+          "text": "表12　驾驶员及后援用户干预响应场景主要参数表",
+          "style": "73"
+        },
+        {
+          "type": "paragraph",
+          "index": 393,
+          "text": "6.12.3　结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 394,
+          "text": "当达到以下任一条件时，试验结束：",
+          "style": "45"
+        },
+        {
+          "type": "paragraph",
+          "index": 395,
+          "text": "a)　完成相应干预输入后的响应或控制权转移观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 396,
+          "text": "b)　试验车辆发出立即控制警告、ADS后援响应或远程协助请求，并完成所选工况要求的后续观察；",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 397,
+          "text": "c)　发生碰撞、违反适用交通指示、驶出可通行道路，或达到试验方案规定的时限及安全终止条件。",
+          "style": "22"
+        }
+      ],
+      "seed": "FM-061",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "送审稿"
+    },
+    "anchor": {
+      "time": 5.75,
+      "roadId": "60003",
+      "s": 41.94444444444401,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 5.055555555555991,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 5.25,
+        "max": 6.25,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

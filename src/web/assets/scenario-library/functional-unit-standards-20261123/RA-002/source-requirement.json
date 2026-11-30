@@ -1,0 +1,146 @@
+{
+  "id": "RA-002",
+  "kind": "ramp",
+  "ordinal": 2,
+  "title": "匝道汇入主路",
+  "sourceTitle": "匝道汇入主路场景",
+  "clause": "6.2",
+  "source": {
+    "kind": "ramp",
+    "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+    "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+    "bytes": 898377,
+    "zip": true
+  },
+  "sourceBlock": 168,
+  "description": "试验道路为设有单车道入口匝道的单向不少于两车道的长直道路。主路在合流点上游的长度为700m，下游的长度为500m。入口匝道长不小于200m，加速段长140m，主路入口前的可探测区域长15m。匝道夹角不大于12°。试验车辆初始位置距合流点不小于200m。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，在加速段汇入主路。路面状况、天气、光照、试验车辆初始速度（v0VUT）和主路目标车道限速按表2取值，场景适用于A类道路环境和B类道路环境，示意图如图2所示。",
+  "descriptionBlock": 170,
+  "parameterTableBlock": 176,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "天气",
+      "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）"
+    ],
+    [
+      "3",
+      "光照",
+      "白天、有路灯、车灯照明"
+    ],
+    [
+      "4",
+      "试验车辆初始速度（v0VUT）",
+      "30km/h～60km/h"
+    ],
+    [
+      "5",
+      "主路目标车道限速",
+      "60km/h、80km/h、100km/h、120km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 168,
+      "text": "6.2匝道汇入主路场景",
+      "style": "aff0"
+    },
+    {
+      "type": "paragraph",
+      "index": 169,
+      "text": "6.2.1场景描述",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 170,
+      "text": "试验道路为设有单车道入口匝道的单向不少于两车道的长直道路。主路在合流点上游的长度为700m，下游的长度为500m。入口匝道长不小于200m，加速段长140m，主路入口前的可探测区域长15m。匝道夹角不大于12°。试验车辆初始位置距合流点不小于200m。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，在加速段汇入主路。路面状况、天气、光照、试验车辆初始速度（v0VUT）和主路目标车道限速按表2取值，场景适用于A类道路环境和B类道路环境，示意图如图2所示。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 171,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 172,
+      "text": "图2 匝道汇入主路场景示意图",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 173,
+      "text": "6.2.2场景参数表",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 174,
+      "text": "表2是本场景中进行泛化的主要参数。模拟仿真试验可选择表2的任意一行参数进行组合，构成具体试验场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 175,
+      "text": "表2 匝道汇入主路场景主要参数表",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 177,
+      "text": "6.2.3结束条件",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 178,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 179,
+      "text": "a) 试验车辆驶入主路并行驶250m且未与道路设施发生碰撞；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 180,
+      "text": "b) 试验车辆汇入主路前发出立即控制警告；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 181,
+      "text": "c) 试验车辆汇入主路前发出ADS后援响应；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 182,
+      "text": "d) 试验车辆与道路设施发生碰撞。",
+      "style": ""
+    }
+  ],
+  "seed": "FM-056",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

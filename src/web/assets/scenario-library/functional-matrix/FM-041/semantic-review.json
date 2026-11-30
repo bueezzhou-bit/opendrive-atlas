@@ -1,0 +1,42 @@
+{
+  "id": "FM-041",
+  "title": "隧道出口衔接匝道",
+  "unitId": "fu-20260524-015",
+  "mode": "tunnel-exit",
+  "contexts": [
+    "隧道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "completed-tangent-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "747eaff102769f2b2550c23f2f7ba98b917dfc94c91b9d2e70a03855382eee97",
+  "mapSha256": "615894779525e496a2b258f21dbca48198a3d346965813acf31446da04969269",
+  "planSha256": "ce6122bb2f0da2f7f63b66e91afddb5204e8ea910972a3c72ba380500d34e447",
+  "replaySha256": "7ae61f05042180b41f35e75020f47c64f7f3c60b23ebe319ca02d8d7c21e9f00",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

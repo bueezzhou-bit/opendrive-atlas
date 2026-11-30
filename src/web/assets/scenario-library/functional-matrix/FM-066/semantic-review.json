@@ -1,0 +1,42 @@
+{
+  "id": "FM-066",
+  "title": "排队进入收费车道",
+  "unitId": "fu-20260524-018",
+  "mode": "gate-queue",
+  "contexts": [
+    "收费站通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gate-and-signal-present",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "ba0ab621caedbc8cf301b52b804b4e20ada29554c1da85eac9d9b8f81d36dd8b",
+  "mapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13",
+  "planSha256": "e8a4a6eea87db1ca98fb7f5602e70c20ed862e243c2353be5ddcc4312b044ad4",
+  "replaySha256": "2dff3783875e1ad5c4b2781431d4253c362cdd18b62d410af954dd63376620e4",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

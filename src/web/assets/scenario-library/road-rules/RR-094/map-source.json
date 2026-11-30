@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m_signs",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m_signs.xodr",
+  "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+  "id": "RR-094",
+  "reason": "车门输入未关闭时保持停车，关闭后才起步",
+  "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+  "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

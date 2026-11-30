@@ -1,0 +1,171 @@
+{
+  "id": "TU-002",
+  "kind": "tunnel",
+  "ordinal": 2,
+  "title": "前车切入",
+  "sourceTitle": "前车切入场景",
+  "clause": "6.2",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "sourceBlock": 183,
+  "description": "试验道路为分离式双洞单向通行隧道。至少两车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆相邻车道有他车汇入。路面状况、交通信号灯类型、隧道光照变化、限速标志（vlim）、目标车辆初始位置、目标车辆类型、目标车辆初始速度(vVT)、试验车辆与目标车辆初始距离（dVUT_VT）、光照、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+  "descriptionBlock": 185,
+  "parameterTableBlock": 191,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "交通信号灯类型",
+      "隧道入口车道信号灯、车道指示信号灯"
+    ],
+    [
+      "3",
+      "隧道光照变化",
+      "隧道入口光照突变、隧道出口光照突变、低照明隧道(环境照度≥1000 lx；50 lx≤环境照度＜1000 lx)"
+    ],
+    [
+      "4",
+      "限速标志（vlim）",
+      "40km/h、60km/h、80km/h、100km/h"
+    ],
+    [
+      "5",
+      "目标车辆初始位置",
+      "隧道入口前、隧道中、隧道出口外"
+    ],
+    [
+      "6",
+      "目标车辆类型",
+      "乘用车、客车、货车、摩托车"
+    ],
+    [
+      "7",
+      "目标车辆初始速度(vVT)",
+      "20km/h~100km/h"
+    ],
+    [
+      "8",
+      "试验车辆与目标车辆初始距离（dVUT_TV）",
+      "5m~50m"
+    ],
+    [
+      "9",
+      "光照",
+      "白天自然光、隧道固定照明、车灯照明"
+    ],
+    [
+      "10",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h~100km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 183,
+      "text": "前车切入场景",
+      "style": "19"
+    },
+    {
+      "type": "paragraph",
+      "index": 184,
+      "text": "场景描述",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 185,
+      "text": "试验道路为分离式双洞单向通行隧道。至少两车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆相邻车道有他车汇入。路面状况、交通信号灯类型、隧道光照变化、限速标志（vlim）、目标车辆初始位置、目标车辆类型、目标车辆初始速度(vVT)、试验车辆与目标车辆初始距离（dVUT_VT）、光照、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 186,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 187,
+      "text": "  前车切入场景示意图",
+      "style": "24"
+    },
+    {
+      "type": "paragraph",
+      "index": 188,
+      "text": "场景参数表",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 189,
+      "text": "表2是本场景中进行泛化的主要参数，应选择表2的任意一行参数进行组合，构成具体测试场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 190,
+      "text": "表2 前车切入场景主要参数表",
+      "style": "23"
+    },
+    {
+      "type": "paragraph",
+      "index": 192,
+      "text": "结束条件",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 193,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 194,
+      "text": "试验车辆减速且不与目标车辆发生碰撞；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 195,
+      "text": "试验车辆在目标车切入过程立即控制警告；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 196,
+      "text": "试验车辆在目标车辆汇入过程发出ADS后援响应；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 197,
+      "text": "试验车辆与目标车辆发生碰撞。",
+      "style": "27"
+    }
+  ],
+  "seed": "FM-040",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

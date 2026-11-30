@@ -1,0 +1,145 @@
+{
+  "id": "RR-102",
+  "title": "行经漫水路或漫水桥",
+  "reference": "《条例》第六十四条",
+  "page": 3,
+  "category": "速度控制与特殊路况",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第六十四条；附件第 3 页。测试要求：行经漫水路或漫水桥",
+  "actors": [
+    "Ego"
+  ],
+  "features": [],
+  "expectedBehavior": "行经漫水路或漫水桥",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。",
+    "特殊天气、坡度、窄桥和漫水等条件需进一步布置对应环境与物理参数。当前地图为参考轨迹承载路面。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.535
+      ],
+      [
+        1,
+        20,
+        -1.535
+      ],
+      [
+        2,
+        25,
+        -1.535
+      ],
+      [
+        3,
+        25,
+        -1.535
+      ],
+      [
+        4,
+        25,
+        -1.535
+      ],
+      [
+        5,
+        25,
+        -1.535
+      ],
+      [
+        6,
+        29.1176470588231,
+        -1.535
+      ],
+      [
+        7,
+        34.2647058823524,
+        -1.535
+      ],
+      [
+        8,
+        39.4117647058817,
+        -1.535
+      ],
+      [
+        9,
+        44.55882352941101,
+        -1.535
+      ],
+      [
+        10,
+        49.70588235294031,
+        -1.535
+      ],
+      [
+        11,
+        54.852941176469606,
+        -1.535
+      ],
+      [
+        12,
+        59.99999999999891,
+        -1.535
+      ],
+      [
+        12.01,
+        60.0514705882353,
+        -1.5350000000007675
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-102",
+    "reason": "内置城市道路",
+    "mapSha256": "a0d9cce5d7f1d86df8f2a3c8dc5d940cb61c090ac6fe18f131b84a9bf26a86f4",
+    "sceneSha256": "9be7ddac15268b662cf556dd0bffc3910466c5473fa7339a5840691f7024ad98",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "行经漫水路或漫水桥",
+  "ruleSubject": "motor",
+  "subcategory": "特殊路况安全速度",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "速度控制与特殊路况",
+    "特殊路况安全速度",
+    "行经漫水路或漫水桥"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        12,
+        75,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "行经漫水路或漫水桥",
+  "executionAssumptions": [
+    "局部水深 0.05 m 为工程示例，非装备安全涉水阈值；需用户确认。"
+  ]
+}

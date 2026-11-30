@@ -1,0 +1,736 @@
+{
+  "id": "FM-131-danger-001",
+  "templateId": "functional-matrix-fm-131",
+  "requirementId": "FM-131",
+  "title": "充电资源不可用等待",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-131/scene.xosc",
+    "originalSceneSha256": "47f229187cb2cc22ed1849a171113016a062ebc86ccc5168f00271f22a38094a",
+    "originalMapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a"
+  },
+  "scenario": "functional-review-20261124/58baa500c18b/cases/FM-131-danger-001.xosc",
+  "map": "functional-review-20261124/58baa500c18b/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/58baa500c18b/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "1e65db64ff85acfd61b0f49d73ff18ab02ff538f7777ad2240791a3db0a90a1b",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "101",
+    "StudyArrival": "14.8",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101,
+    "parameter:StudyArrival": 14.8,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-131-danger",
+    "index": 1,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 14.3,
+        "max": 15.3,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "d5b23b765689b7a8",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "FM-131",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 0.2150400000000019,
+    "actors": [
+      {
+        "name": "Parked-50",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-110",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-140",
+        "kind": "car"
+      },
+      {
+        "name": "ChargingPedestal",
+        "kind": "charger"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "label": "车位-50",
+        "points": [
+          [
+            46,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            2.9
+          ],
+          [
+            46,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-80",
+        "points": [
+          [
+            81.6,
+            0,
+            7.5
+          ],
+          [
+            81.6,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            7.5
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-110",
+        "points": [
+          [
+            106,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            2.9
+          ],
+          [
+            106,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-140",
+        "points": [
+          [
+            136,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            2.9
+          ],
+          [
+            136,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            5,
+            0,
+            -3.5
+          ],
+          [
+            10,
+            0,
+            -3.5
+          ],
+          [
+            15,
+            0,
+            -3.5
+          ],
+          [
+            20,
+            0,
+            -3.5
+          ],
+          [
+            25,
+            0,
+            -3.5
+          ],
+          [
+            30,
+            0,
+            -3.5
+          ],
+          [
+            35,
+            0,
+            -3.5
+          ],
+          [
+            40,
+            0,
+            -3.5
+          ],
+          [
+            45,
+            0,
+            -3.5
+          ],
+          [
+            50,
+            0,
+            -3.5
+          ],
+          [
+            55,
+            0,
+            -3.5
+          ],
+          [
+            60,
+            0,
+            -3.5
+          ],
+          [
+            65,
+            0,
+            -3.5
+          ],
+          [
+            70,
+            0,
+            -3.5
+          ],
+          [
+            75,
+            0,
+            -3.5
+          ],
+          [
+            80,
+            0,
+            -3.5
+          ],
+          [
+            85,
+            0,
+            -3.5
+          ],
+          [
+            90,
+            0,
+            -3.5
+          ],
+          [
+            95,
+            0,
+            -3.5
+          ],
+          [
+            100,
+            0,
+            -3.5
+          ],
+          [
+            105,
+            0,
+            -3.5
+          ],
+          [
+            110,
+            0,
+            -3.5
+          ],
+          [
+            115,
+            0,
+            -3.5
+          ],
+          [
+            120,
+            0,
+            -3.5
+          ],
+          [
+            125,
+            0,
+            -3.5
+          ],
+          [
+            130,
+            0,
+            -3.5
+          ],
+          [
+            135,
+            0,
+            -3.5
+          ],
+          [
+            140,
+            0,
+            -3.5
+          ],
+          [
+            145,
+            0,
+            -3.5
+          ],
+          [
+            150,
+            0,
+            -3.5
+          ],
+          [
+            155,
+            0,
+            -3.5
+          ],
+          [
+            160,
+            0,
+            -3.5
+          ],
+          [
+            165,
+            0,
+            -3.5
+          ],
+          [
+            170,
+            0,
+            -3.5
+          ],
+          [
+            175,
+            0,
+            -3.5
+          ],
+          [
+            180,
+            0,
+            -3.5
+          ],
+          [
+            185,
+            0,
+            -3.5
+          ],
+          [
+            185,
+            0,
+            24
+          ],
+          [
+            180,
+            0,
+            24
+          ],
+          [
+            175,
+            0,
+            24
+          ],
+          [
+            170,
+            0,
+            24
+          ],
+          [
+            165,
+            0,
+            24
+          ],
+          [
+            160,
+            0,
+            24
+          ],
+          [
+            155,
+            0,
+            24
+          ],
+          [
+            150,
+            0,
+            24
+          ],
+          [
+            145,
+            0,
+            24
+          ],
+          [
+            140,
+            0,
+            24
+          ],
+          [
+            135,
+            0,
+            24
+          ],
+          [
+            130,
+            0,
+            24
+          ],
+          [
+            125,
+            0,
+            24
+          ],
+          [
+            120,
+            0,
+            24
+          ],
+          [
+            115,
+            0,
+            24
+          ],
+          [
+            110,
+            0,
+            24
+          ],
+          [
+            105,
+            0,
+            24
+          ],
+          [
+            100,
+            0,
+            24
+          ],
+          [
+            95,
+            0,
+            24
+          ],
+          [
+            90,
+            0,
+            24
+          ],
+          [
+            85,
+            0,
+            24
+          ],
+          [
+            80,
+            0,
+            24
+          ],
+          [
+            75,
+            0,
+            24
+          ],
+          [
+            70,
+            0,
+            24
+          ],
+          [
+            65,
+            0,
+            24
+          ],
+          [
+            60,
+            0,
+            24
+          ],
+          [
+            55,
+            0,
+            24
+          ],
+          [
+            50,
+            0,
+            24
+          ],
+          [
+            45,
+            0,
+            24
+          ],
+          [
+            40,
+            0,
+            24
+          ],
+          [
+            35,
+            0,
+            24
+          ],
+          [
+            30,
+            0,
+            24
+          ],
+          [
+            25,
+            0,
+            24
+          ],
+          [
+            20,
+            0,
+            24
+          ],
+          [
+            15,
+            0,
+            24
+          ],
+          [
+            10,
+            0,
+            24
+          ],
+          [
+            5,
+            0,
+            24
+          ]
+        ]
+      }
+    ],
+    "localStates": {
+      "RuleState_parkingBay": [
+        {
+          "time": 0,
+          "value": "searching"
+        },
+        {
+          "time": 8,
+          "value": "unavailable"
+        }
+      ],
+      "RuleState_routeMemory": [
+        {
+          "time": 0,
+          "value": "loaded-local"
+        },
+        {
+          "time": 4,
+          "value": "replaying-local"
+        },
+        {
+          "time": 29,
+          "value": "reference-ended"
+        }
+      ],
+      "RuleState_charging": [
+        {
+          "time": 0,
+          "value": "requested"
+        },
+        {
+          "time": 5,
+          "value": "unavailable-local"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_parkingBay": "车位状态输入",
+      "RuleState_routeMemory": "记忆路径输入",
+      "RuleState_charging": "充换电协同控制功能"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": true,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+      "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。"
+    ],
+    "targetParkingBay": {
+      "x": 80,
+      "y": -4.5,
+      "length": 6,
+      "width": 3.2,
+      "heading": 1.5707963267948966
+    },
+    "referenceSpeedKmh": 0.2150400000000019,
+    "expectStationary": false,
+    "sceneSha256": "47f229187cb2cc22ed1849a171113016a062ebc86ccc5168f00271f22a38094a",
+    "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+    "catalogSha256": "7e0bc323c096f7e621bf2730b584d9f37d8f279241170fc9cf8bd1bfdcf902a8",
+    "matrixCase": {
+      "unit": 43,
+      "group": "车路云协同类功能单元",
+      "title": "充电资源不可用等待",
+      "mode": "park-memory",
+      "state": {
+        "key": "charging",
+        "initial": "requested",
+        "changed": "unavailable-local"
+      },
+      "environment": "地下停车场"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-131",
+    "id": "FM-131",
+    "sourceSceneSha256": "47f229187cb2cc22ed1849a171113016a062ebc86ccc5168f00271f22a38094a",
+    "sourceMapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-131",
+      "title": "充电资源不可用等待",
+      "source": {
+        "scenario": "functional-matrix/FM-131/scene.xosc",
+        "originalSceneSha256": "47f229187cb2cc22ed1849a171113016a062ebc86ccc5168f00271f22a38094a",
+        "originalMapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 14.8,
+      "roadId": "1",
+      "s": 64.97621333333323,
+      "t": -12.000000000005999,
+      "homeLaneId": -1,
+      "homeT": -22.8,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 14.3,
+        "max": 15.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

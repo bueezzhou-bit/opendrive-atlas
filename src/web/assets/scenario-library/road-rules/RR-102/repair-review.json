@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "id": "RR-102",
+  "sceneSha256": "9be7ddac15268b662cf556dd0bffc3910466c5473fa7339a5840691f7024ad98",
+  "mapSha256": "a0d9cce5d7f1d86df8f2a3c8dc5d940cb61c090ac6fe18f131b84a9bf26a86f4",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-102",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "environment-input-RuleEnvironment-RR-102",
+        "pass": true,
+        "detail": "核对 XOSC 明示输入；不据此证明传感器或水/冰动力学效果"
+      },
+      {
+        "name": "inspection-before-water",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "speed-limit",
+        "pass": true,
+        "detail": "按原生速度 m/s 换算 km/h 检查"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": true,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+      "水面几何与输入可回放，未模拟液动力或证明装备涉水能力。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [
+      {
+        "name": "RuleState_waterInspection",
+        "type": "string",
+        "initialValue": "unchecked",
+        "label": "水情查验输入",
+        "kind": "local-state",
+        "externalInterfaceVerified": false
+      }
+    ],
+    "changes": [
+      {
+        "name": "RuleState_waterInspection",
+        "value": "confirmed-example-safe",
+        "sourceValue": "confirmed-example-safe",
+        "event": "Input-waterInspection-5",
+        "time": 5,
+        "conditionKnown": true
+      }
+    ],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-102",
+    "passed": true,
+    "sceneSha256": "9be7ddac15268b662cf556dd0bffc3910466c5473fa7339a5840691f7024ad98",
+    "mapSha256": "a0d9cce5d7f1d86df8f2a3c8dc5d940cb61c090ac6fe18f131b84a9bf26a86f4",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-102-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-102-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-102-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "行经漫水路或漫水桥",
+  "assumptions": [
+    "局部水深 0.05 m 为工程示例，非装备安全涉水阈值；需用户确认。"
+  ],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "水面几何与输入可回放，未模拟液动力或证明装备涉水能力。"
+  ],
+  "thresholdPending": true,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

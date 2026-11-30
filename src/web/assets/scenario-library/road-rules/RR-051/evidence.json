@@ -1,0 +1,197 @@
+{
+  "id": "RR-051",
+  "title": "进出非机动车道",
+  "originalTitle": "进出非机动车道",
+  "subject": "motor",
+  "category": "通行车道与道路使用",
+  "subcategory": "非机动车交互",
+  "outlineReference": "《条例》第四十六条",
+  "lawIds": [
+    "regulation:46"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第一项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "通行车道与道路使用",
+    "非机动车交互",
+    "进出非机动车道"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:2.安全速度:69",
+        "score": 0.9583,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:2.安全速度:34",
+        "score": 0.9583,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": [
+      {
+        "key": "book-2:Sheet1:94",
+        "score": 0.9583,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:93",
+        "score": 0.9583,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:92",
+        "score": 0.9583,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ]
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "入口已清空为本地确认输入，未证明真实侧向感知能力；本轮不额外引入非机动车来车冲突。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "5bb557744cbee63b9638d510e89e5c97b6a4e2d4beca72a22fd696f630072157",
+    "mapSha256": "54ea4f51bbd3e4f4dba4155ed49adbfef764dc57e4cd9ec2e6c5b97254c64297",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-051",
+      "sceneSha256": "5bb557744cbee63b9638d510e89e5c97b6a4e2d4beca72a22fd696f630072157",
+      "mapSha256": "54ea4f51bbd3e4f4dba4155ed49adbfef764dc57e4cd9ec2e6c5b97254c64297",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-051",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-出入口横穿非机动车道减速",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "lane-type",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "cross-nonmotor-lane",
+            "pass": true,
+            "detail": "原生位置在出入口处横穿 biking 车道并进入 driving 车道；跨越期间沿非机动车道纵向位移小于工程界限 4 m，不冒充可沿该车道持续行驶"
+          },
+          {
+            "name": "speed-limit",
+            "pass": true,
+            "detail": "按原生速度 m/s 换算 km/h 检查"
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+          "入口已清空为本地确认输入，未证明真实侧向感知能力；本轮不额外引入非机动车来车冲突。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "5bb557744cbee63b9638d510e89e5c97b6a4e2d4beca72a22fd696f630072157",
+          "mapSha256": "54ea4f51bbd3e4f4dba4155ed49adbfef764dc57e4cd9ec2e6c5b97254c64297",
+          "planSha256": "dad1bf4e2eb679ddbbbb93c4fe0f6cb233a3bbd38327e86178fdebf93e7ccf34"
+        },
+        "nativeEvidenceSha256": "5d25076e1ab47d9fce0578eedb2e2b656b09097856d80385e09e9a9470ff9834"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_accessClearance",
+            "type": "string",
+            "initialValue": "confirmed-local",
+            "label": "RuleState_accessClearance",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-051",
+        "passed": true,
+        "sceneSha256": "5bb557744cbee63b9638d510e89e5c97b6a4e2d4beca72a22fd696f630072157",
+        "mapSha256": "54ea4f51bbd3e4f4dba4155ed49adbfef764dc57e4cd9ec2e6c5b97254c64297",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-051-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-051-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-051-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-051-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "从路侧出入口低速横穿非机动车道后进入机动车道，不以持续占用非机动车道行驶代替“进出”。",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+        "入口已清空为本地确认输入，未证明真实侧向感知能力；本轮不额外引入非机动车来车冲突。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "RR-091",
+  "sourceType": "scenario",
+  "sourceId": "curves_elevation",
+  "sourceName": "curves_elevation.xodr",
+  "reason": "夜间弯道子情况，交替使用远近光；不扩大为坡路、拱桥、人行横道等其他子情况",
+  "sourceSha256": "ef603f34dea746abfd8cb2629aa4374ff3fb50791bf033a403b4c4ebcb4f7cc7",
+  "compatibility": [],
+  "mapSha256": "cb9f8e8f00a363f1f34546e9e1ddb50c64790d723363b6cc31f96cf38f10d39a",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "routeLength": 120.49410387847055,
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "sceneSha256": "3224159cc7377432e48375deadafd66497d0c4ce0028ef5e4e27e903c0f23e9f",
+  "augmentation": "execution-plan.json"
+}

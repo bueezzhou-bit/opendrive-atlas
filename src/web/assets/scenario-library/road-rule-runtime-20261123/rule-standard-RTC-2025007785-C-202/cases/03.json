@@ -1,0 +1,125 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-202-03",
+  "requirementId": "RTC-2025007785-C-202",
+  "templateId": "rule-standard-RTC-2025007785-C-202",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 22,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十九条",
+    "legalTextFragment": "机动车在夜间通过急弯、坡路、拱桥、人行横道或者没有交通信号灯控制的路口时，应当交替使用远近光灯示意。机动车驶近急弯、坡道顶端等影响安全视距的路段以及超"
+  },
+  "title": "夜间拱桥接近时的灯光提示",
+  "parameters": {
+    "RuleSpeedFactor": 0.93
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-202/cases/03.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-202/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-202/RuleActors.xosc"
+  ],
+  "sceneSha256": "4803f42ffd0c627949dc69ccd879f6ebe863002051f0ca6fcbf40830d492ce58",
+  "mapSha256": "a7b992a650f1f0d9400552abf04eeeeb76064ee077532afb6cb6cc759c4ec29a",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-061",
+  "localPlan": {
+    "id": "RTC-2025007785-C-202",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "夜间拱桥接近时的灯光提示",
+    "duration": 20,
+    "source": {
+      "sourceId": "crest-curve",
+      "sourceType": "scenario",
+      "sourceName": "crest-curve.xodr",
+      "sourceSha256": "bc3a9a53974c89d5ce0fbe113264e4c18b8c6faed42972ab7ad50a56c344e280"
+    },
+    "originalSceneSha256": "0be18b3a092601f749674ca2b6f15f58687ee1e7e2f1823dfc25011ca37fe7a8",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1
+        ],
+        "label": "桥梁区段（工程模型）"
+      }
+    ],
+    "environments": [
+      {
+        "time": 0,
+        "night": true
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "downhill",
+        "minimumDrop": 2
+      },
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "stationary",
+        "from": 3.1,
+        "to": 12.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "UphillVehicle",
+        "minimum": 0.1
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "夜间拱桥接近时的灯光提示：夜间通过拱桥",
+    "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+    "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "4803f42ffd0c627949dc69ccd879f6ebe863002051f0ca6fcbf40830d492ce58",
+    "mapSha256": "a7b992a650f1f0d9400552abf04eeeeb76064ee077532afb6cb6cc759c4ec29a",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

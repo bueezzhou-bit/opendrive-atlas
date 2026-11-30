@@ -1,0 +1,124 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-200-01",
+  "requirementId": "RTC-2025007785-C-200",
+  "templateId": "rule-standard-RTC-2025007785-C-200",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 20,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十九条",
+    "legalTextFragment": "机动车在夜间通过急弯、坡路、拱桥、人行横道或者没有交通信号灯控制的路口时，应当交替使用远近光灯示意。机动车驶近急弯、坡道顶端等影响安全视距的路段以及超"
+  },
+  "title": "夜间急弯接近时的灯光提示",
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-200/cases/01.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-200/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-200/RuleActors.xosc"
+  ],
+  "sceneSha256": "10ed903724c95cb178d3ca5501c9365456889820d363fd4f63075a978a843fec",
+  "mapSha256": "c0c0906e9d14bd88e35e0a592b9e552921a6bf7ad295091fd1da2206d04c1582",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-091",
+  "localPlan": {
+    "id": "RTC-2025007785-C-200",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "夜间急弯接近时的灯光提示",
+    "source": {
+      "id": "RR-091",
+      "sourceType": "scenario",
+      "sourceId": "curves_elevation",
+      "sourceName": "curves_elevation.xodr",
+      "reason": "弯道与高程变化",
+      "sourceSha256": "ef603f34dea746abfd8cb2629aa4374ff3fb50791bf033a403b4c4ebcb4f7cc7",
+      "compatibility": [],
+      "mapSha256": "ef603f34dea746abfd8cb2629aa4374ff3fb50791bf033a403b4c4ebcb4f7cc7",
+      "roadIds": [
+        "1"
+      ],
+      "laneIds": [
+        -1
+      ],
+      "routeLength": 120.49410387847055,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "ba49b6883bb5072fb8f7d2aa1c281cc3ec0eeefa155e9c09356685872f5cccd0",
+    "duration": 12,
+    "facilities": [],
+    "environments": [
+      {
+        "time": 0,
+        "id": "RuleEnvironment-RR-091",
+        "night": true,
+        "fog": false,
+        "snow": false,
+        "visibility": 10000,
+        "friction": 1,
+        "wetness": "dry"
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "light",
+        "actor": "Ego",
+        "type": "lowBeam",
+        "mode": 1,
+        "from": 0,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "environment-not-declared",
+        "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+      }
+    ],
+    "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+    "selectedCase": "夜间急弯接近时的灯光提示：夜间通过急弯",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "3224159cc7377432e48375deadafd66497d0c4ce0028ef5e4e27e903c0f23e9f",
+    "mapSha256": "cb9f8e8f00a363f1f34546e9e1ddb50c64790d723363b6cc31f96cf38f10d39a",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "10ed903724c95cb178d3ca5501c9365456889820d363fd4f63075a978a843fec",
+    "mapSha256": "c0c0906e9d14bd88e35e0a592b9e552921a6bf7ad295091fd1da2206d04c1582",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadBundledGLTF} from './viewer-model-loader.js';
+import {routeCarFile} from '/domain/bundled-assets.js';
 let sourcePromise;
 function batchStaticMeshes(root,owned){
  root.updateWorldMatrix(true,true);const inverse=root.matrixWorld.clone().invert(),groups=new Map();
@@ -14,7 +15,7 @@ function batchStaticMeshes(root,owned){
 }
 export async function loadRouteCar(car){
  const owned=[];
- sourcePromise??=new GLTFLoader().loadAsync('/assets/route-car/model3-preview.glb').catch(error=>{sourcePromise=null;throw error;});
+ sourcePromise??=loadBundledGLTF('/assets/'+routeCarFile).catch(error=>{sourcePromise=null;throw error;});
  const model=(await sourcePromise).scene.clone(true);
  const names=['WheelFrontL','WheelFrontR','WheelRearL','WheelRearR'],wheels=names.map(name=>model.getObjectByName(name));if(wheels.some(w=>!w))throw Error('车型素材缺少独立四轮节点');
  model.updateMatrixWorld(true);const centers=wheels.map(w=>new THREE.Box3().setFromObject(w,true).getCenter(new THREE.Vector3())),front=centers[0].clone().add(centers[1]).multiplyScalar(.5),rear=centers[2].clone().add(centers[3]).multiplyScalar(.5),direction=front.sub(rear),wrapper=new THREE.Group();wrapper.add(model);wrapper.rotation.y=-Math.atan2(direction.x,direction.z);wrapper.updateMatrixWorld(true);

@@ -1,0 +1,43 @@
+{
+  "id": "FM-129",
+  "title": "预约车位被占用",
+  "unitId": "fu-20260524-042",
+  "mode": "park-memory",
+  "contexts": [
+    "车路云协同类功能单元",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "8d7b8f70defc3f4c7be6ca95dc2ba7a15ace813a33c9bce2bcf9114911bc66d7",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "69452c38bc6f15c6eb908bec41b331f743c9c93328f8d6e2472e37cacf80d28e",
+  "replaySha256": "f8ced66507392ce3c11f9c71124206c1b50085527a0d68808f5f59c19e18fc30",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

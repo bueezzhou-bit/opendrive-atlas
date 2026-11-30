@@ -1,0 +1,53 @@
+{
+  "id": "FM-130",
+  "title": "可用充电位引导",
+  "unitId": "fu-20260524-043",
+  "mode": "park-memory",
+  "contexts": [
+    "车路云协同类功能单元",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "whole-car-inside-oriented-target-bay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "charging-facility-present",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "9da5d01092ba2168582e89107b9baaa6e7e47a2d7a65d922732312956ba371fd",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "0f20e2920ec125e077c06ba2fccdd05617b810e215e8ebe7807b347e8c28cab8",
+  "replaySha256": "d0726f2ffb5fd41d9a1f92510f9b20f46732db15ebd3d7a9b2f3f120f8cf6fe3",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

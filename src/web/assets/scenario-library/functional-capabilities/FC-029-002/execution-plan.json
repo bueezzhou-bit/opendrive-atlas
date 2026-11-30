@@ -1,0 +1,158 @@
+{
+  "id": "FC-029-002",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000000085,
+  "actors": [
+    {
+      "name": "StaticObstacle",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {
+    "RuleState_attention": [
+      {
+        "time": 0,
+        "value": "attentive"
+      },
+      {
+        "time": 5,
+        "value": "fatigued"
+      }
+    ],
+    "RuleState_warning": [
+      {
+        "time": 0,
+        "value": "none"
+      },
+      {
+        "time": 5.2,
+        "value": "fatigue-warning-local"
+      }
+    ],
+    "RuleState_capabilitySource": [
+      {
+        "time": 0,
+        "value": "fu-20260524-029-cap-002"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_attention": "驾驶员脱离监测功能",
+    "RuleState_warning": "本地疲劳警告输入",
+    "RuleState_capabilitySource": "能力输入来源"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。",
+    "人体、控制权、DMS和HMI状态为显式本地工程注入；只验收XOSC字段、事件顺序与参考回放，不等同真实接口或系统响应通过。",
+    "经确认增加本车道静止车辆作为交通干扰；危险类别来自实际双制动评估，不将本地状态或接口标签当作危险结论。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "capabilityContract": {
+    "id": "FC-029-002",
+    "capabilityIds": [
+      "fu-20260524-029-cap-002"
+    ],
+    "sourceRows": [
+      187
+    ],
+    "localInputOnly": true,
+    "realInterfaceVerified": false,
+    "requiredActors": [
+      "StaticObstacle"
+    ],
+    "stationaryActors": [
+      "StaticObstacle"
+    ]
+  },
+  "trafficInterference": {
+    "actor": "StaticObstacle",
+    "type": "stationary-vehicle",
+    "defaultDistance": 100,
+    "engineeringExample": true,
+    "originalStateInputsRetained": true
+  },
+  "referenceSpeedKmh": 30.000000000000085,
+  "expectStationary": false,
+  "sceneSha256": "1626df36dba0275fff7b11fd7a04fe58cb0f804eab5c623fdfc274de6b075c6e",
+  "mapSha256": "8fe0d42d21f5aafe6ff1102f5f363f64bbe7d5b86650ab3d64c42c25232a5a13",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "id": "FC-029-002",
+    "unit": 29,
+    "group": "人机交互类功能单元",
+    "title": "驾驶员脱离监测功能 · 驾驶员疲劳监测能力",
+    "mode": "state-stop",
+    "state": {
+      "key": "attention",
+      "initial": "attentive",
+      "changed": "fatigued"
+    },
+    "inputOnly": true,
+    "capabilityIds": [
+      "fu-20260524-029-cap-002"
+    ],
+    "capabilityName": "驾驶员疲劳监测能力"
+  },
+  "generalization": {
+    "dimensions": [
+      {
+        "id": "parameter:SpeedFactor",
+        "min": 1,
+        "max": 2.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:InputOnset",
+        "min": 2,
+        "max": 8,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:ObstacleDistance",
+        "min": 80,
+        "max": 200,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "labels": {
+      "parameter:SpeedFactor": "主车速度倍率（基准30 km/h，实际速度30×倍率 km/h）",
+      "parameter:InputOnset": "参考状态时刻（秒；实际时刻按速度倍率同步缩放）",
+      "parameter:ObstacleDistance": "本车道静止车辆初始纵向距离（m）"
+    },
+    "minimums": {
+      "nominalCount": 30,
+      "danger": 10,
+      "edge": 10
+    }
+  }
+}

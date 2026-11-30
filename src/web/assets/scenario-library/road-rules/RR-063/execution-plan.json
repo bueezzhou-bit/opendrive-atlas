@@ -1,0 +1,73 @@
+{
+  "id": "RR-063",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "夜间窄路、窄桥与非机动车会车",
+  "source": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+  },
+  "originalSceneSha256": "f3dc29271e653d6a9eaee11b60d11d7415e9b284f1675dbb69685ec0d579e619",
+  "duration": 24,
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        100,
+        0,
+        0
+      ],
+      "label": "窄桥 · 行车总宽 4 m"
+    }
+  ],
+  "environments": [
+    {
+      "time": 0,
+      "id": "RuleEnvironment-RR-063",
+      "night": true,
+      "fog": false,
+      "snow": false,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry"
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "light",
+      "actor": "Ego",
+      "type": "lowBeam",
+      "mode": 1,
+      "from": 0,
+      "to": 24
+    },
+    {
+      "kind": "bicycle-meeting"
+    }
+  ],
+  "assumptions": [
+    "窄桥参考车道各宽 2 m，为工程示例，不作为法规对窄桥的尺寸定义。"
+  ],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "environment-not-declared",
+      "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+    }
+  ],
+  "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "sceneSha256": "75e528d0e039fecacaff9c0d6ed8ad3efc82f7b2a227af162ff150a0d5e6b5b0",
+  "mapSha256": "dc354776a5411f1cc5e8616cf0347821ad7408dd1fd8c1a898182fb748794794"
+}

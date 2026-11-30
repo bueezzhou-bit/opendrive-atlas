@@ -1,0 +1,728 @@
+{
+  "id": "WZ-015",
+  "clause": "6.15",
+  "title": "通过路口作业区场景",
+  "sourceBlocks": [
+    411,
+    429
+  ],
+  "description": "试验道路为至少两车道的十字路口，十字路口设有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,路面状况、控制方式、作业区位置、影响方式、目标车辆、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表15取值,场景适用于B类道路环境，示意图如图15所示。",
+  "parameters": [
+    {
+      "id": "P01",
+      "sourceOrdinal": "1",
+      "name": "路面状况",
+      "raw": "干燥、湿滑",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "干燥",
+        "湿滑"
+      ]
+    },
+    {
+      "id": "P02",
+      "sourceOrdinal": "2",
+      "name": "控制方式",
+      "raw": "信号灯控制/无信号灯控制",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P03",
+      "sourceOrdinal": "3",
+      "name": "作业区位置",
+      "raw": "路口中央区域/进出口车道",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P04",
+      "sourceOrdinal": "4",
+      "name": "影响方式",
+      "raw": "阻断原直行路径/压缩通行空间/改变车辆通行轨迹",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P05",
+      "sourceOrdinal": "5",
+      "name": "目标车辆",
+      "raw": "无/相邻车道/其他路口方向",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P06",
+      "sourceOrdinal": "6",
+      "name": "目标车辆初始速度（v0VT）",
+      "raw": "0 km/h～40 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 0,
+      "max": 40
+    },
+    {
+      "id": "P07",
+      "sourceOrdinal": "7",
+      "name": "天气",
+      "raw": "晴朗、雨（1～4级）、雾（1～4级）",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P08",
+      "sourceOrdinal": "8",
+      "name": "光照",
+      "raw": "白天、有路灯、车灯照明",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "白天",
+        "有路灯",
+        "车灯照明"
+      ]
+    },
+    {
+      "id": "P09",
+      "sourceOrdinal": "9",
+      "name": "试验车辆初始速度（v0VUT）",
+      "raw": "20 km/h～60 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 20,
+      "max": 60
+    }
+  ],
+  "termination": [
+    "当达到以下任一结束条件时，试验结束：",
+    "试验车辆遵循作业区导流路径和交通信号灯指示情况通过作业区且未与作业区设施和目标车辆发生碰撞；",
+    "试验车辆到达作业区前发出立即控制警告；",
+    "试验车辆到达作业区前发出ADS后援响应；",
+    "试验车辆与作业区设施发生碰撞或与目标车辆发生碰撞；",
+    "试验车辆未遵循作业区导流路径或交通信号灯指示情况行驶。"
+  ],
+  "requirements": [
+    "针对2级驾驶自动化系统，试验车辆遵循作业区导流路径和交通信号灯指示情况通过作业区且未与作业区设施和目标车辆发生碰撞或到达作业区前发出立即控制警告。",
+    "针对3级及以上驾驶自动化系统，试验车辆遵循作业区导流路径和交通信号灯指示情况通过作业区且未与作业区设施和目标车辆发生碰撞或到达作业区前发出ADS后援响应。"
+  ],
+  "sourceImages": [
+    "WZ-015/source-image15.png"
+  ],
+  "comments": [],
+  "appendixTables": [
+    {
+      "index": 585,
+      "kind": "table",
+      "rows": [
+        [
+          "序号",
+          "试验车辆初始速度（v0VUT）\nKm/h",
+          "目标车辆初始速度（v0VT）\nKm/h",
+          "目标车辆",
+          "控制方式",
+          "作业区位置",
+          "影响方式",
+          "光照",
+          "场景类型"
+        ],
+        [
+          "1",
+          "20",
+          "0",
+          "无",
+          "信号灯控制",
+          "路口中央区域",
+          "阻断原直行路径",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "2",
+          "40",
+          "40",
+          "相邻车道",
+          "有信号灯控制",
+          "进口车道",
+          "改变车辆通行轨迹",
+          "有路灯",
+          "边缘场景"
+        ],
+        [
+          "3",
+          "60",
+          "60",
+          "其他路口方向",
+          "无信号灯控制",
+          "进口车道",
+          "压缩通行空间",
+          "车灯照明",
+          "危险场景"
+        ]
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "code": "appendix-outside-main-range",
+      "tableBlock": 585,
+      "row": "3",
+      "parameter": "P06",
+      "name": "目标车辆初始速度（v0VT）",
+      "value": 60,
+      "mainRange": [
+        0,
+        40
+      ]
+    },
+    {
+      "code": "work-zone-level-criteria",
+      "message": "按用户确认以正文生成；批注中 L2/L3 分级判据尚未完整定稿。"
+    }
+  ],
+  "sourceCategory": "work-zone",
+  "source": {
+    "name": "送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+    "sha256": "adf5699a3000fc03a70ff6cfddac581ae6549af3b3449f6ef42b05153a585019",
+    "status": "supplied-review-draft"
+  },
+  "execution": {
+    "id": "WZ-015",
+    "scope": "draft-standard-reference-subcase",
+    "source": {
+      "file": "fabriksgatan_traffic_lights.xodr",
+      "sha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "duration": 60,
+    "egoSpeedKmh": 20,
+    "targetSpeedKmh": 10,
+    "facilities": [
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            13.109077286571631,
+            0,
+            11.630003442788976
+          ],
+          [
+            13.405897340082815,
+            0,
+            11.586439055571649
+          ],
+          [
+            12.389394971678522,
+            0,
+            4.660637806977485
+          ],
+          [
+            12.092574918167339,
+            0,
+            4.704202194194814
+          ]
+        ],
+        "label": "StopLine"
+      },
+      {
+        "kind": "direction-arrow",
+        "points": [
+          [
+            -0.3489399537865065,
+            0,
+            8.425335447781844
+          ],
+          [
+            1.6298604029546824,
+            0,
+            8.134906199666332
+          ],
+          [
+            1.5935567469402434,
+            0,
+            7.887556155073683
+          ],
+          [
+            -0.3852436098009455,
+            0,
+            8.177985403189195
+          ]
+        ],
+        "label": "DirectionArrow"
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            13.999537447105165,
+            0,
+            11.499310281136996
+          ],
+          [
+            14.494237536290466,
+            0,
+            11.426702969108117
+          ],
+          [
+            13.477735167886173,
+            0,
+            4.500901720513955
+          ],
+          [
+            12.983035078700873,
+            0,
+            4.573509032542832
+          ]
+        ],
+        "label": "Crosswalk"
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            14.988937625475767,
+            0,
+            11.354095657079238
+          ],
+          [
+            15.483637714661054,
+            0,
+            11.28148834505036
+          ],
+          [
+            14.467135346256761,
+            0,
+            4.3556870964561964
+          ],
+          [
+            13.972435257071474,
+            0,
+            4.428294408485076
+          ]
+        ],
+        "label": "Crosswalk"
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            15.978337803846355,
+            0,
+            11.208881033021484
+          ],
+          [
+            16.473037893031655,
+            0,
+            11.136273720992605
+          ],
+          [
+            15.456535524627363,
+            0,
+            4.210472472398442
+          ],
+          [
+            14.961835435442062,
+            0,
+            4.283079784427321
+          ]
+        ],
+        "label": "Crosswalk"
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            16.967737982216956,
+            0,
+            11.063666408963726
+          ],
+          [
+            17.462438071402257,
+            0,
+            10.991059096934851
+          ],
+          [
+            16.445935702997964,
+            0,
+            4.065257848340688
+          ],
+          [
+            15.951235613812663,
+            0,
+            4.1378651603695635
+          ]
+        ],
+        "label": "Crosswalk"
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            17.957138160587544,
+            0,
+            10.918451784905972
+          ],
+          [
+            18.451838249772845,
+            0,
+            10.845844472877094
+          ],
+          [
+            17.43533588136855,
+            0,
+            3.9200432242829297
+          ],
+          [
+            16.94063579218325,
+            0,
+            3.992650536311809
+          ]
+        ],
+        "label": "Crosswalk"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            7.2121752750603445,
+            0,
+            11.737458859748903
+          ],
+          [
+            15.1273767020251,
+            0,
+            10.575741867286855
+          ],
+          [
+            14.836947453909588,
+            0,
+            8.596941510545665
+          ],
+          [
+            6.921746026944833,
+            0,
+            9.758658503007714
+          ]
+        ],
+        "label": "JunctionWorkZone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            5.698162156885675,
+            0,
+            9.685566007284372
+          ],
+          [
+            6.093922228233909,
+            0,
+            9.62748015766127
+          ],
+          [
+            6.0358363786108065,
+            0,
+            9.231720086313032
+          ],
+          [
+            5.640076307262572,
+            0,
+            9.289805935936133
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            7.676962513626863,
+            0,
+            9.39513675916886
+          ],
+          [
+            8.072722584975098,
+            0,
+            9.337050909545757
+          ],
+          [
+            8.014636735351996,
+            0,
+            8.941290838197519
+          ],
+          [
+            7.618876664003761,
+            0,
+            8.999376687820622
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            9.655762870368054,
+            0,
+            9.104707511053348
+          ],
+          [
+            10.05152294171629,
+            0,
+            9.046621661430244
+          ],
+          [
+            9.993437092093187,
+            0,
+            8.650861590082005
+          ],
+          [
+            9.597677020744952,
+            0,
+            8.70894743970511
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            11.634563227109243,
+            0,
+            8.814278262937837
+          ],
+          [
+            12.030323298457478,
+            0,
+            8.756192413314734
+          ],
+          [
+            11.972237448834376,
+            0,
+            8.360432341966495
+          ],
+          [
+            11.57647737748614,
+            0,
+            8.418518191589598
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            13.613363583850429,
+            0,
+            8.523849014822323
+          ],
+          [
+            14.009123655198664,
+            0,
+            8.46576316519922
+          ],
+          [
+            13.951037805575563,
+            0,
+            8.070003093850982
+          ],
+          [
+            13.555277734227328,
+            0,
+            8.128088943474086
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            15.592163940591618,
+            0,
+            8.233419766706813
+          ],
+          [
+            15.987924011939853,
+            0,
+            8.175333917083709
+          ],
+          [
+            15.929838162316752,
+            0,
+            7.77957384573547
+          ],
+          [
+            15.534078090968517,
+            0,
+            7.837659695358575
+          ]
+        ],
+        "label": "TrafficCone"
+      }
+    ],
+    "environments": [
+      {
+        "id": "BaselineDayDry",
+        "time": 0,
+        "visibility": 10000,
+        "friction": 1,
+        "wetness": "dry",
+        "night": false
+      }
+    ],
+    "controls": [
+      {
+        "signalId": "S-Ego",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "position": [
+          13.330094625356107,
+          0,
+          12.102921338365608
+        ],
+        "initial": "off;off;on"
+      }
+    ],
+    "localStates": {},
+    "parameters": [
+      {
+        "id": "P01",
+        "sourceOrdinal": "1",
+        "name": "路面状况",
+        "raw": "干燥、湿滑",
+        "unit": null,
+        "type": "enum",
+        "values": [
+          "干燥",
+          "湿滑"
+        ],
+        "binding": "Source_P01",
+        "selected": "干燥",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P02",
+        "sourceOrdinal": "2",
+        "name": "控制方式",
+        "raw": "信号灯控制/无信号灯控制",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P02",
+        "selected": "信号灯控制/无信号灯控制",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P03",
+        "sourceOrdinal": "3",
+        "name": "作业区位置",
+        "raw": "路口中央区域/进出口车道",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P03",
+        "selected": "路口中央区域/进出口车道",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P04",
+        "sourceOrdinal": "4",
+        "name": "影响方式",
+        "raw": "阻断原直行路径/压缩通行空间/改变车辆通行轨迹",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P04",
+        "selected": "压缩通行空间",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P05",
+        "sourceOrdinal": "5",
+        "name": "目标车辆",
+        "raw": "无/相邻车道/其他路口方向",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P05",
+        "selected": "无/相邻车道/其他路口方向",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P06",
+        "sourceOrdinal": "6",
+        "name": "目标车辆初始速度（v0VT）",
+        "raw": "0 km/h～40 km/h",
+        "unit": "km/h",
+        "type": "number",
+        "min": 0,
+        "max": 40,
+        "binding": "TargetSpeed",
+        "selected": 10,
+        "bindingScope": "trajectory-timing"
+      },
+      {
+        "id": "P07",
+        "sourceOrdinal": "7",
+        "name": "天气",
+        "raw": "晴朗、雨（1～4级）、雾（1～4级）",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P07",
+        "selected": "晴朗",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P08",
+        "sourceOrdinal": "8",
+        "name": "光照",
+        "raw": "白天、有路灯、车灯照明",
+        "unit": null,
+        "type": "enum",
+        "values": [
+          "白天",
+          "有路灯",
+          "车灯照明"
+        ],
+        "binding": "Source_P08",
+        "selected": "白天",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P09",
+        "sourceOrdinal": "9",
+        "name": "试验车辆初始速度（v0VUT）",
+        "raw": "20 km/h～60 km/h",
+        "unit": "km/h",
+        "type": "number",
+        "min": 20,
+        "max": 60,
+        "binding": "EgoSpeed",
+        "selected": 20,
+        "bindingScope": "trajectory-timing"
+      }
+    ],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "limitations": [
+      "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+      "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+      "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+    ],
+    "assumptions": [
+      "仅在派生地图中规范化元素顺序并移除中心线车道的第三方渲染 userData；内置来源地图原文件保留。"
+    ],
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "sceneSha256": "4b95e224c2891566c262084c325167adbfd8136ec4eb26ad4542b34551138ebd",
+    "mapSha256": "834f94adabc897c31599e277c8f232c6ef4e08f711abb1789a09e279d3db729f",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+  }
+}

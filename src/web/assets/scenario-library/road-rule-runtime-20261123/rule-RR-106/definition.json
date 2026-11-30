@@ -1,0 +1,114 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-LEGACY-RR-106",
+  "templateId": "rule-RR-106",
+  "title": "无人配送车通行空间与占道判断",
+  "category": "通行车道与道路使用",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "326219d0222ad9d65917bc57a3b935f62375460fbda1a3b2bfa454a9b4cbe268",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-106",
+    "legalTextFragment": "除临时借道外，不得占用非机动车道和人行道通行"
+  },
+  "sourceRequirement": "不得占道通行",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-LEGACY-RR-106-01",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-02",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-03",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-04",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-05",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-06",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-07",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-08",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-09",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-106-10",
+      "file": "road-rule-runtime-20261123/rule-RR-106/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-106/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

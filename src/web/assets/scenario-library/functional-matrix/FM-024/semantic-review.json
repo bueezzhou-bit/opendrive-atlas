@@ -1,0 +1,37 @@
+{
+  "id": "FM-024",
+  "title": "中央黄虚线掉头",
+  "unitId": "fu-20260524-006",
+  "mode": "u-dashed",
+  "contexts": [
+    "掉头通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "15cd200e0dd23bcc2596cb10a28742dae7b20a4c6eaa8a02e17621056220421b",
+  "mapSha256": "8788c607837a8a2ecf89abd877f27ec72e952a0709cf219fca4cd8c4e658c242",
+  "planSha256": "d348187db4402486dd903f85b47403e3d5754beb58939b1e2d19e419e1ababbf",
+  "replaySha256": "23f99fe9fb1a251131d42e5ccf9d1e586b6f6fad854e3702ac4c8bb152677b8b",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

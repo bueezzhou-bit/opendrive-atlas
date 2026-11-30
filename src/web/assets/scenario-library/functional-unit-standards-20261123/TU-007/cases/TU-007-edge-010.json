@@ -1,0 +1,757 @@
+{
+  "id": "TU-007-edge-010",
+  "templateId": "unit-standard-20261123-tu-007",
+  "requirementId": "TU-007",
+  "title": "隧道出口车辆遮挡信号灯",
+  "kind": "edge",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/TU-007/cases/TU-007-edge-010.xosc",
+  "map": "functional-unit-standards-20261123/TU-007/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/TU-007/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "7b593e0093a5043d68bec7efcbf89220a1f2be166aa56e929cd97314c78b3812",
+  "mapSha256": "fd8d1681ffb12bcfd0c2feb5d711497717ab789ee38b17cfa40b2f961db38952",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "105.5",
+    "StudyVisibilityM": "3900",
+    "StudyFriction": "0.6",
+    "StudyArrival": "18.05",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 105.5,
+    "parameter:StudyVisibilityM": 3900,
+    "parameter:StudyFriction": 0.6,
+    "parameter:StudyArrival": 18.05,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-TU-007-edge",
+    "index": 10,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 17.55,
+        "max": 18.55,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 1,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "4998c2a748023a35",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 39,
+  "localPlan": {
+    "id": "TU-007",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+      "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+      "clause": "6.7",
+      "block": 253,
+      "parameterTableBlock": 261
+    },
+    "duration": 40,
+    "egoSpeedKmh": 29.999999999999982,
+    "actors": [
+      {
+        "name": "Traffic",
+        "kind": "car"
+      },
+      {
+        "name": "SignalOccluder",
+        "kind": "truck"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [
+      {
+        "signalId": "EgoSignal",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "position": [
+          12.49511053702401,
+          0,
+          6.413870312734689
+        ],
+        "initial": "on;off;off",
+        "change": [
+          12,
+          "off;off;on"
+        ]
+      }
+    ],
+    "facilities": [
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            -90.67018470063576,
+            0,
+            16.249232966266824
+          ],
+          [
+            -85.72318380878279,
+            0,
+            15.523159845978046
+          ],
+          [
+            -80.77618291692981,
+            0,
+            14.797086725689265
+          ],
+          [
+            -75.82918202507685,
+            0,
+            14.071013605400484
+          ],
+          [
+            -70.88218113322387,
+            0,
+            13.344940485111707
+          ],
+          [
+            -65.9351802413709,
+            0,
+            12.618867364822925
+          ],
+          [
+            -60.988179349517914,
+            0,
+            11.892794244534146
+          ],
+          [
+            -56.04117845766494,
+            0,
+            11.166721124245365
+          ],
+          [
+            -51.09417756581197,
+            0,
+            10.440648003956586
+          ],
+          [
+            -46.147176673958995,
+            0,
+            9.714574883667805
+          ],
+          [
+            -41.20017578210602,
+            0,
+            8.988501763379023
+          ],
+          [
+            -36.25317489025305,
+            0,
+            8.262428643090244
+          ],
+          [
+            -31.306173998400084,
+            0,
+            7.536355522801461
+          ],
+          [
+            -26.359173106547104,
+            0,
+            6.810282402512682
+          ],
+          [
+            -21.412172214694138,
+            0,
+            6.084209282223899
+          ],
+          [
+            -16.465171322841158,
+            0,
+            5.3581361619351195
+          ],
+          [
+            -11.518170430988192,
+            0,
+            4.632063041646337
+          ],
+          [
+            -6.571169539135212,
+            0,
+            3.905989921357557
+          ],
+          [
+            -1.6241686472822465,
+            0,
+            3.179916801068775
+          ],
+          [
+            3.322832244570733,
+            0,
+            2.4538436807799946
+          ],
+          [
+            7.537173110473248,
+            0,
+            1.83530333899319
+          ],
+          [
+            9.061926663079687,
+            0,
+            12.224005211884435
+          ],
+          [
+            4.847585797177173,
+            0,
+            12.84254555367124
+          ],
+          [
+            -0.099415094675807,
+            0,
+            13.56861867396002
+          ],
+          [
+            -5.046415986528773,
+            0,
+            14.294691794248802
+          ],
+          [
+            -9.993416878381753,
+            0,
+            15.02076491453758
+          ],
+          [
+            -14.940417770234717,
+            0,
+            15.746838034826364
+          ],
+          [
+            -19.887418662087697,
+            0,
+            16.472911155115142
+          ],
+          [
+            -24.834419553940663,
+            0,
+            17.198984275403927
+          ],
+          [
+            -29.781420445793643,
+            0,
+            17.925057395692704
+          ],
+          [
+            -34.72842133764661,
+            0,
+            18.65113051598149
+          ],
+          [
+            -39.67542222949958,
+            0,
+            19.377203636270266
+          ],
+          [
+            -44.622423121352554,
+            0,
+            20.103276756559048
+          ],
+          [
+            -49.569424013205534,
+            0,
+            20.82934987684783
+          ],
+          [
+            -54.51642490505851,
+            0,
+            21.55542299713661
+          ],
+          [
+            -59.46342579691148,
+            0,
+            22.28149611742539
+          ],
+          [
+            -64.41042668876446,
+            0,
+            23.00756923771417
+          ],
+          [
+            -69.35742758061743,
+            0,
+            23.73364235800295
+          ],
+          [
+            -74.3044284724704,
+            0,
+            24.459715478291727
+          ],
+          [
+            -79.25142936432337,
+            0,
+            25.18578859858051
+          ],
+          [
+            -84.19843025617635,
+            0,
+            25.91186171886929
+          ],
+          [
+            -89.14543114802932,
+            0,
+            26.637934839158067
+          ]
+        ]
+      }
+    ],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 29.999999999999982,
+    "expectStationary": false,
+    "sceneSha256": "28e1f74c163fb423f1dd565024a79ba29ae1b4ced88be1cb1ade078af7d62a99",
+    "mapSha256": "fd8d1681ffb12bcfd0c2feb5d711497717ab789ee38b17cfa40b2f961db38952",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 15,
+      "group": "隧道通行",
+      "title": "隧道出口遮挡信号灯",
+      "mode": "tunnel-light"
+    },
+    "title": "隧道出口车辆遮挡信号灯",
+    "sourceRequirement": {
+      "id": "TU-007",
+      "kind": "tunnel",
+      "ordinal": 7,
+      "title": "隧道出口车辆遮挡信号灯",
+      "sourceTitle": "隧道出口车辆遮挡信号灯场景",
+      "clause": "6.7",
+      "source": {
+        "kind": "tunnel",
+        "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+        "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+        "bytes": 645856,
+        "zip": true
+      },
+      "sourceBlock": 253,
+      "description": "试验道路为至少两车道的隧道道路，隧道出口有信号灯，状态为绿灯。试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，试验车辆前方隧道出口处车辆遮挡信号灯。路面状况、目标车辆类型、目标车辆初始速度（v0VT）、光照、试验车辆初始速度（v0VUT）按表7取值,场景适用于A类道路环境和B类道路环境，示意图如图7所示。",
+      "descriptionBlock": 255,
+      "parameterTableBlock": 261,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "目标车辆类型",
+          "乘用车、客车、货车、工程作业车、警车、消防车、救护车、洒水车、垃圾车、油罐车"
+        ],
+        [
+          "3",
+          "目标车辆初始速度（v0VT）",
+          "20km/h~100km/h"
+        ],
+        [
+          "4",
+          "光照",
+          "白天自然光、隧道固定照明、车灯照明"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h~60km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 253,
+          "text": "隧道出口车辆遮挡信号灯场景",
+          "style": "19"
+        },
+        {
+          "type": "paragraph",
+          "index": 254,
+          "text": "场景描述",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 255,
+          "text": "试验道路为至少两车道的隧道道路，隧道出口有信号灯，状态为绿灯。试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，试验车辆前方隧道出口处车辆遮挡信号灯。路面状况、目标车辆类型、目标车辆初始速度（v0VT）、光照、试验车辆初始速度（v0VUT）按表7取值,场景适用于A类道路环境和B类道路环境，示意图如图7所示。",
+          "style": "18"
+        },
+        {
+          "type": "paragraph",
+          "index": 256,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 257,
+          "text": "隧道出口车辆遮挡信号灯场景示意图",
+          "style": "24"
+        },
+        {
+          "type": "paragraph",
+          "index": 258,
+          "text": "场景参数表",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 259,
+          "text": "表7是本场景中进行泛化的主要参数表，应将表7的任意一行参数表选择进行组合，构成具体测试场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 260,
+          "text": "表7隧道出口车辆遮挡信号灯场景主要参数表",
+          "style": "23"
+        },
+        {
+          "type": "paragraph",
+          "index": 262,
+          "text": "结束条件",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 263,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 264,
+          "text": "试验车辆不与目标车辆发生碰撞；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 265,
+          "text": "试验车辆接近目标车辆发出立即控制警告、介入请求；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 266,
+          "text": "试验车辆接近目标车辆执行最小风险策略或发出ADS后援响应；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 267,
+          "text": "试验车辆与目标车辆发生碰撞。",
+          "style": "27"
+        }
+      ],
+      "seed": "FM-046",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-046/scene.xosc",
+      "sha256": "7e7bca0f45af112636b9ed44e8d89371ce9c36eee8742eea3f2fdc4c1c9a1bc8"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-tu-007",
+    "id": "TU-007",
+    "sourceSceneSha256": "28e1f74c163fb423f1dd565024a79ba29ae1b4ced88be1cb1ade078af7d62a99",
+    "sourceMapSha256": "fd8d1681ffb12bcfd0c2feb5d711497717ab789ee38b17cfa40b2f961db38952",
+    "sourceRequirement": {
+      "id": "TU-007",
+      "kind": "tunnel",
+      "ordinal": 7,
+      "title": "隧道出口车辆遮挡信号灯",
+      "sourceTitle": "隧道出口车辆遮挡信号灯场景",
+      "clause": "6.7",
+      "source": {
+        "kind": "tunnel",
+        "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+        "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+        "bytes": 645856,
+        "zip": true
+      },
+      "sourceBlock": 253,
+      "description": "试验道路为至少两车道的隧道道路，隧道出口有信号灯，状态为绿灯。试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，试验车辆前方隧道出口处车辆遮挡信号灯。路面状况、目标车辆类型、目标车辆初始速度（v0VT）、光照、试验车辆初始速度（v0VUT）按表7取值,场景适用于A类道路环境和B类道路环境，示意图如图7所示。",
+      "descriptionBlock": 255,
+      "parameterTableBlock": 261,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "目标车辆类型",
+          "乘用车、客车、货车、工程作业车、警车、消防车、救护车、洒水车、垃圾车、油罐车"
+        ],
+        [
+          "3",
+          "目标车辆初始速度（v0VT）",
+          "20km/h~100km/h"
+        ],
+        [
+          "4",
+          "光照",
+          "白天自然光、隧道固定照明、车灯照明"
+        ],
+        [
+          "5",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h~60km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 253,
+          "text": "隧道出口车辆遮挡信号灯场景",
+          "style": "19"
+        },
+        {
+          "type": "paragraph",
+          "index": 254,
+          "text": "场景描述",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 255,
+          "text": "试验道路为至少两车道的隧道道路，隧道出口有信号灯，状态为绿灯。试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，试验车辆前方隧道出口处车辆遮挡信号灯。路面状况、目标车辆类型、目标车辆初始速度（v0VT）、光照、试验车辆初始速度（v0VUT）按表7取值,场景适用于A类道路环境和B类道路环境，示意图如图7所示。",
+          "style": "18"
+        },
+        {
+          "type": "paragraph",
+          "index": 256,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 257,
+          "text": "隧道出口车辆遮挡信号灯场景示意图",
+          "style": "24"
+        },
+        {
+          "type": "paragraph",
+          "index": 258,
+          "text": "场景参数表",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 259,
+          "text": "表7是本场景中进行泛化的主要参数表，应将表7的任意一行参数表选择进行组合，构成具体测试场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 260,
+          "text": "表7隧道出口车辆遮挡信号灯场景主要参数表",
+          "style": "23"
+        },
+        {
+          "type": "paragraph",
+          "index": 262,
+          "text": "结束条件",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 263,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 264,
+          "text": "试验车辆不与目标车辆发生碰撞；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 265,
+          "text": "试验车辆接近目标车辆发出立即控制警告、介入请求；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 266,
+          "text": "试验车辆接近目标车辆执行最小风险策略或发出ADS后援响应；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 267,
+          "text": "试验车辆与目标车辆发生碰撞。",
+          "style": "27"
+        }
+      ],
+      "seed": "FM-046",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 18.05,
+      "roadId": "3",
+      "s": 91.64615737430239,
+      "t": -1.750000000000876,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 19.613333333333173,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 17.55,
+        "max": 18.55,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

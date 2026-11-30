@@ -26,7 +26,7 @@
    <section class="filter-bar" aria-label="分析范围"><label>分析组<select id="analysisGroup"><option value="all">全部分析组</option></select></label><label>泛化批次<select id="analysisBatch"><option value="all">全部批次</option></select></label><label>适配状态<select id="analysisStatus"><option value="all">全部状态</option><option value="adapted">已适配</option><option value="pending">待适配</option><option value="failed">失败 / 已取消</option><option value="stale">版本已失效</option></select></label><label>收录方式<select id="analysisInclusion"><option value="all">全部最终结果</option><option value="automatic-qualified">自动达标</option><option value="manual-unqualified">人工收录 · 未达标</option><option value="nominal">标称结果</option></select></label><label>每维分箱<select id="analysisBins"><option value="3">3 箱</option><option value="4">4 箱</option><option value="5" selected>5 箱</option><option value="6">6 箱</option><option value="8">8 箱</option><option value="10">10 箱</option><option value="12">12 箱</option></select></label></section>
    <p id="analysisScope" class="scope-note"></p>
    <section id="analysisMetrics" class="metric-grid" aria-label="结果概览"></section>
-   <section id="analysisWarnings" class="analysis-warnings" aria-label="统计说明"></section>
+   <details id="analysisWarnings" class="analysis-warnings" aria-label="分析提示与处理" hidden></details>
    <section id="analysisKindOverview" class="card kind-overview" hidden></section>
    <div class="distribution-grid">
     <section class="card coverage-card" aria-labelledby="coverageTitle"><div class="card-heading"><div><span class="section-index">01</span><h2 id="coverageTitle">参数覆盖</h2></div><span class="card-subtitle">点击参数查看分布</span></div><div id="analysisCoverage"></div><p class="chart-footnote">分箱与边界均基于设定区间。缺失值、区间外取值单独计数。</p></section>

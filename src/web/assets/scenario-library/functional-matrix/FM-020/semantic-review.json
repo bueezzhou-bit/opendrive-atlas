@@ -1,0 +1,37 @@
+{
+  "id": "FM-020",
+  "title": "驾驶员确认后车接近时取消换道",
+  "unitId": "fu-20260524-004",
+  "mode": "lane-reject",
+  "contexts": [
+    "换道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "768b803dfdeb35952c86f31e1e173492ac3690d8800890b0620f3bd756053215",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "7b06137fcdb3df36f950c83ca6a760cf6ecf77d89f6e8f7800991ac5a99ddab3",
+  "replaySha256": "def549bbb3a7f5496502027e5e29d3f87b7a62b135a7766109b1299123688c97",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

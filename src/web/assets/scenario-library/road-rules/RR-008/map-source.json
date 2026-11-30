@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m.xodr",
+  "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337",
+  "id": "RR-008",
+  "reason": "无最高限速标志、同向一条机动车道的城市道路子情况，实际速度不超过 50 km/h。",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "sceneSha256": "54838b7008a313309030b66dd809dadb0789a8df69fd63135a64dd0b0585975b",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

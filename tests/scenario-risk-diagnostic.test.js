@@ -5,6 +5,7 @@ const entity=name=>({name,center:[.3,0,1],dimensions:{length:4,width:2,height:2}
 function replay(){return {ego:'Ego',ended:true,duration:12,entities:[entity('Ego'),entity('Target')],frames:Array.from({length:241},(_,i)=>({time:i/20,states:[{name:'Ego',position:[i,0,0],heading:0,speed:20,visible:true},{name:'Target',position:[124,0,0],heading:0,speed:0,visible:true}]}))};}
 test('diagnostic reproduces both evaluated brake tracks and first-contact OBB without mutating evidence',()=>{
  const run=replay(),risk=evaluateScenarioRisk(run),saved=structuredClone({run,risk}),d=createScenarioRiskDiagnostic(run,risk);
+ assert.equal(d.modes.find(mode=>mode.id==='baseline').label,'已记录参考运动（保留原减速）');
  assert(d.sample('baseline',risk.firstCollisionTime).pairs[0].overlap);
  for(const [id,evidence]of [['full',risk],['moderate',risk.comparison]]){
   const preview=createScenarioBrakingPreview(run,evidence);assert.equal(preview.status,'ready');const trace=preview.run.brakingPreview,mode=d.modes.find(m=>m.id===id);assert.equal(mode.stopTime,trace.stopTime);

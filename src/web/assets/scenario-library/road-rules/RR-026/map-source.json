@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m.xodr",
+  "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337",
+  "id": "RR-026",
+  "reason": "发生故障但不影响驾驶能力，将车辆移至不妨碍交通的地方停放",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "sceneSha256": "6fcb99829df0e31342aedbf827bccd0deb1f665d538d49aec9d20d866a5259d0",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

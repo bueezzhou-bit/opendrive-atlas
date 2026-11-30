@@ -1,0 +1,48 @@
+{
+  "id": "FM-067",
+  "title": "路侧停车位 · 平行车位泊入",
+  "unitId": "fu-20260524-019",
+  "mode": "park-parallel",
+  "contexts": [
+    "车位泊入",
+    "路侧停车位"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "whole-car-inside-oriented-target-bay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "3da3d318b3fce1f8414dfcb8d011ea4bb38f2255d803e246a4f040c24fbe4a06",
+  "mapSha256": "60eea1ba30be1a4b973dfeaf970ca960515f092a486b2e10f50583448906da9a",
+  "planSha256": "ab7b7814b83f690f0ee59fd339e31e4a4fdf2f1f9fefc5736553582f6a415bd3",
+  "replaySha256": "e2e2e3f9020dd56af45ebc742c8df3d940ca27263d8477187ff10f31ebfb025e",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

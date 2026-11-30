@@ -1,0 +1,37 @@
+{
+  "id": "FM-125",
+  "title": "远程后援链路超时",
+  "unitId": "fu-20260524-040",
+  "mode": "state-stop",
+  "contexts": [
+    "车路云协同类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "3c97fedb41fe67fa2b171cf3d0f68f107fb7a0a97444dd2b7fa37b5399d30e74",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "106c0f078b391f4dba09c0c4e3b9419bd6a2462a1dd3aadadfaa6cd906e8e3df",
+  "replaySha256": "26a0573c961b8abc14f80c23ebeec6d874901102cba3cb59f6991258156c0a14",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

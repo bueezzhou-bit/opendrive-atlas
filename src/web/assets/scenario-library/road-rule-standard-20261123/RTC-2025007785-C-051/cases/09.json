@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-051-09",
+  "requirementId": "RTC-2025007785-C-051",
+  "templateId": "rule-RR-023",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 34,
+    "printedPage": 30,
+    "table": "C.1",
+    "row": 15,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十七条",
+    "legalTextFragment": "机动车行经人行横道时，应当减速行驶；遇行人正在通过人行横道，应当停车让行。机动车行经没有交通信号的道路时，遇行人横过道路，应当避让。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "遇行人正在通过人行横道",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-051/cases/09.xosc",
+  "map": "road-rules/RR-023/map.xodr",
+  "catalogs": [
+    "road-rules/RR-023/RuleActors.xosc"
+  ],
+  "sceneSha256": "2a2dab60408c35b3f7cc6795fcfdcff569980f7c75c2cbbbb6c64cb2fb652c18",
+  "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+  "duration": 22
+}

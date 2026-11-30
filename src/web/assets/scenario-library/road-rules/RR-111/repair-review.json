@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "id": "RR-111",
+  "sceneSha256": "d659fbb5de69dcd095b95064211357bef23d41a1acf489bad375c1e75b58ffac",
+  "mapSha256": "48f5c1f05042540db632666ec6e260cf24f1b6b3539e7d93374447add35b4c59",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-111",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "environment-input-ODD-within",
+        "pass": true,
+        "detail": "核对 XOSC 明示输入；不据此证明传感器或水/冰动力学效果"
+      },
+      {
+        "name": "environment-input-ODD-outside",
+        "pass": true,
+        "detail": "核对 XOSC 明示输入；不据此证明传感器或水/冰动力学效果"
+      },
+      {
+        "name": "environment-action-executed-ODD-outside",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "light",
+        "pass": true,
+        "detail": "读取 SE_GetObjectLightState 原生返回值"
+      },
+      {
+        "name": "shoulder-stop",
+        "pass": true,
+        "detail": "按原生横向坐标与地图路肩边界检查车身完整落位；保留内核报告的最近行车道编号，不改写为路肩编号"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": true,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+      "试点适用范围与装备 ODD 阈值待确认。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [
+      {
+        "name": "RuleState_ODD",
+        "type": "string",
+        "initialValue": "within",
+        "label": "ODD 判定输入",
+        "kind": "local-state",
+        "externalInterfaceVerified": false
+      }
+    ],
+    "changes": [
+      {
+        "name": "RuleState_ODD",
+        "value": "outside-example",
+        "sourceValue": "outside-example",
+        "event": "Input-ODD-3",
+        "time": 3,
+        "conditionKnown": true
+      }
+    ],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-111",
+    "passed": true,
+    "sceneSha256": "d659fbb5de69dcd095b95064211357bef23d41a1acf489bad375c1e75b58ffac",
+    "mapSha256": "48f5c1f05042540db632666ec6e260cf24f1b6b3539e7d93374447add35b4c59",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-111-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-111-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-111-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "恶劣天气靠边停车",
+  "assumptions": [
+    "示例 ODD 最低能见度为 50 m；t=3 s 雾能见度降至 20 m，构造越界输入。阈值不代表指定装备能力。"
+  ],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "试点适用范围与装备 ODD 阈值待确认。"
+  ],
+  "thresholdPending": true,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

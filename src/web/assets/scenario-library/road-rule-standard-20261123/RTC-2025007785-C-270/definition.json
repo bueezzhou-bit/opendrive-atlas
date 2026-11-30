@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-270",
+  "templateId": "rule-RR-104",
+  "title": "通过施工作业路段",
+  "category": "特征道路通行",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 47,
+    "printedPage": 43,
+    "table": "C.1",
+    "row": 10,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十四条",
+    "legalTextFragment": "机动车通过施工作业路段时，应当注意警示标志，减速行驶。"
+  },
+  "existingReference": {
+    "id": "rule-RR-104",
+    "scene": "road-rules/RR-104/scene.xosc",
+    "map": "road-rules/RR-104/map.xodr",
+    "selectedCase": "施工车辆在作业区移至路侧后，主车再低速通过；施工交通组织为工程示例。"
+  },
+  "executionStatus": "reference-validation-pending",
+  "bindingReason": "已有同名参考子情况；仍不代表新附件的全部要求通过",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-270-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/01.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/02.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/03.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/04.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/05.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/06.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/07.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/08.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/09.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-270-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/10.xosc"
+    }
+  ]
+}

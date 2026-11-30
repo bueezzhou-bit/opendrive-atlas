@@ -1,0 +1,42 @@
+{
+  "id": "FM-123",
+  "title": "车车消息丢失",
+  "unitId": "fu-20260524-039",
+  "mode": "state-stop",
+  "contexts": [
+    "车路云协同类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "vehicle-message-has-braking-lead",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "cbfad1419ad389ef73384ebd959264d7ee25764e3db05df2a90156cd92e0f030",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "bb486952e3674f0f69b67caca55799faf964e90229bfe9a1f2c865aa27e50786",
+  "replaySha256": "4a06cca78e2600e87cc85cf7f18700059e59e48eaef90a664f4b84f8e57ebf71",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

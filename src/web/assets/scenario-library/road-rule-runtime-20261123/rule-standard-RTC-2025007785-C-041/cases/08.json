@@ -1,0 +1,146 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-041-08",
+  "requirementId": "RTC-2025007785-C-041",
+  "templateId": "rule-standard-RTC-2025007785-C-041",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 34,
+    "printedPage": 30,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十四条",
+    "legalTextFragment": "机动车通过交叉路口，应当按照交通信号灯、交通标志、交通标线或者交通警察的指挥通过；通过没有交通信号灯、交通标志、交通标线或者交通警察指挥的交叉路口时，应当减速慢行，并让行人和优先通行的车辆先行。"
+  },
+  "title": "交警指挥交叉口通行",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-041/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-041/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-041/RuleActors.xosc"
+  ],
+  "sceneSha256": "5c27a4912c57ef2e9a094d94cd942c47ab7c4ca5eb0226ca1f85bc07999ce404",
+  "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-003",
+  "localPlan": {
+    "id": "RTC-2025007785-C-041",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "交警指挥交叉口通行",
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "3326f6dbfc10f7e791da1dc004ff63eccb822eadf1459425802bf3a811070f1d",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "stop-line",
+        "points": [
+          [
+            12.686793840780249,
+            0,
+            7.719878548183874
+          ],
+          [
+            12.240984944922937,
+            0,
+            4.6824200005861485
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "1",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "nativeType": "1000001",
+        "position": [
+          13.316543530339246,
+          0,
+          8.56741340203965
+        ]
+      }
+    ],
+    "localStates": {
+      "RuleState_officerGesture": [
+        {
+          "time": 0,
+          "value": "stop"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "1",
+        "state": "off;off;on"
+      },
+      {
+        "kind": "stop-before-line",
+        "roadId": "3",
+        "lineS": 108.5,
+        "laneId": -1
+      },
+      {
+        "kind": "state",
+        "name": "RuleState_officerGesture",
+        "value": "stop",
+        "from": 0,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "officer-input-unverified",
+        "message": "有参考参与者不等于已实现交通警察手势输入；手势、优先关系与控制接口仍需验收。"
+      }
+    ],
+    "selectedCase": "交警指挥交叉口通行：按照交通警察的指挥通过路口",
+    "routeRoadIds": [
+      "3",
+      "11",
+      "0"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "sceneSha256": "941958897b376ebc2a92c6c3750e1302832c3c9942b77fba1e7e8bf50c239113",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "5c27a4912c57ef2e9a094d94cd942c47ab7c4ca5eb0226ca1f85bc07999ce404",
+    "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

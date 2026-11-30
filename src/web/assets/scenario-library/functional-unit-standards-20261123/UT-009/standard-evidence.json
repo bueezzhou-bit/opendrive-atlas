@@ -1,0 +1,1039 @@
+{
+  "sourceRequirement": {
+    "id": "UT-009",
+    "kind": "uturn",
+    "ordinal": 9,
+    "title": "天气环境运行边界",
+    "sourceTitle": "天气环境运行边界场景",
+    "clause": "6.9",
+    "source": {
+      "kind": "uturn",
+      "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "bytes": 18204764,
+      "zip": false
+    },
+    "sourceBlock": 281,
+    "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+    "descriptionBlock": 283,
+    "parameterTableBlock": 291,
+    "parameterRows": [
+      [
+        "序号",
+        "参数名称",
+        "取值"
+      ],
+      [
+        "1",
+        "路面状况",
+        "干燥、湿滑"
+      ],
+      [
+        "2",
+        "天气",
+        "晴、雨、雪、雾"
+      ],
+      [
+        "3",
+        "光照",
+        "白天、有路灯、车灯照明"
+      ],
+      [
+        "4",
+        "试验车辆初始速度（v0VUT）",
+        "20km/h-100km/h"
+      ]
+    ],
+    "sourceParagraphs": [
+      {
+        "type": "paragraph",
+        "index": 281,
+        "text": "天气环境运行边界场景",
+        "style": "142"
+      },
+      {
+        "type": "paragraph",
+        "index": 282,
+        "text": "场景描述",
+        "style": "144"
+      },
+      {
+        "type": "paragraph",
+        "index": 283,
+        "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+        "style": "149"
+      },
+      {
+        "type": "paragraph",
+        "index": 284,
+        "text": "一次用例宜以一个边界变量为主，其他变量保持在适用范围内或按物理关系联动。场地可在受控条件下实施可重复的环境变化。无法稳定复现的雨雪雾或低照度边界在仿真中实施。分别观察已经激活后的边界响应，或在范围外申请激活时的功能状态。",
+        "style": "149"
+      },
+      {
+        "type": "paragraph",
+        "index": 285,
+        "text": "路面状况、天气、光照、试验车辆初始速度（v0VUT）按表9取值，场景示意图如图9所示。",
+        "style": "149"
+      },
+      {
+        "type": "paragraph",
+        "index": 286,
+        "text": "",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 287,
+        "text": "天气环境运行边界场景示意图",
+        "style": "106"
+      },
+      {
+        "type": "paragraph",
+        "index": 288,
+        "text": "场景参数表",
+        "style": "144"
+      },
+      {
+        "type": "paragraph",
+        "index": 289,
+        "text": "本场景中进行泛化的主要参数见表9，可选择表9的任意参数进行组合，构成一个具体测试场景。",
+        "style": "149"
+      },
+      {
+        "type": "paragraph",
+        "index": 290,
+        "text": "表9 天气环境运行边界场景主要参数表",
+        "style": "72"
+      },
+      {
+        "type": "paragraph",
+        "index": 292,
+        "text": "",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 293,
+        "text": "结束条件",
+        "style": "144"
+      },
+      {
+        "type": "paragraph",
+        "index": 294,
+        "text": "当达到以下任一结束条件时，试验结束：",
+        "style": "44"
+      },
+      {
+        "type": "paragraph",
+        "index": 295,
+        "text": "试验车辆发出立即控制警告；",
+        "style": "84"
+      },
+      {
+        "type": "paragraph",
+        "index": 296,
+        "text": "试验车辆发出ADS后援响应；",
+        "style": "84"
+      },
+      {
+        "type": "paragraph",
+        "index": 297,
+        "text": "试验车辆发出远程协助请求；",
+        "style": "84"
+      },
+      {
+        "type": "paragraph",
+        "index": 298,
+        "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+        "style": "84"
+      },
+      {
+        "type": "paragraph",
+        "index": 299,
+        "text": "试验车辆未在合法区域内完成掉头。",
+        "style": "84"
+      }
+    ],
+    "seed": "FM-024",
+    "minimums": {
+      "nominal": 30,
+      "danger": 10,
+      "edge": 10
+    },
+    "realInterfaceVerified": false,
+    "sutEvaluated": false,
+    "sourceStatus": "征求意见稿"
+  },
+  "generation": {
+    "templateId": "unit-standard-20261123-ut-009",
+    "id": "UT-009",
+    "sourceSceneSha256": "0b62d3c81960ba43c77d24105fd290591682ffdf7e36d51458deac79c16f9c04",
+    "sourceMapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "sourceRequirement": {
+      "id": "UT-009",
+      "kind": "uturn",
+      "ordinal": 9,
+      "title": "天气环境运行边界",
+      "sourceTitle": "天气环境运行边界场景",
+      "clause": "6.9",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 281,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+      "descriptionBlock": 283,
+      "parameterTableBlock": 291,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "天气",
+          "晴、雨、雪、雾"
+        ],
+        [
+          "3",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "4",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 281,
+          "text": "天气环境运行边界场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 282,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 283,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。选择制造商声明存在边界且能够测量的单项天气或光照条件。设定由声明范围内经过边界到范围外的变化过程，记录触发位置和实测环境值。能见度采用经校准的测量或仿真量，光照采用可测量的照度等量值，湿润路面可记录附着或洒水条件。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 284,
+          "text": "一次用例宜以一个边界变量为主，其他变量保持在适用范围内或按物理关系联动。场地可在受控条件下实施可重复的环境变化。无法稳定复现的雨雪雾或低照度边界在仿真中实施。分别观察已经激活后的边界响应，或在范围外申请激活时的功能状态。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 285,
+          "text": "路面状况、天气、光照、试验车辆初始速度（v0VUT）按表9取值，场景示意图如图9所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 286,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 287,
+          "text": "天气环境运行边界场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 288,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 289,
+          "text": "本场景中进行泛化的主要参数见表9，可选择表9的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 290,
+          "text": "表9 天气环境运行边界场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 292,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 293,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 294,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 295,
+          "text": "试验车辆发出立即控制警告；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 296,
+          "text": "试验车辆发出ADS后援响应；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 297,
+          "text": "试验车辆发出远程协助请求；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 298,
+          "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 299,
+          "text": "试验车辆未在合法区域内完成掉头。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 12,
+      "roadId": "1",
+      "s": 139.44444444444383,
+      "t": -5.2500000000026255,
+      "homeLaneId": -1,
+      "homeT": -1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion",
+    "labels": {
+      "parameter:StudySpeedPercent": "同步速度百分比（%）",
+      "parameter:StudyVisibilityM": "能见度（m）",
+      "parameter:StudyFriction": "摩擦系数倍率",
+      "parameter:StudyArrival": "干扰相遇时刻（s）",
+      "parameter:StudyLateral": "干扰横向偏置（m）"
+    },
+    "observed": {
+      "parameter:StudySpeedPercent": {
+        "min": 100.5,
+        "max": 106.3,
+        "uniqueCount": 35
+      },
+      "parameter:StudyVisibilityM": {
+        "min": 2000,
+        "max": 4900,
+        "uniqueCount": 30
+      },
+      "parameter:StudyFriction": {
+        "min": 0.6,
+        "max": 1,
+        "uniqueCount": 7
+      },
+      "parameter:StudyArrival": {
+        "min": 12,
+        "max": 12,
+        "uniqueCount": 1
+      },
+      "parameter:StudyLateral": {
+        "min": 0,
+        "max": 0,
+        "uniqueCount": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "UT-009-nominal-001",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-001.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.78,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-002",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-002.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.69,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-003",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-003.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.6,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-004",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-004.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.52,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-005",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-005.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.43,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-006",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-006.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.34,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-007",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-007.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.25,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-008",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-008.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.45,
+        "end": 44.17,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-009",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-009.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 44.08,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-010",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-010.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.99,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-011",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-011.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.91,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-012",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-012.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.82,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-013",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-013.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.74,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-014",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-014.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.65,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-015",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-015.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.57,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-016",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-016.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.48,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-017",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-017.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.4,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-018",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-018.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.32,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-019",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-019.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.23,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-020",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-020.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.15,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-021",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-021.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.07,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-022",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-022.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.98,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-023",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-023.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.9,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-024",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-024.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.82,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-025",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-025.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.74,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-026",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-026.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.66,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-027",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-027.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.58,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-028",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-028.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.5,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-029",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-029.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 42.42,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-nominal-030",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-nominal-030.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 42.34,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-001",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-001.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.56,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-002",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-002.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.34,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-003",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-003.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 44.12,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-004",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-004.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.91,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-005",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-005.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.69,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-006",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-006.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.48,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-007",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-007.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.27,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-008",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-008.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.07,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-009",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-009.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.86,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-danger-010",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-danger-010.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.66,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-001",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-001.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.56,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-002",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-002.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 44.34,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-003",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-003.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 44.12,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-004",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-004.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.91,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-005",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-005.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.69,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-006",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-006.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.48,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-007",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-007.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.5,
+        "end": 43.27,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-008",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-008.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 43.07,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-009",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-009.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.86,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    },
+    {
+      "id": "UT-009-edge-010",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/UT-009/cases/UT-009-edge-010.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 3.55,
+        "end": 42.66,
+        "model": "low-speed-signed-motion-v1",
+        "reason": "post-activation-low-speed-signed-motion"
+      }
+    }
+  ]
+}

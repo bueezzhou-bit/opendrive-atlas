@@ -1,0 +1,38 @@
+{
+  "id": "WZ-012",
+  "passed": true,
+  "sceneSha256": "6d155044648fe7c578d6b3406730f99127d44102a7f590ddf4d360885ecb03ea",
+  "mapSha256": "44c8f6be33c9f2fb4881a7ca4ac7c85b6057392bb96a4ae10e129e658e441789",
+  "replaySha256": "b954d722b0907aa48e18268bfc3efc2c051527abdba065307a046c85857bf24a",
+  "moments": [
+    {
+      "time": 2,
+      "ego": [
+        131.982685,
+        11.409,
+        -53.856381
+      ]
+    },
+    {
+      "time": 8,
+      "ego": [
+        168.29073699999873,
+        13.932699999999995,
+        -103.75850599999953
+      ]
+    },
+    {
+      "time": 24,
+      "ego": [
+        332.303739,
+        9.993,
+        -144.637137
+      ]
+    }
+  ],
+  "screenshots": [
+    "D:/Atlas-runtime/ddt-functional-templates-20261113/screenshots/WZ-012-0.05.png",
+    "D:/Atlas-runtime/ddt-functional-templates-20261113/screenshots/WZ-012-0.2.png",
+    "D:/Atlas-runtime/ddt-functional-templates-20261113/screenshots/WZ-012-0.6.png"
+  ]
+}

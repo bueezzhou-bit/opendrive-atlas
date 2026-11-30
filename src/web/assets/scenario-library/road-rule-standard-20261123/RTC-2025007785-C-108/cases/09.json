@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-108-09",
+  "requirementId": "RTC-2025007785-C-108",
+  "templateId": "rule-RR-049",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 38,
+    "printedPage": 34,
+    "table": "C.1",
+    "row": 6,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十五条",
+    "legalTextFragment": "机动车在道路上行驶不得超过限速标志、标线标明的速度。在没有限速标志、标线的道路上，机动车不得超过下列最高行驶速度：（一）没有道路中心线的道路，城市道路为每小时30公里，公路为每小时40公里；（二）同方向只有1条机动车道的道路，城市道路为每小时50公里，公路为每小时70公里。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "在没有限速标志、标线且同方向只有1条机动车道的城市道路上行驶",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-108/cases/09.xosc",
+  "map": "road-rules/RR-049/map.xodr",
+  "catalogs": [
+    "road-rules/RR-049/RuleActors.xosc"
+  ],
+  "sceneSha256": "8cf0781f14d6c93591e94e42481d9be872c2273a471433dfe4b3605286ba776d",
+  "mapSha256": "9e54a888a82a98f2d3cb54339915c4646ef2493c2106fcc310148f334a3556dd",
+  "duration": 22
+}

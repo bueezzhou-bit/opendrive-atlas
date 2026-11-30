@@ -1,3 +1,4 @@
+import {prepareGeneralizationRunPacket} from '../src/domain/scenario-run-cache.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {inflateRawSync} from 'node:zlib';
@@ -17,15 +18,16 @@ test('selected batches above the retired 2048 ceiling produce a complete CRC-val
  const entries=Array.from({length:2049},(_,index)=>({id:'large-'+index,kind:'nominal',xml:adapted,selected:true}));
  const files=await unpack(await buildGeneralizationPackage({entries,sourceMap})),index=JSON.parse(files.get('results.json'));
  assert.equal(index.count,entries.length);assert.equal(index.entries.length,entries.length);
- assert.equal(files.size,entries.length+4);
- for(const row of index.entries){assert(files.has(row.sourceFile));assert.equal(row.adaptedFile,null);}
+ assert.equal(files.size,entries.length*3+6);
+ assert(files.has('tag-dictionary.json'));assert(files.has('scene-tags.schema.json'));
+ for(const row of index.entries){assert(files.has(row.sourceFile));assert(files.has(row.tagFile));assert.equal(row.adaptedFile,null);}
  assert(files.has('scenarios/2049/source.xosc'));assert(files.has('maps/source.xodr'));
 });
 
 test('package capacity applies to the actual selection and rejects one above the shared limit',async()=>{
  const entries=Array.from({length:2049},(_,index)=>({id:'selection-'+index,kind:'nominal',xml:adapted,selected:index===2048}));
  const files=await unpack(await buildGeneralizationPackage({entries,sourceMap})),index=JSON.parse(files.get('results.json'));
- assert.equal(index.count,1);assert.equal(index.entries[0].id,'selection-2048');assert.equal(files.size,5);
+ assert.equal(index.count,1);assert.equal(index.entries[0].id,'selection-2048');assert.equal(files.size,9);assert(files.has(index.entries[0].tagFile));
  await assert.rejects(buildGeneralizationPackage({entries:Array.from({length:MAX_GENERALIZATION_ENTRIES+1},(_,index)=>({id:'over-'+index,kind:'nominal',xml:adapted,selected:true})),sourceMap}),new RegExp('1–'+MAX_GENERALIZATION_ENTRIES));
 });
 
@@ -98,3 +100,5 @@ test('final packages distinguish manually reviewed unqualified records and retai
  for(const key of ['run','adaptedRun']){const sourceOnly=await unpack(await packed({entries:[{...item,[key]:run}],summary:{qualifiedOnly:true}}));assert.equal(JSON.parse(sourceOnly.get('results.json')).entries[0].adaptedFile,null);assert(!sourceOnly.has('scenarios/0001/adapted.xosc'));assert(!sourceOnly.has('maps/edited.xodr'));}
  for(const patch of [{manualReview:undefined},{error:'Changed after review'},{adaptationStatus:'stale'},{revision:{source:1,map:2,route:4}},{xml:undefined}])await assert.rejects(packed({entries:[{...item,...patch}],targetMap,summary:{qualifiedOnly:true}}),/未达目标/);
 });
+
+test('labels consume a retained packet without replacing the selected adapted XOSC',async()=>{const run={ended:true,duration:1,entities:[{name:'Ego',category:'car',model:'test',dimensions:{length:4,width:2,height:1.5}}],frames:[0,1].map((time,i)=>({time,states:[{name:'Ego',visible:true,position:[i*4,0,0],heading:0,speed:4}]}))},packet=await prepareGeneralizationRunPacket(run),files=await unpack(await buildGeneralizationPackage({entries:[{id:'with-evidence',kind:'nominal',xml:adapted,adaptedXml:adapted,tagPacket:packet}],sourceMap,targetMap})),labels=JSON.parse(files.get('scenarios/0001/scenario-tags.json'));assert.equal(labels.scenario.execution_verified,true);assert.equal(labels.actors[0].speed_mps.min,4);assert(files.get('scenarios/0001/adapted.xosc').includes('<Vehicle name="adapted"'));assert(!files.get('scenarios/0001/adapted.xosc').includes('AtlasReplay'));});

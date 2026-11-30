@@ -1,0 +1,42 @@
+{
+  "id": "FM-025",
+  "title": "窄路多点掉头",
+  "unitId": "fu-20260524-007",
+  "mode": "n-turn",
+  "contexts": [
+    "掉头通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[{\"time\":10.8,\"error\":0.30696474741805657},{\"time\":11,\"error\":0.310450615345804}]"
+    },
+    {
+      "name": "whole-car-inside-narrow-road",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "d3de721e4289cb8b862906380bb9db41ef5d20ef8e6df0cec2186799b9bf96de",
+  "mapSha256": "158768e66643dbe95eefe1388e40f523df7e6d1068ed6bf8eaa2727f654bf1f6",
+  "planSha256": "59cfffa4c78591a0fe6a96f8ee7d5f848c1fbdccd3bffd4da580c4ace7854603",
+  "replaySha256": "9931c8d499f8c1cbf97682811b2c04ff3627ce1dda9027273a3110ba01520c85",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

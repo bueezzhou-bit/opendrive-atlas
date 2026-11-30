@@ -1,6 +1,6 @@
 import {MAX_GENERALIZATION_ENTRIES} from '../domain/scenario-generalization-budget.js';
 export const GENERALIZATION_STORAGE_VERSION=1;
-export const GENERALIZATION_EVIDENCE_VERSION='unbraked-route-v1/dual-braking-v1/diagnostic-v1/sequential-source-v1';
+export const GENERALIZATION_EVIDENCE_VERSION='unbraked-route-v1/dual-braking-v1/diagnostic-v1/sequential-source-v1/trajectory-native-v3/declared-targets-v1/relative-motion-bound-v1';
 const MAX_BYTES=100*1024*1024,MAX_ENTRIES=MAX_GENERALIZATION_ENTRIES;
 const fileHashes=new WeakMap();
 const hash=async text=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',typeof text==='string'?new TextEncoder().encode(text):text)),v=>v.toString(16).padStart(2,'0')).join('');

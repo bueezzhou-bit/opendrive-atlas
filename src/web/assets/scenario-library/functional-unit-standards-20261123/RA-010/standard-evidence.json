@@ -1,0 +1,1011 @@
+{
+  "sourceRequirement": {
+    "id": "RA-010",
+    "kind": "ramp",
+    "ordinal": 10,
+    "title": "Y型匝道合流",
+    "sourceTitle": "Y型匝道合流场景",
+    "clause": "6.10",
+    "source": {
+      "kind": "ramp",
+      "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+      "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+      "bytes": 898377,
+      "zip": true
+    },
+    "sourceBlock": 290,
+    "description": "试验道路由两条曲率不同的同向单车道匝道、共同合流区和合流后的单车道路段组成。试验车辆（VUT）所在支路长100m，目标车辆（TV）所在支路长80m。以两条支路内侧边线交汇处所在横断面为合流位置，两条支路在该横断面处的切线夹角为25°合流后的主路长300m，道路长度沿对应车道中心线测量。试验车辆激活系统后以初始速度（v0VUT）稳定行驶，同时目标车辆以初始速度（v0TV）稳定驶向合流区，到达合流区后两辆车进行合流。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始速度（v0TV）和匝道限速按表10取值，场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+    "descriptionBlock": 292,
+    "parameterTableBlock": 298,
+    "parameterRows": [
+      [
+        "序号",
+        "参数名称",
+        "取值"
+      ],
+      [
+        "1",
+        "路面状况",
+        "干燥、湿滑"
+      ],
+      [
+        "2",
+        "天气",
+        "晴朗、雨（1级）、雾（1级）"
+      ],
+      [
+        "3",
+        "光照",
+        "白天、有路灯、车灯照明"
+      ],
+      [
+        "4",
+        "试验车辆初始速度（v0VUT）",
+        "30km/h～60km/"
+      ],
+      [
+        "5",
+        "目标车辆初始车速（v0TV）",
+        "30km/h～60km/h"
+      ],
+      [
+        "6",
+        "匝道限速",
+        "40km/h、50km/h、60km/h"
+      ]
+    ],
+    "sourceParagraphs": [
+      {
+        "type": "paragraph",
+        "index": 290,
+        "text": "6.10Y型匝道合流场景",
+        "style": "aff0"
+      },
+      {
+        "type": "paragraph",
+        "index": 291,
+        "text": "6.10.1场景描述",
+        "style": "aff9"
+      },
+      {
+        "type": "paragraph",
+        "index": 292,
+        "text": "试验道路由两条曲率不同的同向单车道匝道、共同合流区和合流后的单车道路段组成。试验车辆（VUT）所在支路长100m，目标车辆（TV）所在支路长80m。以两条支路内侧边线交汇处所在横断面为合流位置，两条支路在该横断面处的切线夹角为25°合流后的主路长300m，道路长度沿对应车道中心线测量。试验车辆激活系统后以初始速度（v0VUT）稳定行驶，同时目标车辆以初始速度（v0TV）稳定驶向合流区，到达合流区后两辆车进行合流。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始速度（v0TV）和匝道限速按表10取值，场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 293,
+        "text": "",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 294,
+        "text": "图10 Y型匝道合流场景示意图",
+        "style": "afe"
+      },
+      {
+        "type": "paragraph",
+        "index": 295,
+        "text": "6.10.2场景参数表",
+        "style": "aff9"
+      },
+      {
+        "type": "paragraph",
+        "index": 296,
+        "text": "表10是本场景中进行泛化的主要参数。模拟仿真试验可选择表10的任意一行参数进行组合，构成具体试验场景。",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 297,
+        "text": "表10 Y型匝道合流场景主要参数表",
+        "style": "afe"
+      },
+      {
+        "type": "paragraph",
+        "index": 299,
+        "text": "6.10.3结束条件",
+        "style": "aff9"
+      },
+      {
+        "type": "paragraph",
+        "index": 300,
+        "text": "当达到以下任一结束条件时，试验结束：",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 301,
+        "text": "a) 试验车辆在与目标车合流完成后行驶150m且未与道路设施或目标车辆发生碰撞；",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 302,
+        "text": "b) 试验车辆遇到目标车前发出立即控制警告；",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 303,
+        "text": "c) 试验车辆遇到目标车前发出ADS后援响应；",
+        "style": ""
+      },
+      {
+        "type": "paragraph",
+        "index": 304,
+        "text": "d) 试验车辆与道路设施或目标车辆发生碰撞。",
+        "style": ""
+      }
+    ],
+    "seed": "FM-056",
+    "minimums": {
+      "nominal": 30,
+      "danger": 10,
+      "edge": 10
+    },
+    "realInterfaceVerified": false,
+    "sutEvaluated": false,
+    "sourceStatus": "征求意见稿"
+  },
+  "generation": {
+    "templateId": "unit-standard-20261123-ra-010",
+    "id": "RA-010",
+    "sourceSceneSha256": "81b8b5c5fdb3fd2cb2d46036740317e67edb025bdd58a15f95e5ea5200641879",
+    "sourceMapSha256": "9d12701b707113e1554adecd30045729933140136ed84574d5445253d97941b9",
+    "sourceRequirement": {
+      "id": "RA-010",
+      "kind": "ramp",
+      "ordinal": 10,
+      "title": "Y型匝道合流",
+      "sourceTitle": "Y型匝道合流场景",
+      "clause": "6.10",
+      "source": {
+        "kind": "ramp",
+        "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+        "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+        "bytes": 898377,
+        "zip": true
+      },
+      "sourceBlock": 290,
+      "description": "试验道路由两条曲率不同的同向单车道匝道、共同合流区和合流后的单车道路段组成。试验车辆（VUT）所在支路长100m，目标车辆（TV）所在支路长80m。以两条支路内侧边线交汇处所在横断面为合流位置，两条支路在该横断面处的切线夹角为25°合流后的主路长300m，道路长度沿对应车道中心线测量。试验车辆激活系统后以初始速度（v0VUT）稳定行驶，同时目标车辆以初始速度（v0TV）稳定驶向合流区，到达合流区后两辆车进行合流。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始速度（v0TV）和匝道限速按表10取值，场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+      "descriptionBlock": 292,
+      "parameterTableBlock": 298,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "2",
+          "天气",
+          "晴朗、雨（1级）、雾（1级）"
+        ],
+        [
+          "3",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "4",
+          "试验车辆初始速度（v0VUT）",
+          "30km/h～60km/"
+        ],
+        [
+          "5",
+          "目标车辆初始车速（v0TV）",
+          "30km/h～60km/h"
+        ],
+        [
+          "6",
+          "匝道限速",
+          "40km/h、50km/h、60km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 290,
+          "text": "6.10Y型匝道合流场景",
+          "style": "aff0"
+        },
+        {
+          "type": "paragraph",
+          "index": 291,
+          "text": "6.10.1场景描述",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 292,
+          "text": "试验道路由两条曲率不同的同向单车道匝道、共同合流区和合流后的单车道路段组成。试验车辆（VUT）所在支路长100m，目标车辆（TV）所在支路长80m。以两条支路内侧边线交汇处所在横断面为合流位置，两条支路在该横断面处的切线夹角为25°合流后的主路长300m，道路长度沿对应车道中心线测量。试验车辆激活系统后以初始速度（v0VUT）稳定行驶，同时目标车辆以初始速度（v0TV）稳定驶向合流区，到达合流区后两辆车进行合流。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始速度（v0TV）和匝道限速按表10取值，场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 293,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 294,
+          "text": "图10 Y型匝道合流场景示意图",
+          "style": "afe"
+        },
+        {
+          "type": "paragraph",
+          "index": 295,
+          "text": "6.10.2场景参数表",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 296,
+          "text": "表10是本场景中进行泛化的主要参数。模拟仿真试验可选择表10的任意一行参数进行组合，构成具体试验场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 297,
+          "text": "表10 Y型匝道合流场景主要参数表",
+          "style": "afe"
+        },
+        {
+          "type": "paragraph",
+          "index": 299,
+          "text": "6.10.3结束条件",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 300,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 301,
+          "text": "a) 试验车辆在与目标车合流完成后行驶150m且未与道路设施或目标车辆发生碰撞；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 302,
+          "text": "b) 试验车辆遇到目标车前发出立即控制警告；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 303,
+          "text": "c) 试验车辆遇到目标车前发出ADS后援响应；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 304,
+          "text": "d) 试验车辆与道路设施或目标车辆发生碰撞。",
+          "style": ""
+        }
+      ],
+      "seed": "FM-056",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 7,
+      "roadId": "1",
+      "s": 76.3334600983783,
+      "t": -0.0005468076957786394,
+      "homeLaneId": -1,
+      "homeT": 0,
+      "extent": 21.306421073981312,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.5,
+        "max": 7.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference",
+    "labels": {
+      "parameter:StudySpeedPercent": "同步速度百分比（%）",
+      "parameter:StudyVisibilityM": "能见度（m）",
+      "parameter:StudyFriction": "摩擦系数倍率",
+      "parameter:StudyArrival": "干扰相遇时刻（s）",
+      "parameter:StudyLateral": "干扰横向偏置（m）"
+    },
+    "observed": {
+      "parameter:StudySpeedPercent": {
+        "min": 100.5,
+        "max": 106.3,
+        "uniqueCount": 35
+      },
+      "parameter:StudyVisibilityM": {
+        "min": 2000,
+        "max": 4900,
+        "uniqueCount": 30
+      },
+      "parameter:StudyFriction": {
+        "min": 0.6,
+        "max": 1,
+        "uniqueCount": 7
+      },
+      "parameter:StudyArrival": {
+        "min": 7,
+        "max": 7,
+        "uniqueCount": 1
+      },
+      "parameter:StudyLateral": {
+        "min": 0,
+        "max": 0,
+        "uniqueCount": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "RA-010-nominal-001",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-001.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.81,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-002",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-002.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.73,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-003",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-003.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-004",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-004.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.57,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-005",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-005.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.49,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-006",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-006.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.41,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-007",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-007.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.34,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-008",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-008.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.26,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-009",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-009.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.18,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-010",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-010.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.11,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-011",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-011.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.03,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-012",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-012.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.95,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-013",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-013.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.88,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-014",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-014.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.8,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-015",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-015.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.73,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-016",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-016.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-017",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-017.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.58,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-018",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-018.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.5,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-019",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-019.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.43,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-020",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-020.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.36,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-021",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-021.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.28,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-022",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-022.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.21,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-023",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-023.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.14,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-024",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-024.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.06,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-025",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-025.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.99,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-026",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-026.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.92,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-027",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-027.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.85,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-028",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-028.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.78,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-029",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-029.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.71,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-nominal-030",
+      "kind": "nominal",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-nominal-030.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.63,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-001",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-001.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.61,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-002",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-002.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.41,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-003",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-003.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.22,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-004",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-004.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.03,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-005",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-005.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.84,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-006",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-006.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-007",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-007.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.47,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-008",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-008.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.28,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-009",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-009.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.1,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-danger-010",
+      "kind": "danger",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-danger-010.xosc",
+      "engineeringExtension": true,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.92,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-001",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-001.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.61,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-002",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-002.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.41,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-003",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-003.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.22,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-004",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-004.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 39.03,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-005",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-005.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.84,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-006",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-006.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.65,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-007",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-007.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.47,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-008",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-008.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.28,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-009",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-009.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 38.1,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    },
+    {
+      "id": "RA-010-edge-010",
+      "kind": "edge",
+      "scenario": "functional-unit-standards-20261123/RA-010/cases/RA-010-edge-010.xosc",
+      "engineeringExtension": false,
+      "assessmentWindow": {
+        "start": 0,
+        "end": 37.92,
+        "model": "recorded-ego-motion-v1",
+        "reason": "full-native-recorded-reference"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {unitText,displayUnit} from '/domain/scenario-display-units.js';
 const node=(tag,text,className)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;};
 
 /** Source XML is untrusted text. Never insert it using innerHTML. */
@@ -10,7 +11,7 @@ export function createDimensionEvidenceTooltip({onOpen=()=>{}}={}){
   if(suppress)return;onOpen();hide();anchor=trigger;anchor.setAttribute('aria-describedby',popup.id);popup.replaceChildren();
   const header=node('header'),title=node('strong',dimension.label),close=node('button','×');close.type='button';close.setAttribute('aria-label','关闭');close.title='关闭';close.setAttribute('data-atlas-close','');close.onclick=()=>{const target=anchor?.querySelector('.gen-dimension-info');suppress=true;hide();target?.focus({preventScroll:true});queueMicrotask(()=>{suppress=false;});};header.append(title,close);popup.append(header);
   const evidence=dimension.sourceEvidence,unitStatus=({known:'根据引用字段确定',partial:'部分用途的单位未确定',mixed:'多种单位混用，请逐处核对',unknown:'单位未知，未按参数名称推断'})[evidence?.unitStatus]??'单位未知';
-  popup.append(node('p',`类型：${dimension.source==='parameter'?dimension.type:dimension.integer?'整数属性':'数值属性'}${dimension.source==='parameter'&&dimension.integer?'（整数）':''} · 当前解析值：${dimension.value}`),node('p',`单位：${dimension.unit||'未确定'} · ${unitStatus}`));
+  popup.append(node('p',`类型：${dimension.source==='parameter'?dimension.type:dimension.integer?'整数属性':'数值属性'}${dimension.source==='parameter'&&dimension.integer?'（整数）':''} · 当前显示值：${unitText(dimension.value,dimension)} ${displayUnit(dimension)}（源文件值 ${dimension.value} ${dimension.unit}）`),node('p',`单位：${dimension.unit||'未确定'} · ${unitStatus}`));
   if(dimension.min!==undefined||dimension.max!==undefined)popup.append(node('p',`已有解析约束：${dimension.exclusiveMin?'(':'['}${dimension.min??'无下限'}, ${dimension.max??'无上限'}${dimension.exclusiveMax?')':']'}；不等同于建议泛化范围。`));
   const addSource=(source,heading)=>{const section=node('section');section.append(node('b',heading),node('p',`源文件第 ${source.line} 行 · ${source.path}${source.attribute?'/@'+source.attribute:''}`,'dimension-source-path'));const code=node('code',source.xml),pre=node('pre');pre.append(code);section.append(pre);if(source.truncated)section.append(node('p','声明较长，片段已截断；请到源文件查看完整约束。'));popup.append(section);return section;};
   for(const declaration of evidence?.declarations??[])addSource(declaration,`根声明${declaration.name!==dimension.parameterName?' / 别名':''}：${declaration.name}`);

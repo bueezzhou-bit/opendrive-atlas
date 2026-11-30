@@ -1,0 +1,153 @@
+{
+  "id": "RR-090",
+  "title": "近距离跟车行驶不得使用远光灯",
+  "originalTitle": "近距离跟车行驶不得使用远光灯",
+  "subject": "motor",
+  "category": "灯光与声响使用",
+  "subcategory": "近远光灯与天气灯光",
+  "outlineReference": "《条例》第五十八条",
+  "lawIds": [
+    "regulation:58"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "条文对应通行要求；完整适用条件见原文",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "灯光与声响使用",
+    "近远光灯与天气灯光",
+    "近距离跟车行驶不得使用远光灯"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "66cb03b6e9f7fab643fd2d5855968623a38b34474da2f4e85134937763ea919e",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-090",
+      "sceneSha256": "66cb03b6e9f7fab643fd2d5855968623a38b34474da2f4e85134937763ea919e",
+      "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-090",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "no-overtake",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "light",
+            "pass": true,
+            "detail": "读取 SE_GetObjectLightState 原生返回值"
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "66cb03b6e9f7fab643fd2d5855968623a38b34474da2f4e85134937763ea919e",
+          "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+          "planSha256": "632c5b65cace83795cdfcbb7651389b9386ebf9bbfccb7e3abab290c3d3a8a42"
+        },
+        "nativeEvidenceSha256": "efdf907979b343ce3518167710f2232a2bffc3cd8964ef65fa66c0ae16900868"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-090",
+        "passed": true,
+        "sceneSha256": "66cb03b6e9f7fab643fd2d5855968623a38b34474da2f4e85134937763ea919e",
+        "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-090-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-090-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-090-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-090-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "相邻前车保持工程间距，主车保持近光且不使用远光。",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

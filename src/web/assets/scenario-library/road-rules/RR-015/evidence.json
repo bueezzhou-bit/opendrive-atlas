@@ -1,0 +1,189 @@
+{
+  "id": "RR-015",
+  "title": "前车为执行紧急任务的警车时，不得超车",
+  "originalTitle": "前车为执行紧急任务的警车时，不得超车",
+  "subject": "motor",
+  "category": "跟车、超车与变道",
+  "subcategory": "禁止超车条件",
+  "outlineReference": "《法》第四十三条",
+  "lawIds": [
+    "law:43"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第三项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "跟车、超车与变道",
+    "禁止超车条件",
+    "前车为执行紧急任务的警车时，不得超车"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:6.超车:43",
+        "score": 0.6538,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:6.超车:35",
+        "score": 0.6538,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:6.超车:31",
+        "score": 0.6538,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "警车身份和紧急任务以明示输入记录；未验证真实警报器、车身专用警灯模型或任务接口。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "f156304bb1f079c66588672cee95fdeca2b73e3864d944530ba8e2b51db867dd",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-015",
+      "sceneSha256": "f156304bb1f079c66588672cee95fdeca2b73e3864d944530ba8e2b51db867dd",
+      "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-015",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "no-overtake",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "observed-light",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+          "警车身份和紧急任务以明示输入记录；未验证真实警报器、车身专用警灯模型或任务接口。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "f156304bb1f079c66588672cee95fdeca2b73e3864d944530ba8e2b51db867dd",
+          "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+          "planSha256": "fc3b10f1bf8d1a055663c654de7fbf8acd1d4624cdad3b75de474f25d6830d5e"
+        },
+        "nativeEvidenceSha256": "100d13806ce2c6cd50174e752cafc04f2b402f43e82cbe9036565501dcd9d4bd"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_leadRole",
+            "type": "string",
+            "initialValue": "police",
+            "label": "RuleState_leadRole",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          },
+          {
+            "name": "RuleState_leadEmergencyMission",
+            "type": "string",
+            "initialValue": "active",
+            "label": "RuleState_leadEmergencyMission",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-015",
+        "passed": true,
+        "sceneSha256": "f156304bb1f079c66588672cee95fdeca2b73e3864d944530ba8e2b51db867dd",
+        "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-015-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-015-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-015-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-015-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "前车为执行紧急任务的警车时，不得超车",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+        "警车身份和紧急任务以明示输入记录；未验证真实警报器、车身专用警灯模型或任务接口。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": true,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

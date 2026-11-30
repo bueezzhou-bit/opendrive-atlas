@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-116-10",
+  "requirementId": "RTC-2025007785-C-116",
+  "templateId": "rule-standard-RTC-2025007785-C-116",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 38,
+    "printedPage": 34,
+    "table": "C.1",
+    "row": 14,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十六条",
+    "legalTextFragment": "机动车行驶中遇有下列情形之一的，最高行驶速度不得超过每小时30公里，其中拖拉机、电瓶车、轮式专用机械车不得超过每小时15公里：（一）进出非机动车道，通过铁路道口、急弯路、窄路、窄桥时；（二）掉头、转弯、下陡坡时；（三）遇雾、雨、雪、沙尘、冰雹，能见度在50米以内时；（四）在冰雪、泥泞的道路上行驶时；（五）牵引发生故障的机动车时。"
+  },
+  "title": "道路转弯速度控制",
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-116/cases/10.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-116/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-116/RuleActors.xosc"
+  ],
+  "sceneSha256": "51e59884c5b96d630d29da6ab3cf9e375656b64ca238bb85f1173bc6350ee165",
+  "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+  "duration": 21,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-071",
+  "localPlan": {
+    "id": "RTC-2025007785-C-116",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "道路转弯速度控制",
+    "duration": 20,
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "4b1cd27f05a08070b31bef8111618f243fb774a93b65a4989c64d254f469024b",
+    "facilities": [],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "AtlasEgoSignal",
+        "roadId": "3",
+        "laneId": -1,
+        "kind": "round"
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "movement",
+        "connectorId": "13",
+        "turn": "left",
+        "complete": true
+      },
+      {
+        "kind": "light",
+        "type": "indicatorLeft",
+        "mode": 2,
+        "from": 0,
+        "to": 20
+      },
+      {
+        "kind": "signal",
+        "id": "AtlasEgoSignal",
+        "state": "off;off;on"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "3",
+      "13",
+      "2"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      1
+    ],
+    "selectedCase": "道路转弯速度控制：转弯",
+    "sceneSha256": "3444876f2d4990fd16fddeaeb183ce3cbd43065b55f3ba3aac82e96cceda9d2e",
+    "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "51e59884c5b96d630d29da6ab3cf9e375656b64ca238bb85f1173bc6350ee165",
+    "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "FM-103",
+  "title": "疲劳输入与警告",
+  "unitId": "fu-20260524-029",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "39fba6eee4405f9a9a76c391a3d860bb431b42f32253e76a2a8e0ab1023cd73f",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "417083e89b187e41e4be562d0163397c150a72b8d43c368725ac34f96ca3d40d",
+  "replaySha256": "75654070554cec948616a4ae391fdea532d63e2b0d936b5116ebd029a2d542d0",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

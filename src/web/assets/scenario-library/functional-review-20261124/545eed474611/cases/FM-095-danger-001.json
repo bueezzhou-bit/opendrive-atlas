@@ -1,0 +1,188 @@
+{
+  "id": "FM-095-danger-001",
+  "templateId": "functional-matrix-fm-095",
+  "requirementId": "FM-095",
+  "title": "直线停车功能 · 湿滑输入与停车",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-095/scene.xosc",
+    "originalSceneSha256": "d3f67e9ff47e08c511f99e81333e01fa5e4c30600356f3e19f04774b600dc56f",
+    "originalMapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f"
+  },
+  "scenario": "functional-review-20261124/545eed474611/cases/FM-095-danger-001.xosc",
+  "map": "functional-review-20261124/545eed474611/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/545eed474611/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "3f36ea02fda0307f914003e89238335248c695e8d428bbea27164ac411a884b4",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "101",
+    "StudyArrival": "7.1",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101,
+    "parameter:StudyArrival": 7.1,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-095-danger",
+    "index": 1,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.6,
+        "max": 7.6,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "4e6faa97d1dc9265",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "FM-095",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 30.000000000000085,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 0.55
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+    ],
+    "referenceSpeedKmh": 30.000000000000085,
+    "expectStationary": false,
+    "sceneSha256": "d3f67e9ff47e08c511f99e81333e01fa5e4c30600356f3e19f04774b600dc56f",
+    "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 25,
+      "group": "风险控制",
+      "title": "直线停车功能 · 湿滑输入与停车",
+      "mode": "wet-stop"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-095",
+    "id": "FM-095",
+    "sourceSceneSha256": "d3f67e9ff47e08c511f99e81333e01fa5e4c30600356f3e19f04774b600dc56f",
+    "sourceMapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-095",
+      "title": "直线停车功能 · 湿滑输入与停车",
+      "source": {
+        "scenario": "functional-matrix/FM-095/scene.xosc",
+        "originalSceneSha256": "d3f67e9ff47e08c511f99e81333e01fa5e4c30600356f3e19f04774b600dc56f",
+        "originalMapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 7.1,
+      "roadId": "1",
+      "s": 84.90624999999991,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.6,
+        "max": 7.6,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

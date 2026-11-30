@@ -1,0 +1,85 @@
+{
+  "id": "FM-028",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "429a4db5e81b12d2cb6093df8a2a187e43d710b5703239e203da8c1d86ed0889"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "429a4db5e81b12d2cb6093df8a2a187e43d710b5703239e203da8c1d86ed0889"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "429a4db5e81b12d2cb6093df8a2a187e43d710b5703239e203da8c1d86ed0889"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "a4b1f16da2aa2cb8f17da18a9dcbaa709a79b74869288c3a55fa7f72d62f5fb7",
+    "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "2f1913e0db2326044244f66a1bd5926f124398d6bf87df3fd01eb4c0955fd368"
+  },
+  "replaySha256": "b4d255cde6a43977e1fc5ef3fafe1c03269669642b239351ddbe96353353e65b",
+  "diagnostics": []
+}

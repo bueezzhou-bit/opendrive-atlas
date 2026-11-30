@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "id": "RR-041",
+  "sceneSha256": "3b7bd23ca428e6b162463c672e7398d5ec93acf625460c5f4c635e06bc99a6e5",
+  "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-041",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "controlled-head-1",
+        "pass": true,
+        "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+      },
+      {
+        "name": "signal-1",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "cross-line",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-041",
+    "passed": true,
+    "sceneSha256": "3b7bd23ca428e6b162463c672e7398d5ec93acf625460c5f4c635e06bc99a6e5",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-041-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-041-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-041-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "黄灯闪烁时低速观察并通过",
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

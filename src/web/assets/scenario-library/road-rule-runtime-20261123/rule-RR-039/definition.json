@@ -1,0 +1,114 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-LEGACY-RR-039",
+  "templateId": "rule-RR-039",
+  "title": "车道绿箭头指示下的选道通行",
+  "category": "信号灯与铁路道口",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "9f6e2931872c60352ae1b2580a0fff2bc25223eb2ac75e47f6f28cfe974430a9",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-039",
+    "legalTextFragment": "《条例》第四十条"
+  },
+  "sourceRequirement": "车道绿箭头灯亮时按指示方向通行",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-LEGACY-RR-039-01",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-02",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-03",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-04",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-05",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-06",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-07",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-08",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-09",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-039-10",
+      "file": "road-rule-runtime-20261123/rule-RR-039/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-039/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

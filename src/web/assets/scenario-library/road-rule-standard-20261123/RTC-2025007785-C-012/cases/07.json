@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-012-07",
+  "requirementId": "RTC-2025007785-C-012",
+  "templateId": "rule-RR-008",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 1,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十二条",
+    "legalTextFragment": "险的路段行驶，以及遇有沙尘、冰雹、雨、雪、雾、结冰等气象条件时，应当降低行驶速度。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.97
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "在没有限速标志的路段行驶",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-012/cases/07.xosc",
+  "map": "road-rules/RR-008/map.xodr",
+  "catalogs": [
+    "road-rules/RR-008/RuleActors.xosc"
+  ],
+  "sceneSha256": "6b3f04b41c52e54f774854c3579ed982b52d3ef1c2999fac71d16ca501a34c9b",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "duration": 22
+}

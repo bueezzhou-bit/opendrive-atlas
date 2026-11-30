@@ -1,0 +1,47 @@
+{
+  "id": "FM-046",
+  "passed": true,
+  "sceneSha256": "7e7bca0f45af112636b9ed44e8d89371ce9c36eee8742eea3f2fdc4c1c9a1bc8",
+  "mapSha256": "cadfd6daba0baf2473d82eee04eb3c95e18f3769bbbad29987e05bda8ec2f580",
+  "replaySha256": "bf39f9cb838123d882d81405672d24e2c095b5c5ee3a7f3ece64ecb9bf32c3ad",
+  "moments": [
+    {
+      "time": 2,
+      "ego": [
+        -11.745697727011784,
+        0,
+        9.971702558848953
+      ]
+    },
+    {
+      "time": 8,
+      "ego": [
+        -4.622016442743508,
+        0,
+        8.926157265633112
+      ]
+    },
+    {
+      "time": 24,
+      "ego": [
+        44.75747929289093,
+        0,
+        0.7630558912193893
+      ]
+    },
+    {
+      "time": 36,
+      "ego": [
+        121.80422810772745,
+        0,
+        -14.292735902125788
+      ]
+    }
+  ],
+  "screenshots": [
+    "D:/Atlas-runtime/functional-semantic-audit-20261115/screenshots/FM-046-0.05.png",
+    "D:/Atlas-runtime/functional-semantic-audit-20261115/screenshots/FM-046-0.2.png",
+    "D:/Atlas-runtime/functional-semantic-audit-20261115/screenshots/FM-046-0.6.png",
+    "D:/Atlas-runtime/functional-semantic-audit-20261115/screenshots/FM-046-0.9.png"
+  ]
+}

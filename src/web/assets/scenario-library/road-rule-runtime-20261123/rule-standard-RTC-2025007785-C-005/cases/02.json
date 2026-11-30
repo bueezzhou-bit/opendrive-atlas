@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-005-02",
+  "requirementId": "RTC-2025007785-C-005",
+  "templateId": "rule-standard-RTC-2025007785-C-005",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 32,
+    "printedPage": 28,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第三十七条",
+    "legalTextFragment": "道路划设专用车道的，在专用车道内，只准许规定的车辆通行，其他车辆不得进入专用车道内行驶。"
+  },
+  "title": "普通车辆接近专用车道",
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-005/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-005/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-005/RuleActors.xosc"
+  ],
+  "sceneSha256": "0fc428aa4f9ff8d0dfc6fb9dae04058d2c0eb5b786839e34aea4d0b4e0bd0237",
+  "mapSha256": "3caa000606034bdb0c198938d491508fc86915493e126c6606c7b5bf24868bb8",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-002",
+  "localPlan": {
+    "id": "RTC-2025007785-C-005",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "普通车辆接近专用车道",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "0afbdd90a38e7148d8a54fc5dd3db85da6008a7e895abecc21c2f2f67e26f0a3",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          40,
+          0,
+          5
+        ],
+        "label": "公交专用车道"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "keep-lane",
+        "laneId": -1
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-公交专用车道",
+        "facility": "公交专用车道"
+      },
+      {
+        "kind": "lane-type",
+        "laneId": -2,
+        "type": "restricted"
+      },
+      {
+        "kind": "lane-access",
+        "laneId": -2,
+        "restriction": "bus"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "普通车辆接近专用车道：其他车辆不得进入专用车道行驶",
+    "sceneSha256": "edc6ac27c908376e6194fe371340980e96fc0c0fcdbc49f4f5df65c5b9fcb026",
+    "mapSha256": "3caa000606034bdb0c198938d491508fc86915493e126c6606c7b5bf24868bb8",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "0fc428aa4f9ff8d0dfc6fb9dae04058d2c0eb5b786839e34aea4d0b4e0bd0237",
+    "mapSha256": "3caa000606034bdb0c198938d491508fc86915493e126c6606c7b5bf24868bb8",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

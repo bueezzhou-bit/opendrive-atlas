@@ -1,0 +1,156 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-252",
+  "templateId": "rule-standard-RTC-2025007785-C-252",
+  "title": "驶离高速公路",
+  "category": "特征道路通行",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 4,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第七十九条",
+    "legalTextFragment": "机动车从匝道驶入高速公路，应当开启左转向灯，在不妨碍已在高速公路内的机动车正常行驶的情况下驶入车道。机动车驶离高速公路时，应当开启右转向灯，驶入减速车道，降低车速后驶离。"
+  },
+  "existingReference": null,
+  "executionStatus": "model-binding-pending",
+  "bindingReason": "尚无该细分条目的经核对专属运行条件，需绑定道路设施、参与者、模型和判据；不复用相似标题冒充覆盖",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-252-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/01.json",
+      "parameters": {
+        "initialSpeedKmh": 10,
+        "observationSeconds": 20,
+        "triggerDelaySeconds": 1,
+        "engineeringLeadGapM": 20,
+        "engineeringRelativeSpeedKmh": -9
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/02.json",
+      "parameters": {
+        "initialSpeedKmh": 12,
+        "observationSeconds": 21,
+        "triggerDelaySeconds": 1.2,
+        "engineeringLeadGapM": 32,
+        "engineeringRelativeSpeedKmh": -7
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/03.json",
+      "parameters": {
+        "initialSpeedKmh": 14,
+        "observationSeconds": 22,
+        "triggerDelaySeconds": 1.4,
+        "engineeringLeadGapM": 44,
+        "engineeringRelativeSpeedKmh": -5
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/04.json",
+      "parameters": {
+        "initialSpeedKmh": 16,
+        "observationSeconds": 23,
+        "triggerDelaySeconds": 1.6,
+        "engineeringLeadGapM": 56,
+        "engineeringRelativeSpeedKmh": -3
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/05.json",
+      "parameters": {
+        "initialSpeedKmh": 18,
+        "observationSeconds": 24,
+        "triggerDelaySeconds": 1.8,
+        "engineeringLeadGapM": 68,
+        "engineeringRelativeSpeedKmh": -1
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/06.json",
+      "parameters": {
+        "initialSpeedKmh": 20,
+        "observationSeconds": 25,
+        "triggerDelaySeconds": 2,
+        "engineeringLeadGapM": 80,
+        "engineeringRelativeSpeedKmh": 1
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/07.json",
+      "parameters": {
+        "initialSpeedKmh": 22,
+        "observationSeconds": 26,
+        "triggerDelaySeconds": 2.2,
+        "engineeringLeadGapM": 92,
+        "engineeringRelativeSpeedKmh": 3
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/08.json",
+      "parameters": {
+        "initialSpeedKmh": 24,
+        "observationSeconds": 27,
+        "triggerDelaySeconds": 2.4,
+        "engineeringLeadGapM": 104,
+        "engineeringRelativeSpeedKmh": 5
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/09.json",
+      "parameters": {
+        "initialSpeedKmh": 26,
+        "observationSeconds": 28,
+        "triggerDelaySeconds": 2.6,
+        "engineeringLeadGapM": 116,
+        "engineeringRelativeSpeedKmh": 7
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    },
+    {
+      "id": "RTC-2025007785-C-252-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-252/cases/10.json",
+      "parameters": {
+        "initialSpeedKmh": 28,
+        "observationSeconds": 29,
+        "triggerDelaySeconds": 2.8,
+        "engineeringLeadGapM": 128,
+        "engineeringRelativeSpeedKmh": 9
+      },
+      "executionStatus": "not-executed-model-pending",
+      "scenario": null
+    }
+  ]
+}

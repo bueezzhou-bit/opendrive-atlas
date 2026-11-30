@@ -1,0 +1,166 @@
+{
+  "id": "UT-010",
+  "kind": "uturn",
+  "ordinal": 10,
+  "title": "风险减缓/最小风险策略",
+  "sourceTitle": "风险减缓/最小风险策略场景",
+  "clause": "6.10",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "sourceBlock": 300,
+  "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。触发位置可在进入掉头区前，也可在已开始掉头后有条件安全观察的位置。",
+  "descriptionBlock": 302,
+  "parameterTableBlock": 311,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "主传感器类型",
+      "摄像头、毫米波雷达、激光雷达"
+    ],
+    [
+      "2",
+      "触发事件",
+      "感知能力降级、任务或导航信息中断、2级驾驶员持续未响应、3级后援用户未能接管"
+    ],
+    [
+      "3",
+      "试验车辆初始速度",
+      "20km/h-100km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 300,
+      "text": "风险减缓/最小风险策略场景",
+      "style": "142"
+    },
+    {
+      "type": "paragraph",
+      "index": 301,
+      "text": "场景描述",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 302,
+      "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。触发位置可在进入掉头区前，也可在已开始掉头后有条件安全观察的位置。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 303,
+      "text": "选择适用的触发条件，可模拟前向感知能力降低、导航或数字信息输入中断、驾驶员持续未响应警告，或3级后援用户未能接管。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 304,
+      "text": "对导航中断，宜先确认功能的声明依赖，并区分任务取消和影响持续安全控制的失效。对2级，仅在具备实时驾驶员状态监测且制造商声明的掉头阶段监测策略与通用试验存在可观察差异时，增设相应脱离用例。对3级，可分别设置安全带状态、在位状态或执行动态驾驶任务能力异常，观察监测结果和介入请求后未能接管时的响应。对4级可记录自主后援及适用的远程协助事件。驾驶员脱离、后援用户失能和难以在场地复现的故障可在仿真或在环环境中模拟。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 305,
+      "text": "主传感器类型、触发事件、试验车辆初始速度（v0VUT）按表10取值，场景示意图如图10所示。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 306,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 307,
+      "text": "风险减缓/最小风险策略场景示意图",
+      "style": "106"
+    },
+    {
+      "type": "paragraph",
+      "index": 308,
+      "text": "场景参数表",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 309,
+      "text": "本场景中进行泛化的主要参数见表10，可选择表10的任意参数进行组合，构成一个具体测试场景。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 310,
+      "text": "表10 风险减缓/最小风险策略场景主要参数表",
+      "style": "72"
+    },
+    {
+      "type": "paragraph",
+      "index": 312,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 313,
+      "text": "结束条件",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 314,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": "44"
+    },
+    {
+      "type": "paragraph",
+      "index": 315,
+      "text": "试验车辆发出立即控制警告；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 316,
+      "text": "试验车辆发出ADS后援响应；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 317,
+      "text": "试验车辆发出远程协助请求；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 318,
+      "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+      "style": "84"
+    },
+    {
+      "type": "paragraph",
+      "index": 319,
+      "text": "试验车辆未在合法区域内完成掉头。",
+      "style": "84"
+    }
+  ],
+  "seed": "FM-024",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

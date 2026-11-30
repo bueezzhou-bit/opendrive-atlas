@@ -78,3 +78,49 @@
  .asset-toolbar>label:first-child{flex:1;min-width:150px}
  .atlas-dashboard>footer{padding:6px 12px;font-size:10px;line-height:1.4}
 }
+
+.asset-template-replay{position:relative;padding:0!important;overflow:hidden;height:154px}.asset-template-replay canvas{display:block;width:100%;height:124px;background:#0c222d}.asset-replay-name{position:absolute;left:8px;top:6px;background:#163541e8;border:1px solid #4c6d78;padding:2px 6px;border-radius:3px;font-size:14px;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asset-replay-controls{display:flex;align-items:center;gap:6px;padding:3px 6px;height:24px;font-size:10px}.asset-replay-controls button{padding:1px 6px;min-height:22px}.asset-replay-controls input{min-width:0;flex:1}.asset-replay-controls span{max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asset-selection-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}.asset-selection-tools label{display:flex;gap:5px;align-items:center}.asset-table-wrap td:last-child button+button{margin-left:5px}
+.asset-recovery-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.asset-concrete-title{display:flex;align-items:center;gap:8px;min-width:0}
+.atlas-refresh-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:26px;min-width:26px;height:26px;min-height:26px;padding:0;border:1px solid #385866;border-radius:5px;background:transparent;color:#93cfcf;cursor:pointer}
+.atlas-refresh-icon span{display:block;font-size:19px;line-height:1}.atlas-refresh-icon:hover{background:#244852;color:#8ff1dd}.atlas-refresh-icon:focus-visible{outline:2px solid #70efcf;outline-offset:2px}.atlas-refresh-icon[aria-busy=true] span{animation:atlas-refresh-spin .8s linear infinite}.atlas-refresh-icon:disabled{cursor:wait}
+@keyframes atlas-refresh-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.atlas-refresh-icon[aria-busy=true] span{animation:none;opacity:.55}}
+/* Reserve operation space even when names and parameter values are long. */
+#assetTable.asset-concrete-table{table-layout:fixed;min-width:720px;font-size:11px}
+#assetTable.asset-concrete-table :is(th,td){box-sizing:border-box;padding:8px 7px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#assetTable.asset-concrete-table :is(th,td):nth-child(1){width:38px;text-align:center}
+#assetTable.asset-concrete-table :is(th,td):nth-child(2){width:23%}
+#assetTable.asset-concrete-table :is(th,td):nth-child(3){width:46px}
+#assetTable.asset-concrete-table :is(th,td):nth-child(4){width:86px}
+#assetTable.asset-concrete-table :is(th,td):nth-child(5){width:15%}
+#assetTable.asset-concrete-table :is(th,td):last-child{width:180px;position:sticky;right:0;overflow:visible;background:#0c1923;box-shadow:-1px 0 #304858}
+#assetTable.asset-concrete-table th:last-child{background:#203744;z-index:3}
+#assetTable.asset-concrete-table td:last-child{z-index:1}
+#assetTable.asset-concrete-table td:last-child button{min-height:26px;height:26px;padding:3px 6px;font-size:11px;white-space:nowrap}
+#assetTable.asset-concrete-table td:last-child button+button{margin-left:5px}
+/* Template overview uses a 30 / 20 / 50 split; inventory overview stays unchanged. */
+.asset-metrics.is-template{grid-template-columns:minmax(0,3fr) minmax(0,2fr) minmax(0,5fr);align-items:stretch}
+.asset-metrics.is-template>.asset-summary-group{height:190px;box-sizing:border-box;min-width:0}
+.asset-metrics.is-template .asset-template-replay canvas{height:160px}.asset-metrics.is-template .asset-replay-controls{box-sizing:border-box;height:28px}.asset-metrics.is-template .asset-replay-controls span{max-width:92px;flex:none;font-size:9px}.asset-metrics.is-template .asset-replay-name{font-size:12px}
+.asset-template-description h2{font-size:12px;margin:0 0 8px;color:#dce8f3}.asset-template-description p{font-size:11px;line-height:1.7;color:#a5becb;margin:0;max-height:138px;overflow:auto;overflow-wrap:anywhere;overscroll-behavior:contain}
+.asset-metrics.is-template .asset-concrete{display:flex;flex-direction:column;padding:10px 12px}.asset-metrics.is-template .asset-summary-details{gap:6px 16px;margin-top:7px}.asset-metrics.is-template .asset-summary-status{flex-basis:100%;margin-left:0;justify-content:flex-start;gap:5px 12px}.asset-metrics.is-template .asset-summary-detail b{font-size:13px}
+.asset-adaptation-progress{display:block;height:4px;min-height:4px;width:100%;margin:9px 0 0;accent-color:#5ed9bf;border:0;border-radius:3px;overflow:hidden}.asset-adaptation-progress::-webkit-progress-bar{background:#29434f}.asset-adaptation-progress::-webkit-progress-value{background:#5ed9bf}
+.asset-recent-batches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;margin:auto 0 0;padding-top:10px;border-top:1px solid #304d5a;font-size:10px;color:#9bb9c7}.asset-recent-batches>div{display:flex;justify-content:space-between;align-items:baseline;gap:7px;min-width:0}.asset-recent-batches dt{white-space:nowrap}.asset-recent-batches dd{margin:0;color:#dce8f3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.asset-metrics.is-template{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.asset-metrics.is-template .asset-concrete{grid-column:1/-1;height:160px}}
+@media(max-width:560px){.asset-metrics.is-template{grid-template-columns:minmax(0,1fr)}.asset-metrics.is-template .asset-template-description{height:auto;max-height:170px}.asset-metrics.is-template .asset-template-description p{max-height:116px}.asset-metrics.is-template .asset-concrete{height:auto;min-height:180px}.asset-recent-batches{margin-top:12px;gap:7px 12px}.asset-metrics.is-template .asset-summary-status{gap:4px 8px}}
+.asset-template-copy{max-height:140px;overflow:auto;overscroll-behavior:contain}.asset-template-description .asset-template-copy p{max-height:none;overflow:visible}.asset-template-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.asset-template-tags span{max-width:100%;box-sizing:border-box;padding:2px 5px;border:1px solid #385662;background:#1c3744;border-radius:4px;color:#b9d6dd;font-size:9px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asset-template-tags small{font-size:10px;color:#8aa5b5}
+@media(max-width:560px){.asset-template-copy{max-height:116px}}
+#assetTable.asset-concrete-table :is(th,td):last-child{width:220px}.asset-delete{color:#f5a8af;border-color:#79515a;background:#452d3833}.asset-delete:hover:not(:disabled){color:#ffd5d9;border-color:#d08794;background:#60313e}
+
+/* Keep labels readable and metrics directly comparable; narrow screens scroll only the table. */
+.atlas-dashboard .asset-main{min-width:0}.asset-table-wrap{max-width:100%}
+#assetTable.asset-concrete-table{min-width:1280px}
+#assetTable.asset-concrete-table :is(th,td):nth-child(2){width:190px}
+#assetTable.asset-concrete-table :is(th,td):nth-child(4){width:72px}
+#assetTable.asset-concrete-table :is(th,td):nth-child(5){width:110px}
+#assetTable.asset-concrete-table :is(th,td):nth-child(6){width:240px}
+#assetTable.asset-concrete-table :is(th,td):is(:nth-child(7),:nth-child(8),:nth-child(9)){width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#assetTable.asset-concrete-table :is(th,td):nth-child(10){width:94px;text-align:center}
+#assetTable.asset-concrete-table :is(th,td):last-child{width:260px}
+@media(max-width:1350px){#assetTable.asset-concrete-table :is(th,td):last-child{position:static;box-shadow:none}}

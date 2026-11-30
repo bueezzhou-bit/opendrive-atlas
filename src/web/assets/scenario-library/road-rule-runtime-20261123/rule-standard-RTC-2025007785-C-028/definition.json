@@ -1,0 +1,117 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-028",
+  "templateId": "rule-standard-RTC-2025007785-C-028",
+  "title": "前方工程救险车执行任务时的跟随",
+  "category": "交通参与者交互",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 17,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十三条",
+    "legalTextFragment": "同车道行驶的机动车，后车应当与前车保持足以采取紧急制动措施的安全距离。有下列情形之一的，不得超车：（一）前车正在左转弯、掉头、超车的；（二）与对面来车有会车可能的；（三）前车为执行紧急任务的警车、消防车、救护车、工程救险车的；（四）行经铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大的路段等没有超车条件的。"
+  },
+  "sourceRequirement": "前车为执行紧急任务的工程救险车时，不得超车",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-028-01",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-02",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-03",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-04",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-05",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-06",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-07",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-08",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-09",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-028-10",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-028/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

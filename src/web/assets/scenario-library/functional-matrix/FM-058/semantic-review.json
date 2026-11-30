@@ -1,0 +1,42 @@
+{
+  "id": "FM-058",
+  "title": "主路驶出至减速匝道",
+  "unitId": "fu-20260524-016",
+  "mode": "ramp-exit",
+  "contexts": [
+    "匝道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "completed-tangent-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "19879afd50ebede000e04fad394c52b712b6bd08547d5bf801c60d8784876ed0",
+  "mapSha256": "69680905d36d8b708913c9149f67756bc67f886bde73c17195a26b8104998f8b",
+  "planSha256": "8820f0ab35e9d894142a5ca68be014f857d14615c6fca363f965e993c408e104",
+  "replaySha256": "7845a16f806b0d0dc77e06c446b60c34768da2e592be03249da36ee00b973703",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

@@ -1,0 +1,66 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-033",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "state",
+      "pass": true,
+      "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+    },
+    {
+      "name": "stationary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "facility-Atlas-事故输入停车",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "accident-stop",
+      "pass": true,
+      "detail": "原生姿态的首个几何接触样本 4 s；随后停车，不据此证明碰撞动力学或事故检测能力"
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "原生位置样本与车身包围盒发生几何接触后停车，事故事件以本地输入记录；未模拟碰撞动力学或验证真实事故识别接口。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "7f4bbe26ffde2a0e1b2cabc512729b5df8a4a5c1d3ed2d6f6a3ffbb53f02a91f",
+    "mapSha256": "614de3a11dd72efb516bc8727b110f854049a61438b1c39a196f106d9e2e0668",
+    "planSha256": "f7f6c5126d44c6b21eccc07c5ca80207120349f18d8a2f9a70ea014f445fe0e0"
+  },
+  "nativeEvidenceSha256": "1524b532f9871adaeb6c3e174762c0c63c281200060682e8db97750b2988a791"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "FM-099",
+  "title": "靠边应急停车功能 · 路肩被占用",
+  "unitId": "fu-20260524-027",
+  "mode": "blocked-shoulder",
+  "contexts": [
+    "风险控制"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "a448ba6d12529af6de2b5edfed2e83856e3ae61328a1ec73845b61a6dd005923",
+  "mapSha256": "48fef2b156ab1d9221701f012d251c6a24b7daf881c405cd2f6f44ff628f214e",
+  "planSha256": "4f453dde28ece5f0e55c3b3acef882065378e24ffd900051edef58d3787e2a05",
+  "replaySha256": "2b346d4eca421dc3650bfeaf1166e9bebeec5bf93592b5c0e4f952b60875ca2a",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

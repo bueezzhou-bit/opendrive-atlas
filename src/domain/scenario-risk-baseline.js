@@ -28,6 +28,42 @@ function poseAt(path,station){
  return pose;
 }
 
+// Native timed replay stores world poses. Recover a station only when several
+// consecutive poses agree with a unique, forward segment of the saved route.
+function recoverReplayTail(samples,points){
+ const tail=samples.slice(-5);
+ if(tail.length<3)return null;
+ const recovered=[];
+ let previous=null;
+ for(const {state} of tail){
+  if(state.airborne===true)return null;
+  const matches=[];
+  for(let index=1;index<points.length;index++){
+   const a=points[index-1],b=points[index];
+   const delta=b.position.map((v,i)=>v-a.position[i]);
+   const lengthSquared=delta.reduce((sum,v)=>sum+v*v,0);
+   if(lengthSquared<EPS||Math.hypot(delta[0],delta[2])<EPS)continue;
+   const u=delta.reduce((sum,v,i)=>sum+v*(state.position[i]-a.position[i]),0)/lengthSquared;
+   if(u< -EPS||u>1+EPS)continue;
+   const fraction=Math.max(0,Math.min(1,u));
+   const error=gap(state.position,mix(a.position,b.position,fraction));
+   if(error>.05)continue;
+   const station=a.distance+fraction*(b.distance-a.distance);
+   const frame=routeAt(points,station);
+   if(Math.abs(angle(state.heading-frame.heading))>Math.PI/6)continue;
+   matches.push({station,error});
+  }
+  if(!matches.length||matches.at(-1).station-matches[0].station>.05)return null;
+  const station=matches.reduce((best,current)=>current.error<best.error?current:best).station;
+  if(previous){
+   const advance=station-previous.station;
+   if(advance< -EPS||Math.abs(advance-gap(state.position,previous.state.position))>.05)return null;
+  }
+  previous={state,station};recovered.push(station);
+ }
+ return recovered;
+}
+
 /** Remove Ego speed decreases only for an explicitly requested risk baseline.
  * Other actors keep their original timed states. No unseen road or endpoint tangent is invented. */
 export function prepareUnbrakedRiskRun(run,{route,maxSampleGap=.1}={}){
@@ -58,17 +94,41 @@ export function prepareUnbrakedRiskRun(run,{route,maxSampleGap=.1}={}){
   previous={time:frame.time,state};
  }
  metadata.start=samples[0].time;metadata.end=samples.at(-1).time;metadata.requiredDistance=needed;metadata.recordedDistance=arc;metadata.availableDistance=arc;
+ const points=route?.dense;
+ const validRoute=()=>Array.isArray(points)&&points.length>=2&&points.length<=50000&&!points.some((point,index)=>!vector(point?.position)||!finite(point.distance)||point.distance<0||index>0&&point.distance<=points[index-1].distance||point.bank!==undefined&&!finite(point.bank));
+ let last=samples.at(-1).state;
+ // Route recovery re-expresses the stationary tail in a new lateral frame.
+ // Test path completion in the original frame, before that coordinate change.
+ const sourceTail=path.slice(-2).map(point=>point.state.localLateral);
+ const unfinishedLateral=sourceTail.every(finite)&&Math.abs(sourceTail[1]-sourceTail[0])>.02;
+ if(last.distance==null&&run.adaptation?.source==='edited-source'&&validRoute()){
+  const stations=recoverReplayTail(samples,points);
+  if(stations){
+   const start=samples.length-stations.length;
+   for(const [offset,distance]of stations.entries()){
+    const index=start+offset,prior=samples[index].state;
+    if(finite(prior.distance))continue;
+    const state={...prior,distance,localLateral:0};
+    samples[index].state=state;
+    output.frames[index].states.find(item=>item.name===run.ego).distance=distance;
+    const anchor=path.findLast(item=>item.state===prior);
+    if(anchor)anchor.state=state;
+   }
+   last=samples.at(-1).state;
+   if(path.length)path.at(-1).state={...path.at(-1).state,distance:last.distance,localLateral:0};
+   metadata.recoveredRouteStation=last.distance;
+  }
+ }
  if(!reduced){metadata.status='unchanged';return output;}
  if(path.length<2)return invalid('insufficient-unbraked-spatial-path');
  if(needed>arc+EPS){
-  const points=route?.dense,last=samples.at(-1).state,station=last.distance,lateral=last.localLateral??0;
-  if(!Array.isArray(points)||points.length<2||points.length>50000||points.some((point,index)=>!vector(point?.position)||!finite(point.distance)||point.distance<0||index>0&&point.distance<=points[index-1].distance||point.bank!==undefined&&!finite(point.bank)))return invalid('unbraked-planned-route-unavailable');
+  if(!validRoute())return invalid('unbraked-planned-route-unavailable');
+  const station=last.distance,lateral=last.localLateral??0;
   if(!finite(station)||station<points[0].distance-EPS||station>points.at(-1).distance+EPS||!finite(lateral))return invalid('unbraked-route-station-unavailable');
   if(samples.some((sample,index)=>finite(sample.state.distance)&&index>0&&finite(samples[index-1].state.distance)&&sample.state.distance<samples[index-1].state.distance-EPS))return invalid('unbraked-route-station-reversal');
   const anchor=routeAt(points,station),expected=[anchor.position[0]-Math.sin(anchor.heading)*lateral,anchor.position[1]+lateral*Math.sin(anchor.bank),anchor.position[2]-Math.cos(anchor.heading)*lateral];
   if(gap(expected,last.position)>.1||Math.abs(angle(last.heading-anchor.heading))>Math.PI/6||last.airborne===true)return invalid('unbraked-route-tail-not-continuous');
-  const lastMoving=path.at(-1),before=path.at(-2);
-  if(finite(lastMoving.state.localLateral)&&finite(before.state.localLateral)&&Math.abs(lastMoving.state.localLateral-before.state.localLateral)>.02)return invalid('unbraked-local-path-incomplete');
+  if(unfinishedLateral)return invalid('unbraked-local-path-incomplete');
   // Only known planned stations beyond the executed path extend the envelope baseline.
   for(const point of points){
    if(point.distance<=station+EPS)continue;
@@ -92,5 +152,5 @@ export function prepareUnbrakedRiskRun(run,{route,maxSampleGap=.1}={}){
 export function riskBaselineMetadata(run){
  const baseline=run?.riskBaseline;
  if(!baseline)return {model:'recorded-ego-motion-v1',status:'recorded',ego:typeof run?.ego==='string'?run.ego:'',changed:false,speedPolicy:'recorded-timed-motion',pathSource:'recorded-ego-path',collisionSource:'first-geometric-collision-in-recorded-run',diagnostics:[]};
- return {model:baseline.model,status:baseline.status,ego:baseline.ego,changed:baseline.changed===true,speedPolicy:baseline.speedPolicy,pathSource:baseline.pathSource,collisionSource:baseline.collisionSource,start:finite(baseline.start)?baseline.start:null,end:finite(baseline.end)?baseline.end:null,requiredDistance:finite(baseline.requiredDistance)?baseline.requiredDistance:null,recordedDistance:finite(baseline.recordedDistance)?baseline.recordedDistance:null,availableDistance:finite(baseline.availableDistance)?baseline.availableDistance:null,diagnostics:Array.isArray(baseline.diagnostics)?baseline.diagnostics.filter(item=>typeof item==='string').slice(0,64):[]};
+ return {...(baseline.model==='low-speed-signed-motion-v1'?{maximumSpeedMps:baseline.maximumSpeedMps,observedMaximumSpeedMps:baseline.observedMaximumSpeedMps,directionConstraint:baseline.directionConstraint,directionSegments:baseline.directionSegments}:{}),model:baseline.model,status:baseline.status,ego:baseline.ego,changed:baseline.changed===true,speedPolicy:baseline.speedPolicy,pathSource:baseline.pathSource,collisionSource:baseline.collisionSource,start:finite(baseline.start)?baseline.start:null,end:finite(baseline.end)?baseline.end:null,requiredDistance:finite(baseline.requiredDistance)?baseline.requiredDistance:null,recordedDistance:finite(baseline.recordedDistance)?baseline.recordedDistance:null,recoveredRouteStation:finite(baseline.recoveredRouteStation)?baseline.recoveredRouteStation:null,availableDistance:finite(baseline.availableDistance)?baseline.availableDistance:null,diagnostics:Array.isArray(baseline.diagnostics)?baseline.diagnostics.filter(item=>typeof item==='string').slice(0,64):[]};
 }

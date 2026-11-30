@@ -1,0 +1,42 @@
+{
+  "id": "FM-016",
+  "title": "前方封路消息与停车",
+  "unitId": "fu-20260524-038",
+  "mode": "message-stop",
+  "contexts": [
+    "城市快速路通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "declared-divided-road-environment",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "64980dcf2fb32170426c6ef0b996712ac70236a828a812433add6aecb9a38bb7",
+  "mapSha256": "81f48b352ec08e57c0f0580d3a5bf48f9dd50cbe6a93784fbb3ba0dc653675d6",
+  "planSha256": "46c7ff98d2c5cdb3ff4b34cebc59f919381092ea1fb0c3ff3e4a0a594e6f8b66",
+  "replaySha256": "f1d376920f64c11cbee5e0d092caa66089cd1e6baba8a1021d881aa769a70cf7",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

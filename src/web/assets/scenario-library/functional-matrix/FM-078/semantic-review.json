@@ -1,0 +1,48 @@
+{
+  "id": "FM-078",
+  "title": "露天停车场 · 泊出并入通道",
+  "unitId": "fu-20260524-020",
+  "mode": "park-out",
+  "contexts": [
+    "车位泊出",
+    "露天停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "3bc8ead4ea0974c89d9fcbcc60f25413c433d2ec557884e8e2886374bca88479",
+  "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+  "planSha256": "57604925b7d1d06343debf21286cb643b5dd2e8c97c255c2daa1de89d41ba0d1",
+  "replaySha256": "84c5f88b43bfd9c131be550684d4972258a6af769e45a617997813b0e819d814",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

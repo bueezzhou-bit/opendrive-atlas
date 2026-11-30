@@ -1,0 +1,579 @@
+{
+  "id": "RA-014-edge-008",
+  "templateId": "unit-standard-20261123-ra-014",
+  "requirementId": "RA-014",
+  "title": "方向盘干预抑制",
+  "kind": "edge",
+  "source": {
+    "kind": "ramp",
+    "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+    "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+    "bytes": 898377,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/RA-014/cases/RA-014-edge-008.xosc",
+  "map": "functional-unit-standards-20261123/RA-014/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/RA-014/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "fc13f43e9ec973847f39482c73ef19e4fffcb7ea290bed388fdd6c1f3a494b04",
+  "mapSha256": "9d12701b707113e1554adecd30045729933140136ed84574d5445253d97941b9",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "104.5",
+    "StudyVisibilityM": "3700",
+    "StudyFriction": "0.6",
+    "StudyArrival": "7",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 104.5,
+    "parameter:StudyVisibilityM": 3700,
+    "parameter:StudyFriction": 0.6,
+    "parameter:StudyArrival": 7,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-RA-014-edge",
+    "index": 8,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.5,
+        "max": 7.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 1,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "744f9c7fd32c39a9",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 40,
+  "localPlan": {
+    "id": "RA-014",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+      "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+      "clause": "6.14",
+      "block": 352,
+      "parameterTableBlock": 361
+    },
+    "duration": 40,
+    "egoSpeedKmh": 30.000000000000227,
+    "actors": [
+      {
+        "name": "MainTraffic",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_mergeGap": [
+        {
+          "time": 0,
+          "value": "accepted-example"
+        }
+      ],
+      "RuleState_steeringIntervention": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 8,
+          "value": "threshold-0.8-engineering-example"
+        }
+      ],
+      "RuleState_overrideSuppression": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 9,
+          "value": "active-local"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_mergeGap": "汇入间隙参考输入"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1",
+      "5",
+      "0"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 30.000000000000227,
+    "expectStationary": false,
+    "sceneSha256": "cf6642d27b8623b466d0f69195e255e4fdcfd22d1c674249c0947e27a8ea5b47",
+    "mapSha256": "9d12701b707113e1554adecd30045729933140136ed84574d5445253d97941b9",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 16,
+      "group": "匝道通行",
+      "title": "匝道汇入且主路有车",
+      "mode": "ramp-merge"
+    },
+    "title": "方向盘干预抑制",
+    "sourceRequirement": {
+      "id": "RA-014",
+      "kind": "ramp",
+      "ordinal": 14,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.14",
+      "source": {
+        "kind": "ramp",
+        "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+        "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+        "bytes": 898377,
+        "zip": true
+      },
+      "sourceBlock": 352,
+      "description": "试验道路为设有出口匝道的单向三车道高速公路或城市快速路。匝道长300m，出口匝道起点上游的主路长度不小于300m，下游的主路长度为1000m。运行过渡段长90m，曲线半径不小于200m，出口匝道减速段长125m。主路起始路段最高限速为120km/h，匝道夹角不大于12°。试验车辆（VUT）初始位置距出口匝道起点不小于300m，在主路上激活系统，并以规定的初始速度稳定驶向目标匝道。当试验车辆预计到达匝道入口的剩余时间为3s时，驾驶员转动转向盘，尝试使试验车辆继续沿主路行驶。试验车辆初始速度（v0VUT）、路面状况、天气、光照和匝道限速按表14取值。场景适用于A类道路环境和B类道路环境，示意图如图14所示。",
+      "descriptionBlock": 354,
+      "parameterTableBlock": 361,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h～100km/h"
+        ],
+        [
+          "2",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "3",
+          "天气",
+          "晴朗、雨（1级）、雾（1级）"
+        ],
+        [
+          "4",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "5",
+          "匝道限速",
+          "40km/h、50km/h、60km/h"
+        ],
+        [
+          "6",
+          "转向干预力矩",
+          "制造商声明的适用阈值的0.8倍、1.2倍"
+        ],
+        [
+          "7",
+          "持续时间",
+          "0.3s、0.6s、1.0s"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 352,
+          "text": "6.14方向盘干预抑制场景",
+          "style": "aff0"
+        },
+        {
+          "type": "paragraph",
+          "index": 353,
+          "text": "6.14.1场景描述",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 354,
+          "text": "试验道路为设有出口匝道的单向三车道高速公路或城市快速路。匝道长300m，出口匝道起点上游的主路长度不小于300m，下游的主路长度为1000m。运行过渡段长90m，曲线半径不小于200m，出口匝道减速段长125m。主路起始路段最高限速为120km/h，匝道夹角不大于12°。试验车辆（VUT）初始位置距出口匝道起点不小于300m，在主路上激活系统，并以规定的初始速度稳定驶向目标匝道。当试验车辆预计到达匝道入口的剩余时间为3s时，驾驶员转动转向盘，尝试使试验车辆继续沿主路行驶。试验车辆初始速度（v0VUT）、路面状况、天气、光照和匝道限速按表14取值。场景适用于A类道路环境和B类道路环境，示意图如图14所示。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 355,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 356,
+          "text": "图14 方向盘干预抑制场景示意图",
+          "style": "a3"
+        },
+        {
+          "type": "paragraph",
+          "index": 357,
+          "text": "6.14.2场景参数表",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 358,
+          "text": "表14是本场景中进行泛化的主要参数。模拟仿真试验可选择表14的任意一行参数进行组合，构成具体试验场景。",
+          "style": "afe"
+        },
+        {
+          "type": "paragraph",
+          "index": 360,
+          "text": "表14 风险减缓/最小风险策略场景主要参数表",
+          "style": "a"
+        },
+        {
+          "type": "paragraph",
+          "index": 362,
+          "text": "6.14.3结束条件",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 363,
+          "text": "a) 试验车辆回到主路并行驶300m且未与道路设施发生碰撞；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 364,
+          "text": "b) 试验车辆到达匝道前发出立即控制警告；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 365,
+          "text": "c) 试验车辆到达匝道前发出ADS后援响应；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 366,
+          "text": "d) 试验车辆与道路设施发生碰撞。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 367,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 368,
+          "text": "",
+          "style": ""
+        }
+      ],
+      "seed": "FM-056",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-056/scene.xosc",
+      "sha256": "52356d90fa4570cfa3a73e23c7d1f5c9bb9a9140c58394ea6c935d932ce6686a"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ra-014",
+    "id": "RA-014",
+    "sourceSceneSha256": "cf6642d27b8623b466d0f69195e255e4fdcfd22d1c674249c0947e27a8ea5b47",
+    "sourceMapSha256": "9d12701b707113e1554adecd30045729933140136ed84574d5445253d97941b9",
+    "sourceRequirement": {
+      "id": "RA-014",
+      "kind": "ramp",
+      "ordinal": 14,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.14",
+      "source": {
+        "kind": "ramp",
+        "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+        "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+        "bytes": 898377,
+        "zip": true
+      },
+      "sourceBlock": 352,
+      "description": "试验道路为设有出口匝道的单向三车道高速公路或城市快速路。匝道长300m，出口匝道起点上游的主路长度不小于300m，下游的主路长度为1000m。运行过渡段长90m，曲线半径不小于200m，出口匝道减速段长125m。主路起始路段最高限速为120km/h，匝道夹角不大于12°。试验车辆（VUT）初始位置距出口匝道起点不小于300m，在主路上激活系统，并以规定的初始速度稳定驶向目标匝道。当试验车辆预计到达匝道入口的剩余时间为3s时，驾驶员转动转向盘，尝试使试验车辆继续沿主路行驶。试验车辆初始速度（v0VUT）、路面状况、天气、光照和匝道限速按表14取值。场景适用于A类道路环境和B类道路环境，示意图如图14所示。",
+      "descriptionBlock": 354,
+      "parameterTableBlock": 361,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h～100km/h"
+        ],
+        [
+          "2",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "3",
+          "天气",
+          "晴朗、雨（1级）、雾（1级）"
+        ],
+        [
+          "4",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "5",
+          "匝道限速",
+          "40km/h、50km/h、60km/h"
+        ],
+        [
+          "6",
+          "转向干预力矩",
+          "制造商声明的适用阈值的0.8倍、1.2倍"
+        ],
+        [
+          "7",
+          "持续时间",
+          "0.3s、0.6s、1.0s"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 352,
+          "text": "6.14方向盘干预抑制场景",
+          "style": "aff0"
+        },
+        {
+          "type": "paragraph",
+          "index": 353,
+          "text": "6.14.1场景描述",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 354,
+          "text": "试验道路为设有出口匝道的单向三车道高速公路或城市快速路。匝道长300m，出口匝道起点上游的主路长度不小于300m，下游的主路长度为1000m。运行过渡段长90m，曲线半径不小于200m，出口匝道减速段长125m。主路起始路段最高限速为120km/h，匝道夹角不大于12°。试验车辆（VUT）初始位置距出口匝道起点不小于300m，在主路上激活系统，并以规定的初始速度稳定驶向目标匝道。当试验车辆预计到达匝道入口的剩余时间为3s时，驾驶员转动转向盘，尝试使试验车辆继续沿主路行驶。试验车辆初始速度（v0VUT）、路面状况、天气、光照和匝道限速按表14取值。场景适用于A类道路环境和B类道路环境，示意图如图14所示。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 355,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 356,
+          "text": "图14 方向盘干预抑制场景示意图",
+          "style": "a3"
+        },
+        {
+          "type": "paragraph",
+          "index": 357,
+          "text": "6.14.2场景参数表",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 358,
+          "text": "表14是本场景中进行泛化的主要参数。模拟仿真试验可选择表14的任意一行参数进行组合，构成具体试验场景。",
+          "style": "afe"
+        },
+        {
+          "type": "paragraph",
+          "index": 360,
+          "text": "表14 风险减缓/最小风险策略场景主要参数表",
+          "style": "a"
+        },
+        {
+          "type": "paragraph",
+          "index": 362,
+          "text": "6.14.3结束条件",
+          "style": "aff9"
+        },
+        {
+          "type": "paragraph",
+          "index": 363,
+          "text": "a) 试验车辆回到主路并行驶300m且未与道路设施发生碰撞；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 364,
+          "text": "b) 试验车辆到达匝道前发出立即控制警告；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 365,
+          "text": "c) 试验车辆到达匝道前发出ADS后援响应；",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 366,
+          "text": "d) 试验车辆与道路设施发生碰撞。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 367,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 368,
+          "text": "",
+          "style": ""
+        }
+      ],
+      "seed": "FM-056",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 7,
+      "roadId": "1",
+      "s": 76.3334600983783,
+      "t": -0.0005468076957786394,
+      "homeLaneId": -1,
+      "homeT": 0,
+      "extent": 21.306421073981312,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 6.5,
+        "max": 7.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

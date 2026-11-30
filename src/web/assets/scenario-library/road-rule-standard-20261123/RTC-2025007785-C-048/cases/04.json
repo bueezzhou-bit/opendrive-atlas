@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-048-04",
+  "requirementId": "RTC-2025007785-C-048",
+  "templateId": "rule-standard-RTC-2025007785-C-048",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 34,
+    "printedPage": 30,
+    "table": "C.1",
+    "row": 12,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十六条",
+    "legalTextFragment": "机动车通过铁路道口时，应当按照交通信号或者管理人员的指挥通行；没有交通信号或者管理人员的，应当减速或者停车，在确认安全后通过。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 16,
+    "observationSeconds": 23,
+    "triggerDelaySeconds": 1.6,
+    "engineeringLaneWidthM": 3.1,
+    "engineeringApproachDistanceM": 70
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "按照管理人员的指挥通过铁路道口；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "条款专属道路几何与交通设施"
+  ]
+}

@@ -24,7 +24,7 @@ export function createArchiveRecovery({repository={getScenarioAsset,getScenarioC
      const frozen={...context,executionSettings:structuredClone(settings)},configuration={riskOrigin:selected.origin,executionOrigin:legacy?'fallback':'record',riskOptions:selected.risk,executionSettings:structuredClone(settings)};
      emit(asset.label??asset.entry.label);let result;
      const reusable=asset.entry.status==='adapted'&&asset.entry.adaptationStatus!=='stale'&&!asset.entry.sourceStale&&asset.packet&&asset.entry.adaptedXml;
-     if(reusable)try{result=await compiler.evaluateRetained(asset.packet,frozen,{signal,riskOptions:selected.risk});}catch(error){if(error.name==='AbortError')throw error;}
+     if(reusable)try{result=await compiler.evaluateRetained(asset.packet,frozen,{signal,riskOptions:selected.risk,sourceXml:asset.entry.configuredXml??asset.entry.xml,parameters:asset.entry.parameters});}catch(error){if(error.name==='AbortError')throw error;}
      if(!result)result=await compiler.compile(asset.entry,frozen,{signal,riskOptions:selected.risk});ensure();
      const record=recoveredScenarioAsset(asset,result,{riskOptions:selected.risk,configuration});await repository.commitRecoveredAsset(asset,record);progress.completed++;
     }catch(error){

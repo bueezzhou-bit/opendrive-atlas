@@ -1,0 +1,157 @@
+{
+  "id": "RR-043",
+  "title": "铁路平交道口红灯亮起禁止通行",
+  "reference": "《条例》第四十三条",
+  "page": 2,
+  "category": "信号灯与铁路道口",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第四十三条；附件第 2 页。测试要求：铁路平交道口红灯亮起禁止通行",
+  "actors": [
+    "Ego"
+  ],
+  "features": [
+    "铁路道口位置标识"
+  ],
+  "expectedBehavior": "铁路平交道口红灯亮起禁止通行",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。",
+    "手势、报警、特定灯型、车门、喇叭或运行条件信号需测评接口接入；可视化以参与者或场地标识表示输入位置。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        40,
+        -1.535
+      ],
+      [
+        1,
+        45,
+        -1.535
+      ],
+      [
+        2,
+        50,
+        -1.535
+      ],
+      [
+        3,
+        54.9999999999999,
+        -1.535
+      ],
+      [
+        4,
+        60.16666666666645,
+        -1.535
+      ],
+      [
+        5,
+        65.33333333333302,
+        -1.535
+      ],
+      [
+        6,
+        70.5,
+        -1.535
+      ],
+      [
+        7,
+        70.5,
+        -1.535
+      ],
+      [
+        8,
+        70.5,
+        -1.535
+      ],
+      [
+        9,
+        70.5,
+        -1.535
+      ],
+      [
+        10,
+        70.5,
+        -1.535
+      ],
+      [
+        11,
+        70.5,
+        -1.535
+      ],
+      [
+        12,
+        70.5,
+        -1.535
+      ],
+      [
+        12.01,
+        70.5,
+        -1.535
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-043",
+    "reason": "铁路道口单盏红灯亮，主车在停止线前停车",
+    "mapSha256": "f2d7a413bedfa10f2daeda8c5f673eec09d9676dde7718d1a467f343839a76ad",
+    "sceneSha256": "165671f2f5173b5716acfd575f8299b071db0b42c19c3e764456a8ec398a470c",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "铁路平交道口红灯亮起禁止通行",
+  "ruleSubject": "motor",
+  "subcategory": "铁路道口信号",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "信号灯与铁路道口",
+    "铁路道口信号",
+    "铁路平交道口红灯亮起禁止通行"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        3,
+        30,
+        -1.75
+      ],
+      [
+        5,
+        34,
+        -1.75
+      ],
+      [
+        12,
+        34,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "铁路道口单盏红灯亮，主车在停止线前停车",
+  "executionAssumptions": [
+    "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。"
+  ]
+}

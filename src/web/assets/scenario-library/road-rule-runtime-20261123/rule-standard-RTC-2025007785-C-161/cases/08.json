@@ -1,0 +1,153 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-161-08",
+  "requirementId": "RTC-2025007785-C-161",
+  "templateId": "rule-standard-RTC-2025007785-C-161",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 40,
+    "printedPage": 36,
+    "table": "C.1",
+    "row": 21,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十一条",
+    "legalTextFragment": "机动车通过有交通信号灯控制的交叉路口，应当按照下列规定通行：（一）在划有导向车道的路口，按所需行进方向驶入导向车道；（二）准备进入环形路口的让已在路口内的机动车先行；（三）向左转弯时，靠路口中心点左侧转弯。转弯时开启转向灯，夜间行驶开启近光灯；（四）遇放行信号时，依次通过；（五）遇停止信号时，依次停在停止线以外。没有停止线的，停在路口以外；（六）向右转弯遇有同车道前车正在等候放行信号时，依次停车等候；（七）在没有方向指示信号灯的交叉路口，转弯的机动车让直行的车辆、行人先行。相对方向行驶的右转弯机动车让左转弯车辆先行。"
+  },
+  "title": "放行相位下的交叉口起步",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-161/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-161/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-161/RuleActors.xosc"
+  ],
+  "sceneSha256": "52408f36812c15f03b136446db0310672c6991e909278c659cf3aeb7c85b33c3",
+  "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-034",
+  "localPlan": {
+    "id": "RTC-2025007785-C-161",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "放行相位下的交叉口起步",
+    "source": {
+      "id": "RR-034",
+      "sourceType": "scenario",
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "reason": "内置信控路口",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "compatibility": [],
+      "mapSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+      "roadIds": [
+        "2",
+        "14",
+        "0"
+      ],
+      "laneIds": [
+        -1,
+        -1,
+        -1
+      ],
+      "routeLength": 80.02194797004003,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "0ca3ed334e69003f30737257648519500a7a190b0d71cf2f681abc844070783e",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "stop-line",
+        "points": [
+          [
+            12.686793840780249,
+            0,
+            7.719878548183874
+          ],
+          [
+            12.240984944922937,
+            0,
+            4.6824200005861485
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "1",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "nativeType": "1000001",
+        "position": [
+          13.316543530339246,
+          0,
+          8.56741340203965
+        ]
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "1",
+        "state": "off;off;on"
+      },
+      {
+        "kind": "cross-line",
+        "roadId": "3",
+        "lineS": 108.5,
+        "laneId": -1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "signal-outside-route",
+        "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+      }
+    ],
+    "selectedCase": "放行相位下的交叉口起步：路口遇放行信号",
+    "routeRoadIds": [
+      "3",
+      "11",
+      "0"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "sceneSha256": "585e040c9bf4667b320c003ed2ed261ef7e0cae7239b5363b0dc055762832553",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "52408f36812c15f03b136446db0310672c6991e909278c659cf3aeb7c85b33c3",
+    "mapSha256": "4da32c31b07e48f5ab2aab3ff621be50c40af8ec97aaad3a9c9c1598d40794a0",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

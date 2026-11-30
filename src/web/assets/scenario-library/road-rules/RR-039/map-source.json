@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m_signs",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m_signs.xodr",
+  "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+  "id": "RR-039",
+  "reason": "本车道绿色向下箭头亮，主车在对应车道通行",
+  "mapSha256": "2b01843d243c2afd1b7aea98c040ab74aedfc25ee4070e3865345a0ea0106570",
+  "sceneSha256": "9f6e2931872c60352ae1b2580a0fff2bc25223eb2ac75e47f6f28cfe974430a9",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

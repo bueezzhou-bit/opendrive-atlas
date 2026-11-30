@@ -1,0 +1,211 @@
+{
+  "id": "RR-106",
+  "title": "不得占道通行",
+  "originalTitle": "不得占道通行",
+  "subject": "delivery",
+  "category": "通行车道与道路使用",
+  "subcategory": "配送车通行位置",
+  "outlineReference": "除临时借道外，不得占用非机动车道和人行道通行",
+  "lawIds": [],
+  "legalStatus": "jurisdiction-pending",
+  "clauseHint": "试点条款待核定",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "通行车道与道路使用",
+    "配送车通行位置",
+    "不得占道通行"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "无人配送车试点适用城市、发布机构与版本待确认。",
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "本例为限制已生效的输入，不宣称内核会按真实城市时段动态执法；非受限时段的公交道开放及合法临停条件未扩大验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "326219d0222ad9d65917bc57a3b935f62375460fbda1a3b2bfa454a9b4cbe268",
+    "mapSha256": "aa897b72d17591b9c94187ad0ca4ef84a74e322f7af503e830fee429334dea8c",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-106",
+      "sceneSha256": "326219d0222ad9d65917bc57a3b935f62375460fbda1a3b2bfa454a9b4cbe268",
+      "mapSha256": "aa897b72d17591b9c94187ad0ca4ef84a74e322f7af503e830fee429334dea8c",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [
+        "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+      ],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-106",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "keep-lane",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-traffic-envelope",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-公交专用车道限制生效",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "lane-type",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "lane-access",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "no-stopping-zone",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-moving",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "state",
+            "pass": true,
+            "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+          },
+          {
+            "name": "state",
+            "pass": true,
+            "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": true,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+          "本例为限制已生效的输入，不宣称内核会按真实城市时段动态执法；非受限时段的公交道开放及合法临停条件未扩大验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "326219d0222ad9d65917bc57a3b935f62375460fbda1a3b2bfa454a9b4cbe268",
+          "mapSha256": "aa897b72d17591b9c94187ad0ca4ef84a74e322f7af503e830fee429334dea8c",
+          "planSha256": "646699d3f729ab4a1b6fd3c62c8dc94aede5d36f1611dfc166c988d29153b043"
+        },
+        "nativeEvidenceSha256": "251fc409ca8b805a3ffbd4487b3134dad8fdbf2b23cd6fc99052258129561215"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_busLaneRestricted",
+            "type": "string",
+            "initialValue": "active",
+            "label": "RuleState_busLaneRestricted",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          },
+          {
+            "name": "RuleState_noObstructiveStopRule",
+            "type": "string",
+            "initialValue": "active",
+            "label": "RuleState_noObstructiveStopRule",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-106",
+        "passed": true,
+        "sceneSha256": "326219d0222ad9d65917bc57a3b935f62375460fbda1a3b2bfa454a9b4cbe268",
+        "mapSha256": "aa897b72d17591b9c94187ad0ca4ef84a74e322f7af503e830fee429334dea8c",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-106-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-106-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-106-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-106-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "公交车道限制生效期间，配送车保持普通车道并持续通行，后车正常行驶；同时覆盖禁用受限车道和不占道停留妨碍通行。",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+        "本例为限制已生效的输入，不宣称内核会按真实城市时段动态执法；非受限时段的公交道开放及合法临停条件未扩大验收。"
+      ],
+      "thresholdPending": true,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  },
+  "scopeDecision": "用户确认暂保留试点适用范围待确认；不推定适用城市、发布机构或全国通用效力。；用户确认同时涵盖禁止占用受限车道（如特定时段公交道）以及禁止占道停留妨碍通行；具体试点及生效时段另行确认。"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "FM-050",
+  "title": "隧道内分叉选路",
+  "unitId": "fu-20260524-015",
+  "mode": "tunnel-fork",
+  "contexts": [
+    "隧道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "completed-tangent-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "8d6b00f6a6764aa96134f7885f004e758448cb876e2011c4144e3c936db88cac",
+  "mapSha256": "615894779525e496a2b258f21dbca48198a3d346965813acf31446da04969269",
+  "planSha256": "cec6ff83ffcec3c6be4261d430068325aa8d5ec19e375805f9eee33ac1b6fcc9",
+  "replaySha256": "1c85f260b0e9fd105b4c72480388c02cc8b4ffca68aaff4a1906c3f9f822b304",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

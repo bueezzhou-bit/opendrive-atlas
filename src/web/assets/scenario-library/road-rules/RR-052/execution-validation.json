@@ -1,0 +1,44 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-052",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "rail-crossing",
+      "pass": true,
+      "detail": "真实 rail 车道与 crossing roadSection，对应同一主路里程；不使用空 railroad 标签充数"
+    },
+    {
+      "name": "cross-line",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "speed-limit",
+      "pass": true,
+      "detail": "按原生速度 m/s 换算 km/h 检查"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ]
+}

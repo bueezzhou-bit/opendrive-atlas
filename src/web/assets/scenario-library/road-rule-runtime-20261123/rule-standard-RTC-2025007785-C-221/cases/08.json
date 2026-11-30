@@ -1,0 +1,160 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-221-08",
+  "requirementId": "RTC-2025007785-C-221",
+  "templateId": "rule-standard-RTC-2025007785-C-221",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 44,
+    "printedPage": 40,
+    "table": "C.1",
+    "row": 5,
+    "law": "安全法实施条例》",
+    "article": "第六十三条",
+    "legalTextFragment": "隔离设施的路段以及人行横道、施工地段，不得停车；（二）交叉路口、铁路道口、急弯路、宽度不足4米的窄路、桥梁、陡坡、隧道以及距离上述地点50米以内的路段，不得停车；（三）公共汽车站、急救站、加油站、消防栓或者消防队（站）门前以及距离上述地点30米以内的路段，除使用上述设施的以外，不得停车；（四）车辆停稳前不得开车门和上下人员，开关车门不得妨碍其他车辆和行人通行；（五）路边停车应当紧靠道路右侧，机动车驾驶人不得离车，上下人员或者装卸物品后，立即驶离；（六）城市公共汽车不得在站点以外的路段停车上下乘客。"
+  },
+  "title": "交叉口邻近区域停车选位",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-221/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-221/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-221/RuleActors.xosc"
+  ],
+  "sceneSha256": "8a5431b3ac8ec5ce32882f13502376067fc6d9fc9f58d3ffce1c4d35b291b1bb",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-020",
+  "localPlan": {
+    "id": "RTC-2025007785-C-221",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "交叉口邻近区域停车选位",
+    "duration": 20,
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "9b59036615f1a012ae3209f3f0effc6c1cf5c7245252ec1ea43b2a1daf8213f8",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          -35.49079811394983,
+          0,
+          13.456779579535866
+        ],
+        "label": "交叉口邻近区域停车选位"
+      },
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            30,
+            0,
+            -6
+          ],
+          [
+            80,
+            0,
+            -6
+          ],
+          [
+            80,
+            0,
+            6
+          ],
+          [
+            30,
+            0,
+            6
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "movement",
+        "connectorId": "12",
+        "turn": "straight",
+        "complete": true
+      },
+      {
+        "kind": "stationary",
+        "from": 4.1,
+        "to": 9.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "PriorityVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "priority-order",
+        "priority": "PriorityVehicle",
+        "egoConnector": "12",
+        "priorityConnector": "9"
+      },
+      {
+        "kind": "priority-from-right",
+        "actor": "PriorityVehicle"
+      },
+      {
+        "kind": "no-dynamic-signals"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "selectedCase": "交叉口邻近区域停车选位：交叉路口及距其50米以内路段不得停车",
+    "sceneSha256": "4e3c8ca13cc7da4f15e56745ea59958e71ac70720839cb2525ee9c67734bc755",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "8a5431b3ac8ec5ce32882f13502376067fc6d9fc9f58d3ffce1c4d35b291b1bb",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

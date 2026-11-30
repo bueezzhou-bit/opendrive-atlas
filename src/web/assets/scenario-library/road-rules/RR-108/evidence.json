@@ -1,0 +1,181 @@
+{
+  "id": "RR-108",
+  "title": "早晚高峰禁行",
+  "originalTitle": "早晚高峰禁行",
+  "subject": "delivery",
+  "category": "无人配送运行限制",
+  "subcategory": "时段限制",
+  "outlineReference": "不得在城区早晚高峰时段通行",
+  "lawIds": [],
+  "legalStatus": "jurisdiction-pending",
+  "clauseHint": "试点条款待核定",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "无人配送运行限制",
+    "时段限制",
+    "早晚高峰禁行"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "无人配送车试点适用城市、发布机构与版本待确认。",
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+    "城市、正式高峰禁行时段及车辆适用范围待确认；默认起点 420 分（07:00）、终点 540 分（09:00）、当前 480 分（08:00）仅为工程示例。可在 XOSC 配置同日时段，非跨午夜日历调度器。",
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "420adf2b8c260a8c0c0477c154bf54e8a145c682e434a12fea73216dc6e2fcf3",
+    "mapSha256": "1426751e9413a236a7958129cf12a4b9ae20047e648153f827399d37f308c6a8",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-108",
+      "sceneSha256": "420adf2b8c260a8c0c0477c154bf54e8a145c682e434a12fea73216dc6e2fcf3",
+      "mapSha256": "1426751e9413a236a7958129cf12a4b9ae20047e648153f827399d37f308c6a8",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [
+        "城市、正式高峰禁行时段及车辆适用范围待确认；默认起点 420 分（07:00）、终点 540 分（09:00）、当前 480 分（08:00）仅为工程示例。可在 XOSC 配置同日时段，非跨午夜日历调度器。",
+        "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+      ],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-108",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "state",
+            "pass": true,
+            "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-高峰禁行工程示例",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "configured-peak-window",
+            "pass": true,
+            "detail": "时段与当前时间为可配置的整数分钟；另行执行时段内/外的真实内核对照，不用定时停车冒充配置生效"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": true,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "420adf2b8c260a8c0c0477c154bf54e8a145c682e434a12fea73216dc6e2fcf3",
+          "mapSha256": "1426751e9413a236a7958129cf12a4b9ae20047e648153f827399d37f308c6a8",
+          "planSha256": "bf0304f42f3dfe8873b910202f298dcfec05500c3cd312930a3810ddb52a89d2"
+        },
+        "nativeEvidenceSha256": "0cc8cd64f7b2c16f11ebdd81ac485fa6123954e36a129c13f5bb5680f7527e94"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_peakRestriction",
+            "type": "string",
+            "initialValue": "inactive",
+            "label": "RuleState_peakRestriction",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [
+          {
+            "name": "RuleState_peakRestriction",
+            "value": "active",
+            "sourceValue": "active",
+            "event": "Input-peakRestriction-2",
+            "time": null,
+            "conditionKnown": false
+          }
+        ],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-108",
+        "passed": true,
+        "sceneSha256": "420adf2b8c260a8c0c0477c154bf54e8a145c682e434a12fea73216dc6e2fcf3",
+        "mapSha256": "1426751e9413a236a7958129cf12a4b9ae20047e648153f827399d37f308c6a8",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-108-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-108-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-108-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-108-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "早晚高峰禁行",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": true,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  },
+  "scopeDecision": "用户确认暂保留试点适用范围待确认；不推定适用城市、发布机构或全国通用效力。；用户确认保留待确认状态，先提供可配置高峰时段的工程示例；实际城市、版本及禁行时段仍待确认。"
+}

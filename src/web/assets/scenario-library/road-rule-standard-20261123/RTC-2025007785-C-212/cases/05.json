@@ -1,0 +1,33 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-212-05",
+  "requirementId": "RTC-2025007785-C-212",
+  "templateId": "rule-standard-RTC-2025007785-C-212",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 43,
+    "printedPage": 39,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第六十一条",
+    "legalTextFragment": "牵引故障机动车应当遵守下列规定：（一）被牵引的机动车除驾驶人外不得载人，不得拖带挂车；（二）被牵引的机动车宽度不得大于牵引机动车的宽度；（三）使用软连接牵引装置时，牵引车与被牵引车之间的距离应当大于4米小于10米；（四）对制动失效的被牵引车，应当使用硬连接牵引装置牵引；（五）牵引车和被牵引车均应当开启危险报警闪光灯。汽车吊车和轮式专用机械车不得牵引车辆。摩托车不得牵引车辆或者被其他车辆牵引。转向或者照明、信号装置失效的故障机动车，应当使用专用清障车拖曳。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 18,
+    "observationSeconds": 24,
+    "triggerDelaySeconds": 1.8
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "牵引故障机动车；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据"
+  ]
+}

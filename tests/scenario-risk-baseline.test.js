@@ -49,3 +49,26 @@ test('snapshots preserve compact baseline provenance, separate old models, and a
  const legacy=structuredClone(snapshot.entries[0]);legacy.id='old';delete legacy.risk.baseline;assert.equal(analyzeGeneralization({...snapshot,entries:[...snapshot.entries,legacy]}).groups.length,2);
  const missing=structuredClone(risk);delete missing.baseline;assert.equal(evaluateGeneralizationAdmission(entry,{run,risk:missing}).accepted,false);await assert.rejects(buildGeneralizationPackage({entries:[{...entry,risk:missing}],summary:{qualifiedOnly:true}}),/不减速基准/);
 });
+
+test('replay station is reconstructed only on a unique aligned route tail',()=>{
+ const input=adaptScenario(source(),route),last=input.frames.at(-1).states.find(state=>state.name==='Ego'),expected=last.distance;
+ input.adaptation.source='edited-source';delete last.distance;
+ const recovered=prepareUnbrakedRiskRun(input,{route});
+ assert.equal(recovered.riskBaseline.status,'prepared');
+ assert(Math.abs(recovered.riskBaseline.recoveredRouteStation-expected)<.02);
+ assert.equal(last.distance,undefined);
+ const ambiguous={...route,dense:[...route.dense,...route.dense.map(p=>({...p,distance:p.distance+250}))]};
+ assert(prepareUnbrakedRiskRun(input,{route:ambiguous}).riskBaseline.diagnostics.includes('unbraked-route-station-unavailable'));
+});
+
+test('recovering a stopped replay tail preserves the original lateral completion test',()=>{
+ const input=source();input.adaptation={source:'edited-source'};
+ for(const frame of input.frames)frame.states[0].localLateral=.12;
+ const straight={dense:Array.from({length:301},(_,i)=>({position:[i,0,0],distance:i,roadId:'r',bank:0}))};
+ const result=prepareUnbrakedRiskRun(input,{route:straight});
+ assert.equal(result.riskBaseline.status,'prepared');
+ assert.equal(input.frames.at(-1).states[0].localLateral,.12);
+ const moving=input.frames.filter((f,i,all)=>i===0||f.states[0].position[0]>all[i-1].states[0].position[0]);
+ moving.at(-1).states[0].localLateral=.2;
+ assert(prepareUnbrakedRiskRun(input,{route:straight}).riskBaseline.diagnostics.includes('unbraked-local-path-incomplete'));
+});

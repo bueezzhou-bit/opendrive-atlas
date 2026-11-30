@@ -1,0 +1,59 @@
+{
+  "id": "FM-034",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-standards/IX-001",
+    "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 29.999999999999982,
+  "actors": [
+    {
+      "name": "Traffic",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {},
+  "stateLabels": {},
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "3",
+    "12",
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 29.999999999999982,
+  "expectStationary": false,
+  "sceneSha256": "0b4b1c794c1499793b11719cadda8d0f4fd2ae238d555b28bf03f5a9a2dc6274",
+  "mapSha256": "c28a419588736a9985aa0c90edd1322692f3941f96c5c2301cc4c4036173f987",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 11,
+    "group": "路口通行",
+    "title": "无信号直行与横向交通交互",
+    "mode": "junction",
+    "turn": "straight",
+    "light": false
+  }
+}

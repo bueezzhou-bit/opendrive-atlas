@@ -1,0 +1,83 @@
+{
+  "id": "RR-072",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "路口夜间行驶",
+  "source": {
+    "id": "RR-072",
+    "sourceType": "structure",
+    "sourceId": "source-j239507",
+    "sourceName": "十字路口 · 源路口 239507",
+    "reason": "内置十字路口",
+    "sourceSha256": "3c14f618cfd4ee7f65fb1e80ce1cabd0134445b930b48dc6fe707971369835d7",
+    "compatibility": [],
+    "mapSha256": "3c14f618cfd4ee7f65fb1e80ce1cabd0134445b930b48dc6fe707971369835d7",
+    "roadIds": [
+      "258648",
+      "2589",
+      "258737"
+    ],
+    "laneIds": [
+      -3,
+      -1,
+      -3
+    ],
+    "routeLength": 76.05699814465717,
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-11"
+  },
+  "originalSceneSha256": "99ffc2a652ac4c8fa22d6a4294a92000bd49caaa8e18996015299ffab4f7eb35",
+  "duration": 12,
+  "facilities": [],
+  "environments": [
+    {
+      "time": 0,
+      "id": "RuleEnvironment-RR-072",
+      "night": true,
+      "fog": false,
+      "snow": false,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry"
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "light",
+      "actor": "Ego",
+      "type": "lowBeam",
+      "mode": 1,
+      "from": 0,
+      "to": 12
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "environment-not-declared",
+      "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+    }
+  ],
+  "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+  "routeRoadIds": [
+    "258648",
+    "2589",
+    "258737"
+  ],
+  "routeLaneIds": [
+    -3,
+    -1,
+    -3
+  ],
+  "sceneSha256": "bd1b12fda5362a36c2ac3de5412275a69b756bb72c883145d7e941f1d55f643c",
+  "mapSha256": "2ca4d58d4ea63aa2d7f4036d8e8f6a265dc3cc204541bc7b3f8204a15b8676cb"
+}

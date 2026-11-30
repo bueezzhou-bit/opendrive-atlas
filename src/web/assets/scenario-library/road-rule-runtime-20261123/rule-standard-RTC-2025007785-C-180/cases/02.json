@@ -1,0 +1,162 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-180-02",
+  "requirementId": "RTC-2025007785-C-180",
+  "templateId": "rule-standard-RTC-2025007785-C-180",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 14,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十五条",
+    "legalTextFragment": "机动车载人应当遵守下列规定：（一）公路载客汽车不得超过核定的载客人数，但按照规定免票的儿童除外，在载客人数已满的情况下，按照规定免票的儿童不得超过核定载客人数的10%；（二）载货汽车车"
+  },
+  "title": "货厢乘员承载状态检查",
+  "parameters": {
+    "RuleSpeedFactor": 0.92,
+    "EngineeringRatedLoadKg": 1000,
+    "EngineeringActualLoadKg": 520
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-180/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-180/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-180/RuleActors.xosc"
+  ],
+  "sceneSha256": "9505188d165557e6386d0b416a331183f83e0debb40e96bdca6589824eea1e13",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-094",
+  "localPlan": {
+    "id": "RTC-2025007785-C-180",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "货厢乘员承载状态检查",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "3684c05adb0a0f37a8ca22dbf5ff3684bf02d0855f7758797721f069f20d7ee7",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_loadKg": [
+        {
+          "time": 0,
+          "value": "520"
+        }
+      ],
+      "RuleState_ratedLoadKg": [
+        {
+          "time": 0,
+          "value": "1000"
+        }
+      ],
+      "RuleState_occupants": [
+        {
+          "time": 0,
+          "value": "2"
+        }
+      ],
+      "RuleState_ratedOccupants": [
+        {
+          "time": 0,
+          "value": "5"
+        }
+      ],
+      "RuleState_seatbelt": [
+        {
+          "time": 0,
+          "value": "fastened"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "货厢乘员承载状态检查",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "local-interlock-hold-and-release",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "selectedCase": "货厢乘员承载状态检查：车厢不得载客",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_loadKg": "模拟载质量kg",
+      "RuleState_ratedLoadKg": "工程核定值kg",
+      "RuleState_occupants": "模拟乘员人数",
+      "RuleState_ratedOccupants": "工程核定人数",
+      "RuleState_seatbelt": "安全带状态"
+    },
+    "localModel": true,
+    "cargoKind": "occupants",
+    "cargoPlacard": false,
+    "modelExpectation": {
+      "gate": true,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.92,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 520
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "9505188d165557e6386d0b416a331183f83e0debb40e96bdca6589824eea1e13",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

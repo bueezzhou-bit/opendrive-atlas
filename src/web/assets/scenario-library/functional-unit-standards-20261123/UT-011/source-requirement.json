@@ -1,0 +1,160 @@
+{
+  "id": "UT-011",
+  "kind": "uturn",
+  "ordinal": 11,
+  "title": "方向盘干预抑制",
+  "sourceTitle": "方向盘干预抑制场景",
+  "clause": "6.11",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "sourceBlock": 320,
+  "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。按预先标定的基准转弯轨迹的后轴中心路径测量，并记录测量区间。试验车辆以初始状态接近，在选定阶段施加设定的人工干预。",
+  "descriptionBlock": 322,
+  "parameterTableBlock": 331,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "曲率半径（R）",
+      "6-10m"
+    ],
+    [
+      "2",
+      "输入方向",
+      "与预定掉头方向相同或相反"
+    ],
+    [
+      "3",
+      "试验车辆初始速度",
+      "20km/h-100km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 320,
+      "text": "方向盘干预抑制场景",
+      "style": "142"
+    },
+    {
+      "type": "paragraph",
+      "index": 321,
+      "text": "场景描述",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 322,
+      "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。按预先标定的基准转弯轨迹的后轴中心路径测量，并记录测量区间。试验车辆以初始状态接近，在选定阶段施加设定的人工干预。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 323,
+      "text": "3级且声明具有转向干预抑制时，可分别选声明阈值以下和以上的输入，按试验方案规定幅值、速率和持续时间。2级可采用在封闭场地可重复的有效人工干预输入。4级仅在声明支持车内用户干预时选用相应操作。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 324,
+      "text": "适用时可在同一布置下分别施加制动或加速输入。记录踏板行程、持续时间、车辆减速度是否超过系统当时的控制减速度，以及响应、介入提示和控制权变化。可采用在环试验复现难以在场地安全施加的输入。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 325,
+      "text": "曲率半径（R）、输入方向、试验车辆初始速度（v0VUT）按表11取值，场景示意图如图11所示。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 326,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 327,
+      "text": "方向盘干预抑制场景示意图",
+      "style": "106"
+    },
+    {
+      "type": "paragraph",
+      "index": 328,
+      "text": "场景参数表",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 329,
+      "text": "本场景中进行泛化的主要参数见表11，可选择表11的任意参数进行组合，构成一个具体测试场景。",
+      "style": "149"
+    },
+    {
+      "type": "paragraph",
+      "index": 330,
+      "text": "表11 方向盘干预抑制场景主要参数表",
+      "style": "72"
+    },
+    {
+      "type": "paragraph",
+      "index": 332,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 333,
+      "text": "结束条件",
+      "style": "144"
+    },
+    {
+      "type": "paragraph",
+      "index": 334,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": "44"
+    },
+    {
+      "type": "paragraph",
+      "index": 335,
+      "text": "试验车辆继续完成掉头并到达结束线；",
+      "style": "145"
+    },
+    {
+      "type": "paragraph",
+      "index": 336,
+      "text": "试验车辆完成控制权交接；",
+      "style": "145"
+    },
+    {
+      "type": "paragraph",
+      "index": 337,
+      "text": "试验车辆超出场地安全边界。",
+      "style": "145"
+    },
+    {
+      "type": "paragraph",
+      "index": 338,
+      "text": "",
+      "style": "145"
+    }
+  ],
+  "seed": "FM-024",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

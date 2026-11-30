@@ -1,13 +1,15 @@
+import {setupLaneLocationScene} from './viewer-lane-location-scene.js';
 import * as THREE from 'three';
 
 export function setupMapInteractions({container,canvas,camera,controls,scene,meshes}){
+ const laneLocation=setupLaneLocationScene({container,canvas,camera,scene});
  const overlay=document.createElement('div');overlay.className='lane-port-overlay';container.append(overlay);
  const rectangle=document.createElement('div');rectangle.className='road-selection-rectangle';rectangle.hidden=true;container.append(rectangle);
  const selectedLines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xffca61,depthTest:false}));selectedLines.renderOrder=40;scene.add(selectedLines);
  let ports=[],boxCallback=null,start=null,previousControls=true;
  const project=p=>{const v=new THREE.Vector3(...p).project(camera);return {x:(v.x+1)*canvas.clientWidth/2,y:(1-v.y)*canvas.clientHeight/2,visible:v.z>=-1&&v.z<=1};};
  function setLanePorts(items=[],onPick=()=>{}){ports=items;overlay.replaceChildren();for(const item of ports){const button=document.createElement('button');button.className='lane-port '+item.side;button.textContent=(item.side==='from'?'A':'B')+' '+item.id;button.setAttribute('aria-label',`${item.side==='from'?'A 入口':'B 出口'}车道 ${item.id} 中心点`);button.onclick=e=>{e.stopPropagation();onPick(item);};button.onpointerdown=e=>e.stopPropagation();item.button=button;overlay.append(button);}update();}
- function update(){if(!ports.length){overlay.hidden=true;return;}overlay.hidden=!document.getElementById('laneEditor')?.getClientRects().length;for(const item of ports){const p=project(item.position);item.button.hidden=!p.visible;item.button.style.left=p.x+'px';item.button.style.top=p.y+'px';}}
+ function update(){laneLocation.update();if(!ports.length){overlay.hidden=true;return;}overlay.hidden=!document.getElementById('laneEditor')?.getClientRects().length;for(const item of ports){const p=project(item.position);item.button.hidden=!p.visible;item.button.style.left=p.x+'px';item.button.style.top=p.y+'px';}}
  function selectRoads(ids=[]){const selected=new Set(ids),positions=[];for(const mesh of meshes())for(const range of mesh.userData.ranges||[]){if(!selected.has(range.road.id))continue;const b=range.road.bounds,v=[[b[0],b[1],b[2]],[b[3],b[1],b[2]],[b[3],b[4],b[2]],[b[0],b[4],b[2]],[b[0],b[1],b[5]],[b[3],b[1],b[5]],[b[3],b[4],b[5]],[b[0],b[4],b[5]]];for(const [a,c]of [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]])positions.push(...v[a],...v[c]);}selectedLines.geometry.dispose();selectedLines.geometry=new THREE.BufferGeometry();selectedLines.geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));}
  function cancel(){boxCallback=null;start=null;rectangle.hidden=true;controls.enabled=previousControls;canvas.style.cursor='';}
  function boxSelect(callback){if(boxCallback)cancel();if(!callback)return;previousControls=controls.enabled;controls.enabled=false;boxCallback=callback;canvas.style.cursor='crosshair';}
@@ -21,5 +23,5 @@ export function setupMapInteractions({container,canvas,camera,controls,scene,mes
   const done=boxCallback;cancel();if(canvas.hasPointerCapture(e.pointerId))canvas.releasePointerCapture(e.pointerId);done([...ids]);
  },true);
  canvas.addEventListener('pointercancel',()=>{if(boxCallback)cancel();},true);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&boxCallback)cancel();});
- return {setLanePorts,selectRoads,boxSelect,update};
+ return {setLaneTargets:laneLocation.setLaneTargets,setLanePorts,selectRoads,boxSelect,update};
 }

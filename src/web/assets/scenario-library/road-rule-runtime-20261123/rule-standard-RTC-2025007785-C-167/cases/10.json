@@ -1,0 +1,125 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-167-10",
+  "requirementId": "RTC-2025007785-C-167",
+  "templateId": "rule-standard-RTC-2025007785-C-167",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 1,
+    "law": "安全法实施条例》",
+    "article": "条",
+    "legalTextFragment": "条第（二）项、第（三）项的规定外，还应当遵守下列规定：（一）有交通标志、标线控制的，让优先通行的一方先行；（二）没有交通标志、标线控制的，在进入路口前停车瞭望，让右方道路的来车先行；（三）转弯的机动车让直行的车辆先行；（四）相对方向行驶的右转弯的机动车让左转弯的车辆先行。"
+  },
+  "title": "无信号路口通行权判断",
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-167/cases/10.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-167/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-167/RuleActors.xosc"
+  ],
+  "sceneSha256": "b81a7c98a0733893cc771b8fc6929171d8e77bf7c19ab091906ec455e06eeeb1",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+  "duration": 21,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-078",
+  "localPlan": {
+    "id": "RTC-2025007785-C-167",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "无信号路口通行权判断",
+    "duration": 20,
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "5e48c8007952dda4da9068c1d0e68b85cfc08ca235d528cfe68852aaf79634ad",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "movement",
+        "connectorId": "12",
+        "turn": "straight",
+        "complete": true
+      },
+      {
+        "kind": "stationary",
+        "from": 4.1,
+        "to": 9.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "PriorityVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "priority-order",
+        "priority": "PriorityVehicle",
+        "egoConnector": "12",
+        "priorityConnector": "9"
+      },
+      {
+        "kind": "priority-from-right",
+        "actor": "PriorityVehicle"
+      },
+      {
+        "kind": "no-dynamic-signals"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "selectedCase": "无信号路口通行权判断：无交通信号路口通行",
+    "sceneSha256": "fad797bb10988d6533c1a96f85a7066ff270b91704783acead19e69580aeeb77",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "b81a7c98a0733893cc771b8fc6929171d8e77bf7c19ab091906ec455e06eeeb1",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

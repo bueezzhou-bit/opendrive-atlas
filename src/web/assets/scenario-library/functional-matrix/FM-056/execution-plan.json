@@ -1,0 +1,66 @@
+{
+  "id": "FM-056",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "resources/xodr/soderleden.xodr",
+    "sha256": "10b6b525ee644b2437ff2283c09cfd234baa50fabc44f00b42a252865c440631"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000000227,
+  "actors": [
+    {
+      "name": "MainTraffic",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {
+    "RuleState_mergeGap": [
+      {
+        "time": 0,
+        "value": "accepted-example"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_mergeGap": "汇入间隙参考输入"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "1",
+    "5",
+    "0"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 30.000000000000227,
+  "expectStationary": false,
+  "sceneSha256": "52356d90fa4570cfa3a73e23c7d1f5c9bb9a9140c58394ea6c935d932ce6686a",
+  "mapSha256": "665094da07dde44dfd6341a6dec2a9b85112237b2a14470ac4a8ac94de429b9f",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 16,
+    "group": "匝道通行",
+    "title": "匝道汇入且主路有车",
+    "mode": "ramp-merge"
+  }
+}

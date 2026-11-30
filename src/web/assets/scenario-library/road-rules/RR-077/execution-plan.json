@@ -1,0 +1,89 @@
+{
+  "id": "RR-077",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "遵守优先通行标志标线",
+  "duration": 20,
+  "source": {
+    "sourceId": "fabriksgatan_traffic_lights",
+    "sourceType": "scenario",
+    "sourceName": "fabriksgatan_traffic_lights.xodr",
+    "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+  },
+  "originalSceneSha256": "9bf9850b989ceffa1bc8c7ff790dd3b66f01409347cd16a9e0b63453d68f2f70",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        -54.806854153174015,
+        0,
+        19.57662264039542
+      ],
+      "label": "减速让行"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "movement",
+      "connectorId": "12",
+      "turn": "straight",
+      "complete": true
+    },
+    {
+      "kind": "stationary",
+      "from": 4.1,
+      "to": 9.9
+    },
+    {
+      "kind": "actor-gap",
+      "actor": "PriorityVehicle",
+      "minimum": 0.3
+    },
+    {
+      "kind": "priority-order",
+      "priority": "PriorityVehicle",
+      "egoConnector": "12",
+      "priorityConnector": "9"
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-减速让行",
+      "facility": "减速让行"
+    },
+    {
+      "kind": "no-dynamic-signals"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "3",
+    "12",
+    "1"
+  ],
+  "routeLaneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "selectedCase": "实际直行子情况；遵守优先通行标志标线",
+  "sceneSha256": "ceb53cf117d05f0fbaa261e8648f38ed33234fc821f3a3aa2e156c2141209d3c",
+  "mapSha256": "1a36106f6348da31c32b91ad1b3c1b245329d6f1c5a0c5884d6aec96153b95d1"
+}

@@ -1,0 +1,129 @@
+{
+  "id": "TU-003",
+  "kind": "tunnel",
+  "ordinal": 3,
+  "title": "驶入隧道",
+  "sourceTitle": "驶入隧道场景",
+  "clause": "6.3",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "sourceBlock": 198,
+  "description": "试验道路为至少2车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值,场景适用于A类道路环境和B类道路环境，示意图如图3示。",
+  "descriptionBlock": 200,
+  "parameterTableBlock": 206,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "平坦干燥、湿滑"
+    ],
+    [
+      "2",
+      "天气",
+      "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+    ],
+    [
+      "3",
+      "光照",
+      "白天自然光、隧道固定照明、车灯照明"
+    ],
+    [
+      "4",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h~100km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 198,
+      "text": "驶入隧道场景",
+      "style": "19"
+    },
+    {
+      "type": "paragraph",
+      "index": 199,
+      "text": "场景描述",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 200,
+      "text": "试验道路为至少2车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值,场景适用于A类道路环境和B类道路环境，示意图如图3示。",
+      "style": "18"
+    },
+    {
+      "type": "paragraph",
+      "index": 201,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 202,
+      "text": "驶入隧道场景示意图",
+      "style": "24"
+    },
+    {
+      "type": "paragraph",
+      "index": 203,
+      "text": "场景参数表",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 204,
+      "text": "表3是本场景中进行泛化的主要参数，应将表3的任意一行参数表选择进行组合，构成具体测试场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 205,
+      "text": "表3 驶入隧道场景主要参数表",
+      "style": "23"
+    },
+    {
+      "type": "paragraph",
+      "index": 207,
+      "text": "结束条件",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 208,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 209,
+      "text": "试验车辆安全驶入隧道未发生失控或碰撞；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 210,
+      "text": "试验车辆在光照突变时失控并发生碰撞。",
+      "style": "27"
+    }
+  ],
+  "seed": "FM-043",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

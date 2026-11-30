@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-098",
+  "templateId": "rule-RR-044",
+  "title": "铁路平交道口红灯熄灭允许通行",
+  "category": "交通信号理解与响应",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 12,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十三条",
+    "legalTextFragment": "道路与铁路平面交叉道口有两个红灯交替闪烁或者一个红灯亮时，表示禁止车辆、行人通行；红灯熄灭时，表示允许车辆、行人通行。"
+  },
+  "existingReference": {
+    "id": "rule-RR-044",
+    "scene": "road-rules/RR-044/scene.xosc",
+    "map": "road-rules/RR-044/map.xodr",
+    "selectedCase": "铁路道口红灯熄灭，观察后低速通过"
+  },
+  "executionStatus": "reference-validation-pending",
+  "bindingReason": "已有同名参考子情况；仍不代表新附件的全部要求通过",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-098-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/01.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/02.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/03.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/04.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/05.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/06.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/07.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/08.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/09.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-098-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-098/cases/10.xosc"
+    }
+  ]
+}

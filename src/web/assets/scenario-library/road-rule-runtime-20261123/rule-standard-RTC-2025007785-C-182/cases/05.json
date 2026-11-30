@@ -1,0 +1,131 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-182-05",
+  "requirementId": "RTC-2025007785-C-182",
+  "templateId": "rule-standard-RTC-2025007785-C-182",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 2,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十七条",
+    "legalTextFragment": "机动车应当按照下列规定使用转向灯：（一）向左转弯、向左变更车道、准备超车、驶离停车地点或者掉头时，应当提前开启左转向灯；（二）向右转弯、向右变更车道、超车完毕驶回原车道、靠路边停车时，应当提前开启右转向灯。"
+  },
+  "title": "左转前的转向灯时序",
+  "parameters": {
+    "RuleSpeedFactor": 0.95
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-182/cases/05.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-182/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-182/RuleActors.xosc"
+  ],
+  "sceneSha256": "c8c476a607bf6404e003deddadf9a5a70d327cfad5e4eaa11acd18e64eef17e8",
+  "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-071",
+  "localPlan": {
+    "id": "RTC-2025007785-C-182",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "左转前的转向灯时序",
+    "duration": 20,
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "4b1cd27f05a08070b31bef8111618f243fb774a93b65a4989c64d254f469024b",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          -35.49079811394983,
+          0,
+          13.456779579535866
+        ],
+        "label": "左转前的转向灯时序"
+      }
+    ],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "AtlasEgoSignal",
+        "roadId": "3",
+        "laneId": -1,
+        "kind": "round"
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "movement",
+        "connectorId": "13",
+        "turn": "left",
+        "complete": true
+      },
+      {
+        "kind": "light",
+        "type": "indicatorLeft",
+        "mode": 2,
+        "from": 0,
+        "to": 20
+      },
+      {
+        "kind": "signal",
+        "id": "AtlasEgoSignal",
+        "state": "off;off;on"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "3",
+      "13",
+      "2"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      1
+    ],
+    "selectedCase": "左转前的转向灯时序：向左转弯提前开启左转向灯",
+    "sceneSha256": "3444876f2d4990fd16fddeaeb183ce3cbd43065b55f3ba3aac82e96cceda9d2e",
+    "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "c8c476a607bf6404e003deddadf9a5a70d327cfad5e4eaa11acd18e64eef17e8",
+    "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

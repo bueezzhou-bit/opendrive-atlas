@@ -1,0 +1,162 @@
+{
+  "id": "RR-034",
+  "title": "绿灯亮时准许通行",
+  "originalTitle": "绿灯亮时准许通行",
+  "subject": "motor",
+  "category": "信号灯与铁路道口",
+  "subcategory": "机动车信号灯",
+  "outlineReference": "《条例》第三十八条",
+  "lawIds": [
+    "regulation:38"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第一款第一项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "信号灯与铁路道口",
+    "机动车信号灯",
+    "绿灯亮时准许通行"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:9.路口通行:157",
+        "score": 0.4143,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:9.路口通行:37",
+        "score": 0.4127,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:9.路口通行:83",
+        "score": 0.3988,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": [
+      {
+        "key": "book-2:Sheet1:28",
+        "score": 0.3977,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:27",
+        "score": 0.3977,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:26",
+        "score": 0.3977,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ]
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "585e040c9bf4667b320c003ed2ed261ef7e0cae7239b5363b0dc055762832553",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "signalReferences": [
+      "1"
+    ],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-034",
+      "sceneSha256": "585e040c9bf4667b320c003ed2ed261ef7e0cae7239b5363b0dc055762832553",
+      "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+      "scope": "selected-reference-subcase",
+      "acceptance": "selected-case-validated",
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-034",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "controlled-head-1",
+            "pass": true,
+            "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+          },
+          {
+            "name": "signal-1",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "cross-line",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+        ]
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "visual": {
+        "id": "RR-034",
+        "passed": true,
+        "sceneSha256": "585e040c9bf4667b320c003ed2ed261ef7e0cae7239b5363b0dc055762832553",
+        "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-034-2.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-034-8.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-034-11.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          11.95
+        ]
+      },
+      "selectedCase": "绿灯按进口控制方向通行",
+      "assumptions": [],
+      "limitations": [
+        "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

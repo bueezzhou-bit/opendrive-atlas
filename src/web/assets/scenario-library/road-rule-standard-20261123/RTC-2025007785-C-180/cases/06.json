@@ -1,0 +1,37 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-180-06",
+  "requirementId": "RTC-2025007785-C-180",
+  "templateId": "rule-standard-RTC-2025007785-C-180",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 41,
+    "printedPage": 37,
+    "table": "C.1",
+    "row": 14,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十五条",
+    "legalTextFragment": "机动车载人应当遵守下列规定：（一）公路载客汽车不得超过核定的载客人数，但按照规定免票的儿童除外，在载客人数已满的情况下，按照规定免票的儿童不得超过核定载客人数的10%；（二）载货汽车车"
+  },
+  "parameters": {
+    "initialSpeedKmh": 20,
+    "observationSeconds": 25,
+    "triggerDelaySeconds": 2,
+    "engineeringRatedOccupants": 5,
+    "actualOccupants": 6,
+    "seatbeltFastened": false
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "车厢不得载客；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "真实核定人数、乘员位置和安全带状态"
+  ]
+}

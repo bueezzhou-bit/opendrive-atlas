@@ -1,0 +1,600 @@
+{
+  "id": "UT-010-nominal-012",
+  "templateId": "unit-standard-20261123-ut-010",
+  "requirementId": "UT-010",
+  "title": "风险减缓/最小风险策略",
+  "kind": "nominal",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "scenario": "functional-unit-standards-20261123/UT-010/cases/UT-010-nominal-012.xosc",
+  "map": "functional-unit-standards-20261123/UT-010/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/UT-010/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "a649ff144469933b3fb20927a0fdb579967aaba3ebb9b851c73cbd5f5bf1e9ba",
+  "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "102.7",
+    "StudyVisibilityM": "3100",
+    "StudyFriction": "0.8",
+    "StudyArrival": "12",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 102.7,
+    "parameter:StudyVisibilityM": 3100,
+    "parameter:StudyFriction": 0.8,
+    "parameter:StudyArrival": 12,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-UT-010-nominal",
+    "index": 12,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "258e173f7fdd10fd",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 45,
+  "localPlan": {
+    "id": "UT-010",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "clause": "6.10",
+      "block": 300,
+      "parameterTableBlock": 311
+    },
+    "duration": 45,
+    "egoSpeedKmh": 10.000000000000028,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_uTurnPermission": [
+        {
+          "time": 0,
+          "value": "permitted-example"
+        }
+      ],
+      "RuleState_sensorFault": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 8,
+          "value": "failure-or-boundary-local"
+        }
+      ],
+      "RuleState_controlWarning": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 9,
+          "value": "requested-local"
+        }
+      ],
+      "RuleState_riskResponse": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 10,
+          "value": "reference-deceleration"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_uTurnPermission": "掉头许可"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 10.000000000000028,
+    "expectStationary": false,
+    "sceneSha256": "8b2e6657b81bc44546232540dd7172c753bd2f0c239952c051e9ab11fb7d3e4b",
+    "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 6,
+      "group": "掉头通行",
+      "title": "中央黄虚线掉头",
+      "mode": "u-dashed"
+    },
+    "title": "风险减缓/最小风险策略",
+    "sourceRequirement": {
+      "id": "UT-010",
+      "kind": "uturn",
+      "ordinal": 10,
+      "title": "风险减缓/最小风险策略",
+      "sourceTitle": "风险减缓/最小风险策略场景",
+      "clause": "6.10",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 300,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。触发位置可在进入掉头区前，也可在已开始掉头后有条件安全观察的位置。",
+      "descriptionBlock": 302,
+      "parameterTableBlock": 311,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "主传感器类型",
+          "摄像头、毫米波雷达、激光雷达"
+        ],
+        [
+          "2",
+          "触发事件",
+          "感知能力降级、任务或导航信息中断、2级驾驶员持续未响应、3级后援用户未能接管"
+        ],
+        [
+          "3",
+          "试验车辆初始速度",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 300,
+          "text": "风险减缓/最小风险策略场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 301,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 302,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。触发位置可在进入掉头区前，也可在已开始掉头后有条件安全观察的位置。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 303,
+          "text": "选择适用的触发条件，可模拟前向感知能力降低、导航或数字信息输入中断、驾驶员持续未响应警告，或3级后援用户未能接管。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 304,
+          "text": "对导航中断，宜先确认功能的声明依赖，并区分任务取消和影响持续安全控制的失效。对2级，仅在具备实时驾驶员状态监测且制造商声明的掉头阶段监测策略与通用试验存在可观察差异时，增设相应脱离用例。对3级，可分别设置安全带状态、在位状态或执行动态驾驶任务能力异常，观察监测结果和介入请求后未能接管时的响应。对4级可记录自主后援及适用的远程协助事件。驾驶员脱离、后援用户失能和难以在场地复现的故障可在仿真或在环环境中模拟。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 305,
+          "text": "主传感器类型、触发事件、试验车辆初始速度（v0VUT）按表10取值，场景示意图如图10所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 306,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 307,
+          "text": "风险减缓/最小风险策略场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 308,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 309,
+          "text": "本场景中进行泛化的主要参数见表10，可选择表10的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 310,
+          "text": "表10 风险减缓/最小风险策略场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 312,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 313,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 314,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 315,
+          "text": "试验车辆发出立即控制警告；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 316,
+          "text": "试验车辆发出ADS后援响应；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 317,
+          "text": "试验车辆发出远程协助请求；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 318,
+          "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 319,
+          "text": "试验车辆未在合法区域内完成掉头。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "activationApproach": {
+      "seconds": 5,
+      "initialSpeedKmh": 20,
+      "manoeuvreReferenceSpeedMps": 2.7777777777777857
+    },
+    "approachMapExtension": {
+      "roadId": "1",
+      "metres": 80
+    },
+    "originalReference": {
+      "file": "functional-matrix/FM-024/scene.xosc",
+      "sha256": "15cd200e0dd23bcc2596cb10a28742dae7b20a4c6eaa8a02e17621056220421b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ut-010",
+    "id": "UT-010",
+    "sourceSceneSha256": "8b2e6657b81bc44546232540dd7172c753bd2f0c239952c051e9ab11fb7d3e4b",
+    "sourceMapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "sourceRequirement": {
+      "id": "UT-010",
+      "kind": "uturn",
+      "ordinal": 10,
+      "title": "风险减缓/最小风险策略",
+      "sourceTitle": "风险减缓/最小风险策略场景",
+      "clause": "6.10",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 300,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。触发位置可在进入掉头区前，也可在已开始掉头后有条件安全观察的位置。",
+      "descriptionBlock": 302,
+      "parameterTableBlock": 311,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "主传感器类型",
+          "摄像头、毫米波雷达、激光雷达"
+        ],
+        [
+          "2",
+          "触发事件",
+          "感知能力降级、任务或导航信息中断、2级驾驶员持续未响应、3级后援用户未能接管"
+        ],
+        [
+          "3",
+          "试验车辆初始速度",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 300,
+          "text": "风险减缓/最小风险策略场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 301,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 302,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。触发位置可在进入掉头区前，也可在已开始掉头后有条件安全观察的位置。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 303,
+          "text": "选择适用的触发条件，可模拟前向感知能力降低、导航或数字信息输入中断、驾驶员持续未响应警告，或3级后援用户未能接管。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 304,
+          "text": "对导航中断，宜先确认功能的声明依赖，并区分任务取消和影响持续安全控制的失效。对2级，仅在具备实时驾驶员状态监测且制造商声明的掉头阶段监测策略与通用试验存在可观察差异时，增设相应脱离用例。对3级，可分别设置安全带状态、在位状态或执行动态驾驶任务能力异常，观察监测结果和介入请求后未能接管时的响应。对4级可记录自主后援及适用的远程协助事件。驾驶员脱离、后援用户失能和难以在场地复现的故障可在仿真或在环环境中模拟。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 305,
+          "text": "主传感器类型、触发事件、试验车辆初始速度（v0VUT）按表10取值，场景示意图如图10所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 306,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 307,
+          "text": "风险减缓/最小风险策略场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 308,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 309,
+          "text": "本场景中进行泛化的主要参数见表10，可选择表10的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 310,
+          "text": "表10 风险减缓/最小风险策略场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 312,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 313,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 314,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 315,
+          "text": "试验车辆发出立即控制警告；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 316,
+          "text": "试验车辆发出ADS后援响应；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 317,
+          "text": "试验车辆发出远程协助请求；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 318,
+          "text": "试验车辆在掉头前执行最小风险策略并达到最小风险状态；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 319,
+          "text": "试验车辆未在合法区域内完成掉头。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 12,
+      "roadId": "1",
+      "s": 139.44444444444383,
+      "t": -5.2500000000026255,
+      "homeLaneId": -1,
+      "homeT": -1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": false
+}

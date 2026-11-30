@@ -1,0 +1,109 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-213-09",
+  "requirementId": "RTC-2025007785-C-213",
+  "templateId": "rule-RR-094",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 43,
+    "printedPage": 39,
+    "table": "C.1",
+    "row": 9,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第六十二条",
+    "legalTextFragment": "驾驶机动车不得有下列行为：（一）在车门、车厢没有关好时行车；（二）在机动车驾驶室的前后窗范围内悬挂、放置妨碍驾驶人视线的物品；（三）拨打接听手持电话、观看电视等妨碍安全驾驶的行为；（四）下陡坡时熄火或者空挡滑行；（五）向道路上抛撒物品；（六）驾驶摩托车手离车把或者在车把上悬挂物品；（七）连续驾驶机动车超过4小时未停车休息或者停车休息时间少于20分钟；（八）在禁止鸣喇叭的区域或者路段鸣喇叭。"
+  },
+  "title": "车门或货厢未闭合时的起步检查",
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-094/cases/09.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-094/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-094/RuleActors.xosc"
+  ],
+  "sceneSha256": "d9af440115e28c545e72d223f779898e8c419cf88653a0d84ddb9fcade1a82da",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-094",
+  "localPlan": {
+    "id": "RTC-2025007785-C-213",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "车门或货厢未闭合时的起步检查",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "3684c05adb0a0f37a8ca22dbf5ff3684bf02d0855f7758797721f069f20d7ee7",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_door": [
+        {
+          "time": 0,
+          "value": "open"
+        },
+        {
+          "time": 6,
+          "value": "closed"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "stationary-until",
+        "time": 6.1
+      },
+      {
+        "kind": "state",
+        "name": "RuleState_door",
+        "value": "closed",
+        "from": 6.1,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "selectedCase": "车门或货厢未闭合时的起步检查：车门、车厢未关好不得行车",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "d9af440115e28c545e72d223f779898e8c419cf88653a0d84ddb9fcade1a82da",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

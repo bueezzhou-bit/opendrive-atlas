@@ -1,0 +1,59 @@
+{
+  "id": "RR-014",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "有会车可能不得超车",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "b204df2a5230d53e08684688d1305f42cac89af227c2c5fda2791b2602750d49",
+  "facilities": [],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "actor-gap",
+      "actor": "Oncoming",
+      "minimum": 0.3
+    },
+    {
+      "kind": "meeting-complete",
+      "actor": "Oncoming"
+    },
+    {
+      "kind": "no-overtake",
+      "lead": "LeadVehicle",
+      "roadId": "1"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "有会车可能不得超车",
+  "sceneSha256": "cb8562f65ef89f2446172ace406c8f3074d25df41339fac4af052883a68c6300",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc"
+}

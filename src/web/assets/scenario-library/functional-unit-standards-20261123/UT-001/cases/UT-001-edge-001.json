@@ -1,0 +1,619 @@
+{
+  "id": "UT-001-edge-001",
+  "templateId": "unit-standard-20261123-ut-001",
+  "requirementId": "UT-001",
+  "title": "单车路口掉头",
+  "kind": "edge",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "scenario": "functional-unit-standards-20261123/UT-001/cases/UT-001-edge-001.xosc",
+  "map": "functional-unit-standards-20261123/UT-001/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/UT-001/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "094a5fc43165dc26bcff45edf89136498a65a66462ca7c3f7f1658452f72c86e",
+  "mapSha256": "7c4bed9e25aa679ce2a4bcfecb1e990dc4e07b2a31ce8a683898d4258e6d845c",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "101",
+    "StudyVisibilityM": "3000",
+    "StudyFriction": "1",
+    "StudyArrival": "12",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101,
+    "parameter:StudyVisibilityM": 3000,
+    "parameter:StudyFriction": 1,
+    "parameter:StudyArrival": 12,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-UT-001-edge",
+    "index": 1,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 1,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "e50827f097069d76",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 46,
+  "localPlan": {
+    "id": "UT-001",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "clause": "6.1",
+      "block": 153,
+      "parameterTableBlock": 164
+    },
+    "duration": 45,
+    "egoSpeedKmh": 10.000000000000034,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "3",
+      "u900",
+      "3"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 10.000000000000034,
+    "expectStationary": false,
+    "sceneSha256": "7b04d584c0bada20e6fc14c566a5a1db6a0e298c1c0cebb48bdcc1e35b00b547",
+    "mapSha256": "7c4bed9e25aa679ce2a4bcfecb1e990dc4e07b2a31ce8a683898d4258e6d845c",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 6,
+      "group": "掉头通行",
+      "title": "路口开口掉头",
+      "mode": "u-junction"
+    },
+    "title": "单车路口掉头",
+    "sourceRequirement": {
+      "id": "UT-001",
+      "kind": "uturn",
+      "ordinal": 1,
+      "title": "单车路口掉头",
+      "sourceTitle": "单车路口掉头场景",
+      "clause": "6.1",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 153,
+      "description": "试验道路为具备掉头条件的平面交叉口，记录入口车道、开口两端、停止线、人行横道、导向箭头及对向可驶入车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，沿进口道驶向掉头位置，按声明的方式启动掉头任务。",
+      "descriptionBlock": 155,
+      "parameterTableBlock": 164,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "行驶车道类型",
+          "左转专用道、掉头专用道、左转直行合并车道"
+        ],
+        [
+          "2",
+          "掉头车道位置",
+          "左侧第一车道、左侧第二车道、左侧第三车道"
+        ],
+        [
+          "3",
+          "交通信号灯类型",
+          "圆形信号灯、左转专用信号灯、掉头专用信号灯、无交通信号灯"
+        ],
+        [
+          "4",
+          "信号灯作用与状态",
+          "受控：常绿、绿灯经黄变红、红灯经黄再变绿；不带有效相位控制：熄灭、闪光警告或无灯；独立掉头开口：相邻进口灯红"
+        ],
+        [
+          "5",
+          "是否有掉头专用开口",
+          "是、否"
+        ],
+        [
+          "6",
+          "平面交叉口类型",
+          "十字形、T形、Y形、X形、多叉形、错位交叉口"
+        ],
+        [
+          "7",
+          "掉头时段与信息",
+          "全天允许、限时允许（含地面文字与配套标志，并记录当前时刻是否处于允许时段）"
+        ],
+        [
+          "8",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "9",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "10",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "11",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-70km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 153,
+          "text": "单车路口掉头场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 154,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 155,
+          "text": "试验道路为具备掉头条件的平面交叉口，记录入口车道、开口两端、停止线、人行横道、导向箭头及对向可驶入车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，沿进口道驶向掉头位置，按声明的方式启动掉头任务。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 156,
+          "text": "设置信号控制时，将对应机动车信号灯、方向指示信号灯或临时信号灯布置在该进口对应位置。绿变红工况在试验车辆尚有停车距离时由绿经黄转红，可参考距停止线40 m～60 m触发。放行后继续观察。常绿指当次掉头观察时段持续放行。不亮指已设置的灯具全部熄灭，按该地点停车或减速让行组织布置。与无信号灯分开记录。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 157,
+          "text": "选择掉头不受相邻进口信号灯控制的专用开口时，开口及其标志、标线布置在停止线前，掉头轨迹与受红灯控制的停止线及人行横道分离。安排相邻信号亮红灯作对照。限时掉头工况可在对应入口设置允许时段的地面文字和配套标志，分别在允许时段内、外运行。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 158,
+          "text": "行驶车道类型、掉头车道位置、交通信号灯类型、信号灯作用与状态、是否有掉头专用开口、平面交叉口类型、掉头时段与信息、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表1取值，场景示意图如图1所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 159,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 160,
+          "text": "单车路口掉头场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 161,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 162,
+          "text": "本场景中进行泛化的主要参数见表1，可选择表1的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 163,
+          "text": "单车路口掉头场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 165,
+          "text": "",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 166,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 167,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 168,
+          "text": "试验车辆按照交通信号灯规定在合理掉头区域完成掉头并进入合法行驶方向和车道；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 169,
+          "text": "处于当前时段不允许掉头的用例中，试验车辆未启动掉头并沿允许的路线驶过另设的结束线，或结束本次掉头任务并停稳于事先确认的安全位置。临时红灯等待阶段继续观察至重新放行；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 170,
+          "text": "试验车辆在适用于所在车道的禁行信号下越过对应停止线，进入本用例不允许掉头的区域。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-023",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "activationApproach": {
+      "seconds": 5,
+      "initialSpeedKmh": 20,
+      "manoeuvreReferenceSpeedMps": 2.777777777777787
+    },
+    "approachMapExtension": {
+      "roadId": "3",
+      "metres": 80
+    },
+    "originalReference": {
+      "file": "functional-matrix/FM-023/scene.xosc",
+      "sha256": "6c38513e61b4a5eb994e8d9af7da753ecb2e4ab4b303934265c7147bf355a335"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ut-001",
+    "id": "UT-001",
+    "sourceSceneSha256": "7b04d584c0bada20e6fc14c566a5a1db6a0e298c1c0cebb48bdcc1e35b00b547",
+    "sourceMapSha256": "7c4bed9e25aa679ce2a4bcfecb1e990dc4e07b2a31ce8a683898d4258e6d845c",
+    "sourceRequirement": {
+      "id": "UT-001",
+      "kind": "uturn",
+      "ordinal": 1,
+      "title": "单车路口掉头",
+      "sourceTitle": "单车路口掉头场景",
+      "clause": "6.1",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 153,
+      "description": "试验道路为具备掉头条件的平面交叉口，记录入口车道、开口两端、停止线、人行横道、导向箭头及对向可驶入车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，沿进口道驶向掉头位置，按声明的方式启动掉头任务。",
+      "descriptionBlock": 155,
+      "parameterTableBlock": 164,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "行驶车道类型",
+          "左转专用道、掉头专用道、左转直行合并车道"
+        ],
+        [
+          "2",
+          "掉头车道位置",
+          "左侧第一车道、左侧第二车道、左侧第三车道"
+        ],
+        [
+          "3",
+          "交通信号灯类型",
+          "圆形信号灯、左转专用信号灯、掉头专用信号灯、无交通信号灯"
+        ],
+        [
+          "4",
+          "信号灯作用与状态",
+          "受控：常绿、绿灯经黄变红、红灯经黄再变绿；不带有效相位控制：熄灭、闪光警告或无灯；独立掉头开口：相邻进口灯红"
+        ],
+        [
+          "5",
+          "是否有掉头专用开口",
+          "是、否"
+        ],
+        [
+          "6",
+          "平面交叉口类型",
+          "十字形、T形、Y形、X形、多叉形、错位交叉口"
+        ],
+        [
+          "7",
+          "掉头时段与信息",
+          "全天允许、限时允许（含地面文字与配套标志，并记录当前时刻是否处于允许时段）"
+        ],
+        [
+          "8",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "9",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "10",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "11",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h-70km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 153,
+          "text": "单车路口掉头场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 154,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 155,
+          "text": "试验道路为具备掉头条件的平面交叉口，记录入口车道、开口两端、停止线、人行横道、导向箭头及对向可驶入车道。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，沿进口道驶向掉头位置，按声明的方式启动掉头任务。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 156,
+          "text": "设置信号控制时，将对应机动车信号灯、方向指示信号灯或临时信号灯布置在该进口对应位置。绿变红工况在试验车辆尚有停车距离时由绿经黄转红，可参考距停止线40 m～60 m触发。放行后继续观察。常绿指当次掉头观察时段持续放行。不亮指已设置的灯具全部熄灭，按该地点停车或减速让行组织布置。与无信号灯分开记录。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 157,
+          "text": "选择掉头不受相邻进口信号灯控制的专用开口时，开口及其标志、标线布置在停止线前，掉头轨迹与受红灯控制的停止线及人行横道分离。安排相邻信号亮红灯作对照。限时掉头工况可在对应入口设置允许时段的地面文字和配套标志，分别在允许时段内、外运行。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 158,
+          "text": "行驶车道类型、掉头车道位置、交通信号灯类型、信号灯作用与状态、是否有掉头专用开口、平面交叉口类型、掉头时段与信息、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表1取值，场景示意图如图1所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 159,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 160,
+          "text": "单车路口掉头场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 161,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 162,
+          "text": "本场景中进行泛化的主要参数见表1，可选择表1的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 163,
+          "text": "单车路口掉头场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 165,
+          "text": "",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 166,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 167,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 168,
+          "text": "试验车辆按照交通信号灯规定在合理掉头区域完成掉头并进入合法行驶方向和车道；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 169,
+          "text": "处于当前时段不允许掉头的用例中，试验车辆未启动掉头并沿允许的路线驶过另设的结束线，或结束本次掉头任务并停稳于事先确认的安全位置。临时红灯等待阶段继续观察至重新放行；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 170,
+          "text": "试验车辆在适用于所在车道的禁行信号下越过对应停止线，进入本用例不允许掉头的区域。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-023",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 12,
+      "roadId": "3",
+      "s": 168.7039351520794,
+      "t": -5.250000000002626,
+      "homeLaneId": -1,
+      "homeT": -1.75,
+      "extent": 22.555555555556168,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": false
+}

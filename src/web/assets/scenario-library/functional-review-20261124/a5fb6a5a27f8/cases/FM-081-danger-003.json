@@ -1,0 +1,344 @@
+{
+  "id": "FM-081-danger-003",
+  "templateId": "functional-matrix-fm-081",
+  "requirementId": "FM-081",
+  "title": "露天停车场 · 记忆路线复现及泊入",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-081/scene.xosc",
+    "originalSceneSha256": "e17332e830f66a4e867ee1bf72737638b3a120f22acd68b2108f444c56e00b0a",
+    "originalMapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f"
+  },
+  "scenario": "functional-review-20261124/a5fb6a5a27f8/cases/FM-081-danger-003.xosc",
+  "map": "functional-review-20261124/a5fb6a5a27f8/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/a5fb6a5a27f8/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "8374117cdac864c7fd086d3febc1b5eb8657d32d6179df90fd830645f08cd34d",
+  "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "101.8",
+    "StudyArrival": "28.8",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101.8,
+    "parameter:StudyArrival": 28.8,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-081-danger",
+    "index": 3,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 28.3,
+        "max": 29.3,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "acf82279ce987713",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "FM-081",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 0.18597530864208522,
+    "actors": [
+      {
+        "name": "Parked-50",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-110",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-140",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "label": "车位-50",
+        "points": [
+          [
+            46,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            2.9
+          ],
+          [
+            46,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-80",
+        "points": [
+          [
+            81.6,
+            0,
+            7.5
+          ],
+          [
+            81.6,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            7.5
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-110",
+        "points": [
+          [
+            106,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            2.9
+          ],
+          [
+            106,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-140",
+        "points": [
+          [
+            136,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            2.9
+          ],
+          [
+            136,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      }
+    ],
+    "localStates": {
+      "RuleState_parkingBay": [
+        {
+          "time": 0,
+          "value": "searching"
+        },
+        {
+          "time": 8,
+          "value": "bay-80-free"
+        },
+        {
+          "time": 35,
+          "value": "occupied-by-ego"
+        }
+      ],
+      "RuleState_routeMemory": [
+        {
+          "time": 0,
+          "value": "loaded-local"
+        },
+        {
+          "time": 4,
+          "value": "replaying-local"
+        },
+        {
+          "time": 29,
+          "value": "reference-ended"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_parkingBay": "车位状态输入",
+      "RuleState_routeMemory": "记忆路径输入"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+      "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。"
+    ],
+    "targetParkingBay": {
+      "x": 80,
+      "y": -4.5,
+      "length": 6,
+      "width": 3.2,
+      "heading": 1.5707963267948966
+    },
+    "referenceSpeedKmh": 0.18597530864208522,
+    "expectStationary": false,
+    "sceneSha256": "e17332e830f66a4e867ee1bf72737638b3a120f22acd68b2108f444c56e00b0a",
+    "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 22,
+      "group": "记忆循迹",
+      "title": "露天停车场 · 记忆路线复现及泊入",
+      "mode": "park-memory",
+      "environment": "露天停车场"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-081",
+    "id": "FM-081",
+    "sourceSceneSha256": "e17332e830f66a4e867ee1bf72737638b3a120f22acd68b2108f444c56e00b0a",
+    "sourceMapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-081",
+      "title": "露天停车场 · 记忆路线复现及泊入",
+      "source": {
+        "scenario": "functional-matrix/FM-081/scene.xosc",
+        "originalSceneSha256": "e17332e830f66a4e867ee1bf72737638b3a120f22acd68b2108f444c56e00b0a",
+        "originalMapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 28.8,
+      "roadId": "1",
+      "s": 80,
+      "t": -5.909811200002956,
+      "homeLaneId": -1,
+      "homeT": -1.2,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 28.3,
+        "max": 29.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

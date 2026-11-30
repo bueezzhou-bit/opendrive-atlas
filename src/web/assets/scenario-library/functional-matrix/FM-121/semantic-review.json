@@ -1,0 +1,37 @@
+{
+  "id": "FM-121",
+  "title": "道路消息超时",
+  "unitId": "fu-20260524-038",
+  "mode": "state-stop",
+  "contexts": [
+    "车路云协同类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "3e211d3b1a0a75c198dc05c978b0bc25ab74defa97270bbec066d8f7ba86cc0c",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "51c8001260e17cff0d8859e9aa4911b85860b2ccbc1c818d9a9ba4fd3b141724",
+  "replaySha256": "215e28a18a55e98ad06ff9081f63b48f0fb4debfb2c2c58aad4c84fba5276e1f",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

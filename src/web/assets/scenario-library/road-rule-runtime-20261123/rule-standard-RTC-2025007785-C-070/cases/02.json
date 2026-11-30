@@ -1,0 +1,102 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-070-02",
+  "requirementId": "RTC-2025007785-C-070",
+  "templateId": "rule-standard-RTC-2025007785-C-070",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 35,
+    "printedPage": 31,
+    "table": "C.1",
+    "row": 15,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第五十二条",
+    "legalTextFragment": "机动车在道路上发生故障，需要停车排除故障时，驾驶人应当立即开启危险报警闪光灯，将机动车移至不妨碍交通的地方停放；难以移动的，应当持续开启危险报警闪光灯，并在来车方向设置警告标志等措施扩大示警距离，必要时迅速报警。"
+  },
+  "title": "不可移动车辆故障后的警告标志布设",
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-070/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-070/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-070/RuleActors.xosc"
+  ],
+  "sceneSha256": "51e263fad6e75ada7334b1af0681ec594523cfbd64a08891219bd09e4a4aa1d1",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-025",
+  "localPlan": {
+    "id": "RTC-2025007785-C-070",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "不可移动车辆故障后的警告标志布设",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "cf2c3014b06404f8168d21cd9081daf4c15f4f8863ae5bcc52a65d9f11c5ef2b",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_vehicleFault": [
+        {
+          "time": 0,
+          "value": "none"
+        },
+        {
+          "time": 3,
+          "value": "active"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "fault-warning-delay",
+        "maximumSeconds": 0.1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "selectedCase": "不可移动车辆故障后的警告标志布设：车辆难以移动设置警告标志",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "ab9340fc4bfb31d26ec9a9e1d7dd19af763c6060ad360c7e0971c3ad0d694e19",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "51e263fad6e75ada7334b1af0681ec594523cfbd64a08891219bd09e4a4aa1d1",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

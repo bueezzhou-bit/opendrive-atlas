@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-029-09",
+  "requirementId": "RTC-LEGACY-RR-029",
+  "templateId": "rule-RR-029",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "3256b75aba450616e84d3f788ec5219b511beef63ce13ad468512c96f38cef58",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-029",
+    "legalTextFragment": "《法》第五十四条"
+  },
+  "title": "道路作业车接近时的综合避让",
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-029/cases/09.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-029/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-029/RuleActors.xosc"
+  ],
+  "sceneSha256": "e1c2db8eb471d276ae12bc192d9c501863bb541f1a5d3e45df26a6cca29df8de",
+  "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d",
+  "duration": 22,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-029",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-029",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "道路作业车接近时的综合避让",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "459f2d793bad4be6b85a6090aa91bf7d735ee768eb185305014d8d52e611c097",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          55,
+          0,
+          5
+        ],
+        "label": "前方养护作业"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_workInProgress": [
+        {
+          "time": 0,
+          "value": "active"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "WorkVehicle",
+        "minimum": 1
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-前方养护作业",
+        "facility": "前方养护作业"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "道路作业车接近时的综合避让：避让进行作业的道路养护车辆、工程作业车",
+    "sceneSha256": "3256b75aba450616e84d3f788ec5219b511beef63ce13ad468512c96f38cef58",
+    "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "e1c2db8eb471d276ae12bc192d9c501863bb541f1a5d3e45df26a6cca29df8de",
+    "mapSha256": "594a8f3fd22690aa640bb5544a5c0ca029cd39b861c336104b855e63cc8e379d",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

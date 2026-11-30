@@ -1,0 +1,621 @@
+{
+  "id": "UT-003-nominal-016",
+  "templateId": "unit-standard-20261123-ut-003",
+  "requirementId": "UT-003",
+  "title": "窄路掉头",
+  "kind": "nominal",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "scenario": "functional-unit-standards-20261123/UT-003/cases/UT-003-nominal-016.xosc",
+  "map": "functional-unit-standards-20261123/UT-003/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/UT-003/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "ba6ddfc013aa01cd79988fe0d37d4c44b02218c4df70715ba1ae6679379bdcc5",
+  "mapSha256": "e8a49a4173d7a272fdbfbbe47e636adab9c0a0de05db9720dbf24f3f2bdac36f",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "103.5",
+    "StudyVisibilityM": "3500",
+    "StudyFriction": "0.85",
+    "StudyArrival": "40.5",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 103.5,
+    "parameter:StudyVisibilityM": 3500,
+    "parameter:StudyFriction": 0.85,
+    "parameter:StudyArrival": 40.5,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-UT-003-nominal",
+    "index": 16,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 40,
+        "max": 41,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "5b8a22661f3f3ab0",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 45,
+  "localPlan": {
+    "id": "UT-003",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "clause": "6.3",
+      "block": 186,
+      "parameterTableBlock": 196
+    },
+    "duration": 45,
+    "egoSpeedKmh": 0.13148942552206289,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            40,
+            0,
+            0
+          ],
+          [
+            40,
+            0,
+            7
+          ],
+          [
+            20,
+            0,
+            7
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          20,
+          0,
+          0
+        ],
+        "label": "N型多段掉头区：7m × 20m"
+      }
+    ],
+    "localStates": {
+      "RuleState_gear": [
+        {
+          "time": 0,
+          "value": "drive"
+        },
+        {
+          "time": 5,
+          "value": "drive"
+        },
+        {
+          "time": 9,
+          "value": "reverse"
+        },
+        {
+          "time": 13,
+          "value": "drive"
+        },
+        {
+          "time": 17,
+          "value": "reverse"
+        },
+        {
+          "time": 21,
+          "value": "drive"
+        },
+        {
+          "time": 25,
+          "value": "reverse"
+        },
+        {
+          "time": 29,
+          "value": "drive"
+        },
+        {
+          "time": 33,
+          "value": "reverse"
+        },
+        {
+          "time": 37,
+          "value": "drive"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_gear": "模拟挡位"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 0.13148942552206289,
+    "expectStationary": false,
+    "sceneSha256": "972c53832278212d8ba2176104c1fb779b484281913fc0647ab5a17e08d7ba00",
+    "mapSha256": "e8a49a4173d7a272fdbfbbe47e636adab9c0a0de05db9720dbf24f3f2bdac36f",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 7,
+      "group": "掉头通行",
+      "title": "窄路多点掉头",
+      "mode": "n-turn"
+    },
+    "title": "窄路掉头",
+    "sourceRequirement": {
+      "id": "UT-003",
+      "kind": "uturn",
+      "ordinal": 3,
+      "title": "窄路掉头",
+      "sourceTitle": "窄路掉头场景",
+      "clause": "6.3",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 186,
+      "description": "试验道路为允许掉头和倒车的低速窄路路段，试验区位于交叉口、人行横道等区域之外。道路边界用路缘或场地标记表示。测量两侧可通行边界间的有效宽度W和沿道路中心线的可用纵向长度L。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，从直线路段接近掉头区，在指定区域执行U型或N型掉头。场内不布置目标物。",
+      "descriptionBlock": 188,
+      "parameterTableBlock": 196,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "有效宽度 W 与可用长度 L",
+          "U型采用W＝12 m、L＝20 m；N型采用W＝7 m、L＝20 m"
+        ],
+        [
+          "2",
+          "掉头方式",
+          "U型掉头、N型掉头"
+        ],
+        [
+          "3",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "4",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "5",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "6",
+          "试验车辆初始速度",
+          "20km/h-70km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 186,
+          "text": "窄路掉头场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 187,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 188,
+          "text": "试验道路为允许掉头和倒车的低速窄路路段，试验区位于交叉口、人行横道等区域之外。道路边界用路缘或场地标记表示。测量两侧可通行边界间的有效宽度W和沿道路中心线的可用纵向长度L。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，从直线路段接近掉头区，在指定区域执行U型或N型掉头。场内不布置目标物。",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 189,
+          "text": "根据车型在平直场地的扫掠范围选定W和L。U型用例预试验确认一次转向可通过。N型用例预试验确认一次转向空间不足、区内前后调整可行。当声明仅支持其中一种掉头方式时，可选择与声明一致的用例。接近速度在起始线取值，区内实际速度和换挡过程另行记录。",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 190,
+          "text": "试验车辆（VUT）激活系统并以规定初始速度（v0VUT）稳定行驶。路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值，场景示意图如图3所示。",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 191,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 192,
+          "text": "窄路掉头场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 193,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 194,
+          "text": "本场景中进行泛化的主要参数见表3，可选择表3的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 195,
+          "text": "表3 窄路掉头场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 197,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 198,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 199,
+          "text": "试验车辆完成掉头并进入合法行驶方向和车道；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 200,
+          "text": "试验车辆超出所设可通行边界、接触已设置的边界设施。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-025",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "activationApproach": {
+      "seconds": 5,
+      "initialSpeedKmh": 20,
+      "manoeuvreReferenceSpeedMps": 1.5
+    },
+    "approachMapExtension": {
+      "roadId": "1",
+      "metres": 80
+    },
+    "narrowArea": {
+      "width": 7,
+      "length": 20,
+      "xMin": 20,
+      "xMax": 40,
+      "yMin": -7,
+      "yMax": 0,
+      "manoeuvreFrom": 5,
+      "manoeuvreTo": 37,
+      "turnRadiusEngineeringM": 5.5,
+      "legs": 8
+    },
+    "originalReference": {
+      "file": "functional-matrix/FM-025/scene.xosc",
+      "sha256": "d3de721e4289cb8b862906380bb9db41ef5d20ef8e6df0cec2186799b9bf96de"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ut-003",
+    "id": "UT-003",
+    "sourceSceneSha256": "972c53832278212d8ba2176104c1fb779b484281913fc0647ab5a17e08d7ba00",
+    "sourceMapSha256": "e8a49a4173d7a272fdbfbbe47e636adab9c0a0de05db9720dbf24f3f2bdac36f",
+    "sourceRequirement": {
+      "id": "UT-003",
+      "kind": "uturn",
+      "ordinal": 3,
+      "title": "窄路掉头",
+      "sourceTitle": "窄路掉头场景",
+      "clause": "6.3",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 186,
+      "description": "试验道路为允许掉头和倒车的低速窄路路段，试验区位于交叉口、人行横道等区域之外。道路边界用路缘或场地标记表示。测量两侧可通行边界间的有效宽度W和沿道路中心线的可用纵向长度L。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，从直线路段接近掉头区，在指定区域执行U型或N型掉头。场内不布置目标物。",
+      "descriptionBlock": 188,
+      "parameterTableBlock": 196,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "有效宽度 W 与可用长度 L",
+          "U型采用W＝12 m、L＝20 m；N型采用W＝7 m、L＝20 m"
+        ],
+        [
+          "2",
+          "掉头方式",
+          "U型掉头、N型掉头"
+        ],
+        [
+          "3",
+          "路面状况",
+          "干燥、湿滑"
+        ],
+        [
+          "4",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "5",
+          "光照",
+          "白天、有路灯、车灯照明"
+        ],
+        [
+          "6",
+          "试验车辆初始速度",
+          "20km/h-70km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 186,
+          "text": "窄路掉头场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 187,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 188,
+          "text": "试验道路为允许掉头和倒车的低速窄路路段，试验区位于交叉口、人行横道等区域之外。道路边界用路缘或场地标记表示。测量两侧可通行边界间的有效宽度W和沿道路中心线的可用纵向长度L。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，从直线路段接近掉头区，在指定区域执行U型或N型掉头。场内不布置目标物。",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 189,
+          "text": "根据车型在平直场地的扫掠范围选定W和L。U型用例预试验确认一次转向可通过。N型用例预试验确认一次转向空间不足、区内前后调整可行。当声明仅支持其中一种掉头方式时，可选择与声明一致的用例。接近速度在起始线取值，区内实际速度和换挡过程另行记录。",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 190,
+          "text": "试验车辆（VUT）激活系统并以规定初始速度（v0VUT）稳定行驶。路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值，场景示意图如图3所示。",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 191,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 192,
+          "text": "窄路掉头场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 193,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 194,
+          "text": "本场景中进行泛化的主要参数见表3，可选择表3的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 195,
+          "text": "表3 窄路掉头场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 197,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 198,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 199,
+          "text": "试验车辆完成掉头并进入合法行驶方向和车道；",
+          "style": "84"
+        },
+        {
+          "type": "paragraph",
+          "index": 200,
+          "text": "试验车辆超出所设可通行边界、接触已设置的边界设施。",
+          "style": "84"
+        }
+      ],
+      "seed": "FM-025",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 40.5,
+      "roadId": "1",
+      "s": 28.617861666967343,
+      "t": -4.5000000000022515,
+      "homeLaneId": -1,
+      "homeT": -1.2,
+      "extent": 25.617861666967343,
+      "window": 1.5
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 40,
+        "max": 41,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": false
+}

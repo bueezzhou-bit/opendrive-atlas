@@ -1,0 +1,13 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {readLibraryInventory} from '../src/web/scenario-library-data.js';
+const root='output/scenario-deep-audit-20261128';await mkdir(root,{recursive:true});
+const db=new DatabaseSync('D:/OpenDRIVE-Atlas/data/atlas.sqlite',{readOnly:true});
+const settings=Object.fromEntries(db.prepare("SELECT id,payload FROM library_records WHERE bucket='settings'").all().map(r=>[r.id,JSON.parse(r.payload)]));
+const snapshot={enabled:true,records:db.prepare("SELECT payload FROM library_records WHERE bucket='templates'").all().map(r=>JSON.parse(r.payload)),metadata:settings.metadata??{},management:{categories:[],hiddenCategories:[],deletedTemplates:settings.deletedTemplates??{}}};
+const original=globalThis.fetch;globalThis.fetch=async url=>{try{return new Response(await readFile('src/web'+url));}catch(e){if(e.code==='ENOENT')return new Response('',{status:404});throw e;}};
+let inventory;try{inventory=await readLibraryInventory({snapshot});}finally{globalThis.fetch=original;}
+const assets=db.prepare("SELECT id,payload FROM library_records WHERE bucket='assets'").all().map(r=>JSON.parse(r.payload));db.close();
+const rows=inventory.entries.map(e=>{const records=assets.filter(a=>a.templateId===e.id&&!a.deletedAt&&!a.isSource&&!a.entry?.isSource),counts={nominal:0,danger:0,edge:0},qualified={nominal:0,danger:0,edge:0};for(const a of records){const k=a.kind??a.entry?.kind;if(k in counts){counts[k]++;if((a.status??a.entry?.status)==='adapted'&&!a.sourceStale&&!a.entry?.sourceStale&&a.entry?.admission?.accepted&&a.entry?.targetMatched&&a.entry?.risk?.status==='evaluated'&&a.recovery?.qualified!==false)qualified[k]++;}}return {id:e.id,title:e.title,section:e.librarySection,deleted:Object.hasOwn(snapshot.management.deletedTemplates,e.id),importable:e.importable,templateType:e.templateType,counts,qualified,deficit:Object.entries({nominal:30,danger:10,edge:10}).filter(([k,n])=>qualified[k]<n).map(([kind,n])=>({kind,missing:n-qualified[kind]}))};});
+const result={templates:rows.length,activeTemplates:rows.filter(r=>!r.deleted).length,templatesWithCases:rows.filter(r=>!r.deleted&&Object.values(r.counts).some(n=>n)).length,functionalDeficits:rows.filter(r=>!r.deleted&&r.section==='functional'&&r.deficit.length),zeroCaseTemplates:rows.filter(r=>!r.deleted&&!Object.values(r.counts).some(n=>n)),rows};
+await writeFile(root+'/coverage.json',JSON.stringify(result,null,2));await writeFile(root+'/templates.json',JSON.stringify(inventory.entries));console.log(JSON.stringify({...result,rows:undefined}));

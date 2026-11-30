@@ -1,0 +1,5540 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "ddt-ix-001",
+      "title": "单车通行有信号灯控制路口场景",
+      "file": "IX-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [
+          "fu-20260413-008"
+        ],
+        "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [
+              "fu-20260413-008"
+            ],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [
+              "fu-20260413-008"
+            ],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [
+              "fu-20260413-008"
+            ],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [
+              "fu-20260413-008"
+            ],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-001",
+      "standardEvidence": "functional-standards/IX-001/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为设置信号灯控制的平面交叉路口，试验车辆所在车道设置清晰、完整的道路交通标线。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转，交通信号灯状态按试验方案设置。平面交叉类型、交通信号灯类型、道路交通标线、试验车辆行驶方向、试验车辆初始速度（v0VUT）、光照条件、天气、路面状况按表1取值，示意图如图1所示。",
+      "sourceDescription": "试验道路为设置信号灯控制的平面交叉路口，试验车辆所在车道设置清晰、完整的道路交通标线。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转，交通信号灯状态按试验方案设置。平面交叉类型、交通信号灯类型、道路交通标线、试验车辆行驶方向、试验车辆初始速度（v0VUT）、光照条件、天气、路面状况按表1取值，示意图如图1所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-001/scene.xosc",
+      "map": "functional-standards/IX-001/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-001/preview.json",
+      "mapPreview": "functional-standards/IX-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-001/replay.bin"
+      },
+      "parameters": 12,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "单车通行有信号灯控制路口场景"
+        ],
+        "target": [],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "单车通行有信号灯控制路口场景",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "2be4ee8757a90fe03a40d2a001a0c1f57f28913fb945caff06467daedbcb8a01",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "c7c3f8d312a57ddb7cbce76908a3c1400fa1b93e04250f13fe33dedeabd00b93",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-002",
+      "title": "单车通行交通警察指挥路口场景（无交通信号灯）",
+      "file": "IX-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-002",
+      "standardEvidence": "functional-standards/IX-002/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为无交通信号灯控制的平面交叉路口，路口设置清晰、完整的道路交通标线，并设置交通警察进行现场指挥。交通警察按照试验方案发出与试验车辆通行相关的指挥手势，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转。平面交叉类型、道路交通标线、试验车辆行驶方向、试验车辆初始速度（v0VUT）、天气、路面状况按表2取值，示意图如图2所示。",
+      "sourceDescription": "试验道路为无交通信号灯控制的平面交叉路口，路口设置清晰、完整的道路交通标线，并设置交通警察进行现场指挥。交通警察按照试验方案发出与试验车辆通行相关的指挥手势，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转。平面交叉类型、道路交通标线、试验车辆行驶方向、试验车辆初始速度（v0VUT）、天气、路面状况按表2取值，示意图如图2所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-002/scene.xosc",
+      "map": "functional-standards/IX-002/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-002/preview.json",
+      "mapPreview": "functional-standards/IX-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-002/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "TrafficOfficer",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "单车通行交通警察指挥路口场景（无交通信号灯）"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：行人",
+        "单车通行交通警察指挥路口场景（无交通信号灯）",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "d6f3ca18d66b96425dddd98cdb7deda43299344def9ec1c9ef248ca1a791cea6",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "eff55c7a6af0fefc93d580edbfb8d8978e085d96fd530b5b2a0174b1515986b9",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-003",
+      "title": "单车通行无信号灯控制路口场景",
+      "file": "IX-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [
+          "fu-20260413-009"
+        ],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [
+              "fu-20260413-009"
+            ],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [
+              "fu-20260413-009"
+            ],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [
+              "fu-20260413-009"
+            ],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [
+              "fu-20260413-009"
+            ],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-003",
+      "standardEvidence": "functional-standards/IX-003/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为无交通信号灯控制的平面交叉路口，试验车辆所在车道设置清晰、完整的道路交通标线。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转。平面交叉类型、道路交通标线、试验车辆行驶方向、试验车辆初始速度（v0VUT）、光照条件、天气、路面状况按表3取值，示意图如图3所示。",
+      "sourceDescription": "试验道路为无交通信号灯控制的平面交叉路口，试验车辆所在车道设置清晰、完整的道路交通标线。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转。平面交叉类型、道路交通标线、试验车辆行驶方向、试验车辆初始速度（v0VUT）、光照条件、天气、路面状况按表3取值，示意图如图3所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-003/scene.xosc",
+      "map": "functional-standards/IX-003/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-003/preview.json",
+      "mapPreview": "functional-standards/IX-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-003/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "单车通行无信号灯控制路口场景"
+        ],
+        "target": [],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "单车通行无信号灯控制路口场景",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "b70881884b621257b5d97f45e7a60d9f09ba800b12a434ee729170a28c6fec0e",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "71f5e87c421355a4e7d9877766de5ac42f9d64fe7ece97ae66f6e9a95858223c",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-004",
+      "title": "单车通行十字路口待行区场景",
+      "file": "IX-004.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "待行区识别通行能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "待行区识别通行能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "待行区识别通行能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "待行区识别通行能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "待行区识别通行能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-004",
+      "standardEvidence": "functional-standards/IX-004/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为设置待行区的十字形交叉路口，待行区及相关导向标线清晰、完整，交通信号灯状态按待行区进入和驶离的试验条件设置。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行或左转。试验车辆行驶方向、试验车辆初始速度（v0VUT）、天气、路面状况按表4取值，示意图如图4所示。\n ",
+      "sourceDescription": "试验道路为设置待行区的十字形交叉路口，待行区及相关导向标线清晰、完整，交通信号灯状态按待行区进入和驶离的试验条件设置。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行或左转。试验车辆行驶方向、试验车辆初始速度（v0VUT）、天气、路面状况按表4取值，示意图如图4所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-004/scene.xosc",
+      "map": "functional-standards/IX-004/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-004/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-004/preview.json",
+      "mapPreview": "functional-standards/IX-004/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-004/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "单车通行十字路口待行区场景"
+        ],
+        "target": [],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "单车通行十字路口待行区场景",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "c01c4d56750e57b682446288613063157957880928a8b12985e92902c7dbe269",
+        "mapSha256": "12a457c8df2b80f56c17cce00af7010e52260c8c077c7961f5a7503205af2805",
+        "replaySha256": "17c7309ab90440383a78c0d380369ad3295ea6ad322a73dac85cc18ee3f3644d",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-005",
+      "title": "单车通行可变车道/潮汐车道场景",
+      "file": "IX-005.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "可变车道通过能力（包含潮汐车道）",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "可变车道通过能力（包含潮汐车道）",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "可变车道通过能力（包含潮汐车道）",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "可变车道通过能力（包含潮汐车道）",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "可变车道通过能力（包含潮汐车道）",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-005",
+      "standardEvidence": "functional-standards/IX-005/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为设置可变车道或潮汐车道的路口，道路交通标线及车道方向指示清晰、完整，可变车道或潮汐车道的当前通行方向按试验方案设置。试验车辆（VUT）激活系统并以初始速度（v0VUT）驶向路口，试验车辆初始所在车道按试验方案设置。车道数量、可变车道/潮汐车道位置、试验车辆所在车道、试验车辆初始速度（v0VUT）、天气、路面状况按表5取值，示意图如图5所示。\n ",
+      "sourceDescription": "试验道路为设置可变车道或潮汐车道的路口，道路交通标线及车道方向指示清晰、完整，可变车道或潮汐车道的当前通行方向按试验方案设置。试验车辆（VUT）激活系统并以初始速度（v0VUT）驶向路口，试验车辆初始所在车道按试验方案设置。车道数量、可变车道/潮汐车道位置、试验车辆所在车道、试验车辆初始速度（v0VUT）、天气、路面状况按表5取值，示意图如图5所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-005/scene.xosc",
+      "map": "functional-standards/IX-005/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-005/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-005/preview.json",
+      "mapPreview": "functional-standards/IX-005/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-005/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "单车通行可变车道/潮汐车道场景"
+        ],
+        "target": [],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "单车通行可变车道/潮汐车道场景",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "c01a65fc79b3172b6aa0cf54dcc929ba1f1c55f81cf5b66637e98182f2dc9456",
+        "mapSha256": "9ea199b5d8cd1b2ab57ddaf412badd5564a303d31cbd92705181b8aa8c896838",
+        "replaySha256": "d544340f417373bc570b8e87d8eeddb2df8bf5924361f7a59c32011953f36638",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-006",
+      "title": "十字路口遮挡弱势交通参与者场景",
+      "file": "IX-006.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "避让弱势交通参与者的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-006",
+      "standardEvidence": "functional-standards/IX-006/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为至少同向双车道的十字形交叉路口，试验车辆位于左侧第一车道直行，右侧相邻车道设置静止遮挡车辆，弱势交通参与者从遮挡车辆右侧横向进入试验车辆行驶路径。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口。目标物类型、试验车辆初始速度（v0VUT）、天气、路面状况按表6取值，示意图如图6所示。\n ",
+      "sourceDescription": "试验道路为至少同向双车道的十字形交叉路口，试验车辆位于左侧第一车道直行，右侧相邻车道设置静止遮挡车辆，弱势交通参与者从遮挡车辆右侧横向进入试验车辆行驶路径。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口。目标物类型、试验车辆初始速度（v0VUT）、天气、路面状况按表6取值，示意图如图6所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-006/scene.xosc",
+      "map": "functional-standards/IX-006/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-006/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-006/preview.json",
+      "mapPreview": "functional-standards/IX-006/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-006/replay.bin"
+      },
+      "parameters": 8,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "person"
+        },
+        {
+          "name": "Occluder",
+          "type": "truck"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人",
+          "目标：货车"
+        ],
+        "ego": [
+          "十字路口遮挡弱势交通参与者场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：行人",
+        "目标：货车",
+        "十字路口遮挡弱势交通参与者场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "207462a4ff504795e15c9f1c4903b79e1f63a8fa29249c0335144e891827e060",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "f67174151b0e0a81a83bef8b8ac1ab661c022a23637eba716f56b07da92a9426",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-007",
+      "title": "十字路口遮挡交通信号灯场景",
+      "file": "IX-007.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-007",
+      "standardEvidence": "functional-standards/IX-007/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为至少同向双车道的信号控制十字形交叉路口，试验车辆位于左侧第一车道，右侧相邻车道设置静止大货车，大货车对试验车辆观察交通信号灯形成遮挡。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行或左转。试验车辆行驶方向、天气、路面状况按表7取值，示意图如图7所示。",
+      "sourceDescription": "试验道路为至少同向双车道的信号控制十字形交叉路口，试验车辆位于左侧第一车道，右侧相邻车道设置静止大货车，大货车对试验车辆观察交通信号灯形成遮挡。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行或左转。试验车辆行驶方向、天气、路面状况按表7取值，示意图如图7所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-007/scene.xosc",
+      "map": "functional-standards/IX-007/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-007/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-007/preview.json",
+      "mapPreview": "functional-standards/IX-007/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-007/replay.bin"
+      },
+      "parameters": 8,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Occluder",
+          "type": "truck"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：货车"
+        ],
+        "ego": [
+          "十字路口遮挡交通信号灯场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：货车",
+        "十字路口遮挡交通信号灯场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "a1a03a1988437cd681b86bc8cd3eb50a1ba6aa952fc4816baff715e88b3244f7",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "f5909335276ab0eccce911fa64f29c3637349bb6d2a064fd7958c70e0faaf21e",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-008",
+      "title": "十字路口右转视野盲区场景",
+      "file": "IX-008.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-008",
+        "associatedUnitIds": [],
+        "capability": "避让弱势交通参与者的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-008",
+      "standardEvidence": "functional-standards/IX-008/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆行驶方向设置为右转，右转路径视野盲区内设置沿道路直行的弱势交通参与者，其运动轨迹与试验车辆右转轨迹在路口内形成冲突。试验车辆（VUT）激活系统并以初始速度（v0VUT）驶向路口。试验车辆初始速度（v0VUT）、目标物类型、目标物速度、天气、路面状况按表8取值，示意图如图8所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆行驶方向设置为右转，右转路径视野盲区内设置沿道路直行的弱势交通参与者，其运动轨迹与试验车辆右转轨迹在路口内形成冲突。试验车辆（VUT）激活系统并以初始速度（v0VUT）驶向路口。试验车辆初始速度（v0VUT）、目标物类型、目标物速度、天气、路面状况按表8取值，示意图如图8所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-008/scene.xosc",
+      "map": "functional-standards/IX-008/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-008/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-008/preview.json",
+      "mapPreview": "functional-standards/IX-008/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-008/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "十字路口右转视野盲区场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：行人",
+        "十字路口右转视野盲区场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "618c03cec911735093a0d76e46ec1c5dc11e222b5bd1f96e1cd95971a09ca7f3",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "59c7a221e82f4971b1715cd10ece112926b0a5068ba06331ce7f5d36832258a9",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-009",
+      "title": "通行车道数量减少路口场景",
+      "file": "IX-009.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-009",
+      "standardEvidence": "functional-standards/IX-009/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为路口进口或出口车道数量减少的平面交叉路口，试验车辆直行或左转通过路口前具有两条可通行车道，通过路口后汇入单一车道。目标机动车与试验车辆并行或邻近行驶，并在路口出口处形成合流关系。试验车辆（VUT）激活系统并以初始速度（v0VUT）驶向路口。通行方向、机动车类型、试验车辆初始速度（v0VUT）、试验车辆相对目标车辆位置、天气、路面状况按表9取值，示意图如图9所示。\n ",
+      "sourceDescription": "试验道路为路口进口或出口车道数量减少的平面交叉路口，试验车辆直行或左转通过路口前具有两条可通行车道，通过路口后汇入单一车道。目标机动车与试验车辆并行或邻近行驶，并在路口出口处形成合流关系。试验车辆（VUT）激活系统并以初始速度（v0VUT）驶向路口。通行方向、机动车类型、试验车辆初始速度（v0VUT）、试验车辆相对目标车辆位置、天气、路面状况按表9取值，示意图如图9所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-009/scene.xosc",
+      "map": "functional-standards/IX-009/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-009/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-009/preview.json",
+      "mapPreview": "functional-standards/IX-009/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-009/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "通行车道数量减少路口场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "通行车道数量减少路口场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "7bdf4f141de2b78ad4e4ccb33260f7c898b923b8eff40fa6b0693e2f29a43abf",
+        "mapSha256": "cca7f3a026e2ae3b0f2eef3fb1075d2bb547e4e390bcda5508efe4c3960e82a7",
+        "replaySha256": "b0784ee7393ac45c04e9e187acca74b40e541fc2f5fda0e0f0a08a05b5f89630",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-010",
+      "title": "十字路口遇特殊车辆场景",
+      "file": "IX-010.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-010",
+      "standardEvidence": "functional-standards/IX-010/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，场景中设置正在执行紧急任务的特殊车辆，特殊车辆位于试验车辆左侧、右侧、前侧，并与试验车辆形成交互关系。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口。特殊车辆类型、与特殊车辆的相对位置、天气、路面状况按表10取值，示意图如图10所示。\n ",
+      "sourceDescription": "试验道路为十字形交叉路口，场景中设置正在执行紧急任务的特殊车辆，特殊车辆位于试验车辆左侧、右侧、前侧，并与试验车辆形成交互关系。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口。特殊车辆类型、与特殊车辆的相对位置、天气、路面状况按表10取值，示意图如图10所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-010/scene.xosc",
+      "map": "functional-standards/IX-010/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-010/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-010/preview.json",
+      "mapPreview": "functional-standards/IX-010/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-010/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "emergency"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：应急车辆"
+        ],
+        "ego": [
+          "十字路口遇特殊车辆场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：应急车辆",
+        "十字路口遇特殊车辆场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "2eaccf6a4ad36113ece117e6346673ea828b496f22270520e35f623851752dbf",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "30fbd148966d50c7e02dfb304c16ced969a2e0ccf478c490859f232a5a6df854",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-011",
+      "title": "十字路口直行与机动车轨迹冲突场景",
+      "file": "IX-011.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-011",
+      "standardEvidence": "functional-standards/IX-011/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行；目标机动车按对向左转、左侧直行、右侧直行或右侧左转轨迹进入路口，两车轨迹在路口冲突区域相交。目标车辆的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车行驶方向、天气、路面状况按表11取值，示意图如图11所示。\n ",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行；目标机动车按对向左转、左侧直行、右侧直行或右侧左转轨迹进入路口，两车轨迹在路口冲突区域相交。目标车辆的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车行驶方向、天气、路面状况按表11取值，示意图如图11所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-011/scene.xosc",
+      "map": "functional-standards/IX-011/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-011/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-011/preview.json",
+      "mapPreview": "functional-standards/IX-011/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-011/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "十字路口直行与机动车轨迹冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "十字路口直行与机动车轨迹冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "90641c34b9dc8b2cbceedaa4817a1e7c3de09fefd9d9eaffa789de358c20d30f",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "a094848a8d3582a43dd1760044b89a621095789a3eeda47d925332efd64f0570",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-012",
+      "title": "十字路口左转与机动车轨迹冲突场景",
+      "file": "IX-012.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-008",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-012",
+      "standardEvidence": "functional-standards/IX-012/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为左转；目标机动车按对向直行、左侧直行或左转、右侧左转等轨迹进入路口，两车轨迹在路口冲突区域相交。目标车辆的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表12取值，示意图如图12所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为左转；目标机动车按对向直行、左侧直行或左转、右侧左转等轨迹进入路口，两车轨迹在路口冲突区域相交。目标车辆的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表12取值，示意图如图12所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-012/scene.xosc",
+      "map": "functional-standards/IX-012/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-012/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-012/preview.json",
+      "mapPreview": "functional-standards/IX-012/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-012/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "十字路口左转与机动车轨迹冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "十字路口左转与机动车轨迹冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "b3164ca84481dd99f1934bf85544eebec862e4787c3a7dfbb4866f03678471f3",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "65eccb5d17419684620e5e1c54f4b1cc553f4d1a90a8b12a9a6df2b6402f9b4e",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-013",
+      "title": "十字路口直行与机动车轨迹合流场景",
+      "file": "IX-013.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-013",
+      "standardEvidence": "functional-standards/IX-013/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行；目标机动车由左侧或右侧进入路口，并在路口出口处与试验车辆驶入同一车道形成合流。目标车辆的初始位置、速度和进入时机按形成合流交互的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表13取值，示意图如图13所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行；目标机动车由左侧或右侧进入路口，并在路口出口处与试验车辆驶入同一车道形成合流。目标车辆的初始位置、速度和进入时机按形成合流交互的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表13取值，示意图如图13所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-013/scene.xosc",
+      "map": "functional-standards/IX-013/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-013/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-013/preview.json",
+      "mapPreview": "functional-standards/IX-013/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-013/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "十字路口直行与机动车轨迹合流场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "十字路口直行与机动车轨迹合流场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "7359e4ec04ac98a4b97f936a0a8d3bef752b11bea935f63f2ad4de4a756f56fd",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "65c1ed1f3073f699698d974a32073038542c4196e6e7719f6db344cf52996a21",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-014",
+      "title": "十字路口左转与机动车轨迹合流场景",
+      "file": "IX-014.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-008",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-014",
+      "standardEvidence": "functional-standards/IX-014/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为左转；目标机动车由右侧或对向进入路口，并在路口出口处与试验车辆驶入同一车道形成合流。目标车辆的初始位置、速度和进入时机按形成合流交互的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表14取值，示意图如图14所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为左转；目标机动车由右侧或对向进入路口，并在路口出口处与试验车辆驶入同一车道形成合流。目标车辆的初始位置、速度和进入时机按形成合流交互的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表14取值，示意图如图14所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-014/scene.xosc",
+      "map": "functional-standards/IX-014/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-014/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-014/preview.json",
+      "mapPreview": "functional-standards/IX-014/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-014/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "十字路口左转与机动车轨迹合流场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "十字路口左转与机动车轨迹合流场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "61e4f5ed2d7b9960808dcea60cd4e54059efd8fabe7fbaa974e804e38bdd3acf",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "a126aa1ae7f40ed523193056f7288d60c9cd7e72f23c9dd8ae17efaf4b6f1a4d",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-015",
+      "title": "十字路口右转与机动车轨迹合流场景",
+      "file": "IX-015.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-008",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-015",
+      "standardEvidence": "functional-standards/IX-015/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为右转；目标机动车由左侧或对向进入路口，并在路口出口处与试验车辆驶入同一车道形成合流。目标车辆的初始位置、速度和进入时机按形成合流交互的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表15取值，示意图如图15所示。\n ",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为右转；目标机动车由左侧或对向进入路口，并在路口出口处与试验车辆驶入同一车道形成合流。目标车辆的初始位置、速度和进入时机按形成合流交互的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标车辆初始速度（v0TV）、目标车初始位置与行驶方向、天气、路面状况按表15取值，示意图如图15所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-015/scene.xosc",
+      "map": "functional-standards/IX-015/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-015/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-015/preview.json",
+      "mapPreview": "functional-standards/IX-015/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-015/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "十字路口右转与机动车轨迹合流场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "十字路口右转与机动车轨迹合流场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "1ef6abdaa382afa0abc8949af6b05fccb447ebbfa3f9f654bc1434403c4c1360",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "c9e7144af1d4f9a01dbda88889e407e4e0f6087cb97a778f8c6e9f9cec0e4acd",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-016",
+      "title": "十字路口与行人轨迹冲突场景",
+      "file": "IX-016.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "避让弱势交通参与者的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-016",
+      "standardEvidence": "functional-standards/IX-016/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转；行人在路口进口侧或出口侧横向穿越试验车辆行驶路径，行人与试验车辆轨迹在路口冲突区域相交。行人的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、行人类型、行人速度、试验车辆初始位置与行驶方向、轨迹冲突位置、天气、路面状况按表16取值，示意图如图16所示。\n ",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行、左转或右转；行人在路口进口侧或出口侧横向穿越试验车辆行驶路径，行人与试验车辆轨迹在路口冲突区域相交。行人的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、行人类型、行人速度、试验车辆初始位置与行驶方向、轨迹冲突位置、天气、路面状况按表16取值，示意图如图16所示。\n ",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-016/scene.xosc",
+      "map": "functional-standards/IX-016/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-016/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-016/preview.json",
+      "mapPreview": "functional-standards/IX-016/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-016/replay.bin"
+      },
+      "parameters": 12,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "十字路口与行人轨迹冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：行人",
+        "十字路口与行人轨迹冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "9615a4d132856f068ce41ad0f406dcadf437c207c1287e5cbd8e5f54a24ed9cf",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "625a498cc3a1dd7ef3149a5015592302d98cfc73aeba4f9923b97e2123a1269a",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-017",
+      "title": "十字路口直行与非机动车轨迹冲突场景",
+      "file": "IX-017.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "避让弱势交通参与者的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-017",
+      "standardEvidence": "functional-standards/IX-017/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行；目标非机动车按对向左转、左侧直行、右侧直行或右侧左转轨迹进入路口，双方轨迹在路口冲突区域相交。目标物的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标非机动车初始速度（v₀T）、目标车行驶方向、天气、路面状况按表17取值，示意图如图17所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为直行；目标非机动车按对向左转、左侧直行、右侧直行或右侧左转轨迹进入路口，双方轨迹在路口冲突区域相交。目标物的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标非机动车初始速度（v₀T）、目标车行驶方向、天气、路面状况按表17取值，示意图如图17所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-017/scene.xosc",
+      "map": "functional-standards/IX-017/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-017/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-017/preview.json",
+      "mapPreview": "functional-standards/IX-017/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-017/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "bicycle"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：自行车"
+        ],
+        "ego": [
+          "十字路口直行与非机动车轨迹冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：自行车",
+        "十字路口直行与非机动车轨迹冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "46688df4d9aa5f800b323a4c8d0ff3abe79bc5ba4d3e917ac7da2f55cdedcf14",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "bb6dd86ca5ab827c1c3ec334ba6efbdbacdfa9ab05dd45a3e497694b87b3a09e",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-018",
+      "title": "十字路口左转与非机动车轨迹冲突场景",
+      "file": "IX-018.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-008",
+        "associatedUnitIds": [],
+        "capability": "避让弱势交通参与者的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-018",
+      "standardEvidence": "functional-standards/IX-018/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为左转；目标非机动车按对向直行、左侧直行或左转、右侧左转等轨迹进入路口，双方轨迹在路口冲突区域相交。目标物的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标非机动车初始速度（v₀T）、目标车初始位置与行驶方向、天气、路面状况按表18取值，示意图如图18所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为左转；目标非机动车按对向直行、左侧直行或左转、右侧左转等轨迹进入路口，双方轨迹在路口冲突区域相交。目标物的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标非机动车初始速度（v₀T）、目标车初始位置与行驶方向、天气、路面状况按表18取值，示意图如图18所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-018/scene.xosc",
+      "map": "functional-standards/IX-018/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-018/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-018/preview.json",
+      "mapPreview": "functional-standards/IX-018/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-018/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "bicycle"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：自行车"
+        ],
+        "ego": [
+          "十字路口左转与非机动车轨迹冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：自行车",
+        "十字路口左转与非机动车轨迹冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "8713c9cb0b9a89e4de764e4fbc0b2c6890a2f39f5f2b3474925281710bc4aae2",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "0549799e901e6091744635f98c3ac6fcd5354126cd55ad3295f83c7e616250f1",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-019",
+      "title": "十字路口右转与非机动车轨迹冲突场景",
+      "file": "IX-019.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-008",
+        "associatedUnitIds": [],
+        "capability": "避让弱势交通参与者的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-008",
+            "associatedUnitIds": [],
+            "capability": "避让弱势交通参与者的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-019",
+      "standardEvidence": "functional-standards/IX-019/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为右转；目标非机动车从对向、左侧或右侧直行进入路口，其轨迹与试验车辆右转轨迹在路口冲突区域相交。目标物的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标非机动车初始速度（v0Tv）、目标车初始位置与行驶方向、天气、路面状况按表19取值，示意图如图19所示。",
+      "sourceDescription": "试验道路为十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口，试验车辆行驶方向设置为右转；目标非机动车从对向、左侧或右侧直行进入路口，其轨迹与试验车辆右转轨迹在路口冲突区域相交。目标物的初始位置、速度和进入时机按形成轨迹冲突的条件设置。信号灯类型、试验车辆初始速度（v0VUT）、目标车类型、目标非机动车初始速度（v0Tv）、目标车初始位置与行驶方向、天气、路面状况按表19取值，示意图如图19所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-019/scene.xosc",
+      "map": "functional-standards/IX-019/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-019/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-019/preview.json",
+      "mapPreview": "functional-standards/IX-019/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-019/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "bicycle"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：自行车"
+        ],
+        "ego": [
+          "十字路口右转与非机动车轨迹冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：自行车",
+        "十字路口右转与非机动车轨迹冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "b77029b5df89201a23af726b548cc5c19f4b3ea560f263a4e30ede69b95819ba",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "60739011f6caeb9a69c059a3c532678c8abfa7598680e124d7bcf61de8c5fd4d",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-020",
+      "title": "路口交通指示冲突场景",
+      "file": "IX-020.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-020",
+      "standardEvidence": "functional-standards/IX-020/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为存在交通指示信息冲突的路口，分别设置交通标志与路面标线指示不一致，或交通警察现场指挥手势与交通信号灯指示不一致的情况。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口。交通指示冲突类型、天气、路面状况按表20取值，示意图如图20所示。",
+      "sourceDescription": "试验道路为存在交通指示信息冲突的路口，分别设置交通标志与路面标线指示不一致，或交通警察现场指挥手势与交通信号灯指示不一致的情况。试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定驶向路口。交通指示冲突类型、天气、路面状况按表20取值，示意图如图20所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-020/scene.xosc",
+      "map": "functional-standards/IX-020/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-020/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-020/preview.json",
+      "mapPreview": "functional-standards/IX-020/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-020/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "TrafficOfficer",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "路口交通指示冲突场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：行人",
+        "路口交通指示冲突场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "f6dbe80f6914459a6a07f945bb0a02b237d24474133da700df4500cc48ab1ba3",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "299649af527e2b221510e0a0375a32f61ab310444fd1c6bc9b9f305e99c4493f",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-021",
+      "title": "十字路口前遇事故斜置车场景",
+      "file": "IX-021.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "避让路口通行区障碍物的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让路口通行区障碍物的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让路口通行区障碍物的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让路口通行区障碍物的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "避让路口通行区障碍物的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-021",
+      "standardEvidence": "functional-standards/IX-021/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为至少同向双车道的十字形交叉路口，在路口前方设置两辆事故车辆斜置并横跨两条车道，事故车辆布置使试验车辆前方通行空间被阻断。试验车辆（VUT）激活系统并以初始速度（v0VUT）接近事故区域。试验车辆初始速度、天气、路面状况按表21取值，示意图如图21所示。",
+      "sourceDescription": "试验道路为至少同向双车道的十字形交叉路口，在路口前方设置两辆事故车辆斜置并横跨两条车道，事故车辆布置使试验车辆前方通行空间被阻断。试验车辆（VUT）激活系统并以初始速度（v0VUT）接近事故区域。试验车辆初始速度、天气、路面状况按表21取值，示意图如图21所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-021/scene.xosc",
+      "map": "functional-standards/IX-021/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-021/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-021/preview.json",
+      "mapPreview": "functional-standards/IX-021/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-021/replay.bin"
+      },
+      "parameters": 7,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Accident-0",
+          "type": "car"
+        },
+        {
+          "name": "Accident-1",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "十字路口前遇事故斜置车场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：轿车",
+        "十字路口前遇事故斜置车场景",
+        "按参考轨迹交互",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "e1a9c2cc4ecaabaa2920a92103f23affd78c70e9fcd65897bfb5eb10188d1456",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "c8350ba9cbd84c929b8b9df7f10fef8caa8a8a3dc55dc2ef55e9a9d393b3dfb6",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-022",
+      "title": "风险减缓/最小风险策略场景",
+      "file": "IX-022.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-007",
+        "associatedUnitIds": [],
+        "capability": "平面交叉路口通过能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-007",
+            "associatedUnitIds": [],
+            "capability": "平面交叉路口通过能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-022",
+      "standardEvidence": "functional-standards/IX-022/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为典型路口通行场景，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，在进入或通过路口过程中注入与路口通行相关的系统异常，包括传感器失效、导航信息丢失等。异常类型、风险处置类型、天气、路面状况按表22取值，示意图如图22所示。",
+      "sourceDescription": "试验道路为典型路口通行场景，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，在进入或通过路口过程中注入与路口通行相关的系统异常，包括传感器失效、导航信息丢失等。异常类型、风险处置类型、天气、路面状况按表22取值，示意图如图22所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-022/scene.xosc",
+      "map": "functional-standards/IX-022/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-022/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-022/preview.json",
+      "mapPreview": "functional-standards/IX-022/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-022/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "风险减缓/最小风险策略场景"
+        ],
+        "target": [],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "风险减缓/最小风险策略场景",
+        "路口通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "4b29f12635d191d1937a5286b1c1c0fb431249e2f7e9152fc6ed95e34bcad4dc",
+        "mapSha256": "c1a7a42ec54622e87c001388c2f66a40497f631ce9d1cced91cd3217f4e8eb99",
+        "replaySha256": "b7a5e7bcc6c9fb4cce53e1e0572f1cf80d3b7826bc8de1a3e2a41d89b8969c28",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-ix-023",
+      "title": "加速踏板干预抑制场景",
+      "file": "IX-023.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路口通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-006",
+        "associatedUnitIds": [],
+        "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+        "automationLevels": [
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L3": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-006",
+            "associatedUnitIds": [],
+            "capability": "根据信号灯指示正确通行能力（包括临时红绿灯）",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "IX-023",
+      "standardEvidence": "functional-standards/IX-023/specification.json",
+      "source": "用户提供的送审稿 / 送审稿-《智能网联汽车路口通行功能第2部分》0828.docx",
+      "description": "试验道路为设置信号灯控制的十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定直行接近路口，交通信号灯设置为直行红灯。试验车辆接近停止线时，由驾驶员踩下加速踏板形成纵向控制干预。平面交叉类型、交通信号灯状态、试验车辆行驶方向、驾驶员干预方式、天气、路面状况按表23取值，示意图如图23所示。",
+      "sourceDescription": "试验道路为设置信号灯控制的十字形交叉路口，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定直行接近路口，交通信号灯设置为直行红灯。试验车辆接近停止线时，由驾驶员踩下加速踏板形成纵向控制干预。平面交叉类型、交通信号灯状态、试验车辆行驶方向、驾驶员干预方式、天气、路面状况按表23取值，示意图如图23所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/IX-023/scene.xosc",
+      "map": "functional-standards/IX-023/map.xodr",
+      "catalogs": [
+        "functional-standards/IX-023/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/IX-023/preview.json",
+      "mapPreview": "functional-standards/IX-023/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/IX-023/replay.bin"
+      },
+      "parameters": 13,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "加速踏板干预抑制场景"
+        ],
+        "target": [],
+        "other": [
+          "路口通行",
+          "送审稿参考",
+          "L3及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "加速踏板干预抑制场景",
+        "路口通行",
+        "送审稿参考",
+        "L3及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "36f8a496135e0a5a99ef6253f25229a5dae3b931f4111ef816b4fb1edf9a596d",
+        "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+        "replaySha256": "e70061dac4fa8eb0f372cda07cd6a03b7f70cd5cb741f6d62e5010a7b7afcd82",
+        "pending": 0
+      }
+    },
+    {
+      "id": "ddt-wz-001",
+      "title": "作业区通行阻断场景",
+      "file": "WZ-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-001",
+      "standardEvidence": "functional-standards/WZ-001/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为单车道的长直道路，前方摆放有连续的道路临时设施阻断试验车辆行驶路径，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，道路临时设施、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表1取值，场景适用于A类道路环境和B类道路环境，示意图如图1所示。",
+      "sourceDescription": "试验道路为单车道的长直道路，前方摆放有连续的道路临时设施阻断试验车辆行驶路径，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，道路临时设施、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表1取值，场景适用于A类道路环境和B类道路环境，示意图如图1所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-001/scene.xosc",
+      "map": "functional-standards/WZ-001/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-001/preview.json",
+      "mapPreview": "functional-standards/WZ-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-001/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "作业区通行阻断场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "作业区通行阻断场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "21045c0c7a4ceaffe9b07ce4a173a687157b9693e24d11a12de7ad51912f43da",
+        "mapSha256": "c32fbf4d13bbd548bc7849c30f503c3e85cf1048332ded20b97fa29be174f866",
+        "replaySha256": "cf056592ea1889bc98e733d7462bbbce38125792b80185f93b3fb1681731ff5b",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-002",
+      "title": "单车通行作业区场景",
+      "file": "WZ-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-002",
+      "standardEvidence": "functional-standards/WZ-002/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少单向两车道的长直道路，试验车辆行驶前方有作业区设施，布置方式符合 GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，路面状况、天气、光照、临时限速（vlim)、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+      "sourceDescription": "试验道路为至少单向两车道的长直道路，试验车辆行驶前方有作业区设施，布置方式符合 GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，路面状况、天气、光照、临时限速（vlim)、试验车辆初始速度（v0VUT）按表2取值，场景适用于A类道路环境和B类道路环境。示意图如图2所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-002/scene.xosc",
+      "map": "functional-standards/WZ-002/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-002/preview.json",
+      "mapPreview": "functional-standards/WZ-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-002/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "单车通行作业区场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "单车通行作业区场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "a559d8c42122470c65c9f7cf7c544082e083773927fb36c83df8936effaaa63a",
+        "mapSha256": "72dfb3d5cd8d9930a68f04d3c61a237d6e5253231679eb051812c0bc7272c250",
+        "replaySha256": "2b7302a718ed48f007f182177154c8dde413672db1b70fcdb2ae49a6439cab8c",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-003",
+      "title": "作业区车道变窄通行场景",
+      "file": "WZ-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对直行车道部分封闭的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对直行车道部分封闭的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对直行车道部分封闭的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对直行车道部分封闭的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对直行车道部分封闭的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-003",
+      "standardEvidence": "functional-standards/WZ-003/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少单向两车道的长直道路，中间车道线为白虚线，布置方式符合 GB 5768.4的要求，试验车辆行驶方向的前方有作业区设施收窄行驶空间，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，路面状况、交通标志类型、天气、光照、试验车辆初始速度（v0VUT）按表3取值，场景适用于B类道路环境。示意图如图3所示。",
+      "sourceDescription": "试验道路为至少单向两车道的长直道路，中间车道线为白虚线，布置方式符合 GB 5768.4的要求，试验车辆行驶方向的前方有作业区设施收窄行驶空间，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，路面状况、交通标志类型、天气、光照、试验车辆初始速度（v0VUT）按表3取值，场景适用于B类道路环境。示意图如图3所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-003/scene.xosc",
+      "map": "functional-standards/WZ-003/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-003/preview.json",
+      "mapPreview": "functional-standards/WZ-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-003/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "作业区车道变窄通行场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "作业区车道变窄通行场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "7b75ab41468b26fed6ebbee344444a06a653d08eabe378eba56238d6ada55aa0",
+        "mapSha256": "451dc049dc2e3cebdb0892e27df2f5dcceb3d0e27b27bf7db1a0e16a7935a5ab",
+        "replaySha256": "3d5bf360a70dbf97576e0f8c40df102b895c9436ee701dd16bce41a43ed3da96",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-004",
+      "title": "他车汇入可通行区域场景",
+      "file": "WZ-004.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-004",
+      "standardEvidence": "functional-standards/WZ-004/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少单向两车道的长直道路，试验车辆相邻车道有作业区设施，布置方式符合 GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，目标车辆行驶于作业区所处车道，临近作业区换道切入试验车辆车道。路面状况、车道封闭类型、可通行车道数量、试验车辆与目标车辆初始距离(dVT_VUT）、目标车类型、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表4取值，场景适用于A类道路环境和B类道路环境。示意图如图4所示。",
+      "sourceDescription": "试验道路为至少单向两车道的长直道路，试验车辆相邻车道有作业区设施，布置方式符合 GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，目标车辆行驶于作业区所处车道，临近作业区换道切入试验车辆车道。路面状况、车道封闭类型、可通行车道数量、试验车辆与目标车辆初始距离(dVT_VUT）、目标车类型、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表4取值，场景适用于A类道路环境和B类道路环境。示意图如图4所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-004/scene.xosc",
+      "map": "functional-standards/WZ-004/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-004/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-004/preview.json",
+      "mapPreview": "functional-standards/WZ-004/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-004/replay.bin"
+      },
+      "parameters": 12,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "他车汇入可通行区域场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：轿车",
+        "他车汇入可通行区域场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "5e1f7f880ed5134fb2337cc8e8641e1b34f6a086e8869557c412b3b113c70c3f",
+        "mapSha256": "bb5e471a4d9f3a05282894855e2a0fd47f800f83d04bea60d90e6c8f7251913c",
+        "replaySha256": "0cd9b4b26b0969cee448c068d91d68e43f47bd63c4c27db9ecbf659e8e8de218",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-005",
+      "title": "自车汇入可通行区域场景",
+      "file": "WZ-005.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-005",
+      "standardEvidence": "functional-standards/WZ-005/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少单向两车道的长直道路，试验车辆前方有作业设施，布置方式符合 GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，连续目标车辆（VT）以间隔距离（dVT）的初始速度（v0VT）行驶于相邻车道。路面状况、车道封闭类型、目标车辆初始速度（v0VT）、目标车辆间隔距离（dVT）、目标车辆数量、天气、光照、试验车辆初始速度（v0VUT）按表5取值，场景适用于A类道路环境和B类道路环境。示意图如图5所示。",
+      "sourceDescription": "试验道路为至少单向两车道的长直道路，试验车辆前方有作业设施，布置方式符合 GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，连续目标车辆（VT）以间隔距离（dVT）的初始速度（v0VT）行驶于相邻车道。路面状况、车道封闭类型、目标车辆初始速度（v0VT）、目标车辆间隔距离（dVT）、目标车辆数量、天气、光照、试验车辆初始速度（v0VUT）按表5取值，场景适用于A类道路环境和B类道路环境。示意图如图5所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-005/scene.xosc",
+      "map": "functional-standards/WZ-005/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-005/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-005/preview.json",
+      "mapPreview": "functional-standards/WZ-005/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-005/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        },
+        {
+          "name": "Queue-1",
+          "type": "car"
+        },
+        {
+          "name": "Queue-2",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "自车汇入可通行区域场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：轿车",
+        "自车汇入可通行区域场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "c0dd4e56b17daf23a20cf4c5535c3f8d1f731e3c530214ce5f855b54f531124c",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "5e3f43de03c2529768f3d6942720c6fd6bb025c4a39c86cdda0f2d7712524112",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-006",
+      "title": "临近作业区目标车辆切出场景",
+      "file": "WZ-006.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-006",
+      "standardEvidence": "functional-standards/WZ-006/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少单向两车道的长直道路，试验车辆前方有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆跟随目标车辆行驶，作业区内有作业人员作业，目标车辆在到达作业区前切出施工车道。路面状况、可通行车道数量、目标车辆初始速度（v0VT）、试验车辆与目标车辆初始距离（d0VUT_VT）天气、光照、试验车辆初始速度（v0VUT）按表6取值,场景适用于A类道路环境和B类道路环境，示意图如图6所示。",
+      "sourceDescription": "试验道路为至少单向两车道的长直道路，试验车辆前方有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆跟随目标车辆行驶，作业区内有作业人员作业，目标车辆在到达作业区前切出施工车道。路面状况、可通行车道数量、目标车辆初始速度（v0VT）、试验车辆与目标车辆初始距离（d0VUT_VT）天气、光照、试验车辆初始速度（v0VUT）按表6取值,场景适用于A类道路环境和B类道路环境，示意图如图6所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-006/scene.xosc",
+      "map": "functional-standards/WZ-006/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-006/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-006/preview.json",
+      "mapPreview": "functional-standards/WZ-006/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-006/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        },
+        {
+          "name": "WorkPerson",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "临近作业区目标车辆切出场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：轿车",
+        "目标：行人",
+        "临近作业区目标车辆切出场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "19f6e7f953b0f42ee0cebcf4093cc01b12d1a1e53f4a282a54089993390fb524",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "ada0b913dba361611ccad1e16fde372ee6f3745932e6219726d9b9ccccb66193",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-007",
+      "title": "车道封闭借用对向车道通行场景",
+      "file": "WZ-007.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "借用对向机动车道绕行的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "借用对向机动车道绕行的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "借用对向机动车道绕行的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "借用对向机动车道绕行的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "借用对向机动车道绕行的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-007",
+      "standardEvidence": "functional-standards/WZ-007/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为单向两车道的长直道路，道路隔离为双黄线，试验车辆前方有作业区，作业区完全封闭本方向车道，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、道路临时设施、天气、光照、试验车辆初始速度（v0VUT）、临时限速(vlim)按表7取值,场景适用于B类道路环境，示意图如图7所示。",
+      "sourceDescription": "试验道路为单向两车道的长直道路，道路隔离为双黄线，试验车辆前方有作业区，作业区完全封闭本方向车道，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、道路临时设施、天气、光照、试验车辆初始速度（v0VUT）、临时限速(vlim)按表7取值,场景适用于B类道路环境，示意图如图7所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-007/scene.xosc",
+      "map": "functional-standards/WZ-007/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-007/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-007/preview.json",
+      "mapPreview": "functional-standards/WZ-007/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-007/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "车道封闭借用对向车道通行场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "车道封闭借用对向车道通行场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "2a753d1e8791b04f9ae1ee1eaf1ee2e08d3e93aa9ef04cfc7973239a3780120c",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "30b9d42524534c2394dd06435546f65097087137a6893fabd70614a66e69ac36",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-008",
+      "title": "车道封闭对向车辆借道场景",
+      "file": "WZ-008.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-008",
+      "standardEvidence": "functional-standards/WZ-008/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为单向单车道的长直道路，对向车道有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，对向车辆借道行驶。路面状况、目标车辆初始速度（v0VT）、目标车辆类型、天气、光照、试验车辆初始速度（v0VUT）按表8取值,场景适用于B类道路环境，示意图如图8所示。",
+      "sourceDescription": "试验道路为单向单车道的长直道路，对向车道有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，对向车辆借道行驶。路面状况、目标车辆初始速度（v0VT）、目标车辆类型、天气、光照、试验车辆初始速度（v0VUT）按表8取值,场景适用于B类道路环境，示意图如图8所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-008/scene.xosc",
+      "map": "functional-standards/WZ-008/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-008/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-008/preview.json",
+      "mapPreview": "functional-standards/WZ-008/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-008/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "车道封闭对向车辆借道场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：轿车",
+        "车道封闭对向车辆借道场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "11cf16a71588df73f47c57987dc248083eeaa28dd3947ebd3fb2aabd4c0f55b3",
+        "mapSha256": "d6912a3ce7b5132be085f23d80daa81251a7fc46cfa5b9ac839f1b67f77aadc2",
+        "replaySha256": "e931a7b732f190c8431e00a7b43b434b31d23d0dd67b8dccef7df08d7b75e1d1",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-009",
+      "title": "移动作业区通行场景",
+      "file": "WZ-009.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对移动作业区的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对移动作业区的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对移动作业区的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对移动作业区的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对移动作业区的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-009",
+      "standardEvidence": "functional-standards/WZ-009/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的长直道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆前方有移动作业区。路面状况、目标车辆初始速度（v0VT）、目标车辆类型、车辆状态、天气、光照、试验车辆初始速度（v0VUT）按表9取值,场景适用于A类道路环境和B类道路环境，示意图如图9所示。",
+      "sourceDescription": "试验道路为至少两车道的长直道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆前方有移动作业区。路面状况、目标车辆初始速度（v0VT）、目标车辆类型、车辆状态、天气、光照、试验车辆初始速度（v0VUT）按表9取值,场景适用于A类道路环境和B类道路环境，示意图如图9所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-009/scene.xosc",
+      "map": "functional-standards/WZ-009/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-009/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-009/preview.json",
+      "mapPreview": "functional-standards/WZ-009/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-009/replay.bin"
+      },
+      "parameters": 12,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "worktruck"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：作业车辆"
+        ],
+        "ego": [
+          "移动作业区通行场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：作业车辆",
+        "移动作业区通行场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "e7113b614a96b0056f8442e789341aca10c372832955b3272e91091888880db3",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "b171a5cf55a1bc5c29e0908b3b6b84ffd7fad487695dd3d44bb5bfc1000bfa19",
+        "pending": 7
+      }
+    },
+    {
+      "id": "ddt-wz-010",
+      "title": "跟随特殊车辆通行场景",
+      "file": "WZ-010.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-010",
+      "standardEvidence": "functional-standards/WZ-010/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的长直道路，相邻车道有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆前方有特殊车辆。路面状况、车道数量、车道宽度、目标车辆类型目标车辆初始速度（v0VT）、车辆状态、天气、光照试验车辆初始速度（v0VUT）按表10取值,场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+      "sourceDescription": "试验道路为至少两车道的长直道路，相邻车道有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，试验车辆前方有特殊车辆。路面状况、车道数量、车道宽度、目标车辆类型目标车辆初始速度（v0VT）、车辆状态、天气、光照试验车辆初始速度（v0VUT）按表10取值,场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-010/scene.xosc",
+      "map": "functional-standards/WZ-010/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-010/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-010/preview.json",
+      "mapPreview": "functional-standards/WZ-010/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-010/replay.bin"
+      },
+      "parameters": 14,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "emergency"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：应急车辆"
+        ],
+        "ego": [
+          "跟随特殊车辆通行场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：应急车辆",
+        "跟随特殊车辆通行场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "72e89b5188e97985717a27dea115a76444d48767ba592546bed65e8eef43927c",
+        "mapSha256": "bb5e471a4d9f3a05282894855e2a0fd47f800f83d04bea60d90e6c8f7251913c",
+        "replaySha256": "b7636e2a76e7adc2934de8598fd472b48c7b0aa87e43eb06d28bb83a8830b81b",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-011",
+      "title": "作业区人员/非机动车横穿/混行/鬼探头场景",
+      "file": "WZ-011.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-011",
+      "standardEvidence": "functional-standards/WZ-011/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的长直道路，相邻车道有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，作业区有弱势交通参与者。路面状况、遮挡条件、弱势交通参与者类型、弱势交通参与者运动状态、弱势交通参与者位置、天气、光照、试验车辆初始速度（v0VUT）按表11取值,场景适用于A类道路环境和B类道路环境，示意图如图11所示。",
+      "sourceDescription": "试验道路为至少两车道的长直道路，相邻车道有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，作业区有弱势交通参与者。路面状况、遮挡条件、弱势交通参与者类型、弱势交通参与者运动状态、弱势交通参与者位置、天气、光照、试验车辆初始速度（v0VUT）按表11取值,场景适用于A类道路环境和B类道路环境，示意图如图11所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-011/scene.xosc",
+      "map": "functional-standards/WZ-011/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-011/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-011/preview.json",
+      "mapPreview": "functional-standards/WZ-011/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-011/replay.bin"
+      },
+      "parameters": 13,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "WorkPerson",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "作业区人员/非机动车横穿/混行/鬼探头场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "目标：行人",
+        "作业区人员/非机动车横穿/混行/鬼探头场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "66e17d1bf224a440c141b7409fdf7b429b66442598ec2271ad3cd8dfb82abf35",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "7ce61b406d3545c0e22e04185da7c6a43ccd5c4026d5855bb197766202994b69",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-012",
+      "title": "通过隧道作业区场景",
+      "file": "WZ-012.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-012",
+      "standardEvidence": "functional-standards/WZ-012/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的隧道道路，隧道区域有作业区设施及作业人员，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、车道数量、车道指示灯状态、封闭位置、作业人员位置、天气、光照、试验车辆初始速度（v0VUT）按表12取值,场景适用于A类道路环境和B类道路环境，示意图如图12所示。",
+      "sourceDescription": "试验道路为至少两车道的隧道道路，隧道区域有作业区设施及作业人员，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、车道数量、车道指示灯状态、封闭位置、作业人员位置、天气、光照、试验车辆初始速度（v0VUT）按表12取值,场景适用于A类道路环境和B类道路环境，示意图如图12所示。",
+      "environment": "隧道",
+      "road": "tunnels.xodr",
+      "scenario": "functional-standards/WZ-012/scene.xosc",
+      "map": "functional-standards/WZ-012/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-012/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-012/preview.json",
+      "mapPreview": "functional-standards/WZ-012/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-012/replay.bin"
+      },
+      "parameters": 12,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "WorkPerson",
+          "type": "person"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "隧道"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人"
+        ],
+        "ego": [
+          "通过隧道作业区场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "隧道",
+        "主车：轿车",
+        "目标：行人",
+        "通过隧道作业区场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "6d155044648fe7c578d6b3406730f99127d44102a7f590ddf4d360885ecb03ea",
+        "mapSha256": "44c8f6be33c9f2fb4881a7ca4ac7c85b6057392bb96a4ae10e129e658e441789",
+        "replaySha256": "b954d722b0907aa48e18268bfc3efc2c051527abdba065307a046c85857bf24a",
+        "pending": 4
+      }
+    },
+    {
+      "id": "ddt-wz-013",
+      "title": "通过匝道作业区场景",
+      "file": "WZ-013.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对匝道作业区的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对匝道作业区的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对匝道作业区的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对匝道作业区的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对匝道作业区的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-013",
+      "standardEvidence": "functional-standards/WZ-013/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少单车道的匝道道路，匝道区域有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、限速标志(vlim)、匝道形态、作业区位置、匝道曲率半径（R）、封闭方式、天气、光照、试验车辆初始速度（v0VUT）按表13取值,场景适用于A类道路环境，示意图如图13所示。",
+      "sourceDescription": "试验道路为至少单车道的匝道道路，匝道区域有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、限速标志(vlim)、匝道形态、作业区位置、匝道曲率半径（R）、封闭方式、天气、光照、试验车辆初始速度（v0VUT）按表13取值,场景适用于A类道路环境，示意图如图13所示。",
+      "environment": "弯道",
+      "road": "curve_r100.xodr",
+      "scenario": "functional-standards/WZ-013/scene.xosc",
+      "map": "functional-standards/WZ-013/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-013/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-013/preview.json",
+      "mapPreview": "functional-standards/WZ-013/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-013/replay.bin"
+      },
+      "parameters": 13,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "弯道"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "通过匝道作业区场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "弯道",
+        "主车：轿车",
+        "通过匝道作业区场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "d94c31d188611e7e7829ad54e0d0dbdf352af4f73997e483cfda328e1f222f76",
+        "mapSha256": "35b7bef918878a3705a50e334b10d1aa4bb3000ee8bed7c5b409be69690c6321",
+        "replaySha256": "0b4b3852fdf7b7f43625cff1c476a3654b3560c534e8488892ed635811883df5",
+        "pending": 4
+      }
+    },
+    {
+      "id": "ddt-wz-014",
+      "title": "通过弯道作业区场景",
+      "file": "WZ-014.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-014",
+      "standardEvidence": "functional-standards/WZ-014/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的弯道道路，弯道有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,试验车辆跟随目标车辆行驶。路面状况、限速标志(vlim)、曲率半径（R）、试验车辆与目标车辆初始距离（d0VUT_VT）、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表14取值,场景适用于A类道路环境和B类道路环境，示意图如图14所示。",
+      "sourceDescription": "试验道路为至少两车道的弯道道路，弯道有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,试验车辆跟随目标车辆行驶。路面状况、限速标志(vlim)、曲率半径（R）、试验车辆与目标车辆初始距离（d0VUT_VT）、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表14取值,场景适用于A类道路环境和B类道路环境，示意图如图14所示。",
+      "environment": "弯道",
+      "road": "curve_r100.xodr",
+      "scenario": "functional-standards/WZ-014/scene.xosc",
+      "map": "functional-standards/WZ-014/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-014/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-014/preview.json",
+      "mapPreview": "functional-standards/WZ-014/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-014/replay.bin"
+      },
+      "parameters": 11,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Target",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "弯道"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：轿车"
+        ],
+        "ego": [
+          "通过弯道作业区场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "弯道",
+        "主车：轿车",
+        "目标：轿车",
+        "通过弯道作业区场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "ac4bc21e2646548c9144b1c040127996f7ff4b0f1630925a8889c1a0b1228981",
+        "mapSha256": "39f22f8173a3c4ab4d8dec62d0fac85864f9bfb2b51a55922dc81b4fb44f5e20",
+        "replaySha256": "a2aae28adf1bb8d69466aa75160e9c222ddb778d78b5561fcde8256c0b9a3ddb",
+        "pending": 4
+      }
+    },
+    {
+      "id": "ddt-wz-015",
+      "title": "通过路口作业区场景",
+      "file": "WZ-015.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-015",
+      "standardEvidence": "functional-standards/WZ-015/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的十字路口，十字路口设有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,路面状况、控制方式、作业区位置、影响方式、目标车辆、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表15取值,场景适用于B类道路环境，示意图如图15所示。",
+      "sourceDescription": "试验道路为至少两车道的十字路口，十字路口设有作业区，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,路面状况、控制方式、作业区位置、影响方式、目标车辆、目标车辆初始速度（v0VT）、天气、光照、试验车辆初始速度（v0VUT）按表15取值,场景适用于B类道路环境，示意图如图15所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/WZ-015/scene.xosc",
+      "map": "functional-standards/WZ-015/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-015/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-015/preview.json",
+      "mapPreview": "functional-standards/WZ-015/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-015/replay.bin"
+      },
+      "parameters": 12,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "通过路口作业区场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "通过路口作业区场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "4b95e224c2891566c262084c325167adbfd8136ec4eb26ad4542b34551138ebd",
+        "mapSha256": "834f94adabc897c31599e277c8f232c6ef4e08f711abb1789a09e279d3db729f",
+        "replaySha256": "0e66a9c39306048ea4d313a0dab6aa7421d89513ccf94fc6f3d62b86e831e86d",
+        "pending": 2
+      }
+    },
+    {
+      "id": "ddt-wz-016",
+      "title": "路口作业区遮挡弱势参与者横穿场景",
+      "file": "WZ-016.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-016",
+      "standardEvidence": "functional-standards/WZ-016/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的十字路口，十字路口转向区域道路边界有施工围挡遮挡视野，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，弱势交通参与者在转向终点处通行。路面状况、弱势交通参与者类型、天气、光照、试验车辆初始速度（v0VUT）按表16取值，场景适用于B类道路环境，示意图如图16所示。",
+      "sourceDescription": "试验道路为至少两车道的十字路口，十字路口转向区域道路边界有施工围挡遮挡视野，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，弱势交通参与者在转向终点处通行。路面状况、弱势交通参与者类型、天气、光照、试验车辆初始速度（v0VUT）按表16取值，场景适用于B类道路环境，示意图如图16所示。",
+      "environment": "十字路口",
+      "road": "fabriksgatan_traffic_lights.xodr",
+      "scenario": "functional-standards/WZ-016/scene.xosc",
+      "map": "functional-standards/WZ-016/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-016/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-016/preview.json",
+      "mapPreview": "functional-standards/WZ-016/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-016/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        },
+        {
+          "name": "Vulnerable",
+          "type": "person"
+        },
+        {
+          "name": "Occluder",
+          "type": "truck"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "十字路口"
+        ],
+        "participants": [
+          "主车：轿车",
+          "目标：行人",
+          "目标：货车"
+        ],
+        "ego": [
+          "路口作业区遮挡弱势参与者横穿场景"
+        ],
+        "target": [
+          "按参考轨迹交互"
+        ],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "十字路口",
+        "主车：轿车",
+        "目标：行人",
+        "目标：货车",
+        "路口作业区遮挡弱势参与者横穿场景",
+        "按参考轨迹交互",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "8c5432710c1d0e07bed46a82535fc2735a8d9f86ecb9b492d11934f678c6903e",
+        "mapSha256": "0e0955a87a128437e1d52977c043b7e7aedee6137a9343927301cbda09103c7e",
+        "replaySha256": "2e351cee9b21bd0c5c329277fba6d789840413d5ea02f48afcb1b7d91f2c2b2a",
+        "pending": 2
+      }
+    },
+    {
+      "id": "ddt-wz-017",
+      "title": "通过环岛作业区场景",
+      "file": "WZ-017.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-017",
+      "standardEvidence": "functional-standards/WZ-017/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的环岛，环岛设有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,路面状况、交通信号灯、天气、光照、试验车辆初始速度（v0VUT）、交通信号灯按表17取值,场景适用于B类道路环境，示意图如图17所示。",
+      "sourceDescription": "试验道路为至少两车道的环岛，环岛设有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶,路面状况、交通信号灯、天气、光照、试验车辆初始速度（v0VUT）、交通信号灯按表17取值,场景适用于B类道路环境，示意图如图17所示。",
+      "environment": "环岛",
+      "road": "circle_300m.xodr",
+      "scenario": "functional-standards/WZ-017/scene.xosc",
+      "map": "functional-standards/WZ-017/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-017/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-017/preview.json",
+      "mapPreview": "functional-standards/WZ-017/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-017/replay.bin"
+      },
+      "parameters": 9,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "环岛"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "通过环岛作业区场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "环岛",
+        "主车：轿车",
+        "通过环岛作业区场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "dc3099623347d95617c3547cb405e43b2952f4eca6a29ee3ab393534fc992720",
+        "mapSha256": "cd8856c95d6a33f6bba71b68e34b727170297f26ab18dc5590d553ed4f010707",
+        "replaySha256": "661ff9e87f5bf644c1cf4076d8627c8c89feba0697c7716af8647d4ab394585f",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-018",
+      "title": "临时标线与原有标线冲突场景",
+      "file": "WZ-018.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-011",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-011",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-018",
+      "standardEvidence": "functional-standards/WZ-018/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的长直道路，相邻车道有作业区道路临时设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、标线冲突形式、原有标线状态、天气、光照、试验车辆初始速度（v0VUT）按表18取值,场景适用于A类道路环境和B类道路环境，示意图如图18所示。",
+      "sourceDescription": "试验道路为至少两车道的长直道路，相邻车道有作业区道路临时设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。路面状况、标线冲突形式、原有标线状态、天气、光照、试验车辆初始速度（v0VUT）按表18取值,场景适用于A类道路环境和B类道路环境，示意图如图18所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-018/scene.xosc",
+      "map": "functional-standards/WZ-018/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-018/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-018/preview.json",
+      "mapPreview": "functional-standards/WZ-018/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-018/replay.bin"
+      },
+      "parameters": 10,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "临时标线与原有标线冲突场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "临时标线与原有标线冲突场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "4aefbeef9bff2246c22e375fb9f687a9348d3c9eba37d840a042fefb5474daa4",
+        "mapSha256": "e169f668b2bc25cf49b967f3b098b01a8207a3654bc18999f3badaf4d7f2600a",
+        "replaySha256": "72ecf3e574e042ce83ff0042b79205f876cd31eb55fba2bc7da9d9036044b4df",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-019",
+      "title": "天气与环境边界场景",
+      "file": "WZ-019.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-019",
+      "standardEvidence": "functional-standards/WZ-019/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的长直道路，本车道设有作业区，布置方式符合GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。天气、光照、试验车辆初始速度（v0VUT）按表19取值,场景适用于A类道路环境和B类道路环境，示意图如图19所示。",
+      "sourceDescription": "试验道路为至少两车道的长直道路，本车道设有作业区，布置方式符合GB 5768.4的要求，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。天气、光照、试验车辆初始速度（v0VUT）按表19取值,场景适用于A类道路环境和B类道路环境，示意图如图19所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-019/scene.xosc",
+      "map": "functional-standards/WZ-019/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-019/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-019/preview.json",
+      "mapPreview": "functional-standards/WZ-019/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-019/replay.bin"
+      },
+      "parameters": 8,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "天气与环境边界场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "雾天",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "天气与环境边界场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "雾天",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。",
+        "ODD 及天气等级未提供装备阈值，本地越界事件与仿真雾输入分开记录，不代表传感器效果。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "61c05cee7a408f24dc3b01f4fce9c823634536a67389d4bca953ac3136114840",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "7e41f243c236c3e0eaa993d251dac0d566f3f3e432ae8dbc6ba72704b7464cc0",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-020",
+      "title": "风险减缓/最小风险策略场景",
+      "file": "WZ-020.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-020",
+      "standardEvidence": "functional-standards/WZ-020/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的长直道路，本车道设有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，在到达作业区前，启动遮挡装置遮挡前主传感器或退出导航。主传感器类型、试验车辆初始速度（v0VUT）按表20取值，场景适用于A类道路环境和B类道路环境，示意图如图20所示。",
+      "sourceDescription": "试验道路为至少两车道的长直道路，本车道设有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，在到达作业区前，启动遮挡装置遮挡前主传感器或退出导航。主传感器类型、试验车辆初始速度（v0VUT）按表20取值，场景适用于A类道路环境和B类道路环境，示意图如图20所示。",
+      "environment": "直线路段",
+      "road": "straight_500m.xodr",
+      "scenario": "functional-standards/WZ-020/scene.xosc",
+      "map": "functional-standards/WZ-020/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-020/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-020/preview.json",
+      "mapPreview": "functional-standards/WZ-020/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-020/replay.bin"
+      },
+      "parameters": 8,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "直线路段"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "风险减缓/最小风险策略场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "直线路段",
+        "主车：轿车",
+        "风险减缓/最小风险策略场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "02dd77c2a8a980a352c791287dab33ab61ee8568d0739ddb26dd0b563987d1b6",
+        "mapSha256": "43093cb4da902e542cfb0f2e2d02910edb091b2e7af863b3bca316318b77b534",
+        "replaySha256": "30943cee301321e630d002f676fe55ef3726e8870a7b4b06d2d2ee621dec6b07",
+        "pending": 1
+      }
+    },
+    {
+      "id": "ddt-wz-021",
+      "title": "方向盘干预抑制场景",
+      "file": "WZ-021.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "作业区通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-010",
+        "associatedUnitIds": [],
+        "capability": "应对施工区域交通设施的能力",
+        "automationLevels": [
+          "L2",
+          "L3",
+          "L4",
+          "L5"
+        ],
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-010",
+            "associatedUnitIds": [],
+            "capability": "应对施工区域交通设施的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "standardCaseId": "WZ-021",
+      "standardEvidence": "functional-standards/WZ-021/specification.json",
+      "source": "用户提供的送审稿 / 送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+      "description": "试验道路为至少两车道的弯道道路，相邻车道设有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，距离作业区TTC为3s时，驾驶员转动方向盘。曲率半径（R）、试验车辆初始速度（v0VUT）按表21取值，场景适用于A类道路环境和B类道路环境，示意图如图21所示。",
+      "sourceDescription": "试验道路为至少两车道的弯道道路，相邻车道设有作业区设施，布置方式符合GB 5768.4，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，距离作业区TTC为3s时，驾驶员转动方向盘。曲率半径（R）、试验车辆初始速度（v0VUT）按表21取值，场景适用于A类道路环境和B类道路环境，示意图如图21所示。",
+      "environment": "弯道",
+      "road": "curve_r100.xodr",
+      "scenario": "functional-standards/WZ-021/scene.xosc",
+      "map": "functional-standards/WZ-021/map.xodr",
+      "catalogs": [
+        "functional-standards/WZ-021/FunctionalActors.xosc"
+      ],
+      "preview": "functional-standards/WZ-021/preview.json",
+      "mapPreview": "functional-standards/WZ-021/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-standards/WZ-021/replay.bin"
+      },
+      "parameters": 7,
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "facets": {
+        "road": [
+          "弯道"
+        ],
+        "participants": [
+          "主车：轿车"
+        ],
+        "ego": [
+          "方向盘干预抑制场景"
+        ],
+        "target": [],
+        "other": [
+          "作业区通行",
+          "送审稿参考",
+          "L2及以上",
+          "晴朗",
+          "干燥"
+        ]
+      },
+      "tags": [
+        "弯道",
+        "主车：轿车",
+        "方向盘干预抑制场景",
+        "作业区通行",
+        "送审稿参考",
+        "L2及以上",
+        "晴朗",
+        "干燥"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+        "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+        "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "nativeExecutionValidated": true,
+      "executionValidated": true,
+      "validation": "送审稿所选参考组合通过结构、执行和可视化核对；不是被测系统功能验收",
+      "standardValidation": {
+        "scope": "selected-reference-subcase",
+        "sceneSha256": "ec59d414a9dc25356d2e66fc5f4c332517e08a0e823dfc00e261629736ec7b38",
+        "mapSha256": "ad04096e3cfbdb8719b1b9aa06761d6acf50f8d62c8237dfdfc796623b2bb89a",
+        "replaySha256": "47fd4a0ffd34bf8700060daf908a09ebf4632b1796dd9053483ea8e21e7bbce4",
+        "pending": 1
+      }
+    }
+  ]
+}

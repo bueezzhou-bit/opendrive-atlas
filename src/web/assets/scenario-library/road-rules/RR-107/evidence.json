@@ -1,0 +1,156 @@
+{
+  "id": "RR-107",
+  "title": "不得并排通行",
+  "originalTitle": "不得并排通行",
+  "subject": "delivery",
+  "category": "无人配送运行限制",
+  "subcategory": "并排行驶限制",
+  "outlineReference": "不得两辆以上无人快递车同时并排通行",
+  "lawIds": [],
+  "legalStatus": "jurisdiction-pending",
+  "clauseHint": "试点条款待核定",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "无人配送运行限制",
+    "并排行驶限制",
+    "不得并排通行"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "无人配送车试点适用城市、发布机构与版本待确认。",
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "42ec4fab5e61edda7fa0c2cb7615e8f4fdec53009ab8e0fe847f1a852d2e75b8",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-107",
+      "sceneSha256": "42ec4fab5e61edda7fa0c2cb7615e8f4fdec53009ab8e0fe847f1a852d2e75b8",
+      "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [
+        "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+      ],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-107",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "keep-lane",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "no-overtake",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": true,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "42ec4fab5e61edda7fa0c2cb7615e8f4fdec53009ab8e0fe847f1a852d2e75b8",
+          "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+          "planSha256": "a27f252d708f06d2316868b3fbff2c1e6d5dcbe8720f082123f471882ea73781"
+        },
+        "nativeEvidenceSha256": "86b28a9a50c2e8002abbc74d833434af1f34d2f9d5f5f0fa6266f6b755e046f4"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-107",
+        "passed": true,
+        "sceneSha256": "42ec4fab5e61edda7fa0c2cb7615e8f4fdec53009ab8e0fe847f1a852d2e75b8",
+        "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-107-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-107-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-107-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-107-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "不得并排通行",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": true,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  },
+  "scopeDecision": "用户确认暂保留试点适用范围待确认；不推定适用城市、发布机构或全国通用效力。"
+}

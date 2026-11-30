@@ -1,0 +1,80 @@
+{
+  "id": "RR-056",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "在冰雪、泥泞道路上行驶",
+  "source": {
+    "id": "RR-056",
+    "sourceType": "scenario",
+    "sourceId": "e6mini",
+    "sourceName": "e6mini.xodr",
+    "reason": "内置城市道路",
+    "sourceSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+    "compatibility": [],
+    "mapSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+    "roadIds": [
+      "0"
+    ],
+    "laneIds": [
+      -2
+    ],
+    "routeLength": 119.99128797340086,
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-11"
+  },
+  "originalSceneSha256": "8e799cbd9421e1ad59e75c673dc8a7f81a5ad19451933232cb5ac2115109d0b6",
+  "duration": 12,
+  "facilities": [],
+  "environments": [
+    {
+      "time": 0,
+      "id": "RuleEnvironment-RR-056",
+      "night": false,
+      "fog": false,
+      "snow": true,
+      "visibility": 10000,
+      "friction": 0.3,
+      "wetness": "moist"
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "speed-limit",
+      "maximumKph": 30
+    },
+    {
+      "kind": "light",
+      "actor": "Ego",
+      "type": "lowBeam",
+      "mode": 1,
+      "from": 0,
+      "to": 12
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "environment-not-declared",
+      "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+    }
+  ],
+  "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+  "selectedCase": "冰雪道路子情况，摩擦缩放 0.3；不代表泥泞子情况",
+  "routeRoadIds": [
+    "0"
+  ],
+  "routeLaneIds": [
+    -2
+  ],
+  "sceneSha256": "38739da91812e3cbdeb8f0e33762867e25a3b2e5f0059af778d2fe2e806ecf94",
+  "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7"
+}

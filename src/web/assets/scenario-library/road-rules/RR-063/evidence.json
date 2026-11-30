@@ -1,0 +1,142 @@
+{
+  "id": "RR-063",
+  "title": "夜间窄路、窄桥与非机动车会车",
+  "originalTitle": "夜间窄路、窄桥与非机动车会车",
+  "subject": "motor",
+  "category": "会车与道路避障",
+  "subcategory": "夜间会车",
+  "outlineReference": "《条例》第四十八条",
+  "lawIds": [
+    "regulation:48"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第五项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "会车与道路避障",
+    "夜间会车",
+    "夜间窄路、窄桥与非机动车会车"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:7.会车:7",
+        "score": 0.825,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:7.会车:4",
+        "score": 0.77,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "窄桥参考车道各宽 2 m，为工程示例，不作为法规对窄桥的尺寸定义。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "75e528d0e039fecacaff9c0d6ed8ad3efc82f7b2a227af162ff150a0d5e6b5b0",
+    "mapSha256": "dc354776a5411f1cc5e8616cf0347821ad7408dd1fd8c1a898182fb748794794",
+    "native": {
+      "ended": true,
+      "duration": 24.01,
+      "frames": 482
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-063",
+      "sceneSha256": "75e528d0e039fecacaff9c0d6ed8ad3efc82f7b2a227af162ff150a0d5e6b5b0",
+      "mapSha256": "dc354776a5411f1cc5e8616cf0347821ad7408dd1fd8c1a898182fb748794794",
+      "scope": "selected-reference-subcase",
+      "acceptance": "selected-case-validated",
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-063",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "environment-input-RuleEnvironment-RR-063",
+            "pass": true,
+            "detail": "核对 XOSC 明示输入；不据此证明传感器或水/冰动力学效果"
+          },
+          {
+            "name": "light",
+            "pass": true,
+            "detail": "读取 SE_GetObjectLightState 原生返回值"
+          },
+          {
+            "name": "bicycle-meeting",
+            "pass": true,
+            "detail": ""
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+        ]
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "visual": {
+        "id": "RR-063",
+        "passed": true,
+        "sceneSha256": "75e528d0e039fecacaff9c0d6ed8ad3efc82f7b2a227af162ff150a0d5e6b5b0",
+        "mapSha256": "dc354776a5411f1cc5e8616cf0347821ad7408dd1fd8c1a898182fb748794794",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-063-2.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-063-8.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-063-23.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          23.95
+        ]
+      },
+      "selectedCase": "夜间窄路、窄桥与非机动车会车",
+      "assumptions": [
+        "窄桥参考车道各宽 2 m，为工程示例，不作为法规对窄桥的尺寸定义。"
+      ],
+      "limitations": [
+        "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

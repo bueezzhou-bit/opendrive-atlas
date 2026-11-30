@@ -782,7 +782,9 @@
         "主车调整车速",
         "主车变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "extendedReplay": true,
+      "executionNote": "场景库回放上限 220 秒，仍以源 XOSC 的 StopTrigger 结束。"
     },
     {
       "id": "esmini-light_state",
@@ -794,7 +796,7 @@
       "map": "resources/xodr/circle_300m.xodr",
       "catalogs": [
         "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
-        "resources/xosc/Catalogs/MiscObjects/MiscObjectCatalog.xosc"
+        "resources/xosc/Catalogs/MiscObjects/Atlas-MiscObjectCatalog.xosc"
       ],
       "preview": "previews/light_state.json",
       "environment": "曲线路网",
@@ -1548,7 +1550,9 @@
         "目标行人沿设定轨迹行驶",
         "信号灯：按源时序控制"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "executionNote": "执行副本补齐行人红、绿灯态映射。",
+      "executionScenario": "resources/xosc/traffic_lights.atlas-compatible.xosc"
     },
     {
       "id": "esmini-trailers",
@@ -1644,7 +1648,9 @@
         "目标：货车",
         "目标：车辆"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "executionNote": "执行副本移除三个已挂接挂车的重复初始化，保留原挂接关系。",
+      "executionScenario": "resources/xosc/trailers.atlas-compatible.xosc"
     },
     {
       "id": "esmini-trajectory-test",
@@ -1938,7 +1944,14 @@
         "目标轿车减速行驶",
         "目标轿车变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/acc-test.bin",
+        "duration": 25,
+        "ended": false,
+        "interactive": false,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-alks-test",
@@ -2011,7 +2024,14 @@
         "目标轿车减速行驶",
         "目标轿车变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/alks-test.bin",
+        "duration": 25,
+        "ended": false,
+        "interactive": false,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-alks_r157_cut_in_quick_brake",
@@ -2085,7 +2105,14 @@
         "目标轿车减速停车",
         "目标轿车变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/alks_r157_cut_in_quick_brake.bin",
+        "duration": 9.9,
+        "ended": true,
+        "interactive": false,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-controller_test",
@@ -2142,7 +2169,14 @@
         "主车：轿车",
         "主车初始行驶"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/controller_test.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 1
+      }
     },
     {
       "id": "esmini-cut-in_interactive",
@@ -2213,28 +2247,34 @@
         "目标车辆减速停车",
         "目标车辆变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/cut-in_interactive.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-cut-in_parameter_set",
       "title": "切入参数集合",
-      "description": "地图未声明场景，包含0个交通参与者；主车行为以源场景配置为准。",
+      "description": "基础切入的参数分布文件，引用 cut-in.xosc。",
       "sourceDescription": "Parameter values for scenario",
       "file": "cut-in_parameter_set.xosc",
       "scenario": "resources/xosc/cut-in_parameter_set.xosc",
       "map": null,
       "catalogs": [],
-      "preview": null,
+      "preview": "previews/cut-in.json",
       "environment": "地图未声明",
       "actors": [],
       "actions": [],
       "group": "其他示例",
       "version": "1.2",
       "parameters": 0,
-      "road": "未声明地图",
+      "road": "配套场景 cut-in.xosc",
       "issues": [
-        "未声明来源地图",
-        "动态场景需要 1–64 个参与者"
+        "原文件是参数分布，详情中可绑定基础切入并批量运行。"
       ],
       "importable": false,
       "source": "esmini v3.3.1",
@@ -2250,7 +2290,9 @@
       },
       "tags": [
         "地图未声明"
-      ]
+      ],
+      "parameterDistribution": true,
+      "distributionBinding": "esmini-cut-in"
     },
     {
       "id": "esmini-cut-in_sumo",
@@ -2332,7 +2374,14 @@
         "目标轿车调整车速",
         "目标轿车变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/cut-in_sumo.bin",
+        "duration": 40.01,
+        "ended": true,
+        "interactive": false,
+        "actors": 11
+      }
     },
     {
       "id": "esmini-distance_test",
@@ -2402,7 +2451,14 @@
         "目标轿车初始行驶",
         "目标轿车保持纵向间距"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/distance_test.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-follow_ghost",
@@ -2466,7 +2522,14 @@
         "主车减速停车",
         "主车变换车道"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/follow_ghost.bin",
+        "duration": 19.51,
+        "ended": true,
+        "interactive": false,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-follow_reference",
@@ -2528,7 +2591,14 @@
         "主车调整车速",
         "主车减速停车"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/follow_reference.bin",
+        "duration": 25,
+        "ended": false,
+        "interactive": false,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-highway_merge_advanced",
@@ -2641,7 +2711,14 @@
         "目标摩托车初始行驶",
         "目标客车初始静止"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/highway_merge_advanced.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 6
+      }
     },
     {
       "id": "esmini-left-hand-traffic_by_heading",
@@ -2680,11 +2757,8 @@
       "version": "1.0",
       "parameters": 3,
       "road": "e6mini.xodr",
-      "issues": [
-        "目录缺失：../xosc/Catalogs/DriverCatalog",
-        "不加载外部控制器目录"
-      ],
-      "importable": false,
+      "issues": [],
+      "importable": true,
       "source": "esmini v3.3.1",
       "validation": "待运行验证",
       "facets": {
@@ -2751,11 +2825,8 @@
       "version": "1.0",
       "parameters": 3,
       "road": "e6mini-lht.xodr",
-      "issues": [
-        "目录缺失：../xosc/Catalogs/DriverCatalog",
-        "不加载外部控制器目录"
-      ],
-      "importable": false,
+      "issues": [],
+      "importable": true,
       "source": "esmini v3.3.1",
       "validation": "待运行验证",
       "facets": {
@@ -2860,7 +2931,14 @@
         "目标轿车初始行驶",
         "目标轿车沿设定路线行驶"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/ltap-od.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 2
+      }
     },
     {
       "id": "esmini-parking_lot",
@@ -2875,7 +2953,7 @@
         "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
         "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
       ],
-      "preview": null,
+      "preview": "previews/parking_lot.json",
       "environment": "地图未声明",
       "actors": [
         {
@@ -2890,9 +2968,8 @@
       "group": "其他示例",
       "version": "1.1",
       "parameters": 0,
-      "road": "未声明地图",
+      "road": "三维背景 parking_lot.osgb",
       "issues": [
-        "未声明来源地图",
         "不加载外部控制器目录"
       ],
       "importable": false,
@@ -2913,7 +2990,15 @@
         "地图未声明",
         "主车：货车"
       ],
-      "ego": "Truck"
+      "ego": "Truck",
+      "sceneGraphOnly": true,
+      "controllerRecording": {
+        "file": "controller-recordings/parking_lot.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 3
+      }
     },
     {
       "id": "esmini-sumo-test",
@@ -2979,7 +3064,14 @@
         "目标：轿车",
         "主车初始行驶"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/sumo-test.bin",
+        "duration": 30,
+        "ended": false,
+        "interactive": true,
+        "actors": 101
+      }
     },
     {
       "id": "esmini-swarm",
@@ -2990,9 +3082,7 @@
       "scenario": "resources/xosc/swarm.xosc",
       "map": "resources/xodr/e6mini.xodr",
       "catalogs": [
-        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
-        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
-        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
       ],
       "preview": "previews/swarm.json",
       "environment": "曲线路网",
@@ -3013,7 +3103,7 @@
       "parameters": 1,
       "road": "e6mini.xodr",
       "issues": [
-        "不加载外部控制器目录"
+        "群体交通流生成的参与者使用当前回放内核受限的控制器"
       ],
       "importable": false,
       "source": "esmini v3.3.1",
@@ -3036,7 +3126,14 @@
         "主车：轿车",
         "主车初始行驶"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/swarm.bin",
+        "duration": 60.01,
+        "ended": true,
+        "interactive": false,
+        "actors": 204
+      }
     },
     {
       "id": "esmini-synchronize",
@@ -3143,23 +3240,28 @@
         "目标：客车",
         "主车初始行驶"
       ],
-      "ego": "Ego"
+      "ego": "Ego",
+      "controllerRecording": {
+        "file": "controller-recordings/synchronize.bin",
+        "duration": 180,
+        "ended": false,
+        "interactive": true,
+        "actors": 7
+      }
     },
     {
       "id": "esmini-trailer_connect",
       "title": "挂车连接",
-      "description": "地图未声明场景，包含2个交通参与者；主车行为以源场景配置为准；目标轿车调整车速、目标轿车沿设定轨迹行驶。",
+      "description": "世界坐标场景，包含2个交通参与者；主车行为以源场景配置为准；目标轿车调整车速、目标轿车沿设定轨迹行驶。",
       "sourceDescription": "Demonstrate prototype OSC ConnectTrailerAction",
       "file": "trailer_connect.xosc",
       "scenario": "resources/xosc/trailer_connect.xosc",
       "map": null,
       "catalogs": [
-        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc",
-        "resources/xosc/Catalogs/Controllers/ControllerCatalog.xosc",
-        "resources/xosc/Catalogs/Controllers/GameControllerCatalog.xosc"
+        "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
       ],
-      "preview": null,
-      "environment": "地图未声明",
+      "preview": "previews/trailer_connect.json",
+      "environment": "世界坐标场景",
       "actors": [
         {
           "name": "Trailer",
@@ -3183,14 +3285,11 @@
       "group": "跟驰与调速",
       "version": "1.3",
       "parameters": 4,
-      "road": "未声明地图",
-      "issues": [
-        "未声明来源地图",
-        "不加载外部控制器目录"
-      ],
+      "road": "无 XODR（世界坐标）",
+      "issues": [],
       "importable": false,
       "source": "esmini v3.3.1",
-      "validation": "待运行验证",
+      "validation": "已验证轨迹回放",
       "facets": {
         "road": [
           "地图未声明"
@@ -3213,12 +3312,13 @@
         "目标轿车调整车速",
         "目标轿车沿设定轨迹行驶"
       ],
-      "ego": "Trailer"
+      "ego": "Trailer",
+      "replayWithoutRoad": true
     },
     {
       "id": "esmini-truck_with_rotating_axle",
       "title": "转向车轴货车",
-      "description": "地图未声明场景，包含1个交通参与者；主车初始行驶、主车沿设定轨迹行驶。",
+      "description": "世界坐标场景，包含1个交通参与者；主车初始行驶、主车沿设定轨迹行驶。",
       "sourceDescription": "Single truck vehicle, following trajectory",
       "file": "truck_with_rotating_axle.xosc",
       "scenario": "resources/xosc/truck_with_rotating_axle.xosc",
@@ -3226,8 +3326,8 @@
       "catalogs": [
         "resources/xosc/Catalogs/Vehicles/VehicleCatalog.xosc"
       ],
-      "preview": null,
-      "environment": "地图未声明",
+      "preview": "previews/truck_with_rotating_axle.json",
+      "environment": "世界坐标场景",
       "actors": [
         {
           "name": "Truck",
@@ -3244,13 +3344,11 @@
       "group": "跟驰与调速",
       "version": "1.1",
       "parameters": 0,
-      "road": "未声明地图",
-      "issues": [
-        "未声明来源地图"
-      ],
+      "road": "无 XODR（世界坐标）",
+      "issues": [],
       "importable": false,
       "source": "esmini v3.3.1",
-      "validation": "待运行验证",
+      "validation": "已验证轨迹回放",
       "facets": {
         "road": [
           "地图未声明"
@@ -3271,7 +3369,8 @@
         "主车初始行驶",
         "主车沿设定轨迹行驶"
       ],
-      "ego": "Truck"
+      "ego": "Truck",
+      "replayWithoutRoad": true
     }
   ],
   "files": [
@@ -3614,6 +3713,21 @@
       "file": "resources/xodr/two_plus_one.xodr",
       "bytes": 9794,
       "sha256": "fab464b6983238e3e0cae92427f3120fa5947485de2b02ecb4def0f71a9393ca"
+    },
+    {
+      "file": "resources/xosc/Catalogs/MiscObjects/Atlas-MiscObjectCatalog.xosc",
+      "bytes": 1938,
+      "sha256": "17698412c9076173e0fb27fff492df6218a1fbc45f7a78ca97196e3be68db038"
+    },
+    {
+      "file": "resources/xosc/traffic_lights.atlas-compatible.xosc",
+      "bytes": 12646,
+      "sha256": "286b566cf720cf0b8412f8fbcbbff70fb79d32deedcfc716333dbbe5336e37cc"
+    },
+    {
+      "file": "resources/xosc/trailers.atlas-compatible.xosc",
+      "bytes": 5438,
+      "sha256": "316d9b5dc345590d9033d658da126479b3d7c301072d6112ee903f8952a7a98f"
     }
   ]
 }

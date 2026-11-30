@@ -1,0 +1,433 @@
+{
+  "id": "FM-046-danger-001",
+  "templateId": "functional-matrix-fm-046",
+  "requirementId": "FM-046",
+  "title": "隧道出口遮挡信号灯",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-046/scene.xosc",
+    "originalSceneSha256": "7e7bca0f45af112636b9ed44e8d89371ce9c36eee8742eea3f2fdc4c1c9a1bc8",
+    "originalMapSha256": "cadfd6daba0baf2473d82eee04eb3c95e18f3769bbbad29987e05bda8ec2f580"
+  },
+  "scenario": "functional-review-20261124/ca0892e6ff69/cases/FM-046-danger-001.xosc",
+  "map": "functional-review-20261124/ca0892e6ff69/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/ca0892e6ff69/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "c08bc44fe7925954c7f25f21f5a007a205ece953df542253dd8408903a25c311",
+  "mapSha256": "cadfd6daba0baf2473d82eee04eb3c95e18f3769bbbad29987e05bda8ec2f580",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "101",
+    "StudyArrival": "32",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 101,
+    "parameter:StudyArrival": 32,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-046-danger",
+    "index": 1,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "e2c1e0115b2b8e83",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 41,
+  "localPlan": {
+    "id": "FM-046",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-standards/IX-001",
+      "sha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 29.999999999999982,
+    "actors": [
+      {
+        "name": "Traffic",
+        "kind": "car"
+      },
+      {
+        "name": "SignalOccluder",
+        "kind": "truck"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [
+      {
+        "signalId": "EgoSignal",
+        "roadId": "3",
+        "laneId": -1,
+        "stopS": 108.5,
+        "kind": "round",
+        "position": [
+          12.49511053702401,
+          0,
+          6.413870312734689
+        ],
+        "initial": "on;off;off",
+        "change": [
+          12,
+          "off;off;on"
+        ]
+      }
+    ],
+    "facilities": [
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            -90.67018470063576,
+            0,
+            16.249232966266824
+          ],
+          [
+            -85.72318380878279,
+            0,
+            15.523159845978046
+          ],
+          [
+            -80.77618291692981,
+            0,
+            14.797086725689265
+          ],
+          [
+            -75.82918202507685,
+            0,
+            14.071013605400484
+          ],
+          [
+            -70.88218113322387,
+            0,
+            13.344940485111707
+          ],
+          [
+            -65.9351802413709,
+            0,
+            12.618867364822925
+          ],
+          [
+            -60.988179349517914,
+            0,
+            11.892794244534146
+          ],
+          [
+            -56.04117845766494,
+            0,
+            11.166721124245365
+          ],
+          [
+            -51.09417756581197,
+            0,
+            10.440648003956586
+          ],
+          [
+            -46.147176673958995,
+            0,
+            9.714574883667805
+          ],
+          [
+            -41.20017578210602,
+            0,
+            8.988501763379023
+          ],
+          [
+            -36.25317489025305,
+            0,
+            8.262428643090244
+          ],
+          [
+            -31.306173998400084,
+            0,
+            7.536355522801461
+          ],
+          [
+            -26.359173106547104,
+            0,
+            6.810282402512682
+          ],
+          [
+            -21.412172214694138,
+            0,
+            6.084209282223899
+          ],
+          [
+            -16.465171322841158,
+            0,
+            5.3581361619351195
+          ],
+          [
+            -11.518170430988192,
+            0,
+            4.632063041646337
+          ],
+          [
+            -6.571169539135212,
+            0,
+            3.905989921357557
+          ],
+          [
+            -1.6241686472822465,
+            0,
+            3.179916801068775
+          ],
+          [
+            3.322832244570733,
+            0,
+            2.4538436807799946
+          ],
+          [
+            7.537173110473248,
+            0,
+            1.83530333899319
+          ],
+          [
+            9.061926663079687,
+            0,
+            12.224005211884435
+          ],
+          [
+            4.847585797177173,
+            0,
+            12.84254555367124
+          ],
+          [
+            -0.099415094675807,
+            0,
+            13.56861867396002
+          ],
+          [
+            -5.046415986528773,
+            0,
+            14.294691794248802
+          ],
+          [
+            -9.993416878381753,
+            0,
+            15.02076491453758
+          ],
+          [
+            -14.940417770234717,
+            0,
+            15.746838034826364
+          ],
+          [
+            -19.887418662087697,
+            0,
+            16.472911155115142
+          ],
+          [
+            -24.834419553940663,
+            0,
+            17.198984275403927
+          ],
+          [
+            -29.781420445793643,
+            0,
+            17.925057395692704
+          ],
+          [
+            -34.72842133764661,
+            0,
+            18.65113051598149
+          ],
+          [
+            -39.67542222949958,
+            0,
+            19.377203636270266
+          ],
+          [
+            -44.622423121352554,
+            0,
+            20.103276756559048
+          ],
+          [
+            -49.569424013205534,
+            0,
+            20.82934987684783
+          ],
+          [
+            -54.51642490505851,
+            0,
+            21.55542299713661
+          ],
+          [
+            -59.46342579691148,
+            0,
+            22.28149611742539
+          ],
+          [
+            -64.41042668876446,
+            0,
+            23.00756923771417
+          ],
+          [
+            -69.35742758061743,
+            0,
+            23.73364235800295
+          ],
+          [
+            -74.3044284724704,
+            0,
+            24.459715478291727
+          ],
+          [
+            -79.25142936432337,
+            0,
+            25.18578859858051
+          ],
+          [
+            -84.19843025617635,
+            0,
+            25.91186171886929
+          ],
+          [
+            -89.14543114802932,
+            0,
+            26.637934839158067
+          ]
+        ]
+      }
+    ],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+    ],
+    "referenceSpeedKmh": 29.999999999999982,
+    "expectStationary": false,
+    "sceneSha256": "7e7bca0f45af112636b9ed44e8d89371ce9c36eee8742eea3f2fdc4c1c9a1bc8",
+    "mapSha256": "cadfd6daba0baf2473d82eee04eb3c95e18f3769bbbad29987e05bda8ec2f580",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 15,
+      "group": "隧道通行",
+      "title": "隧道出口遮挡信号灯",
+      "mode": "tunnel-light"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-046",
+    "id": "FM-046",
+    "sourceSceneSha256": "7e7bca0f45af112636b9ed44e8d89371ce9c36eee8742eea3f2fdc4c1c9a1bc8",
+    "sourceMapSha256": "cadfd6daba0baf2473d82eee04eb3c95e18f3769bbbad29987e05bda8ec2f580",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-046",
+      "title": "隧道出口遮挡信号灯",
+      "source": {
+        "scenario": "functional-matrix/FM-046/scene.xosc",
+        "originalSceneSha256": "7e7bca0f45af112636b9ed44e8d89371ce9c36eee8742eea3f2fdc4c1c9a1bc8",
+        "originalMapSha256": "cadfd6daba0baf2473d82eee04eb3c95e18f3769bbbad29987e05bda8ec2f580"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 32,
+      "roadId": "1",
+      "s": 78.16266441543708,
+      "t": -1.7500000000008737,
+      "homeLaneId": 1,
+      "homeT": 1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

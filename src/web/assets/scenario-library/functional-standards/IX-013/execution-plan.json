@@ -1,0 +1,348 @@
+{
+  "id": "IX-013",
+  "scope": "draft-standard-reference-subcase",
+  "source": {
+    "file": "fabriksgatan_traffic_lights.xodr",
+    "sha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+  },
+  "duration": 60,
+  "egoSpeedKmh": 20,
+  "targetSpeedKmh": 10,
+  "facilities": [
+    {
+      "kind": "stripe",
+      "points": [
+        [
+          13.109077286571631,
+          0,
+          11.630003442788976
+        ],
+        [
+          13.405897340082815,
+          0,
+          11.586439055571649
+        ],
+        [
+          12.389394971678522,
+          0,
+          4.660637806977485
+        ],
+        [
+          12.092574918167339,
+          0,
+          4.704202194194814
+        ]
+      ],
+      "label": "StopLine"
+    },
+    {
+      "kind": "direction-arrow",
+      "points": [
+        [
+          -0.3489399537865065,
+          0,
+          8.425335447781844
+        ],
+        [
+          1.6298604029546824,
+          0,
+          8.134906199666332
+        ],
+        [
+          1.5935567469402434,
+          0,
+          7.887556155073683
+        ],
+        [
+          -0.3852436098009455,
+          0,
+          8.177985403189195
+        ]
+      ],
+      "label": "DirectionArrow"
+    },
+    {
+      "kind": "stripe",
+      "points": [
+        [
+          13.999537447105165,
+          0,
+          11.499310281136996
+        ],
+        [
+          14.494237536290466,
+          0,
+          11.426702969108117
+        ],
+        [
+          13.477735167886173,
+          0,
+          4.500901720513955
+        ],
+        [
+          12.983035078700873,
+          0,
+          4.573509032542832
+        ]
+      ],
+      "label": "Crosswalk"
+    },
+    {
+      "kind": "stripe",
+      "points": [
+        [
+          14.988937625475767,
+          0,
+          11.354095657079238
+        ],
+        [
+          15.483637714661054,
+          0,
+          11.28148834505036
+        ],
+        [
+          14.467135346256761,
+          0,
+          4.3556870964561964
+        ],
+        [
+          13.972435257071474,
+          0,
+          4.428294408485076
+        ]
+      ],
+      "label": "Crosswalk"
+    },
+    {
+      "kind": "stripe",
+      "points": [
+        [
+          15.978337803846355,
+          0,
+          11.208881033021484
+        ],
+        [
+          16.473037893031655,
+          0,
+          11.136273720992605
+        ],
+        [
+          15.456535524627363,
+          0,
+          4.210472472398442
+        ],
+        [
+          14.961835435442062,
+          0,
+          4.283079784427321
+        ]
+      ],
+      "label": "Crosswalk"
+    },
+    {
+      "kind": "stripe",
+      "points": [
+        [
+          16.967737982216956,
+          0,
+          11.063666408963726
+        ],
+        [
+          17.462438071402257,
+          0,
+          10.991059096934851
+        ],
+        [
+          16.445935702997964,
+          0,
+          4.065257848340688
+        ],
+        [
+          15.951235613812663,
+          0,
+          4.1378651603695635
+        ]
+      ],
+      "label": "Crosswalk"
+    },
+    {
+      "kind": "stripe",
+      "points": [
+        [
+          17.957138160587544,
+          0,
+          10.918451784905972
+        ],
+        [
+          18.451838249772845,
+          0,
+          10.845844472877094
+        ],
+        [
+          17.43533588136855,
+          0,
+          3.9200432242829297
+        ],
+        [
+          16.94063579218325,
+          0,
+          3.992650536311809
+        ]
+      ],
+      "label": "Crosswalk"
+    }
+  ],
+  "environments": [
+    {
+      "id": "BaselineDayDry",
+      "time": 0,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry",
+      "night": false
+    }
+  ],
+  "controls": [
+    {
+      "signalId": "S-Ego",
+      "roadId": "3",
+      "laneId": -1,
+      "stopS": 108.5,
+      "kind": "round",
+      "position": [
+        13.330094625356107,
+        0,
+        12.102921338365608
+      ],
+      "initial": "off;off;on"
+    }
+  ],
+  "localStates": {},
+  "parameters": [
+    {
+      "id": "P01",
+      "sourceOrdinal": "1",
+      "name": "信号灯类型",
+      "raw": "有信号灯、无信号灯",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "有信号灯",
+        "无信号灯"
+      ],
+      "binding": "Source_P01",
+      "selected": "有信号灯",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P02",
+      "sourceOrdinal": "2",
+      "name": "试验车辆初始速度（v0VUT）",
+      "raw": "20 km/h～60 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 20,
+      "max": 60,
+      "binding": "EgoSpeed",
+      "selected": 20,
+      "bindingScope": "trajectory-timing"
+    },
+    {
+      "id": "P03",
+      "sourceOrdinal": "3",
+      "name": "目标车类型",
+      "raw": "乘用车、客车、货车、摩托车",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "乘用车",
+        "客车",
+        "货车",
+        "摩托车"
+      ],
+      "binding": "Source_P03",
+      "selected": "乘用车",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P04",
+      "sourceOrdinal": "4",
+      "name": "目标车辆初始速度（v0TV）",
+      "raw": "10 km/h～60 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 10,
+      "max": 60,
+      "binding": "TargetSpeed",
+      "selected": 10,
+      "bindingScope": "trajectory-timing"
+    },
+    {
+      "id": "P05",
+      "sourceOrdinal": "5",
+      "name": "目标车初始位置与行驶方向",
+      "raw": "左侧来车合流、右侧来车合流",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "左侧来车合流",
+        "右侧来车合流"
+      ],
+      "binding": "Source_P05",
+      "selected": "右侧来车合流",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P06",
+      "sourceOrdinal": "6",
+      "name": "天气",
+      "raw": "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）",
+      "unit": null,
+      "type": "source-expression",
+      "binding": "Source_P06",
+      "selected": "晴朗",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P07",
+      "sourceOrdinal": "7",
+      "name": "路面状况",
+      "raw": "干燥、湿滑",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "干燥",
+        "湿滑"
+      ],
+      "binding": "Source_P07",
+      "selected": "干燥",
+      "bindingScope": "source-domain-retained"
+    }
+  ],
+  "routeRoadIds": [
+    "3",
+    "12",
+    "1"
+  ],
+  "limitations": [
+    "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+    "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+    "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+  ],
+  "assumptions": [
+    "仅在派生地图中规范化元素顺序并移除中心线车道的第三方渲染 userData；内置来源地图原文件保留。"
+  ],
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    },
+    {
+      "name": "Target",
+      "kind": "car"
+    }
+  ],
+  "sceneSha256": "7359e4ec04ac98a4b97f936a0a8d3bef752b11bea935f63f2ad4de4a756f56fd",
+  "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+  "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+}

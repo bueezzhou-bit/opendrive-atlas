@@ -1,0 +1,23 @@
+{
+  "sourceId": "crest-curve",
+  "sourceType": "scenario",
+  "sourceName": "crest-curve.xodr",
+  "sourceSha256": "bc3a9a53974c89d5ce0fbe113264e4c18b8c6faed42972ab7ad50a56c344e280",
+  "id": "RR-061",
+  "reason": "狭窄坡路中，上坡车辆已在坡中，下坡主车停车让其先行；不覆盖下坡车已行至中途等例外子情况。",
+  "mapSha256": "ee70d5bf1d42adc067bcf37f8971ce5a9fdc07330200a393912da3ddfe98957c",
+  "sceneSha256": "1529bceff9e487bfb49d7e9813ae3d724664045bf0edcbd0adf1ec4e90c61a28",
+  "roadIds": [
+    "0"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

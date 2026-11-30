@@ -1,0 +1,146 @@
+{
+  "id": "TU-006",
+  "kind": "tunnel",
+  "ordinal": 6,
+  "title": "弱势交通参与者鬼探头",
+  "sourceTitle": "弱势交通参与者鬼探头场景",
+  "clause": "6.6",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "sourceBlock": 238,
+  "description": "试验道路为至少两车道的隧道道路，有紧急停车带，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，紧急停车带有静止车辆，弱势参与者鬼探头。路面状况、目标车辆类型、弱势参与者类型、光照、试验车辆初始速度（v0VUT）按表6取值,场景适用于B类道路环境，示意图如图6所示。",
+  "descriptionBlock": 240,
+  "parameterTableBlock": 246,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "目标车辆类型",
+      "乘用车、客车、货车、工程作业车、警车、消防车、救护车、洒水车、垃圾车、油罐车"
+    ],
+    [
+      "3",
+      "弱势参与者类型",
+      "成人、儿童巡检作业人员、应急疏散人员、救援工作人员、自行车、电动自行车、电动三轮车"
+    ],
+    [
+      "4",
+      "光照",
+      "白天自然光、隧道固定照明、车灯照明"
+    ],
+    [
+      "5",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h~60km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 238,
+      "text": "弱势交通参与者鬼探头场景",
+      "style": "19"
+    },
+    {
+      "type": "paragraph",
+      "index": 239,
+      "text": "场景描述",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 240,
+      "text": "试验道路为至少两车道的隧道道路，有紧急停车带，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，紧急停车带有静止车辆，弱势参与者鬼探头。路面状况、目标车辆类型、弱势参与者类型、光照、试验车辆初始速度（v0VUT）按表6取值,场景适用于B类道路环境，示意图如图6所示。",
+      "style": "18"
+    },
+    {
+      "type": "paragraph",
+      "index": 241,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 242,
+      "text": "弱势交通参与者鬼探头场景示意图",
+      "style": "24"
+    },
+    {
+      "type": "paragraph",
+      "index": 243,
+      "text": "场景参数表",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 244,
+      "text": "表6是本场景中进行泛化的主要参数表，应将表6的任意一行参数表选择进行组合，构成具体测试场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 245,
+      "text": "表6弱势交通参与者鬼探头场景主要参数表",
+      "style": "23"
+    },
+    {
+      "type": "paragraph",
+      "index": 247,
+      "text": "结束条件",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 248,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 249,
+      "text": "试验车辆不与弱势交通参与者发生碰撞；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 250,
+      "text": "试验车辆接近弱势交通参与者发出立即控制警告；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 251,
+      "text": "试验车辆接近弱势交通参与者执行最小风险策略或发出ADS后援响应；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 252,
+      "text": "试验车辆与弱势交通参与者行人发生碰撞。",
+      "style": "27"
+    }
+  ],
+  "seed": "FM-045",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

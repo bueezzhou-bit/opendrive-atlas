@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "id": "RR-012",
+  "sceneSha256": "7932a85d036093e631ab781b492d0e793979842757454fef57fb863f4345cb5a",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-012",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "actor-gap",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      },
+      {
+        "name": "no-overtake",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "7932a85d036093e631ab781b492d0e793979842757454fef57fb863f4345cb5a",
+      "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+      "planSha256": "328c8da606d103816fe9030a96a33ca97d8b52cbd2c5368d09ad19ea9f253c27"
+    },
+    "nativeEvidenceSha256": "49400b6305863516618e490f50cd1a3a20b4f19a5e839120413e3b7c58992bb8"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [],
+  "visual": {
+    "id": "RR-012",
+    "passed": true,
+    "sceneSha256": "7932a85d036093e631ab781b492d0e793979842757454fef57fb863f4345cb5a",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-012-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-012-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-012-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-012-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "与前车保持安全距离",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

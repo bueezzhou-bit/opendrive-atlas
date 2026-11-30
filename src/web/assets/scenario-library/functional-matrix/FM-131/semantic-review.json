@@ -1,0 +1,48 @@
+{
+  "id": "FM-131",
+  "title": "充电资源不可用等待",
+  "unitId": "fu-20260524-043",
+  "mode": "park-memory",
+  "contexts": [
+    "车路云协同类功能单元",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "charging-facility-present",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "47f229187cb2cc22ed1849a171113016a062ebc86ccc5168f00271f22a38094a",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "1cd32b9d992d52edc189354d5192f336845c456f14c6dfb1f8effad14ccd0a55",
+  "replaySha256": "ff5e53c94c9d4a2afbe86b7c1fdd26e6c22b9a8a3cd459500754b93e62c4a78f",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

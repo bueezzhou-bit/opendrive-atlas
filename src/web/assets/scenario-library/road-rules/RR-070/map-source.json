@@ -1,0 +1,23 @@
+{
+  "sourceId": "circle_300m",
+  "sourceType": "scenario",
+  "sourceName": "circle_300m.xodr",
+  "sourceSha256": "d47d29762bfc07401eb74513b1555ce46a7d0686a623d9972ac03129b9d36925",
+  "id": "RR-070",
+  "reason": "在内置闭合环道外侧入口车道等待，已在环道内车辆先通过后再汇入；入口段为工程补建。",
+  "mapSha256": "04447debcf42ebf716f3bdc9d3987effe3d1dcf32fcb2b0b7e7be1442dc6c302",
+  "sceneSha256": "d684e701519c2c151a11a1ed349d5402d7dedaa5d60f3a679897e1e6bbe96931",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

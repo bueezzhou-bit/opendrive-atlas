@@ -1,0 +1,27 @@
+{
+  "sourceId": "fabriksgatan_traffic_lights",
+  "sourceType": "scenario",
+  "sourceName": "fabriksgatan_traffic_lights.xodr",
+  "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25",
+  "id": "RR-076",
+  "reason": "实际右转子情况；无方向指示信号灯路口右转让左转",
+  "mapSha256": "da2ba3f54d9e515431e9e77c5169037fb27b15b28b8df05824760c1318ba5b89",
+  "sceneSha256": "5190306eb3888357e960af90ef06e5b182b98de62f35201683cb64d92baad39b",
+  "roadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "laneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

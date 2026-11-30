@@ -1,0 +1,48 @@
+{
+  "id": "FM-070",
+  "title": "路侧停车位 · 泊出并入通道",
+  "unitId": "fu-20260524-020",
+  "mode": "park-out",
+  "contexts": [
+    "车位泊出",
+    "路侧停车位"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "a56192bfaf66088226ac76e295c6abf93a7dc45ec08e7e0b42ecca9e18fabc98",
+  "mapSha256": "672c2994063e03b7a1a40b8c08cb86bda18b27653f31014d1dfde7c40b042a4e",
+  "planSha256": "c04ef8947e74e828c5069f4d9050313229caf9856e9df4df28ecdca71eaa44ed",
+  "replaySha256": "74f05da2fee4901132530e8f7c8b5dc662f78b1ed4ce3ea70cd4f6551d8bcbe9",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

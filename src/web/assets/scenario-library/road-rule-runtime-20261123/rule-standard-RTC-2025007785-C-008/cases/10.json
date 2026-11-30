@@ -1,0 +1,99 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-008-10",
+  "requirementId": "RTC-2025007785-C-008",
+  "templateId": "rule-standard-RTC-2025007785-C-008",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 32,
+    "printedPage": 28,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第三十八条",
+    "legalTextFragment": "车辆、行人应当按照交通信号通行；遇有交通警察现场指挥时，应当按照交通警察的指挥通行；在没有交通信号的道路上，应当在确保安全、畅通的原则下通行。"
+  },
+  "title": "无信号道路通行",
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-008/cases/10.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-008/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-008/RuleActors.xosc"
+  ],
+  "sceneSha256": "0f41d5d927500ce2cb015df724a4cdfb1f1177ff8e486a65a44b28ce5688beba",
+  "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+  "duration": 21,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-004",
+  "localPlan": {
+    "id": "RTC-2025007785-C-008",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "无信号道路通行",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "ed6c40027596ebfc9cfdc2f5eeffd0bf4c9ccd733ca458e333c04cf810ffbf2c",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "keep-lane",
+        "laneId": -1
+      },
+      {
+        "kind": "no-dynamic-signals"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "无信号道路通行：在没有交通信号的道路通行",
+    "sceneSha256": "e8012732f234e7c107bb5304474c0db467aeb7fb128f1faa0a325bc31e22bcb3",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "0f41d5d927500ce2cb015df724a4cdfb1f1177ff8e486a65a44b28ce5688beba",
+    "mapSha256": "ed379eeb089cd1521f16933005845fd86a0318413aecd38de66f692f34daecfc",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

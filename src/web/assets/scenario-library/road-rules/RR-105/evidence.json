@@ -1,0 +1,165 @@
+{
+  "id": "RR-105",
+  "title": "不得驶入高快速路",
+  "originalTitle": "不得驶入高快速路",
+  "subject": "delivery",
+  "category": "通行车道与道路使用",
+  "subcategory": "道路准入限制",
+  "outlineReference": "不得驶入高速公路、城市快速路",
+  "lawIds": [],
+  "legalStatus": "jurisdiction-pending",
+  "clauseHint": "试点条款待核定",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "通行车道与道路使用",
+    "道路准入限制",
+    "不得驶入高快速路"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "无人配送车试点适用城市、发布机构与版本待确认。",
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "0faf004fde1a781e53a36797d63ca1a2b00c951d5f099e9ef3f55108cf0ebaa2",
+    "mapSha256": "27cbac0f871aaf0d790445414cdaf6fafeb74350ad2b9f31f0f34061f17261ff",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-105",
+      "sceneSha256": "0faf004fde1a781e53a36797d63ca1a2b00c951d5f099e9ef3f55108cf0ebaa2",
+      "mapSha256": "27cbac0f871aaf0d790445414cdaf6fafeb74350ad2b9f31f0f34061f17261ff",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [
+        "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+      ],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-105",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-快速路入口禁止驶入",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "before-road-boundary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": true,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "0faf004fde1a781e53a36797d63ca1a2b00c951d5f099e9ef3f55108cf0ebaa2",
+          "mapSha256": "27cbac0f871aaf0d790445414cdaf6fafeb74350ad2b9f31f0f34061f17261ff",
+          "planSha256": "1c038a254fd4a998a0857823349560f2173e1b9652f8d3948e0f242e68ef16f9"
+        },
+        "nativeEvidenceSha256": "0c8797925d42d85a85e19656c53d4792e6cd00b200fb2e1ece7fa740e28fd929"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_restrictedRoadAhead",
+            "type": "string",
+            "initialValue": "expressway",
+            "label": "RuleState_restrictedRoadAhead",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-105",
+        "passed": true,
+        "sceneSha256": "0faf004fde1a781e53a36797d63ca1a2b00c951d5f099e9ef3f55108cf0ebaa2",
+        "mapSha256": "27cbac0f871aaf0d790445414cdaf6fafeb74350ad2b9f31f0f34061f17261ff",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-105-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-105-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-105-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-105-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "城市道路至快速路入口的禁行输入子情况，入口以明确设施和道路属性记录，不把全路段误标成普通城市道路。",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": true,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  },
+  "scopeDecision": "用户确认暂保留试点适用范围待确认；不推定适用城市、发布机构或全国通用效力。"
+}

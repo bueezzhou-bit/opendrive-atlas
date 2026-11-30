@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "id": "RR-091",
+  "sceneSha256": "3224159cc7377432e48375deadafd66497d0c4ce0028ef5e4e27e903c0f23e9f",
+  "mapSha256": "cb9f8e8f00a363f1f34546e9e1ddb50c64790d723363b6cc31f96cf38f10d39a",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-091",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "environment-input-RuleEnvironment-RR-091",
+        "pass": true,
+        "detail": "核对 XOSC 明示输入；不据此证明传感器或水/冰动力学效果"
+      },
+      {
+        "name": "light",
+        "pass": true,
+        "detail": "读取 SE_GetObjectLightState 原生返回值"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-091",
+    "passed": true,
+    "sceneSha256": "3224159cc7377432e48375deadafd66497d0c4ce0028ef5e4e27e903c0f23e9f",
+    "mapSha256": "cb9f8e8f00a363f1f34546e9e1ddb50c64790d723363b6cc31f96cf38f10d39a",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-091-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-091-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-091-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "夜间弯道子情况，交替使用远近光；不扩大为坡路、拱桥、人行横道等其他子情况",
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

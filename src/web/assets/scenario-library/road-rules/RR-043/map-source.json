@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m_signs",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m_signs.xodr",
+  "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+  "id": "RR-043",
+  "reason": "铁路道口单盏红灯亮，主车在停止线前停车",
+  "mapSha256": "f2d7a413bedfa10f2daeda8c5f673eec09d9676dde7718d1a467f343839a76ad",
+  "sceneSha256": "165671f2f5173b5716acfd575f8299b071db0b42c19c3e764456a8ec398a470c",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

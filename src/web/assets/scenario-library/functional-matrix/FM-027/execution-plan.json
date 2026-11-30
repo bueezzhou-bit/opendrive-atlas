@@ -1,0 +1,66 @@
+{
+  "id": "FM-027",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 0.13148942552206289,
+  "actors": [
+    {
+      "name": "RearObstacle",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {
+    "RuleState_gear": [
+      {
+        "time": 0,
+        "value": "drive"
+      },
+      {
+        "time": 7,
+        "value": "reverse-inhibited-local"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_gear": "参考挡位输入"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 0.13148942552206289,
+  "expectStationary": false,
+  "sceneSha256": "b442227257d858ac7cba51443e732d8c84868ac360490dd76bf5061200c7f722",
+  "mapSha256": "158768e66643dbe95eefe1388e40f523df7e6d1068ed6bf8eaa2727f654bf1f6",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 7,
+    "group": "掉头通行",
+    "title": "窄路后方障碍物下中止倒车",
+    "mode": "n-reject"
+  }
+}

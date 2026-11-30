@@ -1,0 +1,25 @@
+{
+  "id": "FC-031-001",
+  "passed": true,
+  "sceneSha256": "e1dd00cdd3a57fa47547075577e35fbd692829a3e87a69d9a7d14873e550ee03",
+  "mapSha256": "8fe0d42d21f5aafe6ff1102f5f363f64bbe7d5b86650ab3d64c42c25232a5a13",
+  "replaySha256": "462119a70d25b4049f90f9e13d6c4f51d50d0b0b07a766bfd3a220961ae98a87",
+  "moments": [
+    {
+      "time": 2,
+      "screenshot": "D:/Atlas-runtime/functional-capability-traffic-20261115/local-screenshots/FC-031-001-2.png"
+    },
+    {
+      "time": 4.5,
+      "screenshot": "D:/Atlas-runtime/functional-capability-traffic-20261115/local-screenshots/FC-031-001-4.5.png"
+    },
+    {
+      "time": 6,
+      "screenshot": "D:/Atlas-runtime/functional-capability-traffic-20261115/local-screenshots/FC-031-001-6.png"
+    },
+    {
+      "time": 32,
+      "screenshot": "D:/Atlas-runtime/functional-capability-traffic-20261115/local-screenshots/FC-031-001-32.png"
+    }
+  ]
+}

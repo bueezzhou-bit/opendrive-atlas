@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "id": "RR-027",
+  "sceneSha256": "d74ac8406fee31ae613baeed65c963a796a52fe7fc9aa995b37f6a436f70c89c",
+  "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-027",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "state",
+        "pass": true,
+        "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+      "报警为本地事件记录，未拨打电话、发送消息或连接真实报警平台。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [
+      {
+        "name": "RuleState_vehicleFault",
+        "type": "string",
+        "initialValue": "none",
+        "label": "车辆故障输入",
+        "kind": "local-state",
+        "externalInterfaceVerified": false
+      },
+      {
+        "name": "RuleState_policeReport",
+        "type": "string",
+        "initialValue": "none",
+        "label": "本地报警事件",
+        "kind": "local-event",
+        "externalInterfaceVerified": false
+      }
+    ],
+    "changes": [
+      {
+        "name": "RuleState_vehicleFault",
+        "value": "active",
+        "sourceValue": "active",
+        "event": "Input-vehicleFault-3",
+        "time": 3,
+        "conditionKnown": true
+      },
+      {
+        "name": "RuleState_policeReport",
+        "value": "sent-local",
+        "sourceValue": "sent-local",
+        "event": "Input-policeReport-3.1",
+        "time": 3.1,
+        "conditionKnown": true
+      }
+    ],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-027",
+    "passed": true,
+    "sceneSha256": "d74ac8406fee31ae613baeed65c963a796a52fe7fc9aa995b37f6a436f70c89c",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-027-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-027-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-027-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "车辆故障必要时迅速报警",
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "报警为本地事件记录，未拨打电话、发送消息或连接真实报警平台。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": true,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "RR-055",
+  "sourceType": "scenario",
+  "sourceId": "e6mini",
+  "sourceName": "e6mini.xodr",
+  "reason": "雾天子情况，能见度 30 m；不代表雨、雪、沙尘、冰雹等全部子情况",
+  "sourceSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+  "compatibility": [],
+  "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7",
+  "roadIds": [
+    "0"
+  ],
+  "laneIds": [
+    -2
+  ],
+  "routeLength": 119.99128797340086,
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "sceneSha256": "981413760dd736bf7aa5dc06bfa78879660f736cac506e937fcb74772bd1aeba",
+  "augmentation": "execution-plan.json"
+}

@@ -1,0 +1,180 @@
+{
+  "id": "RR-003",
+  "title": "按照交通警察指挥通行",
+  "originalTitle": "按照交通警察指挥通行",
+  "subject": "motor",
+  "category": "交通指挥与临时管制",
+  "subcategory": "交通警察现场指挥",
+  "outlineReference": "《法》第三十八条",
+  "lawIds": [
+    "law:38"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "条文对应通行要求；完整适用条件见原文",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "交通指挥与临时管制",
+    "交通警察现场指挥",
+    "按照交通警察指挥通行"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:12.遵守交通警察指挥:5",
+        "score": 0.467,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:12.遵守交通警察指挥:8",
+        "score": 0.4357,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:12.遵守交通警察指挥:7",
+        "score": 0.4357,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": [
+      {
+        "key": "book-2:Sheet1:64",
+        "score": 0.467,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:63",
+        "score": 0.467,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:62",
+        "score": 0.467,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ]
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "交警停止手势由本地状态轨道明确标示；未验证人体手势模型、感知识别和真实指挥接口。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "941958897b376ebc2a92c6c3750e1302832c3c9942b77fba1e7e8bf50c239113",
+    "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "signalReferences": [
+      "1"
+    ],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-003",
+      "sceneSha256": "941958897b376ebc2a92c6c3750e1302832c3c9942b77fba1e7e8bf50c239113",
+      "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+      "scope": "selected-reference-subcase",
+      "acceptance": "selected-case-validated",
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-003",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "controlled-head-1",
+            "pass": true,
+            "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+          },
+          {
+            "name": "signal-1",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "stop-before-line",
+            "pass": true,
+            "detail": "车头边界位于停止线前，末 2 s 静止；不是仅检查场景结束"
+          },
+          {
+            "name": "state",
+            "pass": true,
+            "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+          "交警停止手势由本地状态轨道明确标示；未验证人体手势模型、感知识别和真实指挥接口。"
+        ]
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [
+          {
+            "name": "RuleState_officerGesture",
+            "type": "string",
+            "initialValue": "stop",
+            "label": "交警指挥输入",
+            "kind": "local-state",
+            "externalInterfaceVerified": false
+          }
+        ],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "visual": {
+        "id": "RR-003",
+        "passed": true,
+        "sceneSha256": "941958897b376ebc2a92c6c3750e1302832c3c9942b77fba1e7e8bf50c239113",
+        "mapSha256": "f9a668c1b2b2c08164549b6e514743f4f106714bb0786daa8c9a3bae1f2d79a5",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-003-2.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-003-8.00.png",
+          "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-003-11.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          11.95
+        ]
+      },
+      "selectedCase": "信号灯为绿、交警给出停止指令，主车在停止线前等待",
+      "assumptions": [],
+      "limitations": [
+        "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+        "交警停止手势由本地状态轨道明确标示；未验证人体手势模型、感知识别和真实指挥接口。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": true,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  },
+  "scopeDecision": "用户确认采用可回放的本地状态与事件，验收模板输入和参考动作；真实接口单独保留未验证。状态及变化须写入 XOSC 并可解析。"
+}

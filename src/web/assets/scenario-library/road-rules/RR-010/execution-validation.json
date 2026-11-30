@@ -1,0 +1,60 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-010",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "facility-Atlas-急弯慢行",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "curvature",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "speed-limit",
+      "pass": true,
+      "detail": "按原生速度 m/s 换算 km/h 检查"
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "e8b29f3ae67ed6bab5fb59bcec7aca6b6586a8337ad191e2e1134a93d6bb5ec8",
+    "mapSha256": "a6b53a488616d60c34afd7cb24f7a6a7206489f8354a37b69b01273b2d2ccd34",
+    "planSha256": "8d7a607e2d1ed8694d61669f8c114c4aec19de5dd23edde3dd8de0a913ee4f7c"
+  },
+  "nativeEvidenceSha256": "eb10a3ce2da93f8a0acfbf55e4df8682cdcb23215ea10f211bf673f4203a18fe"
+}

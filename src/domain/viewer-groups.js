@@ -12,10 +12,10 @@ export function indexRoundabouts(roads){
  }return groups;
 }
 function source(xml,group){
- if(!group||!['junction','roundabout','template','selection'].includes(group.kind)||typeof group.id!=='string')throw Error('请选择路口或环岛');
+ if(!group||!['junction','roundabout','template','selection','map'].includes(group.kind)||typeof group.id!=='string')throw Error('请选择道路分组、路口或环岛');
  const entries=spans(xml,n=>n.path.length===2&&n.name==='road').map(span=>{const raw=xml.slice(span.start,span.end),node=parseXml(raw);return {span,raw,node,road:parseViewerRoad(node)};});
  const selected=new Set(group.roadIds||[]),available=new Set(entries.map(e=>e.road.id));if(group.kind==='selection'&&(!selected.size||[...selected].some(id=>!available.has(id))))throw Error('框选道路已变化，请重新框选');
- const members=entries.filter(e=>group.kind==='selection'?selected.has(e.road.id):group.kind==='junction'?e.road.junction===group.id:group.kind==='template'?e.road.templateId===group.id:e.road.roundaboutId===group.id);
+ const members=entries.filter(e=>group.kind==='selection'?selected.has(e.road.id):group.kind==='map'?e.road.mapGroupId===group.id:group.kind==='junction'?e.road.junction===group.id:group.kind==='template'?e.road.templateId===group.id:e.road.roundaboutId===group.id);
  if(!members.length)throw Error('未找到所选路口或环岛');return {entries,members};
 }
 export function groupMovePoints(xml,group){
@@ -26,12 +26,13 @@ export function groupMovePoints(xml,group){
  return {points,center,roadIds:members.map(e=>e.road.id)};
 }
 function patchAttributes(head,values){for(const [key,value]of Object.entries(values))head=head.replace(new RegExp(`(${key}\\s*=\\s*)["'][^"']*["']`),(_,prefix)=>`${prefix}"${value}"`);return head;}
-function rigid(raw,road,moved,angle,z,updateCenter=false){
+export function rigidRoadXml(raw,road,moved,angle,z,updateCenter=false,namespaces){
  const edits=[];
- for(const n of spans(raw,n=>n.name==='geometry'&&n.path.includes('planView')||n.name==='elevation'&&n.path.includes('elevationProfile')||updateCenter&&n.name==='userData'&&n.attributes.code==='atlas.roundabout.center')){
+ for(const n of spans(raw,n=>n.name==='geometry'&&n.path.includes('planView')||n.name==='elevation'&&n.path.includes('elevationProfile')||['positionInertial','cornerGlobal'].includes(n.name)||updateCenter&&n.name==='userData'&&n.attributes.code==='atlas.roundabout.center',{namespaces})){
   const head=raw.slice(n.start).match(/^<(?:[^>"']|"[^"]*"|'[^']*')*>/)[0];let values;
   if(n.name==='geometry'){const p=moved({x:Number(n.attributes.x),y:Number(n.attributes.y),z:0});values={x:p.x,y:p.y,hdg:Number(n.attributes.hdg)+angle};}
   else if(n.name==='elevation')values={a:Number(n.attributes.a)+z};
+  else if(['positionInertial','cornerGlobal'].includes(n.name)){const p=moved({x:Number(n.attributes.x),y:Number(n.attributes.y),z:Number(n.attributes.z??0)});values={x:p.x,y:p.y,...(n.attributes.z!==undefined?{z:p.z}:{}),...(n.attributes.hdg!==undefined?{hdg:Number(n.attributes.hdg)+angle}:{})};}
   else{const [x,y,h]=n.attributes.value.split(',').map(Number),p=moved({x,y,z:h});values={value:[p.x,p.y,p.z].join(',')};}
   edits.push({start:n.start,end:n.start+head.length,text:patchAttributes(head,values)});
  }
@@ -63,13 +64,13 @@ export function moveViewerGroup(xml,group,transform={}){
  const queue=[...ids].flatMap(id=>[key(id,'start'),key(id,'end')]),visited=new Set(),external=new Map();
  while(queue.length){const k=queue.pop();if(visited.has(k))continue;visited.add(k);if(invalid.has(k)||unresolved.has(k)&&!graph.has(k))throw Error('连接端点关系缺失或不明确，无法安全整体移动：'+k);const [id,end]=JSON.parse(k);if(!ids.has(id)){if(!external.has(id))external.set(id,new Set());external.get(id).add(end);}for(const next of graph.get(k)||[])queue.push(next);}
  let result=xml;
- for(const e of members.slice().sort((a,b)=>b.span.start-a.span.start))result=result.slice(0,e.span.start)+rigid(e.raw,e.road,moved,angle,z,group.kind==='roundabout')+result.slice(e.span.end);
- for(const [id,ends]of external){const {road,raw}=lookup.get(id);if(ends.size===2){const span=spans(result,n=>n.path.length===2&&n.name==='road'&&n.attributes.id===id)[0];result=result.slice(0,span.start)+rigid(raw,road,moved,angle,z)+result.slice(span.end);continue;}
+ for(const e of members.slice().sort((a,b)=>b.span.start-a.span.start))result=result.slice(0,e.span.start)+rigidRoadXml(e.raw,e.road,moved,angle,z,true)+result.slice(e.span.end);
+ for(const [id,ends]of external){const {road,raw}=lookup.get(id);if(ends.size===2){const span=spans(result,n=>n.path.length===2&&n.name==='road'&&n.attributes.id===id)[0];result=result.slice(0,span.start)+rigidRoadXml(raw,road,moved,angle,z)+result.slice(span.end);continue;}
   const start=ends.has('start'),zone=Math.min(blendLength,road.length/3),smooth=t=>t*t*(3-2*t);
   const stations=[...new Set([...Array.from({length:33},(_,i)=>road.length*i/32),zone/3,zone*2/3,zone,road.length-zone,road.length-zone*2/3,road.length-zone/3])].sort((a,b)=>a-b).filter((v,i,all)=>i===0||v-all[i-1]>.2);
   if(stations.at(-1)!==road.length)stations[stations.length-1]=road.length;
   const points=stations.map(t=>{const p=pointOnRoad(road,t),old={x:p.x,y:p.y,z:profileValue(road.elevation,t)},q=moved(old),weight=1-smooth(Math.min(1,(start?t:road.length-t)/zone));return Object.fromEntries(['x','y','z'].map(k=>[k,old[k]+(q[k]-old[k])*weight]));});
   result=editSingleRoadShape(result,id,points,[start?angle:0,start?0:angle]).xml;
  }
- const affected=[...ids,...external.keys()];return {xml:result,id:group.id,optimized:true,affected,catalog:affected.map(id=>({id,name:lookup.get(id).road.name,templateId:lookup.get(id).road.templateId,templateName:lookup.get(id).road.templateName})),report:[`整体移动${group.kind==='roundabout'?'环岛':group.kind==='template'?'模板':group.kind==='selection'?'框选道路':'路口'} ${group.id}：${ids.size} 条组内道路，联动 ${external.size} 条外部道路；X ${x} m，Y ${y} m，Z ${z} m，旋转 ${rotation}°。`,'组内几何刚性移动，原道路/车道/junction 连接保留；外部道路在接缝附近过渡，请复核大位移后的线形。']};
+ const affected=[...ids,...external.keys()];return {xml:result,id:group.id,optimized:true,affected,catalog:affected.map(id=>({id,name:lookup.get(id).road.name,templateId:lookup.get(id).road.templateId,templateName:lookup.get(id).road.templateName})),report:[`整体移动${group.kind==='map'?'地图分组':group.kind==='roundabout'?'环岛':group.kind==='template'?'模板':group.kind==='selection'?'框选道路':'路口'} ${group.id}：${ids.size} 条组内道路，联动 ${external.size} 条外部道路；X ${x} m，Y ${y} m，Z ${z} m，旋转 ${rotation}°。`,'组内几何刚性移动，原道路/车道/junction 连接保留；外部道路在接缝附近过渡，请复核大位移后的线形。']};
 }

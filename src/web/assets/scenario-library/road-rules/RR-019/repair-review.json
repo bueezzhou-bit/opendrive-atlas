@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "id": "RR-019",
+  "sceneSha256": "7dabcfb22ea4ce29b929ca4f362e19eb32dd59f2ffb2b315c0a4a3710294b122",
+  "mapSha256": "76f88072278e08739a69ff4549c1da52cb61f809205d84693ccaeda967f3d7f2",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-019",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "movement",
+        "pass": true,
+        "detail": "使用实际 XYZ 样本对照连接段 20%/50%/80% 的车道几何、出口道路和首尾航向；交叠段保留内核最近道路编号，不伪改为设计连接段"
+      },
+      {
+        "name": "facility-Atlas-direction-arrow",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "lane-choice",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "no-dynamic-signals",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "7dabcfb22ea4ce29b929ca4f362e19eb32dd59f2ffb2b315c0a4a3710294b122",
+      "mapSha256": "76f88072278e08739a69ff4549c1da52cb61f809205d84693ccaeda967f3d7f2",
+      "planSha256": "2fe30b7b0322a765f01dc9722f161e29aa799b96b67574ea63293f9363352f88"
+    },
+    "nativeEvidenceSha256": "b44b0406f738d322175351b1d5ba644c6f26a309c185a4bd9594b2785e35d723"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [],
+  "visual": {
+    "id": "RR-019",
+    "passed": true,
+    "sceneSha256": "7dabcfb22ea4ce29b929ca4f362e19eb32dd59f2ffb2b315c0a4a3710294b122",
+    "mapSha256": "76f88072278e08739a69ff4549c1da52cb61f809205d84693ccaeda967f3d7f2",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-019-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-019-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-019-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-019-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "实际直行子情况；按照交通标线通过路口",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-270-05",
+  "requirementId": "RTC-2025007785-C-270",
+  "templateId": "rule-RR-104",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 47,
+    "printedPage": 43,
+    "table": "C.1",
+    "row": 10,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十四条",
+    "legalTextFragment": "机动车通过施工作业路段时，应当注意警示标志，减速行驶。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.95
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "通过施工作业路段",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-270/cases/05.xosc",
+  "map": "road-rules/RR-104/map.xodr",
+  "catalogs": [
+    "road-rules/RR-104/RuleActors.xosc"
+  ],
+  "sceneSha256": "ee8eb49fd044afd0764088412bc3351b4df353cf8fdf37a556b631dbea5af68a",
+  "mapSha256": "f1fa3ac45651f4f9c8413c987ce260de0e1d6f2892d3b04b831eaaf72869eb38",
+  "duration": 23
+}

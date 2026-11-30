@@ -1,0 +1,119 @@
+{
+  "id": "RR-019",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "按照交通标线通过路口",
+  "duration": 20,
+  "source": {
+    "sourceId": "fabriksgatan_traffic_lights",
+    "sourceType": "scenario",
+    "sourceName": "fabriksgatan_traffic_lights.xodr",
+    "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+  },
+  "originalSceneSha256": "1ce98c0e97ec4fe66e6e5611b7028cb6dcb8f4e92db2938a68fa868d263e3050",
+  "facilities": [
+    {
+      "kind": "direction-arrow",
+      "points": [
+        [
+          6.311310579471523,
+          0,
+          7.255772511960236
+        ],
+        [
+          8.48799097188683,
+          0,
+          6.936300339033173
+        ],
+        [
+          8.538816090307044,
+          0,
+          7.2825904014628815
+        ],
+        [
+          10.247129099345239,
+          0,
+          6.526503988973623
+        ],
+        [
+          8.393601466249288,
+          0,
+          6.293190223092287
+        ],
+        [
+          8.444426584669504,
+          0,
+          6.639480285521994
+        ],
+        [
+          6.267746192254196,
+          0,
+          6.958952458449058
+        ]
+      ]
+    },
+    {
+      "kind": "label",
+      "position": [
+        8.26832874260405,
+        0,
+        6.816933237089135
+      ],
+      "label": "direction-arrow"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "movement",
+      "connectorId": "12",
+      "turn": "straight",
+      "complete": true
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-direction-arrow",
+      "facility": "direction-arrow"
+    },
+    {
+      "kind": "lane-choice",
+      "roadId": "3",
+      "laneId": -1,
+      "untilS": 114.15949070763557
+    },
+    {
+      "kind": "no-dynamic-signals"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "3",
+    "12",
+    "1"
+  ],
+  "routeLaneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "selectedCase": "实际直行子情况；按照交通标线通过路口",
+  "sceneSha256": "7dabcfb22ea4ce29b929ca4f362e19eb32dd59f2ffb2b315c0a4a3710294b122",
+  "mapSha256": "76f88072278e08739a69ff4549c1da52cb61f809205d84693ccaeda967f3d7f2"
+}

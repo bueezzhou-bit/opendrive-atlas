@@ -1,0 +1,42 @@
+{
+  "id": "FM-032",
+  "title": "施工封闭与借道绕行",
+  "unitId": "fu-20260524-014",
+  "mode": "work-bypass",
+  "contexts": [
+    "作业区通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "returns-to-original-lane-after-bypass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "5b415050cb430587db489e5237a23b125e79582f8482a11aaaf9527fa4c279da",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "4a91c015a93dfcf9c3985dfa2ad4c52fd3fdb766a508c507612fc9b6bab216c4",
+  "replaySha256": "6255973571f69021ab431295acf6cf3adc12daa70095edea84e20ec50e739824",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

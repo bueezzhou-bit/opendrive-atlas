@@ -1,0 +1,42 @@
+{
+  "id": "FM-112",
+  "title": "接管确认后移交",
+  "unitId": "fu-20260524-034",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "takeover-result-has-local-follow-up",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "f855c845f1882bc31893ef521989f19133204c1c5e3711b8a53733d7c24a3a4b",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "60a5697568e18c6e8488c603617d68d91339746e720f21fe0a0513e6c24f1bc7",
+  "replaySha256": "9a8b281c93a88b2f67ea35a794c03415946eec34a50d8471466732dced61f943",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

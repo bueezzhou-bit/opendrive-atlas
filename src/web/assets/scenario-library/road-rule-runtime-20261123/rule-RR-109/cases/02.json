@@ -1,0 +1,111 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-109-02",
+  "requirementId": "RTC-LEGACY-RR-109",
+  "templateId": "rule-RR-109",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "06d41c35c388d3b58cc34fac71d940e5b62c0305fdb618ceaf60bb6660ebadf8",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-109",
+    "legalTextFragment": "划分机动车道、非机动车道的，在最右侧机动车道通行；没有划分的，在道路中间通行"
+  },
+  "title": "无人配送车右侧车道通行与边界保持",
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-109/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-109/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-109/RuleActors.xosc"
+  ],
+  "sceneSha256": "09d5ec31477c51365f726b4090790803606887e2bc27dd9a1dc014b9e30fbd50",
+  "mapSha256": "5366475ea27089b46bfa4de3b666a211f77a2745e0293f94e3fe0355f1bcebf4",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-109",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-109",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "无人配送车右侧车道通行与边界保持",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "5a9d14d941356c03dc3428f5d85e6f6564ca2f876ee774da3c47e76c37a3b912",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          40,
+          0,
+          5
+        ],
+        "label": "配送车最右侧机动车道"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "keep-lane",
+        "laneId": -2
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-配送车最右侧机动车道",
+        "facility": "配送车最右侧机动车道"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [
+      "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -2
+    ],
+    "selectedCase": "无人配送车右侧车道通行与边界保持：分道通行（原则上在最右侧机动车道行驶；不得占用非机动车道和人行道通行）",
+    "thresholdPending": true,
+    "sceneSha256": "06d41c35c388d3b58cc34fac71d940e5b62c0305fdb618ceaf60bb6660ebadf8",
+    "mapSha256": "5366475ea27089b46bfa4de3b666a211f77a2745e0293f94e3fe0355f1bcebf4",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "09d5ec31477c51365f726b4090790803606887e2bc27dd9a1dc014b9e30fbd50",
+    "mapSha256": "5366475ea27089b46bfa4de3b666a211f77a2745e0293f94e3fe0355f1bcebf4",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-LEGACY-RR-055",
+  "templateId": "rule-RR-055",
+  "title": "多种天气近距离可见条件下行驶",
+  "category": "速度控制与特殊路况",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "981413760dd736bf7aa5dc06bfa78879660f736cac506e937fcb74772bd1aeba",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-055",
+    "legalTextFragment": "《条例》第四十六条"
+  },
+  "sourceRequirement": "遇雾、雨、雪、沙尘、冰雹且能见度在50米以内",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-LEGACY-RR-055-01",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-02",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-03",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-04",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-05",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-06",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-07",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-08",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-09",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-LEGACY-RR-055-10",
+      "file": "road-rule-runtime-20261123/rule-RR-055/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "scenario": "road-rule-runtime-20261123/rule-RR-055/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

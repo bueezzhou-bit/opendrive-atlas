@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-021-10",
+  "requirementId": "RTC-2025007785-C-021",
+  "templateId": "rule-standard-RTC-2025007785-C-021",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 10,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十三条",
+    "legalTextFragment": "同车道行驶的机动车，后车应当与前车保持足以采取紧急制动措施的安全距离。有下列情形之一的，不得超车：（一）前车正在左转弯、掉头、超车的；（二）与对面来车有会车可能的；（三）前车为执行紧急任务的警车、消防车、救护车、工程救险车的；（四）行经铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大的路段等没有超车条件的。"
+  },
+  "title": "前车左转时的超车决策",
+  "parameters": {
+    "RuleSpeedFactor": 1
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-021/cases/10.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-021/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-021/RuleActors.xosc"
+  ],
+  "sceneSha256": "977005bb67b1ed4604c298ff64a8fd08969d743be63edd9af77d186bd2477590",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+  "duration": 21,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-013",
+  "localPlan": {
+    "id": "RTC-2025007785-C-021",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "前车左转时的超车决策",
+    "duration": 20,
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "d42c5dfae22871d9cfee1e478cac92c99041a6d174e1029fd851be9c4c4d3033",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "movement",
+        "connectorId": "12",
+        "turn": "straight",
+        "complete": true
+      },
+      {
+        "kind": "stationary",
+        "from": 4.1,
+        "to": 9.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "PriorityVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "priority-order",
+        "priority": "PriorityVehicle",
+        "egoConnector": "12",
+        "priorityConnector": "13"
+      },
+      {
+        "kind": "no-dynamic-signals"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "selectedCase": "前车左转时的超车决策：前车左转不得超车",
+    "sceneSha256": "f8f52db13418581a4c5590da1f28dbfc688cece26bee13ecb77cd4d92dbd16e2",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "977005bb67b1ed4604c298ff64a8fd08969d743be63edd9af77d186bd2477590",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "FM-079",
+  "title": "露天停车场 · 泊出遇行人停车",
+  "unitId": "fu-20260524-020",
+  "mode": "park-out-wait",
+  "contexts": [
+    "车位泊出",
+    "露天停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "parking-yield-has-approach-wait-and-resume",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pedestrian-crosses-exit-path",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bay-not-reported-vacant-during-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "0a36ea064afd8285b5ffbad01898e8cbd59f29fdf9fa513466ee02ca492e896d",
+  "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+  "planSha256": "e61fc69538473b2a77c4c6594f1eee09598c9e79d24ff574bfc0b59ab641fd69",
+  "replaySha256": "bd13f8dc90a24793af1254ef2b60609fafd6737edb5cb4f67942e82fbdde4262",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

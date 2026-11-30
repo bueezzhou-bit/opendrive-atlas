@@ -1,0 +1,79 @@
+{
+  "id": "RR-070",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "进入环形路口",
+  "duration": 20,
+  "source": {
+    "sourceId": "circle_300m",
+    "sourceType": "scenario",
+    "sourceName": "circle_300m.xodr",
+    "sourceSha256": "d47d29762bfc07401eb74513b1555ce46a7d0686a623d9972ac03129b9d36925"
+  },
+  "originalSceneSha256": "b930d43a1881e1d4bdd25c5f07b6d202e892ef42192019643a4f6d823e5aea9d",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        42.67280109266067,
+        0,
+        -79.74287812898085
+      ],
+      "label": "环岛入口让行"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "stationary",
+      "from": 3.1,
+      "to": 9.9
+    },
+    {
+      "kind": "actor-gap",
+      "actor": "CirculatingVehicle",
+      "minimum": 0.3
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-环岛入口让行",
+      "facility": "环岛入口让行"
+    },
+    {
+      "kind": "roundabout-entry"
+    },
+    {
+      "kind": "lane-type",
+      "laneId": -2,
+      "type": "entry"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+    "沿内置闭合环道增加局部入口车道，非完整城市环岛测绘复刻。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "在内置闭合环道外侧入口车道等待，已在环道内车辆先通过后再汇入；入口段为工程补建。",
+  "sceneSha256": "d684e701519c2c151a11a1ed349d5402d7dedaa5d60f3a679897e1e6bbe96931",
+  "mapSha256": "04447debcf42ebf716f3bdc9d3987effe3d1dcf32fcb2b0b7e7be1442dc6c302"
+}

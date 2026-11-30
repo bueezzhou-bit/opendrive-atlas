@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "id": "RR-093",
+  "sceneSha256": "bb7fd584727d8274a73d31e0b8c7b5a9cc950960b322cf999fc332dbb24afbe2",
+  "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-093",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "state",
+        "pass": true,
+        "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+      },
+      {
+        "name": "stationary",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "facility-Atlas-紧急情况",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+      "紧急鸣笛以本地命令记录，未验收真实声音接口。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "bb7fd584727d8274a73d31e0b8c7b5a9cc950960b322cf999fc332dbb24afbe2",
+      "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+      "planSha256": "796f403a41129990d96a546b4c0390b0bb83dcd6e9d99e5a3543a1ce7f98bacb"
+    },
+    "nativeEvidenceSha256": "08bc4fbc978cd1f322b54357d035ae9000468f9211ed48b1f7b9c2d5021630f6"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [
+      {
+        "name": "RuleState_emergency",
+        "type": "string",
+        "initialValue": "inactive",
+        "label": "RuleState_emergency",
+        "kind": "local-state",
+        "externalInterfaceVerified": false
+      },
+      {
+        "name": "RuleState_hornCommand",
+        "type": "string",
+        "initialValue": "off",
+        "label": "鸣笛命令",
+        "kind": "local-state",
+        "externalInterfaceVerified": false
+      }
+    ],
+    "changes": [
+      {
+        "name": "RuleState_emergency",
+        "value": "active",
+        "sourceValue": "active",
+        "event": "Input-emergency-2",
+        "time": 2,
+        "conditionKnown": true
+      },
+      {
+        "name": "RuleState_hornCommand",
+        "value": "on",
+        "sourceValue": "on",
+        "event": "Input-hornCommand-2",
+        "time": 2,
+        "conditionKnown": true
+      },
+      {
+        "name": "RuleState_hornCommand",
+        "value": "off",
+        "sourceValue": "off",
+        "event": "Input-hornCommand-3",
+        "time": 3,
+        "conditionKnown": true
+      }
+    ],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [],
+  "visual": {
+    "id": "RR-093",
+    "passed": true,
+    "sceneSha256": "bb7fd584727d8274a73d31e0b8c7b5a9cc950960b322cf999fc332dbb24afbe2",
+    "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-093-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-093-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-093-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-093-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "行驶遇有紧急情况",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "紧急鸣笛以本地命令记录，未验收真实声音接口。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": true,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

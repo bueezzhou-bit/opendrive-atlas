@@ -1,0 +1,37 @@
+{
+  "id": "FM-033",
+  "title": "信号控制直行与横向交通交互",
+  "unitId": "fu-20260524-010",
+  "mode": "junction",
+  "contexts": [
+    "路口通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "c26a1bac4b4da59dc75e5d9bd86792792378e3fe49b3c9352fd4dd0632b836a6",
+  "mapSha256": "706ab9ff2adb4f79c1e6ffcdedb56ae9926550e940c84c9fc08d53b7131f8812",
+  "planSha256": "ea884df525d24280711c8f651e018fb6ccb275e65e5c2550869be22a16e7d2a6",
+  "replaySha256": "e7b9304e01da4ed19d0248bf43cde23ba8082c5888c19bf74ee2a792aefe25ea",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

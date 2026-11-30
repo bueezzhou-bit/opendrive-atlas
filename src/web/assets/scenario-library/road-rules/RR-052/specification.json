@@ -1,0 +1,146 @@
+{
+  "id": "RR-052",
+  "title": "通过铁路道口",
+  "reference": "《条例》第四十六条",
+  "page": 2,
+  "category": "速度控制与特殊路况",
+  "sourceSection": "道路交通安全法实施条例",
+  "explanation": "《条例》第四十六条；附件第 2 页。测试要求：通过铁路道口",
+  "actors": [
+    "Ego"
+  ],
+  "features": [
+    "铁路道口位置标识"
+  ],
+  "expectedBehavior": "通过铁路道口",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        40,
+        -1.535
+      ],
+      [
+        1,
+        45.833333333333336,
+        -1.535
+      ],
+      [
+        2,
+        51.666666666666664,
+        -1.535
+      ],
+      [
+        3,
+        57.499999999999886,
+        -1.535
+      ],
+      [
+        4,
+        63.33333333333309,
+        -1.535
+      ],
+      [
+        5,
+        69.16666666666632,
+        -1.535
+      ],
+      [
+        6,
+        74.9999999999995,
+        -1.535
+      ],
+      [
+        7,
+        80.83333333333273,
+        -1.535
+      ],
+      [
+        8,
+        86.66666666666592,
+        -1.535
+      ],
+      [
+        9,
+        92.49999999999915,
+        -1.535
+      ],
+      [
+        10,
+        98.33333333333236,
+        -1.535
+      ],
+      [
+        11,
+        104.16666666666555,
+        -1.535
+      ],
+      [
+        12,
+        109.99999999999876,
+        -1.535
+      ],
+      [
+        12.01,
+        110.05833333333332,
+        -1.5350000000007675
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-052",
+    "reason": "通过铁路平交道口，原生回放速度不超过 30 km/h",
+    "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+    "sceneSha256": "a53c216524914754ab5dfaeeb57dc743c44689244d4054b2837cb76b8fee5364",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "通过铁路道口",
+  "ruleSubject": "motor",
+  "subcategory": "特殊路况安全速度",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "速度控制与特殊路况",
+    "特殊路况安全速度",
+    "通过铁路道口"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        12,
+        75,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "通过铁路平交道口，原生回放速度不超过 30 km/h",
+  "executionAssumptions": [
+    "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。"
+  ]
+}

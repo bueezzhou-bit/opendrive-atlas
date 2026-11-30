@@ -1,0 +1,240 @@
+{
+  "id": "FM-064-danger-008",
+  "templateId": "functional-matrix-fm-064",
+  "requirementId": "FM-064",
+  "title": "人工收费停车缴费后通行",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-064/scene.xosc",
+    "originalSceneSha256": "9277c3a4599cf67b2f991541c7c6cad22c143d49e53571e50a746229552f20e6",
+    "originalMapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13"
+  },
+  "scenario": "functional-review-20261124/2e2bbfce1095/cases/FM-064-danger-008.xosc",
+  "map": "functional-review-20261124/2e2bbfce1095/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/2e2bbfce1095/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "02b224132400857c9b40f1c7a397cdc0da6da97def50c34c3ad9b40e03481e59",
+  "mapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "103.8",
+    "StudyArrival": "32",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 103.8,
+    "parameter:StudyArrival": 32,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-064-danger",
+    "index": 8,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "7a7da8d142b74077",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 40,
+  "localPlan": {
+    "id": "FM-064",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 30.000000000000085,
+    "actors": [
+      {
+        "name": "GateArm",
+        "kind": "gate"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [
+      {
+        "signalId": "GateSignal",
+        "roadId": "1",
+        "laneId": -1,
+        "stopS": 115,
+        "kind": "round",
+        "position": [
+          115,
+          0,
+          1.75
+        ],
+        "initial": "on;off;off",
+        "change": [
+          12,
+          "off;off;on"
+        ]
+      }
+    ],
+    "facilities": [],
+    "localStates": {
+      "RuleState_payment": [
+        {
+          "time": 0,
+          "value": "pending"
+        },
+        {
+          "time": 10,
+          "value": "accepted-local"
+        }
+      ],
+      "RuleState_gate": [
+        {
+          "time": 0,
+          "value": "closed"
+        },
+        {
+          "time": 12,
+          "value": "open"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_payment": "闸机凭证输入",
+      "RuleState_gate": "闸机状态"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+    ],
+    "referenceSpeedKmh": 30.000000000000085,
+    "expectStationary": false,
+    "sceneSha256": "9277c3a4599cf67b2f991541c7c6cad22c143d49e53571e50a746229552f20e6",
+    "mapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 18,
+      "group": "收费站通行",
+      "title": "人工收费停车缴费后通行",
+      "mode": "gate-pay"
+    },
+    "gateMotionCorrection": {
+      "method": "visibility-proxy",
+      "releaseSeconds": 12,
+      "mechanicalActuatorModel": false,
+      "reason": "Remove 12m/0.1s lateral teleport; preserve the original local gate-open timing and Ego actions"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-064",
+    "id": "FM-064",
+    "sourceSceneSha256": "da41df4f5fb538549379d258f9b0d3aa0d646f77ebe0570e1e629705423aaf5e",
+    "sourceMapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-064",
+      "title": "人工收费停车缴费后通行",
+      "source": {
+        "scenario": "functional-matrix/FM-064/scene.xosc",
+        "originalSceneSha256": "9277c3a4599cf67b2f991541c7c6cad22c143d49e53571e50a746229552f20e6",
+        "originalMapSha256": "c5ec39b6bb8373c10818943d3668cc31256a25efe2e3363bf6d0e497e20a4e13"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 32,
+      "roadId": "1",
+      "s": 218.33333333333331,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

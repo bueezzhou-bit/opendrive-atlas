@@ -1,0 +1,38 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-249-05",
+  "requirementId": "RTC-2025007785-C-249",
+  "templateId": "rule-standard-RTC-2025007785-C-249",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 1,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第七十八条",
+    "legalTextFragment": "时80公里。同方向有2条车道的，左侧车道的最低车速为每小时100公里；同方向有3条以上车道的，最左侧车道的最低车速为每小时110公里，中间车道的最低车速为每小时90公里。道路限速标志标明的车速与上述车道行驶车速的规定不一致的，按照道路限速标志标明的车速行驶。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 18,
+    "observationSeconds": 24,
+    "triggerDelaySeconds": 1.8,
+    "engineeringLeadGapM": 68,
+    "engineeringRelativeSpeedKmh": -1,
+    "engineeringRestrictionBoundaryDistanceM": 55
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "高速公路同向3条及以上车道，在最中间车道行驶；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "前车、相邻车辆和道路通行条件",
+    "指定标志标线、车道用途及适用范围"
+  ]
+}

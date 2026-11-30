@@ -1,0 +1,42 @@
+{
+  "id": "FM-029",
+  "title": "前方封闭跨车道绕行",
+  "unitId": "fu-20260524-009",
+  "mode": "work-bypass",
+  "contexts": [
+    "障碍物避让"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "returns-to-original-lane-after-bypass",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "79cb29cce298056c90b2c68983b155431fd2e750257a7dc33579927aa00cdb0b",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "39112f09e4d7ad1db3355180e292c1bcba3c170d46fb33600c24eb1ddb1cc9ff",
+  "replaySha256": "9f427a02326f6f9dcbdee81917f9976ef3a61e2ef319f3e8f954dabc65c89559",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

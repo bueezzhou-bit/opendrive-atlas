@@ -1,0 +1,155 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-059-06",
+  "requirementId": "RTC-2025007785-C-059",
+  "templateId": "rule-standard-RTC-2025007785-C-059",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 35,
+    "printedPage": 31,
+    "table": "C.1",
+    "row": 4,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十八条",
+    "legalTextFragment": "并应当依照公路法的规定执行。机动车载运爆炸物品、易燃易爆化学物品以及剧毒、放射性等危险物品，应当经公安机关批准后，按指定的时间、路线、速度行驶，悬挂警示标志并采取必要的安全措施。"
+  },
+  "title": "危险品运输指定路线与时段行驶",
+  "parameters": {
+    "RuleSpeedFactor": 0.96,
+    "EngineeringRatedLoadKg": 1000,
+    "EngineeringActualLoadKg": 600
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-059/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-059/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-059/RuleActors.xosc"
+  ],
+  "sceneSha256": "76af2a269b45163595c2d08ff6ccc977c7bc629b8ef0a81b382ce1a0111f3f81",
+  "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-094",
+  "localPlan": {
+    "id": "RTC-2025007785-C-059",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "危险品运输指定路线与时段行驶",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "3684c05adb0a0f37a8ca22dbf5ff3684bf02d0855f7758797721f069f20d7ee7",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_loadKg": [
+        {
+          "time": 0,
+          "value": "600"
+        }
+      ],
+      "RuleState_ratedLoadKg": [
+        {
+          "time": 0,
+          "value": "1000"
+        }
+      ],
+      "RuleState_transportPermit": [
+        {
+          "time": 0,
+          "value": "confirmed-local"
+        }
+      ],
+      "RuleState_authorizedRoute": [
+        {
+          "time": 0,
+          "value": "present-local"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "危险品运输指定路线与时段行驶",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "local-interlock-hold-and-release",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "selectedCase": "危险品运输指定路线与时段行驶：运载危险物品按指定的时间、路线、速度行驶",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_loadKg": "模拟载质量kg",
+      "RuleState_ratedLoadKg": "工程核定值kg",
+      "RuleState_transportPermit": "本地通行许可",
+      "RuleState_authorizedRoute": "模拟指定时段路线"
+    },
+    "localModel": true,
+    "cargoKind": "authorizedRoute",
+    "cargoPlacard": false,
+    "modelExpectation": {
+      "gate": true,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.96,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 600
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "76af2a269b45163595c2d08ff6ccc977c7bc629b8ef0a81b382ce1a0111f3f81",
+    "mapSha256": "a5b04e61cfc751ffc247842e5fa599bbb54ebf74b5a44bfc2ab473e212e77de3",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

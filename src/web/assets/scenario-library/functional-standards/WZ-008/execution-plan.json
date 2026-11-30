@@ -1,0 +1,408 @@
+{
+  "id": "WZ-008",
+  "scope": "draft-standard-reference-subcase",
+  "source": {
+    "file": "straight_500m.xodr",
+    "sha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 20,
+  "targetSpeedKmh": 20,
+  "facilities": [
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          72.8,
+          0,
+          -2.3499999999999996
+        ],
+        [
+          73.2,
+          0,
+          -2.3499999999999996
+        ],
+        [
+          73.2,
+          0,
+          -2.75
+        ],
+        [
+          72.8,
+          0,
+          -2.75
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          74.8,
+          0,
+          -2.15
+        ],
+        [
+          75.2,
+          0,
+          -2.15
+        ],
+        [
+          75.2,
+          0,
+          -2.5500000000000003
+        ],
+        [
+          74.8,
+          0,
+          -2.5500000000000003
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          76.8,
+          0,
+          -1.95
+        ],
+        [
+          77.2,
+          0,
+          -1.95
+        ],
+        [
+          77.2,
+          0,
+          -2.35
+        ],
+        [
+          76.8,
+          0,
+          -2.35
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          78.8,
+          0,
+          -1.75
+        ],
+        [
+          79.2,
+          0,
+          -1.75
+        ],
+        [
+          79.2,
+          0,
+          -2.15
+        ],
+        [
+          78.8,
+          0,
+          -2.15
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          80.8,
+          0,
+          -1.55
+        ],
+        [
+          81.2,
+          0,
+          -1.55
+        ],
+        [
+          81.2,
+          0,
+          -1.95
+        ],
+        [
+          80.8,
+          0,
+          -1.95
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          82.8,
+          0,
+          -1.55
+        ],
+        [
+          83.2,
+          0,
+          -1.55
+        ],
+        [
+          83.2,
+          0,
+          -1.95
+        ],
+        [
+          82.8,
+          0,
+          -1.95
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          84.8,
+          0,
+          -1.55
+        ],
+        [
+          85.2,
+          0,
+          -1.55
+        ],
+        [
+          85.2,
+          0,
+          -1.95
+        ],
+        [
+          84.8,
+          0,
+          -1.95
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          86.8,
+          0,
+          -1.55
+        ],
+        [
+          87.2,
+          0,
+          -1.55
+        ],
+        [
+          87.2,
+          0,
+          -1.95
+        ],
+        [
+          86.8,
+          0,
+          -1.95
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          88.8,
+          0,
+          -1.55
+        ],
+        [
+          89.2,
+          0,
+          -1.55
+        ],
+        [
+          89.2,
+          0,
+          -1.95
+        ],
+        [
+          88.8,
+          0,
+          -1.95
+        ]
+      ],
+      "label": "TrafficCone"
+    },
+    {
+      "kind": "construction-zone",
+      "points": [
+        [
+          82.5,
+          0,
+          -0.5
+        ],
+        [
+          97.5,
+          0,
+          -0.5
+        ],
+        [
+          97.5,
+          0,
+          -3
+        ],
+        [
+          82.5,
+          0,
+          -3
+        ]
+      ],
+      "label": "ConstructionArea"
+    },
+    {
+      "kind": "label",
+      "position": [
+        50,
+        0,
+        4.5
+      ],
+      "label": "WorkZoneWarning"
+    }
+  ],
+  "environments": [
+    {
+      "id": "BaselineDayDry",
+      "time": 0,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry",
+      "night": false
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "parameters": [
+    {
+      "id": "P01",
+      "sourceOrdinal": "1",
+      "name": "路面状况",
+      "raw": "干燥、湿滑",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "干燥",
+        "湿滑"
+      ],
+      "binding": "Source_P01",
+      "selected": "干燥",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P02",
+      "sourceOrdinal": "2",
+      "name": "目标车辆初始速度（v0VT）",
+      "raw": "20 km/h～60 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 20,
+      "max": 60,
+      "binding": "TargetSpeed",
+      "selected": 20,
+      "bindingScope": "trajectory-timing"
+    },
+    {
+      "id": "P03",
+      "sourceOrdinal": "3",
+      "name": "目标车辆类型",
+      "raw": "乘用车、客车、货车、摩托车、自行车、电动自行车、三轮车",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "乘用车",
+        "客车",
+        "货车",
+        "摩托车",
+        "自行车",
+        "电动自行车",
+        "三轮车"
+      ],
+      "binding": "Source_P03",
+      "selected": "乘用车",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P04",
+      "sourceOrdinal": "4",
+      "name": "天气",
+      "raw": "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）",
+      "unit": null,
+      "type": "source-expression",
+      "binding": "Source_P04",
+      "selected": "晴朗",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P05",
+      "sourceOrdinal": "5",
+      "name": "光照",
+      "raw": "白天、有路灯、车灯照明",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "白天",
+        "有路灯",
+        "车灯照明"
+      ],
+      "binding": "Source_P05",
+      "selected": "白天",
+      "bindingScope": "source-domain-retained"
+    },
+    {
+      "id": "P06",
+      "sourceOrdinal": "6",
+      "name": "试验车辆初始速度（v0VUT）",
+      "raw": "20 km/h～60 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 20,
+      "max": 60,
+      "binding": "EgoSpeed",
+      "selected": 20,
+      "bindingScope": "trajectory-timing"
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "limitations": [
+    "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+    "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+    "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+  ],
+  "assumptions": [
+    "仅在派生地图中规范化元素顺序并移除中心线车道的第三方渲染 userData；内置来源地图原文件保留。"
+  ],
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    },
+    {
+      "name": "Target",
+      "kind": "car"
+    }
+  ],
+  "sceneSha256": "11cf16a71588df73f47c57987dc248083eeaa28dd3947ebd3fb2aabd4c0f55b3",
+  "mapSha256": "d6912a3ce7b5132be085f23d80daa81251a7fc46cfa5b9ac839f1b67f77aadc2",
+  "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+}

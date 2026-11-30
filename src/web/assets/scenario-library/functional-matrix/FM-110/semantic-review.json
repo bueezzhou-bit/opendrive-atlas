@@ -1,0 +1,37 @@
+{
+  "id": "FM-110",
+  "title": "横向超控输入",
+  "unitId": "fu-20260524-033",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "5c18093a381ebdbfe4b8f87f8e4874da2de94c44731b6d0396828e32d8152d17",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "7f82d4e4b46bab730b28b28a336cbf1544e0a666de9cc98f218c848ddfe9c108",
+  "replaySha256": "913a8f317f09ddb6a2757b068db463c90140d8564e52978a7669aa3f0e4402ca",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

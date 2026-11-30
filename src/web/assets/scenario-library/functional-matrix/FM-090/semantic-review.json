@@ -1,0 +1,48 @@
+{
+  "id": "FM-090",
+  "title": "地下停车场 · 巡航避让横穿人员",
+  "unitId": "fu-20260524-023",
+  "mode": "park-cruise",
+  "contexts": [
+    "停车场巡航",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "parking-cruise-waits-for-crossing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "8af73b291c995bb8f92bdd4ed63882ebd559286c14d384cb88d5022a7b593c8e",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "79876212288df07ee0dde65f56629edb70129ff6f4bd3e2750b494b88fbb4b21",
+  "replaySha256": "b9b17235cdcd8a6f5fa5d9152ce1fda5d64443c49809f7810ceb22ea1ede2095",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

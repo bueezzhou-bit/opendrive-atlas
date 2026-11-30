@@ -3,6 +3,11 @@
   "thresholdMiB": 10,
   "description": "Only these fingerprinted runtime/source assets may exceed 10 MiB; 100 MiB is always rejected. Preserve source attribution alongside assets.",
   "assets": {
+    "src/web/assets/scenario-library/road-rules/maps/source-c258160.json": {
+      "bytes": 14230461,
+      "sha256": "9ccacf08ce421e9fb57a1b967458e06fb178d2d22654ad5da4475680c8c4fcfc",
+      "purpose": "Generated road-rule source map preview for source-c258160; retained with template matching resources"
+    },
     "src/web/assets/lod/community/chinese-house-near.glb": {
       "bytes": 13425456,
       "sha256": "5dc18368d71ed2748cecc24da95443120b17d179fa19ae2654556723fa32db1c",

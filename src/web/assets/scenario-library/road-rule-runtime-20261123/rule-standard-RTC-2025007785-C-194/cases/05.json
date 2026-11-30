@@ -1,0 +1,134 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-194-05",
+  "requirementId": "RTC-2025007785-C-194",
+  "templateId": "rule-standard-RTC-2025007785-C-194",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 14,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十八条",
+    "legalTextFragment": "机动车在夜间没有路灯、照明不良或者遇有雾、雨、雪、沙尘、冰雹等低能见度情况下行驶时，应当开启前照灯、示廓灯和后位灯，但同方向行驶的后车与前车近距离行驶时，不得使用远光灯。机动车雾天行驶应当开启雾灯和危险报警闪光灯。"
+  },
+  "title": "雨天行驶的灯光配置",
+  "parameters": {
+    "RuleSpeedFactor": 0.95
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-194/cases/05.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-194/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-194/RuleActors.xosc"
+  ],
+  "sceneSha256": "606d8befa8536eca834093a343d2ca0b5f39aa71ba81c1840d00e0e19e2b4494",
+  "mapSha256": "20c6012e1e0041e7683a570a0c26b53e09aa50062901dd6d1c189d04dde4e22f",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-089",
+  "localPlan": {
+    "id": "RTC-2025007785-C-194",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "雨天行驶的灯光配置",
+    "source": {
+      "id": "RR-089",
+      "sourceType": "scenario",
+      "sourceId": "e6mini",
+      "sourceName": "e6mini.xodr",
+      "reason": "内置城市道路",
+      "sourceSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+      "compatibility": [],
+      "mapSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+      "roadIds": [
+        "0"
+      ],
+      "laneIds": [
+        -2
+      ],
+      "routeLength": 119.99128797340086,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "cd969ba7db9cbc459b8e10a4a880e87ae8922c02f5b668456d67feb8e7fc3a85",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          1.5110649946083237,
+          -0.05659923353168881,
+          -59.994650804013986
+        ],
+        "label": "行驶遇雨开启灯光"
+      }
+    ],
+    "environments": [
+      {
+        "time": 0,
+        "id": "RuleEnvironment-RR-089",
+        "night": false,
+        "fog": false,
+        "snow": false,
+        "visibility": 200,
+        "friction": 0.6,
+        "wetness": "wetWithPuddles"
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "light",
+        "actor": "Ego",
+        "type": "lowBeam",
+        "mode": 1,
+        "from": 0,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "environment-not-declared",
+        "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+      }
+    ],
+    "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+    "selectedCase": "雨天行驶的灯光配置：行驶遇雨开启灯光",
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -2
+    ],
+    "sceneSha256": "5642bed86d7892d1381edc1c786748e64d03aa503ffd4f47a9389a37e931b9bb",
+    "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "606d8befa8536eca834093a343d2ca0b5f39aa71ba81c1840d00e0e19e2b4494",
+    "mapSha256": "20c6012e1e0041e7683a570a0c26b53e09aa50062901dd6d1c189d04dde4e22f",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

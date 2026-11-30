@@ -1,0 +1,37 @@
+{
+  "id": "FM-040",
+  "title": "隧道内邻车切入",
+  "unitId": "fu-20260524-015",
+  "mode": "tunnel-cut-in",
+  "contexts": [
+    "隧道通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "b6995dfc309a7449704e2454b114afa4ba6f89fdacc9b4c72af006e3693d7265",
+  "mapSha256": "2abaf54131eacb6834b7e88c2e7515a568970925f83e9e88e94a33c00062cd9b",
+  "planSha256": "6453798a1417ec3903638a75bab69c2ceafb15794e18d7081011b867bf9a56e4",
+  "replaySha256": "7cffc1fb5c2f3af4ea59b63c2220bc819ef39cbd37797f1770f736973894430c",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

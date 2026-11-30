@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "id": "RR-049",
+  "sceneSha256": "bae1df4f2987a0e0bec385dfb306173695d7a40a925e3fb90aa3bcd3bf31aa5d",
+  "mapSha256": "9e54a888a82a98f2d3cb54339915c4646ef2493c2106fcc310148f334a3556dd",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-049",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "keep-lane",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "no-dynamic-signals",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "no-speed-signs",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "speed-limit",
+        "pass": true,
+        "detail": "按原生速度 m/s 换算 km/h 检查"
+      },
+      {
+        "name": "road-class",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "driving-lane-count",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "bae1df4f2987a0e0bec385dfb306173695d7a40a925e3fb90aa3bcd3bf31aa5d",
+      "mapSha256": "9e54a888a82a98f2d3cb54339915c4646ef2493c2106fcc310148f334a3556dd",
+      "planSha256": "6ca29c4185fc328937403f9484a37c2732b5076c40c8bbf1a7bccae906f1d6d1"
+    },
+    "nativeEvidenceSha256": "53f2bb180727f050bda06dae7e17952fe839def5602a2eb5a892a4a9b10e969f"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [],
+  "visual": {
+    "id": "RR-049",
+    "passed": true,
+    "sceneSha256": "bae1df4f2987a0e0bec385dfb306173695d7a40a925e3fb90aa3bcd3bf31aa5d",
+    "mapSha256": "9e54a888a82a98f2d3cb54339915c4646ef2493c2106fcc310148f334a3556dd",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-049-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-049-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-049-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-049-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "在没有限速标志、标线且同方向只有1条机动车道的城市道路上行驶",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

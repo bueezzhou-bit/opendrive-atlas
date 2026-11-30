@@ -1,0 +1,37 @@
+{
+  "id": "FM-120",
+  "title": "RSU封路消息接收",
+  "unitId": "fu-20260524-038",
+  "mode": "state-stop",
+  "contexts": [
+    "车路云协同类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "862c1ae86a8f8ce716f49d0ca32d9d4108ade4669882ab0b33afad16f101c2dc",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "26b3bbee9b7eb81c01853c2d232aece6e1534115db5c470512180009b272c7d0",
+  "replaySha256": "a52e9ac539a15adb652df085810feba23a7e42b56af56758940ca1076b6cab31",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

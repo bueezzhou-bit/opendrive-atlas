@@ -1,0 +1,41 @@
+{
+  "id": "FR-004",
+  "scope": "engineering-reference",
+  "source": {
+    "file": "WZ-013",
+    "sha256": "35b7bef918878a3705a50e334b10d1aa4bb3000ee8bed7c5b409be69690c6321"
+  },
+  "egoSpeedKmh": 40,
+  "duration": 20,
+  "facilities": [],
+  "controls": [],
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "localStates": {},
+  "environments": [
+    {
+      "time": 0,
+      "night": false,
+      "visibility": 10000,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "0"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考动作；未接入被测系统。",
+    "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+  ],
+  "sceneSha256": "f63c3d06e04a685f623bb1e923bfdcfcd3dd2eba59ef5c470043c3deec841788",
+  "mapSha256": "295ef0b6cfdd1d9a80a13f2e2d4a313863d3565caf283849ffb0ad82fd643f17",
+  "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+}

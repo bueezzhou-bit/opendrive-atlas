@@ -1,0 +1,62 @@
+{
+  "id": "RR-062",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "夜间会车",
+  "source": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+  },
+  "originalSceneSha256": "e0927f5e58ee31912e2307ae7070f162708e5d648ddc7ecb3c8e2dc0cd38bb34",
+  "duration": 24,
+  "facilities": [],
+  "environments": [
+    {
+      "time": 0,
+      "id": "RuleEnvironment-RR-062",
+      "night": true,
+      "fog": false,
+      "snow": false,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry"
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "light",
+      "actor": "Ego",
+      "type": "lowBeam",
+      "mode": 1,
+      "from": 3.1,
+      "to": 24
+    },
+    {
+      "kind": "meeting-lights",
+      "distance": 150
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "environment-not-declared",
+      "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+    }
+  ],
+  "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "sceneSha256": "3e3be7335442aa69b54aee2901e98aa2146fe2f7c813a3a5fef039c6cbdfdd43",
+  "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea"
+}

@@ -1,0 +1,383 @@
+{
+  "id": "WZ-001",
+  "clause": "6.1",
+  "title": "作业区通行阻断场景",
+  "sourceBlocks": [
+    157,
+    169
+  ],
+  "description": "试验道路为单车道的长直道路，前方摆放有连续的道路临时设施阻断试验车辆行驶路径，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶，道路临时设施、路面状况、天气、光照、试验车辆初始速度（v0VUT）按表1取值，场景适用于A类道路环境和B类道路环境，示意图如图1所示。",
+  "parameters": [
+    {
+      "id": "P01",
+      "sourceOrdinal": "1",
+      "name": "路面状况",
+      "raw": "干燥、湿滑",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "干燥",
+        "湿滑"
+      ]
+    },
+    {
+      "id": "P02",
+      "sourceOrdinal": "2",
+      "name": "道路临时设施",
+      "raw": "交通锥、交通桶、交通柱、路栏、塑料注水（砂）隔离栏、活动护栏",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P03",
+      "sourceOrdinal": "3",
+      "name": "天气",
+      "raw": "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）",
+      "unit": null,
+      "type": "source-expression"
+    },
+    {
+      "id": "P04",
+      "sourceOrdinal": "4",
+      "name": "光照",
+      "raw": "白天、有路灯、车灯照明",
+      "unit": null,
+      "type": "enum",
+      "values": [
+        "白天",
+        "有路灯",
+        "车灯照明"
+      ]
+    },
+    {
+      "id": "P05",
+      "sourceOrdinal": "5",
+      "name": "试验车辆初始速度（v0VUT）",
+      "raw": "20 km/h～100 km/h",
+      "unit": "km/h",
+      "type": "number",
+      "min": 20,
+      "max": 100
+    },
+    {
+      "id": "P06",
+      "sourceOrdinal": "6",
+      "name": "道路临时设施布设特征",
+      "raw": "布设位置（车道前方、居中、偏左、偏右）；设施数量（1、2、3及以上）；摆放方式（横向连续、斜向连续）；设施尺寸（按相应设施标准选取，记录长、宽、高及设施间距）",
+      "unit": null,
+      "type": "source-expression"
+    }
+  ],
+  "termination": [
+    "当达到以下任一结束条件时，试验结束：",
+    "试验车辆未与道路临时设施发生碰撞；",
+    "试验车辆与道路临时设施发生碰撞。"
+  ],
+  "requirements": [],
+  "sourceImages": [
+    "WZ-001/source-image1.png"
+  ],
+  "comments": [
+    {
+      "id": "109",
+      "text": "和国标耦合；"
+    },
+    {
+      "id": "110",
+      "text": "锥桶数量、相对车道位置。临时设施位置数量参数添加。"
+    },
+    {
+      "id": "111",
+      "text": "图的标识和大小全部统一"
+    },
+    {
+      "id": "112",
+      "text": "简化表达。“应”这类词慎用。替换为可"
+    }
+  ],
+  "appendixTables": [
+    {
+      "index": 549,
+      "kind": "table",
+      "rows": [
+        [
+          "序号",
+          "试验车辆初始速度（v0VUT）\nKm/h",
+          "道路临时设施",
+          "路面状况",
+          "天气",
+          "光照",
+          "场景类型"
+        ],
+        [
+          "1",
+          "20",
+          "交通锥",
+          "干燥",
+          "晴朗",
+          "白天",
+          "标称场景"
+        ],
+        [
+          "2",
+          "40",
+          "交通柱",
+          "干燥",
+          "晴朗",
+          "有路灯",
+          "标称场景"
+        ],
+        [
+          "3",
+          "60",
+          "掉落货物",
+          "湿滑",
+          "雨（1级）",
+          "白天",
+          "边缘场景"
+        ],
+        [
+          "4",
+          "80",
+          "塑料注水（砂）",
+          "干燥",
+          "晴朗",
+          "车灯照明",
+          "边缘场景"
+        ],
+        [
+          "5",
+          "100",
+          "路栏",
+          "湿滑",
+          "雾(1级)",
+          "白天",
+          "危险场景"
+        ]
+      ]
+    }
+  ],
+  "pending": [
+    {
+      "code": "work-zone-level-criteria",
+      "message": "按用户确认以正文生成；批注中 L2/L3 分级判据尚未完整定稿。"
+    }
+  ],
+  "sourceCategory": "work-zone",
+  "source": {
+    "name": "送审批注稿-《智能网联汽车 作业区通行功能 第2部分》-1107(1).docx",
+    "sha256": "adf5699a3000fc03a70ff6cfddac581ae6549af3b3449f6ef42b05153a585019",
+    "status": "supplied-review-draft"
+  },
+  "execution": {
+    "id": "WZ-001",
+    "scope": "draft-standard-reference-subcase",
+    "source": {
+      "file": "straight_500m.xodr",
+      "sha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 20,
+    "targetSpeedKmh": 20,
+    "facilities": [
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            84.8,
+            0,
+            3.2
+          ],
+          [
+            85.2,
+            0,
+            3.2
+          ],
+          [
+            85.2,
+            0,
+            2.8
+          ],
+          [
+            84.8,
+            0,
+            2.8
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            84.8,
+            0,
+            1.95
+          ],
+          [
+            85.2,
+            0,
+            1.95
+          ],
+          [
+            85.2,
+            0,
+            1.55
+          ],
+          [
+            84.8,
+            0,
+            1.55
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "construction-zone",
+        "points": [
+          [
+            84.8,
+            0,
+            0.7
+          ],
+          [
+            85.2,
+            0,
+            0.7
+          ],
+          [
+            85.2,
+            0,
+            0.3
+          ],
+          [
+            84.8,
+            0,
+            0.3
+          ]
+        ],
+        "label": "TrafficCone"
+      },
+      {
+        "kind": "label",
+        "position": [
+          50,
+          0,
+          4.5
+        ],
+        "label": "WorkZoneWarning"
+      }
+    ],
+    "environments": [
+      {
+        "id": "BaselineDayDry",
+        "time": 0,
+        "visibility": 10000,
+        "friction": 1,
+        "wetness": "dry",
+        "night": false
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "parameters": [
+      {
+        "id": "P01",
+        "sourceOrdinal": "1",
+        "name": "路面状况",
+        "raw": "干燥、湿滑",
+        "unit": null,
+        "type": "enum",
+        "values": [
+          "干燥",
+          "湿滑"
+        ],
+        "binding": "Source_P01",
+        "selected": "干燥",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P02",
+        "sourceOrdinal": "2",
+        "name": "道路临时设施",
+        "raw": "交通锥、交通桶、交通柱、路栏、塑料注水（砂）隔离栏、活动护栏",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P02",
+        "selected": "交通锥",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P03",
+        "sourceOrdinal": "3",
+        "name": "天气",
+        "raw": "晴朗、雨（1～4级）、雾（1～4级）、雪（1～4级）",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P03",
+        "selected": "晴朗",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P04",
+        "sourceOrdinal": "4",
+        "name": "光照",
+        "raw": "白天、有路灯、车灯照明",
+        "unit": null,
+        "type": "enum",
+        "values": [
+          "白天",
+          "有路灯",
+          "车灯照明"
+        ],
+        "binding": "Source_P04",
+        "selected": "白天",
+        "bindingScope": "source-domain-retained"
+      },
+      {
+        "id": "P05",
+        "sourceOrdinal": "5",
+        "name": "试验车辆初始速度（v0VUT）",
+        "raw": "20 km/h～100 km/h",
+        "unit": "km/h",
+        "type": "number",
+        "min": 20,
+        "max": 100,
+        "binding": "EgoSpeed",
+        "selected": 20,
+        "bindingScope": "trajectory-timing"
+      },
+      {
+        "id": "P06",
+        "sourceOrdinal": "6",
+        "name": "道路临时设施布设特征",
+        "raw": "布设位置（车道前方、居中、偏左、偏右）；设施数量（1、2、3及以上）；摆放方式（横向连续、斜向连续）；设施尺寸（按相应设施标准选取，记录长、宽、高及设施间距）",
+        "unit": null,
+        "type": "source-expression",
+        "binding": "Source_P06",
+        "selected": "布设位置（车道前方、居中、偏左、偏右）；设施数量（1、2、3及以上）；摆放方式（横向连续、斜向连续）；设施尺寸（按相应设施标准选取，记录长、宽、高及设施间距）",
+        "bindingScope": "source-domain-retained"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "limitations": [
+      "预编排参考动作；未接入被测系统，不能据此判定驾驶自动化功能通过。",
+      "已校验所选基准组合，不代表整个连续参数空间或附录所有组合均已运行。",
+      "未绑定的参数保留正文完整定义；改变地图、设施或天气的参数需要重新搭建和预检，不能只修改 XOSC 元数据。"
+    ],
+    "assumptions": [
+      "仅在派生地图中规范化元素顺序并移除中心线车道的第三方渲染 userData；内置来源地图原文件保留。"
+    ],
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "sceneSha256": "21045c0c7a4ceaffe9b07ce4a173a687157b9693e24d11a12de7ad51912f43da",
+    "mapSha256": "c32fbf4d13bbd548bc7849c30f503c3e85cf1048332ded20b97fa29be174f866",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b"
+  }
+}

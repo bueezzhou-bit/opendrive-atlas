@@ -1,0 +1,39 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-022-09",
+  "requirementId": "RTC-2025007785-C-022",
+  "templateId": "rule-standard-RTC-2025007785-C-022",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十三条",
+    "legalTextFragment": "同车道行驶的机动车，后车应当与前车保持足以采取紧急制动措施的安全距离。有下列情形之一的，不得超车：（一）前车正在左转弯、掉头、超车的；（二）与对面来车有会车可能的；（三）前车为执行紧急任务的警车、消防车、救护车、工程救险车的；（四）行经铁路道口、交叉路口、窄桥、弯道、陡坡、隧道、人行横道、市区交通流量大的路段等没有超车条件的。"
+  },
+  "parameters": {
+    "initialSpeedKmh": 26,
+    "observationSeconds": 28,
+    "triggerDelaySeconds": 2.6,
+    "engineeringLaneWidthM": 3.6,
+    "engineeringApproachDistanceM": 120,
+    "engineeringLeadGapM": 116,
+    "engineeringRelativeSpeedKmh": 7
+  },
+  "parameterBasis": "可复现的工程示例采样；本文件数值不是法规阈值、真实车型核定值或已标定分布。启用前应按附件条文、真实模型和 ODC 审核范围。",
+  "expectedBehavior": "前车掉头不得超车；必须同时核对附件原条款的前提、例外及适用范围，不能由单一布尔参数直接判定符合性。",
+  "modelBinding": "pending",
+  "executionStatus": "not-executed-model-pending",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "requiredBindings": [
+    "被测 ADS 与车辆动力学",
+    "条款专属环境、触发条件和人工复核判据",
+    "条款专属道路几何与交通设施",
+    "前车、相邻车辆和道路通行条件"
+  ]
+}

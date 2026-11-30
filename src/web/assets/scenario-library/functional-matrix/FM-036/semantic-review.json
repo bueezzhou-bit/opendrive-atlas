@@ -1,0 +1,37 @@
+{
+  "id": "FM-036",
+  "title": "信号控制右转与横向交通交互",
+  "unitId": "fu-20260524-012",
+  "mode": "junction",
+  "contexts": [
+    "路口通行"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "77045b99a7bc505bba73c8be2d2aded8d89d62f69590fbd88e6eb6efb6d73f36",
+  "mapSha256": "706ab9ff2adb4f79c1e6ffcdedb56ae9926550e940c84c9fc08d53b7131f8812",
+  "planSha256": "6dc3c930ae6790714346275ce879d37f9d31121d7ce14244aaf1fa1fce49d674",
+  "replaySha256": "ae606f41dae96e538efc5f0d7aa3f4a308ac381bf90a8b0c65167cd5bc35b4d3",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

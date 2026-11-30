@@ -1,0 +1,82 @@
+{
+  "passed": true,
+  "ids": [
+    "IX-001",
+    "IX-002",
+    "IX-003",
+    "IX-004",
+    "IX-005",
+    "IX-006",
+    "IX-007",
+    "IX-008",
+    "IX-009",
+    "IX-010",
+    "IX-011",
+    "IX-012",
+    "IX-013",
+    "IX-014",
+    "IX-015",
+    "IX-016",
+    "IX-017",
+    "IX-018",
+    "IX-019",
+    "IX-020",
+    "IX-021",
+    "IX-022",
+    "IX-023",
+    "WZ-001",
+    "WZ-002",
+    "WZ-003",
+    "WZ-004",
+    "WZ-005",
+    "WZ-006",
+    "WZ-007",
+    "WZ-008",
+    "WZ-009",
+    "WZ-010",
+    "WZ-011",
+    "WZ-012",
+    "WZ-013",
+    "WZ-014",
+    "WZ-015",
+    "WZ-016",
+    "WZ-017",
+    "WZ-018",
+    "WZ-019",
+    "WZ-020",
+    "WZ-021"
+  ],
+  "scope": "attachment diagrams compared with native replay at 5%, 20% and 60% for the selected reference subcase; not all parameter combinations or SUT validation",
+  "contactSheets": [
+    {
+      "file": "D:\\Atlas-runtime\\ddt-functional-templates-20261113\\contact-1.png",
+      "sha256": "1be2ea9cd93aac5ba3d7474afef60a7e86575a7a4f875f92237e3886e019e0d4"
+    },
+    {
+      "file": "D:\\Atlas-runtime\\ddt-functional-templates-20261113\\contact-2.png",
+      "sha256": "d6d2fae6e52ad0fade4d3706cfd3dc810074f7a7aa4c148e6cd7ee97a5bd1d70"
+    },
+    {
+      "file": "D:\\Atlas-runtime\\ddt-functional-templates-20261113\\contact-3.png",
+      "sha256": "8665ccb4472d5117b637ff89fdcd65ce86f037c0d19f4f81810f6605b54e8d44"
+    },
+    {
+      "file": "D:\\Atlas-runtime\\ddt-functional-templates-20261113\\contact-4.png",
+      "sha256": "a29d5500358d577e09f28024ca6866d0a3344ef3204b554f2298fded318684de"
+    }
+  ],
+  "corrections": [
+    "curved path stations",
+    "nonmotor approach directions",
+    "waiting inside waiting area",
+    "right-turn endpoint crossing",
+    "steering TTC=3s",
+    "reference parameter values matched to built inputs",
+    "special vehicle baseline speed and no collision"
+  ],
+  "limits": [
+    "draft text is not a published standard",
+    "appendix conflicts and unsettled L2/L3 criteria stay pending",
+    "native 2D geometry and local states do not prove sensor perception or real takeover interfaces"
+  ]
+}

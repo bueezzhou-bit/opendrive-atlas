@@ -1,0 +1,340 @@
+{
+  "id": "FM-078-danger-006",
+  "templateId": "functional-matrix-fm-078",
+  "requirementId": "FM-078",
+  "title": "露天停车场 · 泊出并入通道",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-078/scene.xosc",
+    "originalSceneSha256": "3bc8ead4ea0974c89d9fcbcc60f25413c433d2ec557884e8e2886374bca88479",
+    "originalMapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f"
+  },
+  "scenario": "functional-review-20261124/fc6f3ae50888/cases/FM-078-danger-006.xosc",
+  "map": "functional-review-20261124/fc6f3ae50888/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/fc6f3ae50888/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "4dc7529b47bf28dedfebae6284937551e27a444269f2737963ba6929a62bc5c0",
+  "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "97",
+    "StudyArrival": "36",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 97,
+    "parameter:StudyArrival": 36,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-078-danger",
+    "index": 6,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 35.5,
+        "max": 36.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "d8a7aad4799cde1e",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 43,
+  "localPlan": {
+    "id": "FM-078",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 0,
+    "actors": [
+      {
+        "name": "Parked-50",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-110",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-140",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "label": "车位-50",
+        "points": [
+          [
+            46,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            2.9
+          ],
+          [
+            46,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-80",
+        "points": [
+          [
+            81.6,
+            0,
+            7.5
+          ],
+          [
+            81.6,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            7.5
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-110",
+        "points": [
+          [
+            106,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            2.9
+          ],
+          [
+            106,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-140",
+        "points": [
+          [
+            136,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            2.9
+          ],
+          [
+            136,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      }
+    ],
+    "localStates": {
+      "RuleState_parkingBay": [
+        {
+          "time": 0,
+          "value": "occupied-by-ego"
+        },
+        {
+          "time": 7,
+          "value": "exiting"
+        },
+        {
+          "time": 35,
+          "value": "vacated"
+        }
+      ],
+      "RuleState_gear": [
+        {
+          "time": 0,
+          "value": "reverse"
+        },
+        {
+          "time": 10,
+          "value": "drive"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_parkingBay": "车位状态输入",
+      "RuleState_gear": "参考挡位输入"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+      "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。"
+    ],
+    "targetParkingBay": {
+      "x": 80,
+      "y": -4.5,
+      "length": 6,
+      "width": 3.2,
+      "heading": 1.5707963267948966
+    },
+    "referenceSpeedKmh": 8,
+    "expectStationary": false,
+    "sceneSha256": "3bc8ead4ea0974c89d9fcbcc60f25413c433d2ec557884e8e2886374bca88479",
+    "mapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 20,
+      "group": "车位泊出",
+      "title": "露天停车场 · 泊出并入通道",
+      "mode": "park-out",
+      "environment": "露天停车场"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-078",
+    "id": "FM-078",
+    "sourceSceneSha256": "3bc8ead4ea0974c89d9fcbcc60f25413c433d2ec557884e8e2886374bca88479",
+    "sourceMapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-078",
+      "title": "露天停车场 · 泊出并入通道",
+      "source": {
+        "scenario": "functional-matrix/FM-078/scene.xosc",
+        "originalSceneSha256": "3bc8ead4ea0974c89d9fcbcc60f25413c433d2ec557884e8e2886374bca88479",
+        "originalMapSha256": "24d5c11a6c3bb29ba93cd62bb0a58efe94c0693a03c16eaa6d69bd1603b55e2f"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "road-to-operation-space",
+    "anchor": {
+      "time": 36,
+      "roadId": "1",
+      "s": 114.99705392026706,
+      "t": -11.99999863181154,
+      "homeLaneId": -1,
+      "homeT": -11.99999863181154,
+      "extent": 28.000000000000032,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 35.5,
+        "max": 36.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "邻近车辆由道路侵入当前操作空间；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": true
+}

@@ -1,0 +1,69 @@
+{
+  "id": "RR-081",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "遇阻塞不得进入路口",
+  "duration": 20,
+  "source": {
+    "sourceId": "fabriksgatan_traffic_lights",
+    "sourceType": "scenario",
+    "sourceName": "fabriksgatan_traffic_lights.xodr",
+    "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+  },
+  "originalSceneSha256": "f5f8d9c04c49000041d5ce1eff81b8c7863eab938f18389db09168b10d6b04d3",
+  "facilities": [],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "movement",
+      "connectorId": "12",
+      "turn": "straight",
+      "complete": false
+    },
+    {
+      "kind": "stationary",
+      "from": 15,
+      "to": 20
+    },
+    {
+      "kind": "approach-stop",
+      "roadId": "3",
+      "boundaryS": 113.25949070763556,
+      "laneId": -1
+    },
+    {
+      "kind": "no-dynamic-signals"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "3",
+    "12",
+    "1"
+  ],
+  "routeLaneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "selectedCase": "实际直行子情况；遇阻塞不得进入路口",
+  "sceneSha256": "520423f65418df1e435b2a462e8e93b14df26ca844665cdacdaa48ba5b7ef00c",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1"
+}

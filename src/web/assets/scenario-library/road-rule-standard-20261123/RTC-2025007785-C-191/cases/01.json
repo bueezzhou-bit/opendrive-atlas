@@ -1,0 +1,36 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-191-01",
+  "requirementId": "RTC-2025007785-C-191",
+  "templateId": "rule-RR-087",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十八条",
+    "legalTextFragment": "机动车在夜间没有路灯、照明不良或者遇有雾、雨、雪、沙尘、冰雹等低能见度情况下行驶时，应当开启前照灯、示廓灯和后位灯，但同方向行驶的后车与前车近距离行驶时，不得使用远光灯。机动车雾天行驶应当开启雾灯和危险报警闪光灯。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "夜间没有路灯行驶开启灯光",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-191/cases/01.xosc",
+  "map": "road-rules/RR-087/map.xodr",
+  "catalogs": [
+    "road-rules/RR-087/RuleActors.xosc"
+  ],
+  "sceneSha256": "3bbd3a06b9878b7ff7608a82d164735293fdcc543e36c581e4f7cea4d7a63084",
+  "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7",
+  "duration": 15,
+  "compatibilityNote": "tailLights requires OpenSCENARIO 1.4; original source retained unchanged"
+}

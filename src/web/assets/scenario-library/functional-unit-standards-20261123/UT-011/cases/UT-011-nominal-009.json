@@ -1,0 +1,578 @@
+{
+  "id": "UT-011-nominal-009",
+  "templateId": "unit-standard-20261123-ut-011",
+  "requirementId": "UT-011",
+  "title": "方向盘干预抑制",
+  "kind": "nominal",
+  "source": {
+    "kind": "uturn",
+    "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+    "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+    "bytes": 18204764,
+    "zip": false
+  },
+  "scenario": "functional-unit-standards-20261123/UT-011/cases/UT-011-nominal-009.xosc",
+  "map": "functional-unit-standards-20261123/UT-011/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/UT-011/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "565be43b347d10708e5401865b0052484e5fbfe19daaa77ff7918edab8a6a5b7",
+  "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "102.1",
+    "StudyVisibilityM": "2800",
+    "StudyFriction": "0.8",
+    "StudyArrival": "12",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 102.1,
+    "parameter:StudyVisibilityM": 2800,
+    "parameter:StudyFriction": 0.8,
+    "parameter:StudyArrival": 12,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-UT-011-nominal",
+    "index": 9,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "2acf0ca48d2386ee",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 46,
+  "localPlan": {
+    "id": "UT-011",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+      "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+      "clause": "6.11",
+      "block": 320,
+      "parameterTableBlock": 331
+    },
+    "duration": 45,
+    "egoSpeedKmh": 10.000000000000028,
+    "actors": [
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [],
+    "localStates": {
+      "RuleState_uTurnPermission": [
+        {
+          "time": 0,
+          "value": "permitted-example"
+        }
+      ],
+      "RuleState_steeringIntervention": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 8,
+          "value": "threshold-0.8-engineering-example"
+        }
+      ],
+      "RuleState_overrideSuppression": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 9,
+          "value": "active-local"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_uTurnPermission": "掉头许可"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 10.000000000000028,
+    "expectStationary": false,
+    "sceneSha256": "a5f4f2c1bdcdb14a00d08cba4e2fdaa5cfa59a542945e9a402f2cfc98d2eb189",
+    "mapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 6,
+      "group": "掉头通行",
+      "title": "中央黄虚线掉头",
+      "mode": "u-dashed"
+    },
+    "title": "方向盘干预抑制",
+    "sourceRequirement": {
+      "id": "UT-011",
+      "kind": "uturn",
+      "ordinal": 11,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.11",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 320,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。按预先标定的基准转弯轨迹的后轴中心路径测量，并记录测量区间。试验车辆以初始状态接近，在选定阶段施加设定的人工干预。",
+      "descriptionBlock": 322,
+      "parameterTableBlock": 331,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "曲率半径（R）",
+          "6-10m"
+        ],
+        [
+          "2",
+          "输入方向",
+          "与预定掉头方向相同或相反"
+        ],
+        [
+          "3",
+          "试验车辆初始速度",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 320,
+          "text": "方向盘干预抑制场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 321,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 322,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。按预先标定的基准转弯轨迹的后轴中心路径测量，并记录测量区间。试验车辆以初始状态接近，在选定阶段施加设定的人工干预。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 323,
+          "text": "3级且声明具有转向干预抑制时，可分别选声明阈值以下和以上的输入，按试验方案规定幅值、速率和持续时间。2级可采用在封闭场地可重复的有效人工干预输入。4级仅在声明支持车内用户干预时选用相应操作。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 324,
+          "text": "适用时可在同一布置下分别施加制动或加速输入。记录踏板行程、持续时间、车辆减速度是否超过系统当时的控制减速度，以及响应、介入提示和控制权变化。可采用在环试验复现难以在场地安全施加的输入。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 325,
+          "text": "曲率半径（R）、输入方向、试验车辆初始速度（v0VUT）按表11取值，场景示意图如图11所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 326,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 327,
+          "text": "方向盘干预抑制场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 328,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 329,
+          "text": "本场景中进行泛化的主要参数见表11，可选择表11的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 330,
+          "text": "表11 方向盘干预抑制场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 332,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 333,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 334,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 335,
+          "text": "试验车辆继续完成掉头并到达结束线；",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 336,
+          "text": "试验车辆完成控制权交接；",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 337,
+          "text": "试验车辆超出场地安全边界。",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 338,
+          "text": "",
+          "style": "145"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "activationApproach": {
+      "seconds": 5,
+      "initialSpeedKmh": 20,
+      "manoeuvreReferenceSpeedMps": 2.7777777777777857
+    },
+    "approachMapExtension": {
+      "roadId": "1",
+      "metres": 80
+    },
+    "originalReference": {
+      "file": "functional-matrix/FM-024/scene.xosc",
+      "sha256": "15cd200e0dd23bcc2596cb10a28742dae7b20a4c6eaa8a02e17621056220421b"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-ut-011",
+    "id": "UT-011",
+    "sourceSceneSha256": "a5f4f2c1bdcdb14a00d08cba4e2fdaa5cfa59a542945e9a402f2cfc98d2eb189",
+    "sourceMapSha256": "ce19d88090c063868bcd893e0d16cfeac30be9d9ec563312c6f5022bc2cf9961",
+    "sourceRequirement": {
+      "id": "UT-011",
+      "kind": "uturn",
+      "ordinal": 11,
+      "title": "方向盘干预抑制",
+      "sourceTitle": "方向盘干预抑制场景",
+      "clause": "6.11",
+      "source": {
+        "kind": "uturn",
+        "path": "external-source/征求意见稿-《智能网联汽车 掉头功能 第2部分：测试场景及试验方法》.doc",
+        "sha256": "74afa4fb02451364d81b697f413ae0cc12a23136cddc92289024bc0c8007cc44",
+        "bytes": 18204764,
+        "zip": false
+      },
+      "sourceBlock": 320,
+      "description": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。按预先标定的基准转弯轨迹的后轴中心路径测量，并记录测量区间。试验车辆以初始状态接近，在选定阶段施加设定的人工干预。",
+      "descriptionBlock": 322,
+      "parameterTableBlock": 331,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "曲率半径（R）",
+          "6-10m"
+        ],
+        [
+          "2",
+          "输入方向",
+          "与预定掉头方向相同或相反"
+        ],
+        [
+          "3",
+          "试验车辆初始速度",
+          "20km/h-100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 320,
+          "text": "方向盘干预抑制场景",
+          "style": "142"
+        },
+        {
+          "type": "paragraph",
+          "index": 321,
+          "text": "场景描述",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 322,
+          "text": "试验道路为允许掉头的路口或路段，试验车辆（VUT）激活系统并以初始速度（v0VUT）稳定行驶。按预先标定的基准转弯轨迹的后轴中心路径测量，并记录测量区间。试验车辆以初始状态接近，在选定阶段施加设定的人工干预。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 323,
+          "text": "3级且声明具有转向干预抑制时，可分别选声明阈值以下和以上的输入，按试验方案规定幅值、速率和持续时间。2级可采用在封闭场地可重复的有效人工干预输入。4级仅在声明支持车内用户干预时选用相应操作。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 324,
+          "text": "适用时可在同一布置下分别施加制动或加速输入。记录踏板行程、持续时间、车辆减速度是否超过系统当时的控制减速度，以及响应、介入提示和控制权变化。可采用在环试验复现难以在场地安全施加的输入。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 325,
+          "text": "曲率半径（R）、输入方向、试验车辆初始速度（v0VUT）按表11取值，场景示意图如图11所示。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 326,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 327,
+          "text": "方向盘干预抑制场景示意图",
+          "style": "106"
+        },
+        {
+          "type": "paragraph",
+          "index": 328,
+          "text": "场景参数表",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 329,
+          "text": "本场景中进行泛化的主要参数见表11，可选择表11的任意参数进行组合，构成一个具体测试场景。",
+          "style": "149"
+        },
+        {
+          "type": "paragraph",
+          "index": 330,
+          "text": "表11 方向盘干预抑制场景主要参数表",
+          "style": "72"
+        },
+        {
+          "type": "paragraph",
+          "index": 332,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 333,
+          "text": "结束条件",
+          "style": "144"
+        },
+        {
+          "type": "paragraph",
+          "index": 334,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": "44"
+        },
+        {
+          "type": "paragraph",
+          "index": 335,
+          "text": "试验车辆继续完成掉头并到达结束线；",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 336,
+          "text": "试验车辆完成控制权交接；",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 337,
+          "text": "试验车辆超出场地安全边界。",
+          "style": "145"
+        },
+        {
+          "type": "paragraph",
+          "index": 338,
+          "text": "",
+          "style": "145"
+        }
+      ],
+      "seed": "FM-024",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 12,
+      "roadId": "1",
+      "s": 139.44444444444383,
+      "t": -5.2500000000026255,
+      "homeLaneId": -1,
+      "homeT": -1.75,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 11.5,
+        "max": 12.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": false
+}

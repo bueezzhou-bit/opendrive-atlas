@@ -1,0 +1,205 @@
+{
+  "id": "RR-069",
+  "title": "按需驶入路口导向车道",
+  "originalTitle": "按需驶入路口导向车道",
+  "subject": "motor",
+  "category": "路口通行与优先权",
+  "subcategory": "信控路口通行",
+  "outlineReference": "《条例》第五十一条",
+  "lawIds": [
+    "regulation:51"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第一项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "路口通行与优先权",
+    "信控路口通行",
+    "按需驶入路口导向车道"
+  ],
+  "references": {
+    "book-1": [
+      {
+        "key": "book-1:9.路口通行:33",
+        "score": 0.3889,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:9.路口通行:32",
+        "score": 0.3889,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-1:9.路口通行:34",
+        "score": 0.3866,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ],
+    "book-2": [
+      {
+        "key": "book-2:Sheet1:52",
+        "score": 0.3866,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:51",
+        "score": 0.3866,
+        "relation": "相关参考，非等同用例，条件须复核"
+      },
+      {
+        "key": "book-2:Sheet1:50",
+        "score": 0.3866,
+        "relation": "相关参考，非等同用例，条件须复核"
+      }
+    ]
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "b53d7b2d239789f29c226af0be311d659565beb84cac402e0a1732f34be215e1",
+    "mapSha256": "b2e1edd08891ceff56d490cc5e7b62a60532985a3f8601171b25d2442dd52859",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [
+      "AtlasEgoSignal"
+    ],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-069",
+      "sceneSha256": "b53d7b2d239789f29c226af0be311d659565beb84cac402e0a1732f34be215e1",
+      "mapSha256": "b2e1edd08891ceff56d490cc5e7b62a60532985a3f8601171b25d2442dd52859",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-069",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "controlled-head-AtlasEgoSignal",
+            "pass": true,
+            "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+          },
+          {
+            "name": "movement",
+            "pass": true,
+            "detail": "使用实际 XYZ 样本对照连接段 20%/50%/80% 的车道几何、出口道路和首尾航向；交叠段保留内核最近道路编号，不伪改为设计连接段"
+          },
+          {
+            "name": "facility-Atlas-direction-arrow",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "lane-choice",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "signal-AtlasEgoSignal",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "b53d7b2d239789f29c226af0be311d659565beb84cac402e0a1732f34be215e1",
+          "mapSha256": "b2e1edd08891ceff56d490cc5e7b62a60532985a3f8601171b25d2442dd52859",
+          "planSha256": "d0f67ec90ed080e308970513460818ad103be346d20cf771ac653339a511a6bf"
+        },
+        "nativeEvidenceSha256": "5f571ed1dd7b95d5fd0629831f187bf2a795da452ea5d2934a58c366ed78d1f5"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [
+        {
+          "signalId": "AtlasEgoSignal",
+          "roadId": "3",
+          "laneId": -1,
+          "kind": "round",
+          "actor": "Ego"
+        }
+      ],
+      "visual": {
+        "id": "RR-069",
+        "passed": true,
+        "sceneSha256": "b53d7b2d239789f29c226af0be311d659565beb84cac402e0a1732f34be215e1",
+        "mapSha256": "b2e1edd08891ceff56d490cc5e7b62a60532985a3f8601171b25d2442dd52859",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-069-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-069-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-069-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-069-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "实际直行子情况；按需驶入路口导向车道",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

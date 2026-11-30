@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "id": "RR-037",
+  "sceneSha256": "46e1d7cad5e817b687d3305fe9574db8c93db620fe728a52a461e798340ea1f7",
+  "mapSha256": "155f84c65d360b771d1aeb2c924585a103fa755a44ab9125f02b3263e2a654eb",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-037",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "controlled-head-AtlasPrioritySignal",
+        "pass": true,
+        "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+      },
+      {
+        "name": "controlled-head-AtlasEgoSignal",
+        "pass": true,
+        "detail": "灯头 ID、受控道路和车道有效范围逐一对应"
+      },
+      {
+        "name": "movement",
+        "pass": true,
+        "detail": "使用实际 XYZ 样本对照连接段 20%/50%/80% 的车道几何、出口道路和首尾航向；交叠段保留内核最近道路编号，不伪改为设计连接段"
+      },
+      {
+        "name": "light",
+        "pass": true,
+        "detail": "读取 SE_GetObjectLightState 原生返回值"
+      },
+      {
+        "name": "stationary",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "actor-gap",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      },
+      {
+        "name": "priority-order",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "signal-AtlasPrioritySignal",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "signal-AtlasEgoSignal",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "46e1d7cad5e817b687d3305fe9574db8c93db620fe728a52a461e798340ea1f7",
+      "mapSha256": "155f84c65d360b771d1aeb2c924585a103fa755a44ab9125f02b3263e2a654eb",
+      "planSha256": "debfb9f3ebe62ffb7883d6e8efe72dcf544c7b519ffac1c98a6f174e5bdf6df9"
+    },
+    "nativeEvidenceSha256": "c6489da040031df4a39dc8a3debb5bb36d5745ec91978a64baaf8c0e52d9830b"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [
+    {
+      "signalId": "AtlasPrioritySignal",
+      "roadId": "1",
+      "laneId": 1,
+      "kind": "round",
+      "actor": "PriorityVehicle"
+    },
+    {
+      "signalId": "AtlasEgoSignal",
+      "roadId": "3",
+      "laneId": -1,
+      "kind": "round",
+      "actor": "Ego"
+    }
+  ],
+  "visual": {
+    "id": "RR-037",
+    "passed": true,
+    "sceneSha256": "46e1d7cad5e817b687d3305fe9574db8c93db620fe728a52a461e798340ea1f7",
+    "mapSha256": "155f84c65d360b771d1aeb2c924585a103fa755a44ab9125f02b3263e2a654eb",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-037-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-037-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-037-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-037-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "实际左转子情况；转弯不得妨碍被放行的直行车辆、行人通行",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

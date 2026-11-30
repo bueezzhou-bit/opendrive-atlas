@@ -1,0 +1,43 @@
+{
+  "id": "FM-088",
+  "title": "地下停车场 · 跳过占用车位并选择空位",
+  "unitId": "fu-20260524-021",
+  "mode": "park-search",
+  "contexts": [
+    "自动寻位",
+    "地下停车场"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "parking-bay-type-matches-input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "be073d86d0c27bf9927721c12b456fb1a49855df2c4d916c3af119bb37bf0915",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "planSha256": "003fe99ee6883b4dd033cedc3f61a0a2075339e8d0fc1cbf2415fed62722aa7c",
+  "replaySha256": "4a40fc6e8b3854c969190e0aee1f887887c596493de975dcecb7019e8656b487",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

@@ -1,0 +1,716 @@
+{
+  "id": "FM-086-danger-003",
+  "templateId": "functional-matrix-fm-086",
+  "requirementId": "FM-086",
+  "title": "地下停车场 · 泊出并入通道",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-086/scene.xosc",
+    "originalSceneSha256": "d0cae0ddde63a430f3298d889a90a7618d36252f42c3565c948cf41d149037d7",
+    "originalMapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a"
+  },
+  "scenario": "functional-review-20261124/f97334815c60/cases/FM-086-danger-003.xosc",
+  "map": "functional-review-20261124/f97334815c60/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/f97334815c60/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "fc41a189fd65c8199760dc71506fcabc131b0ac11794fdcec4b06868ef86ebbf",
+  "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "95.8",
+    "StudyArrival": "36",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 95.8,
+    "parameter:StudyArrival": 36,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-086-danger",
+    "index": 3,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 35.5,
+        "max": 36.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "e0a5e53d0c09ca67",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 43,
+  "localPlan": {
+    "id": "FM-086",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 0,
+    "actors": [
+      {
+        "name": "Parked-50",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-110",
+        "kind": "car"
+      },
+      {
+        "name": "Parked-140",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "label": "车位-50",
+        "points": [
+          [
+            46,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            6.1
+          ],
+          [
+            54,
+            0,
+            2.9
+          ],
+          [
+            46,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-80",
+        "points": [
+          [
+            81.6,
+            0,
+            7.5
+          ],
+          [
+            81.6,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            1.5
+          ],
+          [
+            78.4,
+            0,
+            7.5
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-110",
+        "points": [
+          [
+            106,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            6.1
+          ],
+          [
+            114,
+            0,
+            2.9
+          ],
+          [
+            106,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "label": "车位-140",
+        "points": [
+          [
+            136,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            6.1
+          ],
+          [
+            144,
+            0,
+            2.9
+          ],
+          [
+            136,
+            0,
+            2.9
+          ]
+        ],
+        "kind": "parking-boundary"
+      },
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            5,
+            0,
+            -3.5
+          ],
+          [
+            10,
+            0,
+            -3.5
+          ],
+          [
+            15,
+            0,
+            -3.5
+          ],
+          [
+            20,
+            0,
+            -3.5
+          ],
+          [
+            25,
+            0,
+            -3.5
+          ],
+          [
+            30,
+            0,
+            -3.5
+          ],
+          [
+            35,
+            0,
+            -3.5
+          ],
+          [
+            40,
+            0,
+            -3.5
+          ],
+          [
+            45,
+            0,
+            -3.5
+          ],
+          [
+            50,
+            0,
+            -3.5
+          ],
+          [
+            55,
+            0,
+            -3.5
+          ],
+          [
+            60,
+            0,
+            -3.5
+          ],
+          [
+            65,
+            0,
+            -3.5
+          ],
+          [
+            70,
+            0,
+            -3.5
+          ],
+          [
+            75,
+            0,
+            -3.5
+          ],
+          [
+            80,
+            0,
+            -3.5
+          ],
+          [
+            85,
+            0,
+            -3.5
+          ],
+          [
+            90,
+            0,
+            -3.5
+          ],
+          [
+            95,
+            0,
+            -3.5
+          ],
+          [
+            100,
+            0,
+            -3.5
+          ],
+          [
+            105,
+            0,
+            -3.5
+          ],
+          [
+            110,
+            0,
+            -3.5
+          ],
+          [
+            115,
+            0,
+            -3.5
+          ],
+          [
+            120,
+            0,
+            -3.5
+          ],
+          [
+            125,
+            0,
+            -3.5
+          ],
+          [
+            130,
+            0,
+            -3.5
+          ],
+          [
+            135,
+            0,
+            -3.5
+          ],
+          [
+            140,
+            0,
+            -3.5
+          ],
+          [
+            145,
+            0,
+            -3.5
+          ],
+          [
+            150,
+            0,
+            -3.5
+          ],
+          [
+            155,
+            0,
+            -3.5
+          ],
+          [
+            160,
+            0,
+            -3.5
+          ],
+          [
+            165,
+            0,
+            -3.5
+          ],
+          [
+            170,
+            0,
+            -3.5
+          ],
+          [
+            175,
+            0,
+            -3.5
+          ],
+          [
+            180,
+            0,
+            -3.5
+          ],
+          [
+            185,
+            0,
+            -3.5
+          ],
+          [
+            185,
+            0,
+            24
+          ],
+          [
+            180,
+            0,
+            24
+          ],
+          [
+            175,
+            0,
+            24
+          ],
+          [
+            170,
+            0,
+            24
+          ],
+          [
+            165,
+            0,
+            24
+          ],
+          [
+            160,
+            0,
+            24
+          ],
+          [
+            155,
+            0,
+            24
+          ],
+          [
+            150,
+            0,
+            24
+          ],
+          [
+            145,
+            0,
+            24
+          ],
+          [
+            140,
+            0,
+            24
+          ],
+          [
+            135,
+            0,
+            24
+          ],
+          [
+            130,
+            0,
+            24
+          ],
+          [
+            125,
+            0,
+            24
+          ],
+          [
+            120,
+            0,
+            24
+          ],
+          [
+            115,
+            0,
+            24
+          ],
+          [
+            110,
+            0,
+            24
+          ],
+          [
+            105,
+            0,
+            24
+          ],
+          [
+            100,
+            0,
+            24
+          ],
+          [
+            95,
+            0,
+            24
+          ],
+          [
+            90,
+            0,
+            24
+          ],
+          [
+            85,
+            0,
+            24
+          ],
+          [
+            80,
+            0,
+            24
+          ],
+          [
+            75,
+            0,
+            24
+          ],
+          [
+            70,
+            0,
+            24
+          ],
+          [
+            65,
+            0,
+            24
+          ],
+          [
+            60,
+            0,
+            24
+          ],
+          [
+            55,
+            0,
+            24
+          ],
+          [
+            50,
+            0,
+            24
+          ],
+          [
+            45,
+            0,
+            24
+          ],
+          [
+            40,
+            0,
+            24
+          ],
+          [
+            35,
+            0,
+            24
+          ],
+          [
+            30,
+            0,
+            24
+          ],
+          [
+            25,
+            0,
+            24
+          ],
+          [
+            20,
+            0,
+            24
+          ],
+          [
+            15,
+            0,
+            24
+          ],
+          [
+            10,
+            0,
+            24
+          ],
+          [
+            5,
+            0,
+            24
+          ]
+        ]
+      }
+    ],
+    "localStates": {
+      "RuleState_parkingBay": [
+        {
+          "time": 0,
+          "value": "occupied-by-ego"
+        },
+        {
+          "time": 7,
+          "value": "exiting"
+        },
+        {
+          "time": 35,
+          "value": "vacated"
+        }
+      ],
+      "RuleState_gear": [
+        {
+          "time": 0,
+          "value": "reverse"
+        },
+        {
+          "time": 10,
+          "value": "drive"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_parkingBay": "车位状态输入",
+      "RuleState_gear": "参考挡位输入"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": true,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+      "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。"
+    ],
+    "targetParkingBay": {
+      "x": 80,
+      "y": -4.5,
+      "length": 6,
+      "width": 3.2,
+      "heading": 1.5707963267948966
+    },
+    "referenceSpeedKmh": 8,
+    "expectStationary": false,
+    "sceneSha256": "d0cae0ddde63a430f3298d889a90a7618d36252f42c3565c948cf41d149037d7",
+    "mapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 20,
+      "group": "车位泊出",
+      "title": "地下停车场 · 泊出并入通道",
+      "mode": "park-out",
+      "environment": "地下停车场"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-086",
+    "id": "FM-086",
+    "sourceSceneSha256": "d0cae0ddde63a430f3298d889a90a7618d36252f42c3565c948cf41d149037d7",
+    "sourceMapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-086",
+      "title": "地下停车场 · 泊出并入通道",
+      "source": {
+        "scenario": "functional-matrix/FM-086/scene.xosc",
+        "originalSceneSha256": "d0cae0ddde63a430f3298d889a90a7618d36252f42c3565c948cf41d149037d7",
+        "originalMapSha256": "f45356197423d35166787ed9ce323871521bdf81da37f4d47310b8ca5814397a"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "road-to-operation-space",
+    "anchor": {
+      "time": 36,
+      "roadId": "1",
+      "s": 114.99705392026706,
+      "t": -11.99999863181154,
+      "homeLaneId": -1,
+      "homeT": -11.99999863181154,
+      "extent": 28.000000000000032,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 35.5,
+        "max": 36.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "邻近车辆由道路侵入当前操作空间；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "post-activation-low-speed-signed-motion"
+  },
+  "engineeringExtension": true
+}

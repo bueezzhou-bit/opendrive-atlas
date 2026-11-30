@@ -1,0 +1,29 @@
+{
+  "id": "RR-072",
+  "sourceType": "structure",
+  "sourceId": "source-j239507",
+  "sourceName": "十字路口 · 源路口 239507",
+  "reason": "内置十字路口",
+  "sourceSha256": "3c14f618cfd4ee7f65fb1e80ce1cabd0134445b930b48dc6fe707971369835d7",
+  "compatibility": [],
+  "mapSha256": "2ca4d58d4ea63aa2d7f4036d8e8f6a265dc3cc204541bc7b3f8204a15b8676cb",
+  "roadIds": [
+    "258648",
+    "2589",
+    "258737"
+  ],
+  "laneIds": [
+    -3,
+    -1,
+    -3
+  ],
+  "routeLength": 76.05699814465717,
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "sceneSha256": "bd1b12fda5362a36c2ac3de5412275a69b756bb72c883145d7e941f1d55f643c",
+  "augmentation": "execution-plan.json"
+}

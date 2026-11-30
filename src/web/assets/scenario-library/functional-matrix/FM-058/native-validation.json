@@ -1,0 +1,90 @@
+{
+  "id": "FM-058",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "completed-tangent-exit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "3ece7b3811f6b2a9e2360876dc93f6609943e2e0f1848bcc2aca794f65fee105"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "3ece7b3811f6b2a9e2360876dc93f6609943e2e0f1848bcc2aca794f65fee105"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "3ece7b3811f6b2a9e2360876dc93f6609943e2e0f1848bcc2aca794f65fee105"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "19879afd50ebede000e04fad394c52b712b6bd08547d5bf801c60d8784876ed0",
+    "mapSha256": "69680905d36d8b708913c9149f67756bc67f886bde73c17195a26b8104998f8b",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "8820f0ab35e9d894142a5ca68be014f857d14615c6fca363f965e993c408e104"
+  },
+  "replaySha256": "7845a16f806b0d0dc77e06c446b60c34768da2e592be03249da36ee00b973703",
+  "diagnostics": []
+}

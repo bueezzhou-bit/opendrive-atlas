@@ -1,0 +1,831 @@
+{
+  "id": "TU-003-edge-008",
+  "templateId": "unit-standard-20261123-tu-003",
+  "requirementId": "TU-003",
+  "title": "驶入隧道",
+  "kind": "edge",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "scenario": "functional-unit-standards-20261123/TU-003/cases/TU-003-edge-008.xosc",
+  "map": "functional-unit-standards-20261123/TU-003/map.xodr",
+  "catalogs": [
+    "functional-unit-standards-20261123/TU-003/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "b62b40a6878de9094b58cf220e8cf80f025e30987836ca7ac7d740723035532a",
+  "mapSha256": "0147dffadd8be9399b6c498d397ef0af732a74caf0b4a5f3ec4b3a97fc2c71b6",
+  "parameters": {
+    "StudyTrafficEnabled": "false",
+    "StudySpeedPercent": "104.5",
+    "StudyVisibilityM": "3700",
+    "StudyFriction": "0.6",
+    "StudyArrival": "18.05",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 104.5,
+    "parameter:StudyVisibilityM": 3700,
+    "parameter:StudyFriction": 0.6,
+    "parameter:StudyArrival": 18.05,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "unit-standards-20261123-TU-003-edge",
+    "index": 8,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "distribution": "uniform",
+        "step": 100
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 17.55,
+        "max": 18.55,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 1,
+    "rarityEstimate": {
+      "score": 0.99968,
+      "binMass": 0.00032000000000000013,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "cdf05ac94075f9f7",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 40,
+  "localPlan": {
+    "id": "TU-003",
+    "scope": "four-unit-source-bounded-engineering-reference",
+    "source": {
+      "file": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+      "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+      "clause": "6.3",
+      "block": 198,
+      "parameterTableBlock": 206
+    },
+    "duration": 40,
+    "egoSpeedKmh": 29.999999999999982,
+    "actors": [
+      {
+        "name": "Traffic",
+        "kind": "car"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [],
+    "facilities": [
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            31.73026409076536,
+            0,
+            14.315105625608576
+          ],
+          [
+            32.822598067289356,
+            0,
+            19.17556048844061
+          ],
+          [
+            33.9383614783124,
+            0,
+            24.035092236569014
+          ],
+          [
+            35.071764154690584,
+            0,
+            28.89494900293416
+          ],
+          [
+            36.2170012132004,
+            0,
+            33.756381839445446
+          ],
+          [
+            37.368253206155195,
+            0,
+            38.62064533604055
+          ],
+          [
+            38.5196862117511,
+            0,
+            43.48899797773663
+          ],
+          [
+            39.66545185621638,
+            0,
+            48.36270224207352
+          ],
+          [
+            40.799687265323634,
+            0,
+            53.243024437522564
+          ],
+          [
+            41.91651494927822,
+            0,
+            58.13123428147743
+          ],
+          [
+            43.01004263152055,
+            0,
+            63.02860421470275
+          ],
+          [
+            44.07436303866273,
+            0,
+            67.93640844794429
+          ],
+          [
+            45.10355367567082,
+            0,
+            72.85592173616544
+          ],
+          [
+            46.091676617491984,
+            0,
+            77.78841787694178
+          ],
+          [
+            47.03277835551185,
+            0,
+            82.7351679323
+          ],
+          [
+            47.9208897443005,
+            0,
+            87.6974381781034
+          ],
+          [
+            48.750026100718955,
+            0,
+            92.67648779229637
+          ],
+          [
+            49.47481438390305,
+            0,
+            97.87850924973472
+          ],
+          [
+            49.86532761512525,
+            0,
+            102.85846242004776
+          ],
+          [
+            50.30711734410543,
+            0,
+            107.83890635963463
+          ],
+          [
+            50.748907073085604,
+            0,
+            112.81935029922151
+          ],
+          [
+            51.19069680206579,
+            0,
+            117.79979423880837
+          ],
+          [
+            51.63248653104596,
+            0,
+            122.78023817839525
+          ],
+          [
+            52.07427626002614,
+            0,
+            127.76068211798213
+          ],
+          [
+            52.516065989006314,
+            0,
+            132.741126057569
+          ],
+          [
+            52.95785571798649,
+            0,
+            137.72156999715588
+          ],
+          [
+            53.39964544696667,
+            0,
+            142.70201393674276
+          ],
+          [
+            53.84143517594685,
+            0,
+            147.68245787632964
+          ],
+          [
+            54.283224904927025,
+            0,
+            152.66290181591648
+          ],
+          [
+            54.7250146339072,
+            0,
+            157.64334575550336
+          ],
+          [
+            55.166804362887376,
+            0,
+            162.62378969509024
+          ],
+          [
+            55.60859409186756,
+            0,
+            167.60423363467712
+          ],
+          [
+            56.050383820847735,
+            0,
+            172.584677574264
+          ],
+          [
+            56.49217354982791,
+            0,
+            177.56512151385087
+          ],
+          [
+            46.03324127669548,
+            0,
+            178.49287994470924
+          ],
+          [
+            45.5914515477153,
+            0,
+            173.51243600512237
+          ],
+          [
+            45.149661818735126,
+            0,
+            168.5319920655355
+          ],
+          [
+            44.70787208975494,
+            0,
+            163.5515481259486
+          ],
+          [
+            44.26608236077477,
+            0,
+            158.57110418636174
+          ],
+          [
+            43.82429263179459,
+            0,
+            153.59066024677486
+          ],
+          [
+            43.382502902814416,
+            0,
+            148.610216307188
+          ],
+          [
+            42.94071317383424,
+            0,
+            143.62977236760113
+          ],
+          [
+            42.49892344485406,
+            0,
+            138.64932842801426
+          ],
+          [
+            42.05713371587388,
+            0,
+            133.66888448842738
+          ],
+          [
+            41.615343986893706,
+            0,
+            128.6884405488405
+          ],
+          [
+            41.17355425791353,
+            0,
+            123.70799660925363
+          ],
+          [
+            40.731764528933354,
+            0,
+            118.72755266966675
+          ],
+          [
+            40.28997479995317,
+            0,
+            113.74710873007989
+          ],
+          [
+            39.848185070972995,
+            0,
+            108.76666479049301
+          ],
+          [
+            39.40639534199282,
+            0,
+            103.78622085090613
+          ],
+          [
+            39.0145800107353,
+            0,
+            98.79146974088422
+          ],
+          [
+            38.381767523746625,
+            0,
+            94.3345632070588
+          ],
+          [
+            37.57448294441412,
+            0,
+            89.48681413951142
+          ],
+          [
+            36.707623872069796,
+            0,
+            84.64335683622339
+          ],
+          [
+            35.78673907742093,
+            0,
+            79.80293079455593
+          ],
+          [
+            34.81740840659289,
+            0,
+            74.96428970770783
+          ],
+          [
+            33.80524297934211,
+            0,
+            70.12619684120489
+          ],
+          [
+            32.75588508254817,
+            0,
+            65.28742093167044
+          ],
+          [
+            31.675007863128414,
+            0,
+            60.446732630503675
+          ],
+          [
+            30.56831491129224,
+            0,
+            55.60290150066845
+          ],
+          [
+            29.441539810905685,
+            0,
+            50.75469356516624
+          ],
+          [
+            28.30044571936466,
+            0,
+            45.900869400256774
+          ],
+          [
+            27.150825025199605,
+            0,
+            41.040182764355016
+          ],
+          [
+            25.99849911785224,
+            0,
+            36.171379754012946
+          ],
+          [
+            24.84931829070004,
+            0,
+            31.293198480737193
+          ],
+          [
+            23.709161785354937,
+            0,
+            26.404369265875385
+          ],
+          [
+            22.583937972355105,
+            0,
+            21.503615354718686
+          ],
+          [
+            21.479584650397932,
+            0,
+            16.58965415462011
+          ]
+        ]
+      }
+    ],
+    "localStates": {},
+    "stateLabels": {},
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": false,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "3",
+      "11",
+      "0"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "文档参数表原文保留；仅选择明确记录的可执行子域，不宣称全参数组合覆盖。"
+    ],
+    "limitations": [
+      "预编排参考行为，不验证被测 ADS、真实传感器、DMS或接管接口。",
+      "补充的逆向交通干扰属于工程扩展，不冒充原单车场景要求。"
+    ],
+    "referenceSpeedKmh": 29.999999999999982,
+    "expectStationary": false,
+    "sceneSha256": "ecc87b094e8b84a07b660ff7f50bdee65a6c015b447d4af0d858b8bd20579a08",
+    "mapSha256": "0147dffadd8be9399b6c498d397ef0af732a74caf0b4a5f3ec4b3a97fc2c71b6",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 15,
+      "group": "隧道通行",
+      "title": "右转驶入隧道",
+      "mode": "tunnel-turn"
+    },
+    "title": "驶入隧道",
+    "sourceRequirement": {
+      "id": "TU-003",
+      "kind": "tunnel",
+      "ordinal": 3,
+      "title": "驶入隧道",
+      "sourceTitle": "驶入隧道场景",
+      "clause": "6.3",
+      "source": {
+        "kind": "tunnel",
+        "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+        "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+        "bytes": 645856,
+        "zip": true
+      },
+      "sourceBlock": 198,
+      "description": "试验道路为至少2车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值,场景适用于A类道路环境和B类道路环境，示意图如图3示。",
+      "descriptionBlock": 200,
+      "parameterTableBlock": 206,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "平坦干燥、湿滑"
+        ],
+        [
+          "2",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "3",
+          "光照",
+          "白天自然光、隧道固定照明、车灯照明"
+        ],
+        [
+          "4",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h~100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 198,
+          "text": "驶入隧道场景",
+          "style": "19"
+        },
+        {
+          "type": "paragraph",
+          "index": 199,
+          "text": "场景描述",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 200,
+          "text": "试验道路为至少2车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值,场景适用于A类道路环境和B类道路环境，示意图如图3示。",
+          "style": "18"
+        },
+        {
+          "type": "paragraph",
+          "index": 201,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 202,
+          "text": "驶入隧道场景示意图",
+          "style": "24"
+        },
+        {
+          "type": "paragraph",
+          "index": 203,
+          "text": "场景参数表",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 204,
+          "text": "表3是本场景中进行泛化的主要参数，应将表3的任意一行参数表选择进行组合，构成具体测试场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 205,
+          "text": "表3 驶入隧道场景主要参数表",
+          "style": "23"
+        },
+        {
+          "type": "paragraph",
+          "index": 207,
+          "text": "结束条件",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 208,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 209,
+          "text": "试验车辆安全驶入隧道未发生失控或碰撞；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 210,
+          "text": "试验车辆在光照突变时失控并发生碰撞。",
+          "style": "27"
+        }
+      ],
+      "seed": "FM-043",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "localModel": true,
+    "originalReference": {
+      "file": "functional-matrix/FM-043/scene.xosc",
+      "sha256": "7df327dcce6687a8a32e203f49c93bbbb7ce58f232e39eb68715617dd2dcf022"
+    },
+    "requiredRepeats": 3
+  },
+  "studyPlan": {
+    "templateId": "unit-standard-20261123-tu-003",
+    "id": "TU-003",
+    "sourceSceneSha256": "ecc87b094e8b84a07b660ff7f50bdee65a6c015b447d4af0d858b8bd20579a08",
+    "sourceMapSha256": "0147dffadd8be9399b6c498d397ef0af732a74caf0b4a5f3ec4b3a97fc2c71b6",
+    "sourceRequirement": {
+      "id": "TU-003",
+      "kind": "tunnel",
+      "ordinal": 3,
+      "title": "驶入隧道",
+      "sourceTitle": "驶入隧道场景",
+      "clause": "6.3",
+      "source": {
+        "kind": "tunnel",
+        "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+        "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+        "bytes": 645856,
+        "zip": true
+      },
+      "sourceBlock": 198,
+      "description": "试验道路为至少2车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值,场景适用于A类道路环境和B类道路环境，示意图如图3示。",
+      "descriptionBlock": 200,
+      "parameterTableBlock": 206,
+      "parameterRows": [
+        [
+          "序号",
+          "参数名称",
+          "取值"
+        ],
+        [
+          "1",
+          "路面状况",
+          "平坦干燥、湿滑"
+        ],
+        [
+          "2",
+          "天气",
+          "晴朗、雨（1-4级）、雾（1-4级）、雪（1-4级）"
+        ],
+        [
+          "3",
+          "光照",
+          "白天自然光、隧道固定照明、车灯照明"
+        ],
+        [
+          "4",
+          "试验车辆初始速度（v0VUT）",
+          "20km/h~100km/h"
+        ]
+      ],
+      "sourceParagraphs": [
+        {
+          "type": "paragraph",
+          "index": 198,
+          "text": "驶入隧道场景",
+          "style": "19"
+        },
+        {
+          "type": "paragraph",
+          "index": 199,
+          "text": "场景描述",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 200,
+          "text": "试验道路为至少2车道的隧道道路，试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，路面状况、天气、光照、试验车辆初始速度（v0VUT）按表3取值,场景适用于A类道路环境和B类道路环境，示意图如图3示。",
+          "style": "18"
+        },
+        {
+          "type": "paragraph",
+          "index": 201,
+          "text": "",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 202,
+          "text": "驶入隧道场景示意图",
+          "style": "24"
+        },
+        {
+          "type": "paragraph",
+          "index": 203,
+          "text": "场景参数表",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 204,
+          "text": "表3是本场景中进行泛化的主要参数，应将表3的任意一行参数表选择进行组合，构成具体测试场景。",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 205,
+          "text": "表3 驶入隧道场景主要参数表",
+          "style": "23"
+        },
+        {
+          "type": "paragraph",
+          "index": 207,
+          "text": "结束条件",
+          "style": "22"
+        },
+        {
+          "type": "paragraph",
+          "index": 208,
+          "text": "当达到以下任一结束条件时，试验结束：",
+          "style": ""
+        },
+        {
+          "type": "paragraph",
+          "index": 209,
+          "text": "试验车辆安全驶入隧道未发生失控或碰撞；",
+          "style": "27"
+        },
+        {
+          "type": "paragraph",
+          "index": 210,
+          "text": "试验车辆在光照突变时失控并发生碰撞。",
+          "style": "27"
+        }
+      ],
+      "seed": "FM-043",
+      "minimums": {
+        "nominal": 30,
+        "danger": 10,
+        "edge": 10
+      },
+      "realInterfaceVerified": false,
+      "sutEvaluated": false,
+      "sourceStatus": "征求意见稿"
+    },
+    "anchor": {
+      "time": 18.05,
+      "roadId": "3",
+      "s": 91.64615737430239,
+      "t": -1.750000000000876,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 19.613333333333173,
+      "window": 3
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 100,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyVisibilityM",
+        "min": 500,
+        "max": 10000,
+        "step": 100,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyFriction",
+        "min": 0.6,
+        "max": 1,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 17.55,
+        "max": 18.55,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "标称与边缘组保持补充车辆不可见；危险组单独启用逆向侵入，标注工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": false
+}

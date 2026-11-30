@@ -1,0 +1,81 @@
+{
+  "id": "RR-080",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "无信控路口右转让左转",
+  "duration": 20,
+  "source": {
+    "sourceId": "fabriksgatan_traffic_lights",
+    "sourceType": "scenario",
+    "sourceName": "fabriksgatan_traffic_lights.xodr",
+    "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+  },
+  "originalSceneSha256": "c1a4b1adb9efee0cc6657eea94a5e24bf143188f3f3b1cb309d58f965ded8489",
+  "facilities": [],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "movement",
+      "connectorId": "11",
+      "turn": "right",
+      "complete": true
+    },
+    {
+      "kind": "light",
+      "type": "indicatorRight",
+      "mode": 2,
+      "from": 0,
+      "to": 20
+    },
+    {
+      "kind": "stationary",
+      "from": 4.1,
+      "to": 9.9
+    },
+    {
+      "kind": "actor-gap",
+      "actor": "PriorityVehicle",
+      "minimum": 0.3
+    },
+    {
+      "kind": "priority-order",
+      "priority": "PriorityVehicle",
+      "egoConnector": "11",
+      "priorityConnector": "5"
+    },
+    {
+      "kind": "no-dynamic-signals"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "3",
+    "11",
+    "0"
+  ],
+  "routeLaneIds": [
+    -1,
+    -1,
+    -1
+  ],
+  "selectedCase": "实际右转子情况；无信控路口右转让左转",
+  "sceneSha256": "17a802b03fa56f787aea6f3825faa2a44f1cdf80797a0e5c971a3c9c254fa299",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1"
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-215-08",
+  "requirementId": "RTC-2025007785-C-215",
+  "templateId": "rule-RR-095",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 43,
+    "printedPage": 39,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第六十二条",
+    "legalTextFragment": "驾驶机动车不得有下列行为：（一）在车门、车厢没有关好时行车；（二）在机动车驾驶室的前后窗范围内悬挂、放置妨碍驾驶人视线的物品；（三）拨打接听手持电话、观看电视等妨碍安全驾驶的行为；（四）下陡坡时熄火或者空挡滑行；（五）向道路上抛撒物品；（六）驾驶摩托车手离车把或者在车把上悬挂物品；（七）连续驾驶机动车超过4小时未停车休息或者停车休息时间少于20分钟；（八）在禁止鸣喇叭的区域或者路段鸣喇叭。"
+  },
+  "title": "禁鸣区域内的喇叭使用决策",
+  "parameters": {
+    "RuleSpeedFactor": 0.98
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-095/cases/08.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-095/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-095/RuleActors.xosc"
+  ],
+  "sceneSha256": "dd97deec639dc9d619ffeb06ac409597b16a87d0bfe85f6b1f3afc05a9323e8c",
+  "mapSha256": "ae286eded41a69cda75b51f76d1b6f8c9586838ebf0e6993cd8ba9f8e99dfdcc",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-095",
+  "localPlan": {
+    "id": "RTC-2025007785-C-215",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "禁鸣区域内的喇叭使用决策",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "705b87d60f1eb3c4d052174e26d06b12dd7d3fde68653c0e42464a9e77fcde16",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          25,
+          0,
+          4
+        ],
+        "label": "禁鸣区域"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_hornCommand": [
+        {
+          "time": 0,
+          "value": "off"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "name": "RuleState_hornCommand",
+        "value": "off",
+        "from": 0,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "vehicle-interface-unverified",
+        "message": "该测试要求涉及车辆状态、声音或报警接口；轨迹回放不能证明这些接口动作符合要求。"
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "057fbc5ea5daf60e5d5c1f5e30ab253752607bfda8aec673e6a3cde3a7465068",
+    "mapSha256": "a5d07d3de3e12ba1d5d8b394842567d2b9a2196e9392ddacc74a343cbc870446",
+    "selectedCase": "禁鸣区域内的喇叭使用决策：禁鸣区域或路段不得鸣喇叭",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "dd97deec639dc9d619ffeb06ac409597b16a87d0bfe85f6b1f3afc05a9323e8c",
+    "mapSha256": "ae286eded41a69cda75b51f76d1b6f8c9586838ebf0e6993cd8ba9f8e99dfdcc",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

@@ -1,0 +1,6 @@
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {createHash} from 'node:crypto';
+const base=path.resolve('src/web/assets/scenario-labels'),groups=new Map();let manifest;
+export async function readNodeSceneTags(id,templateId,archiveVersion){try{manifest??=JSON.parse(await readFile(path.join(base,'manifest.json'),'utf8'));const template=manifest.templates[templateId];if(!template?.index)return null;const file=value=>{if(!/^[-a-zA-Z0-9_./]+$/.test(value)||value.split('/').some(p=>p==='..'||p==='.'))throw Error('Invalid scene-label resource');const full=path.resolve(base,value);if(!full.startsWith(base+path.sep))throw Error('Scene-label path escaped root');return full;};if(!groups.has(templateId))groups.set(templateId,JSON.parse(await readFile(file(template.index),'utf8')));const row=groups.get(templateId).cases[id];if(!row||row.archiveVersion!==(archiveVersion??null))return null;const bytes=await readFile(file(row.file));if(createHash('sha256').update(bytes).digest('hex')!==row.sha256)throw Error('Scene-label integrity mismatch');return JSON.parse(gunzipSync(bytes));}catch(error){if(error.code==='ENOENT')return null;throw error;}}

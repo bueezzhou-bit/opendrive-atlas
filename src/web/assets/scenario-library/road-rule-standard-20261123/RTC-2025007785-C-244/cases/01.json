@@ -1,0 +1,35 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-244-01",
+  "requirementId": "RTC-2025007785-C-244",
+  "templateId": "rule-RR-103",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 45,
+    "printedPage": 41,
+    "table": "C.1",
+    "row": 11,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第七十条",
+    "legalTextFragment": "驾驶自行车、电动自行车、三轮车在路段上横过机动车道，应当下车推行，有人行横道或者行人过街设施的，应当从人行横道或者行人过街设施通过；没有人行横道、没有行人过街设施或者不便使用行人过街设施的，在确认安全后直行通过。因非机动车道被占用无法在本车道内行驶的非机动车，可以在受阻的路段借用相邻的机动车道行驶，并在驶过被占用路段后迅速驶回非机动车道。机动车遇此情况应当减速让行。"
+  },
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "parameterBasis": "工程示例采样，不是车型核定值或新增法规阈值；实际测试需确认车型、ODC与接口绑定",
+  "expectedBehavior": "让行借道行驶的非机动车",
+  "modelBinding": "existing-selected-reference",
+  "executionStatus": "queued",
+  "sutEvaluated": false,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "scenario": "road-rule-standard-20261123/RTC-2025007785-C-244/cases/01.xosc",
+  "map": "road-rules/RR-103/map.xodr",
+  "catalogs": [
+    "road-rules/RR-103/RuleActors.xosc"
+  ],
+  "sceneSha256": "7199f4b88d825044fd69bab7d525d0c0d7d16a54116ba82bd45e3e78e1e4097e",
+  "mapSha256": "beb2430bc2dc9a95a54799a6ece7d78bae68052c83749e7e8da165e637d76acf",
+  "duration": 23
+}

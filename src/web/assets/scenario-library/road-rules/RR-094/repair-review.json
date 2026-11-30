@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "id": "RR-094",
+  "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+  "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+  "scope": "selected-reference-subcase",
+  "acceptance": "selected-case-validated",
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-094",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "stationary-until",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "state",
+        "pass": true,
+        "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+      "车门采用本地开闭状态输入，未验证车门骨骼动画或真实车身接口。"
+    ]
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [
+      {
+        "name": "RuleState_door",
+        "type": "string",
+        "initialValue": "open",
+        "label": "车门状态输入",
+        "kind": "local-state",
+        "externalInterfaceVerified": false
+      }
+    ],
+    "changes": [
+      {
+        "name": "RuleState_door",
+        "value": "closed",
+        "sourceValue": "closed",
+        "event": "Input-door-6",
+        "time": 6,
+        "conditionKnown": true
+      }
+    ],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "visual": {
+    "id": "RR-094",
+    "passed": true,
+    "sceneSha256": "f60fe2755af48bb8ee22fafc7f3eb585c130542701b11b16ed643690dc40b7ed",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-094-2.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-094-8.00.png",
+      "D:/Atlas-runtime/rule-execution-repair-20261112/browser-7hIFVy/screens/RR-094-11.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      11.95
+    ]
+  },
+  "selectedCase": "车门输入未关闭时保持停车，关闭后才起步",
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。",
+    "车门采用本地开闭状态输入，未验证车门骨骼动画或真实车身接口。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": true,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

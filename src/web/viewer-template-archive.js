@@ -1,4 +1,4 @@
-import {saveScenarioAssets} from './scenario-asset-storage.js';
+import {saveScenarioAssets,isScenarioAssetDeleted} from './scenario-asset-storage.js';
 import {saveLocalTemplate,getLocalTemplate} from './scenario-library-storage.js';
 import {prepareLibraryUpload} from '/domain/scenario-library-upload.js';
 import {projectGeneralizationResults} from '/domain/scenario-generalization-snapshot.js';
@@ -40,6 +40,7 @@ export function createTemplateArchive({getState,getRows,getPacket,bindTemplate,o
    if(!unchanged(snapshot,pending.get(id)??saved.get(id)))changes.push({entry,id,snapshot});
   }
   if(!changes.length){if(pending.size)await tail;return;}
+  const deleted=await Promise.all(changes.map(change=>isScenarioAssetDeleted(change.id)));for(let i=changes.length-1;i>=0;i--)if(deleted[i]){saved.set(changes[i].id,changes[i].snapshot);changes.splice(i,1);}if(!changes.length){onStatus('已删除的归档未重新收录；当前编辑器结果仍保留。');return;}
   const projected=projectGeneralizationResults(changes.map(change=>change.entry),{title:ctx.template.title,revision:{source:'archived',map:'archived',route:'archived'}}),records=changes.map(({entry,id},index)=>({id,templateId:ctx.template.id,templateTitle:ctx.template.title,contextId:ctx.id,entryId:entry.id,kind:entry.kind,label:entry.label,status:entry.status,adaptationStatus:entry.adaptationStatus,sourceStale:entry.sourceStale??false,createdAt:entry.createdAt,analysisRow:{...projected.entries[index],id,batchId:entry.archiveBatchKey},entry:structuredClone(entry),packet:getPacket(entry.id)}));
   for(const change of changes)pending.set(change.id,change.snapshot);onStatus('正在自动归档 '+records.length+' 项到模板“'+ctx.template.title+'”…');
   const write=tail.catch(()=>{}).then(()=>saveScenarioAssets(ctx,records));tail=write;

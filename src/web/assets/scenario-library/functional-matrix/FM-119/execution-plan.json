@@ -1,0 +1,76 @@
+{
+  "id": "FM-119",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000000085,
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {
+    "RuleState_light": [
+      {
+        "time": 0,
+        "value": "off"
+      },
+      {
+        "time": 5,
+        "value": "warningLights"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_light": "车辆灯光控制功能"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "referenceSpeedKmh": 30.000000000000085,
+  "expectStationary": false,
+  "observedLights": [
+    {
+      "actor": "Ego",
+      "type": "warningLights"
+    }
+  ],
+  "sceneSha256": "323cf0391eb03276b94cea40ec6a45196d330280034bc5ea510303a3ac263f3c",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 37,
+    "group": "人机交互类功能单元",
+    "title": "紧急停车开启危险警示灯",
+    "mode": "state-stop",
+    "state": {
+      "key": "light",
+      "initial": "off",
+      "changed": "warningLights"
+    },
+    "light": "warningLights"
+  }
+}

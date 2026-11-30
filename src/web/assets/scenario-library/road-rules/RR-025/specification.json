@@ -1,0 +1,152 @@
+{
+  "id": "RR-025",
+  "title": "发生故障立即开启危险报警闪光灯",
+  "reference": "《法》第五十二条",
+  "page": 1,
+  "category": "故障、事故与应急处置",
+  "sourceSection": "道路交通安全法",
+  "explanation": "《法》第五十二条；附件第 1 页。测试要求：发生故障立即开启危险报警闪光灯",
+  "actors": [
+    "Ego"
+  ],
+  "features": [],
+  "expectedBehavior": "发生故障立即开启危险报警闪光灯",
+  "engineeringNotes": [
+    "速度、位置和时序为工程示例设定。",
+    "轨迹为预先编排的参考行为，测评时需接入被测系统控制。"
+  ],
+  "referencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.535
+      ],
+      [
+        1,
+        20,
+        -1.535
+      ],
+      [
+        2,
+        25,
+        -1.535
+      ],
+      [
+        3,
+        29.9999999999999,
+        -1.535
+      ],
+      [
+        4,
+        32.333333333333236,
+        -1.535
+      ],
+      [
+        5,
+        34.666666666666515,
+        -1.535
+      ],
+      [
+        6,
+        37,
+        -1.535
+      ],
+      [
+        7,
+        37,
+        -1.535
+      ],
+      [
+        8,
+        37,
+        -1.535
+      ],
+      [
+        9,
+        37,
+        -1.535
+      ],
+      [
+        10,
+        37,
+        -1.535
+      ],
+      [
+        11,
+        37,
+        -1.535
+      ],
+      [
+        12,
+        37,
+        -1.535
+      ],
+      [
+        12.01,
+        37,
+        -1.535
+      ]
+    ]
+  },
+  "mapMatch": {
+    "sourceId": "straight_500m_signs",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m_signs.xodr",
+    "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+    "id": "RR-025",
+    "reason": "t=3 s 出现故障，同时开启危险报警闪光灯",
+    "mapSha256": "88807b75bdf055c3bbd453448a4fb4e04f22a74593dd5d59f92b273d936809ea",
+    "sceneSha256": "ab9340fc4bfb31d26ec9a9e1d7dd19af763c6060ad360c7e0971c3ad0d694e19",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-12",
+    "augmentation": "execution-plan.json"
+  },
+  "originalTitle": "发生故障立即开启危险报警闪光灯",
+  "ruleSubject": "motor",
+  "subcategory": "故障处置",
+  "evidenceFile": "evidence.json",
+  "requiredTags": [
+    "故障、事故与应急处置",
+    "故障处置",
+    "发生故障立即开启危险报警闪光灯"
+  ],
+  "originalReferencePaths": {
+    "Ego": [
+      [
+        0,
+        15,
+        -1.75
+      ],
+      [
+        3,
+        30,
+        -1.75
+      ],
+      [
+        5,
+        34,
+        -1.75
+      ],
+      [
+        12,
+        34,
+        -1.75
+      ]
+    ]
+  },
+  "referencePathsModel": "native-xy-samples-v1",
+  "executionReview": "repair-review.json",
+  "selectedCase": "t=3 s 出现故障，同时开启危险报警闪光灯",
+  "executionAssumptions": []
+}

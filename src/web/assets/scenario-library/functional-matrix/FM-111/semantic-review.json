@@ -1,0 +1,37 @@
+{
+  "id": "FM-111",
+  "title": "纵向超控输入",
+  "unitId": "fu-20260524-033",
+  "mode": "state-stop",
+  "contexts": [
+    "人机交互类功能单元"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "465c82bc326b64f07ca3bc67d52a02944389f4e17755da1a19db597486633eda",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "ed328d6f8f739518e6154bff89dca42d57ff994cb8a8e14c903b4ebad0546a3d",
+  "replaySha256": "1a9f248634e15507dcc55ef3274a031c6cf4fb092513469ea34a2aa3fa2a4e6c",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

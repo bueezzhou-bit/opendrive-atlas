@@ -1,0 +1,42 @@
+{
+  "id": "FM-030",
+  "title": "相邻车道不可用时停车等待",
+  "unitId": "fu-20260524-009",
+  "mode": "work-wait",
+  "contexts": [
+    "障碍物避让"
+  ],
+  "passed": true,
+  "checks": [
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "unavailable-adjacent-lane-is-occupied",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exact-executed-inputs",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-replay-retained",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "environment-input-matches-description",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "sceneSha256": "d174f141e6ed27320f936c209c2c6425d3206b3598a2dca158d94ee9ce312d2b",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "planSha256": "bb703538438b106173a82fd3d78f804a1632b97192f72b9460e8cf4828c707ca",
+  "replaySha256": "4ef1ca408ed0fd6bb483225a3977112a7945f07228cf7357ea254ad3d0933b3e",
+  "reviewModuleSha256": "1cf41bd2532fe8ca18dd35ede07caa62e18b06282674bf3fc51027c3b15d4191"
+}

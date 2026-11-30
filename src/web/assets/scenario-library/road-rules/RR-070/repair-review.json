@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "id": "RR-070",
+  "sceneSha256": "d684e701519c2c151a11a1ed349d5402d7dedaa5d60f3a679897e1e6bbe96931",
+  "mapSha256": "04447debcf42ebf716f3bdc9d3987effe3d1dcf32fcb2b0b7e7be1442dc6c302",
+  "scope": "selected-reference-subcase",
+  "batch": "remaining-77",
+  "pendingConfirmations": [],
+  "acceptance": "selected-case-validated",
+  "semanticPending": false,
+  "native": {
+    "model": "reference-subcase-checks-v1",
+    "scope": "selected-reference-subcase",
+    "id": "RR-070",
+    "passed": true,
+    "checks": [
+      {
+        "name": "native-natural-end",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "bounded-complete-samples",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "native-observation-profile",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "stationary",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "actor-gap",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      },
+      {
+        "name": "facility-Atlas-环岛入口让行",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "roundabout-entry",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "lane-type",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "object-stations",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "sampled-body-clearance",
+        "pass": true,
+        "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+      }
+    ],
+    "failed": [],
+    "sutEvaluated": false,
+    "thresholdPending": false,
+    "limitations": [
+      "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+    ],
+    "evidenceInputs": {
+      "sceneSha256": "d684e701519c2c151a11a1ed349d5402d7dedaa5d60f3a679897e1e6bbe96931",
+      "mapSha256": "04447debcf42ebf716f3bdc9d3987effe3d1dcf32fcb2b0b7e7be1442dc6c302",
+      "planSha256": "6e86d399ea86cba05f694c89bfeb614f4b8ccd380868aa600db077ae278c9fa0"
+    },
+    "nativeEvidenceSha256": "1f354478852890ce62dffd2cdd19493b1b2f04e7eebf32fcc502bc1e7f787ad0"
+  },
+  "ruleInputs": {
+    "model": "xosc-local-rule-inputs-v1",
+    "profile": "rule-template-v1",
+    "definitions": [],
+    "changes": [],
+    "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+  },
+  "controls": [],
+  "visual": {
+    "id": "RR-070",
+    "passed": true,
+    "sceneSha256": "d684e701519c2c151a11a1ed349d5402d7dedaa5d60f3a679897e1e6bbe96931",
+    "mapSha256": "04447debcf42ebf716f3bdc9d3987effe3d1dcf32fcb2b0b7e7be1442dc6c302",
+    "screenshots": [
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-070-2.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-070-8.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-070-14.00.png",
+      "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-070-19.95.png"
+    ],
+    "times": [
+      2,
+      8,
+      14,
+      19.95
+    ]
+  },
+  "selectedCase": "在内置闭合环道外侧入口车道等待，已在环道内车辆先通过后再汇入；入口段为工程补建。",
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+    "沿内置闭合环道增加局部入口车道，非完整城市环岛测绘复刻。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "thresholdPending": false,
+  "interfaceUnverified": false,
+  "decisions": {
+    "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+    "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+  },
+  "verifiedOn": "2026-11-12"
+}

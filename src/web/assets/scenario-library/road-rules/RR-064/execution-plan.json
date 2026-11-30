@@ -1,0 +1,68 @@
+{
+  "id": "RR-064",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "禁止掉头标志、禁止掉头标线、禁止左转标志、禁止左转标线不得掉头",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "c0456422719fb31d67cc2c65afbe07113d08a73fda09c3b0be212e6d7190687b",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        40,
+        0,
+        5
+      ],
+      "label": "禁止掉头"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "keep-lane",
+      "laneId": -1
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-禁止掉头",
+      "facility": "禁止掉头"
+    },
+    {
+      "kind": "no-uturn",
+      "roadId": "1"
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "禁止掉头标志子情况，保持前进行驶；其他禁止标线和禁止左转条件未重复代替。",
+  "sceneSha256": "050a53d616edd726f792e873e0a03fa3cb55b9ddc7bd3b85661c37be7e8b7ec9",
+  "mapSha256": "8dcc92b46b9be0cc24880b02e1386277b591a3c2749e1737c0d1328a91f5c76f"
+}

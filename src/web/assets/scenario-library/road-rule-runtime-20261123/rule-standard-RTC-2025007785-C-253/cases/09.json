@@ -1,0 +1,143 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-253-09",
+  "requirementId": "RTC-2025007785-C-253",
+  "templateId": "rule-standard-RTC-2025007785-C-253",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 46,
+    "printedPage": 42,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第八十条",
+    "legalTextFragment": "机动车在高速公路上行驶，车速超过每小时100公里时，应当与同车道前车保持100米以上的距离，车速低于每小时100公里时，与同车道前车距离可以适当缩短，但最小距离不得少于50米。"
+  },
+  "title": "高速高车速跟车间距控制",
+  "parameters": {
+    "RuleSpeedFactor": 0.99
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-253/cases/09.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-253/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-253/RuleActors.xosc"
+  ],
+  "sceneSha256": "86f28d550d77abd985fe7e2a92de16980f5f7e14189ffb474163753286ce6c66",
+  "mapSha256": "28b0f4956139dbc1ffcfdb433349c3c750eb8e766a7a6724b33583e11744dd36",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-045",
+  "localPlan": {
+    "id": "RTC-2025007785-C-253",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "高速高车速跟车间距控制",
+    "duration": 12,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "cab6a04a1c45aad9f8491a5bccb05e611cb82bc4a86cdafc75f0e73deb8334e1",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          100,
+          0,
+          9
+        ],
+        "label": "高快速路三车道工程路网"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_roadClass": [
+        {
+          "time": 0,
+          "value": "高速工程路段"
+        }
+      ],
+      "RuleState_configuredSpeedKmh": [
+        {
+          "time": 0,
+          "value": "113.76"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "高速高车速跟车间距控制",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "explicit-motion-reference",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "高速高车速跟车间距控制：高速公路车速超过每小时100公里时跟车行驶",
+    "sceneSha256": "3a8210571e4d2d97013ab7f25ab50f639ac3e6c8c4e7ebc2651911781c708644",
+    "mapSha256": "277daac97e40d1361a5239799cba8b5e85a2a18d04e8ea981bf6132531ed22e3",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_roadClass": "道路类型",
+      "RuleState_configuredSpeedKmh": "参考车速km/h"
+    },
+    "localModel": true,
+    "modelExpectation": {
+      "gate": false,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.99
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "86f28d550d77abd985fe7e2a92de16980f5f7e14189ffb474163753286ce6c66",
+    "mapSha256": "28b0f4956139dbc1ffcfdb433349c3c750eb8e766a7a6724b33583e11744dd36",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

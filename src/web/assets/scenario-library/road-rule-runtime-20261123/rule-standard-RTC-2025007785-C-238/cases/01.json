@@ -1,0 +1,149 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-238-01",
+  "requirementId": "RTC-2025007785-C-238",
+  "templateId": "rule-standard-RTC-2025007785-C-238",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 45,
+    "printedPage": 41,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第六十五条",
+    "legalTextFragment": "机动车载运超限物品行经铁路道口的，应当按照当地铁路部门指定的铁路道口、时间通过。机动车行经渡口，应当服从渡口管理人员指挥，按照指定地点依次待渡。机动车上下渡船时，应当低速慢行。"
+  },
+  "title": "超限运输车辆通过铁路道口",
+  "parameters": {
+    "RuleSpeedFactor": 0.91,
+    "EngineeringRatedLoadKg": 1000,
+    "EngineeringActualLoadKg": 500
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-238/cases/01.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-238/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-238/RuleActors.xosc"
+  ],
+  "sceneSha256": "6ac8ef52f9f7fc4668fee09c4a288238381944eae4dff4ed5c1d34d6f1b566cd",
+  "mapSha256": "16f9a6ec373fd22bab5f94686495ec403fb5964fe906c9669227e5db67703f7a",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-052",
+  "localPlan": {
+    "id": "RTC-2025007785-C-238",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "超限运输车辆通过铁路道口",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "8eaff771f790c83b43496404727120759034e1ec6903bda32956b3c8f84bf8b0",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_localPermit": [
+        {
+          "time": 0,
+          "value": "released"
+        }
+      ],
+      "RuleState_caseModel": [
+        {
+          "time": 0,
+          "value": "工程模型／非真实接口"
+        }
+      ],
+      "RuleState_loadKg": [
+        {
+          "time": 0,
+          "value": "500"
+        }
+      ],
+      "RuleState_ratedLoadKg": [
+        {
+          "time": 0,
+          "value": "1000"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "local-engineering-reference",
+        "requirement": "超限运输车辆通过铁路道口",
+        "sutEvaluated": false
+      },
+      {
+        "kind": "local-interlock-hold-and-release",
+        "initialPermit": "released",
+        "holdUntil": 0
+      }
+    ],
+    "assumptions": [
+      "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "railroad-not-declared",
+        "message": "测试要求含铁路道口，但当前地图未声明铁路拓扑；需核对具体子用例并补齐道口设施。"
+      }
+    ],
+    "railCrossing": {
+      "roadId": "900001",
+      "mainRoadId": "1",
+      "mainS": 80,
+      "railS": 40,
+      "gauge": 1.435
+    },
+    "selectedCase": "超限运输车辆通过铁路道口：载运超限物品行经铁路道口",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "a53c216524914754ab5dfaeeb57dc743c44689244d4054b2837cb76b8fee5364",
+    "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+    "stateLabels": {
+      "RuleState_caseModel": "模型范围",
+      "RuleState_localPermit": "本地通行联锁",
+      "RuleState_loadKg": "模拟载质量kg",
+      "RuleState_ratedLoadKg": "工程核定值kg"
+    },
+    "localModel": true,
+    "cargoKind": "payload",
+    "cargoPlacard": false,
+    "modelExpectation": {
+      "gate": true,
+      "heldUntil": 0,
+      "initialPermit": "released",
+      "engineeringInputs": {
+        "RuleSpeedFactor": 0.91,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 500
+      }
+    }
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "6ac8ef52f9f7fc4668fee09c4a288238381944eae4dff4ed5c1d34d6f1b566cd",
+    "mapSha256": "16f9a6ec373fd22bab5f94686495ec403fb5964fe906c9669227e5db67703f7a",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

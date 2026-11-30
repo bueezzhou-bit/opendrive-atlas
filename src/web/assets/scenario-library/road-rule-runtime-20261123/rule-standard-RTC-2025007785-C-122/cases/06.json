@@ -1,0 +1,138 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-122-06",
+  "requirementId": "RTC-2025007785-C-122",
+  "templateId": "rule-standard-RTC-2025007785-C-122",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 38,
+    "printedPage": 34,
+    "table": "C.1",
+    "row": 20,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十六条",
+    "legalTextFragment": "机动车行驶中遇有下列情形之一的，最高行驶速度不得超过每小时30公里，其中拖拉机、电瓶车、轮式专用机械车不得超过每小时15公里：（一）进出非机动车道，通过铁路道口、急弯路、窄路、窄桥时；（二）掉头、转弯、下陡坡时；（三）遇雾、雨、雪、沙尘、冰雹，能见度在50米以内时；（四）在冰雪、泥泞的道路上行驶时；（五）牵引发生故障的机动车时。"
+  },
+  "title": "冰雹近距离可见条件下行驶",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-122/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-122/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-122/RuleActors.xosc"
+  ],
+  "sceneSha256": "c3bd30662fa844090379fd208b6d30026b851277195ed12bddd6ede60df7263d",
+  "mapSha256": "20c6012e1e0041e7683a570a0c26b53e09aa50062901dd6d1c189d04dde4e22f",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-055",
+  "localPlan": {
+    "id": "RTC-2025007785-C-122",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "冰雹近距离可见条件下行驶",
+    "source": {
+      "id": "RR-055",
+      "sourceType": "scenario",
+      "sourceId": "e6mini",
+      "sourceName": "e6mini.xodr",
+      "reason": "内置城市道路",
+      "sourceSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+      "compatibility": [],
+      "mapSha256": "891aba17c9ec731048ce5c60ff8e3a0b02376960bd6105e9952bb84d48333412",
+      "roadIds": [
+        "0"
+      ],
+      "laneIds": [
+        -2
+      ],
+      "routeLength": 119.99128797340086,
+      "native": {
+        "ended": true,
+        "duration": 12.01,
+        "frames": 242
+      },
+      "matchedAt": "2026-11-11"
+    },
+    "originalSceneSha256": "38f727b9489c7b60e35c87ef7b22b264e5f1abb1819acb2ec9332e9af6e02cbb",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          1.5110649946083237,
+          -0.05659923353168881,
+          -59.994650804013986
+        ],
+        "label": "遇冰雹且能见度在50米以内"
+      }
+    ],
+    "environments": [
+      {
+        "time": 0,
+        "id": "RuleEnvironment-RR-055",
+        "night": false,
+        "fog": false,
+        "snow": false,
+        "visibility": 40,
+        "friction": 0.3,
+        "wetness": "wetWithPuddles"
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "speed-limit",
+        "maximumKph": 30
+      },
+      {
+        "kind": "light",
+        "actor": "Ego",
+        "type": "lowBeam",
+        "mode": 1,
+        "from": 0,
+        "to": 12
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "environment-not-declared",
+        "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+      }
+    ],
+    "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+    "selectedCase": "冰雹近距离可见条件下行驶：遇冰雹且能见度在50米以内",
+    "routeRoadIds": [
+      "0"
+    ],
+    "routeLaneIds": [
+      -2
+    ],
+    "sceneSha256": "981413760dd736bf7aa5dc06bfa78879660f736cac506e937fcb74772bd1aeba",
+    "mapSha256": "3893647254270fee264d645e19cb81915d48eac640ba2c88bfa14edc1d6c56f7",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "c3bd30662fa844090379fd208b6d30026b851277195ed12bddd6ede60df7263d",
+    "mapSha256": "20c6012e1e0041e7683a570a0c26b53e09aa50062901dd6d1c189d04dde4e22f",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

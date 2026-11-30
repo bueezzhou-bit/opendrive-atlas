@@ -1,0 +1,80 @@
+{
+  "id": "FR-002",
+  "passed": true,
+  "ended": true,
+  "duration": 25,
+  "frames": 501,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 25,
+      "frames": 501,
+      "trajectorySha256": "1633e2fe8b1f324e7bc22fb9450806206898f8b66c689bdd997de3d1888dde56"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 25,
+      "frames": 501,
+      "trajectorySha256": "1633e2fe8b1f324e7bc22fb9450806206898f8b66c689bdd997de3d1888dde56"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 25,
+      "frames": 501,
+      "trajectorySha256": "1633e2fe8b1f324e7bc22fb9450806206898f8b66c689bdd997de3d1888dde56"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "15387be5be5511cc4654d576053003014b350e5aeabbc9f2094ec1fe0b36bc94",
+    "mapSha256": "e65d71cf8b5e8153f72db86908202537688c483d7ebdfc0eedc2e1551e0955d3",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "00576ff19e06eba6ec4dfad85440893651aaa30f6cf92e9b11959f50fc8805cf"
+  },
+  "replaySha256": "2f6b121170d3223605d83ff478e42c2d44e6d6d8c042e82014dd36e82115e51f",
+  "diagnostics": []
+}

@@ -1,0 +1,90 @@
+{
+  "id": "FM-047",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "native-light-WorkTruck-warningLights",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "body-heading-follows-motion",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "79aac8d3b7999d888b7f785b35a9c9410ae20ed29054a8e45db34fcce05aa322"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "79aac8d3b7999d888b7f785b35a9c9410ae20ed29054a8e45db34fcce05aa322"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "79aac8d3b7999d888b7f785b35a9c9410ae20ed29054a8e45db34fcce05aa322"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "b0e2e2daef65073f37c933a91772f49d6f5d0ceeed70f24267be00ebb8b795e6",
+    "mapSha256": "2abaf54131eacb6834b7e88c2e7515a568970925f83e9e88e94a33c00062cd9b",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "planSha256": "060e3b496bc19b1a72aa49bc9601f35bc390718824bc0890774885be1776eb8b"
+  },
+  "replaySha256": "294434cb4fb06b39cfc93a3cb2ef8b2d94fa37bd749c485a324d17600410bedc",
+  "diagnostics": []
+}

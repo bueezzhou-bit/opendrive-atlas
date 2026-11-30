@@ -1,0 +1,151 @@
+{
+  "id": "RA-010",
+  "kind": "ramp",
+  "ordinal": 10,
+  "title": "Y型匝道合流",
+  "sourceTitle": "Y型匝道合流场景",
+  "clause": "6.10",
+  "source": {
+    "kind": "ramp",
+    "path": "external-source/征求意见稿-《智能网联汽车 匝道通行功能 第2部分：测试场景及试验方法》20261120.docx",
+    "sha256": "6b99ece5e2102f35635558c2baf5a9bb5d9ccf36356c767ea8e850572757810e",
+    "bytes": 898377,
+    "zip": true
+  },
+  "sourceBlock": 290,
+  "description": "试验道路由两条曲率不同的同向单车道匝道、共同合流区和合流后的单车道路段组成。试验车辆（VUT）所在支路长100m，目标车辆（TV）所在支路长80m。以两条支路内侧边线交汇处所在横断面为合流位置，两条支路在该横断面处的切线夹角为25°合流后的主路长300m，道路长度沿对应车道中心线测量。试验车辆激活系统后以初始速度（v0VUT）稳定行驶，同时目标车辆以初始速度（v0TV）稳定驶向合流区，到达合流区后两辆车进行合流。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始速度（v0TV）和匝道限速按表10取值，场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+  "descriptionBlock": 292,
+  "parameterTableBlock": 298,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "天气",
+      "晴朗、雨（1级）、雾（1级）"
+    ],
+    [
+      "3",
+      "光照",
+      "白天、有路灯、车灯照明"
+    ],
+    [
+      "4",
+      "试验车辆初始速度（v0VUT）",
+      "30km/h～60km/"
+    ],
+    [
+      "5",
+      "目标车辆初始车速（v0TV）",
+      "30km/h～60km/h"
+    ],
+    [
+      "6",
+      "匝道限速",
+      "40km/h、50km/h、60km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 290,
+      "text": "6.10Y型匝道合流场景",
+      "style": "aff0"
+    },
+    {
+      "type": "paragraph",
+      "index": 291,
+      "text": "6.10.1场景描述",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 292,
+      "text": "试验道路由两条曲率不同的同向单车道匝道、共同合流区和合流后的单车道路段组成。试验车辆（VUT）所在支路长100m，目标车辆（TV）所在支路长80m。以两条支路内侧边线交汇处所在横断面为合流位置，两条支路在该横断面处的切线夹角为25°合流后的主路长300m，道路长度沿对应车道中心线测量。试验车辆激活系统后以初始速度（v0VUT）稳定行驶，同时目标车辆以初始速度（v0TV）稳定驶向合流区，到达合流区后两辆车进行合流。路面状况、天气、光照、试验车辆初始速度（v0VUT）、目标车辆初始速度（v0TV）和匝道限速按表10取值，场景适用于A类道路环境和B类道路环境，示意图如图10所示。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 293,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 294,
+      "text": "图10 Y型匝道合流场景示意图",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 295,
+      "text": "6.10.2场景参数表",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 296,
+      "text": "表10是本场景中进行泛化的主要参数。模拟仿真试验可选择表10的任意一行参数进行组合，构成具体试验场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 297,
+      "text": "表10 Y型匝道合流场景主要参数表",
+      "style": "afe"
+    },
+    {
+      "type": "paragraph",
+      "index": 299,
+      "text": "6.10.3结束条件",
+      "style": "aff9"
+    },
+    {
+      "type": "paragraph",
+      "index": 300,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 301,
+      "text": "a) 试验车辆在与目标车合流完成后行驶150m且未与道路设施或目标车辆发生碰撞；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 302,
+      "text": "b) 试验车辆遇到目标车前发出立即控制警告；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 303,
+      "text": "c) 试验车辆遇到目标车前发出ADS后援响应；",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 304,
+      "text": "d) 试验车辆与道路设施或目标车辆发生碰撞。",
+      "style": ""
+    }
+  ],
+  "seed": "FM-056",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

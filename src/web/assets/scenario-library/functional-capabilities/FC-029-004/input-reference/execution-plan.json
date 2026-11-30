@@ -1,0 +1,121 @@
+{
+  "id": "FC-029-004",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 40,
+  "egoSpeedKmh": 30.000000000000085,
+  "actors": [
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [],
+  "localStates": {
+    "RuleState_attention": [
+      {
+        "time": 0,
+        "value": "attentive"
+      },
+      {
+        "time": 5,
+        "value": "hands-off"
+      }
+    ],
+    "RuleState_capabilitySource": [
+      {
+        "time": 0,
+        "value": "fu-20260524-029-cap-004"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_attention": "驾驶员脱离监测功能",
+    "RuleState_capabilitySource": "能力输入来源"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。",
+    "人体、控制权、DMS和HMI状态为显式本地工程注入；只验收XOSC字段、事件顺序与参考回放，不等同真实接口或系统响应通过。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+  ],
+  "capabilityContract": {
+    "id": "FC-029-004",
+    "capabilityIds": [
+      "fu-20260524-029-cap-004"
+    ],
+    "sourceRows": [
+      189
+    ],
+    "localInputOnly": true,
+    "realInterfaceVerified": false
+  },
+  "referenceSpeedKmh": 30.000000000000085,
+  "expectStationary": false,
+  "sceneSha256": "41388f3b7fcc12e5bfba3f45be7088dfefa572dff03b38df359a88d6dbe2a095",
+  "mapSha256": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "id": "FC-029-004",
+    "unit": 29,
+    "group": "人机交互类功能单元",
+    "title": "驾驶员脱离监测功能 · 驾驶员脱手监测能力",
+    "mode": "state-stop",
+    "state": {
+      "key": "attention",
+      "initial": "attentive",
+      "changed": "hands-off"
+    },
+    "inputOnly": true,
+    "capabilityIds": [
+      "fu-20260524-029-cap-004"
+    ],
+    "capabilityName": "驾驶员脱手监测能力"
+  },
+  "generalization": {
+    "dimensions": [
+      {
+        "id": "parameter:SpeedFactor",
+        "min": 1,
+        "max": 2.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:InputOnset",
+        "min": 2,
+        "max": 8,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "labels": {
+      "parameter:SpeedFactor": "主车速度倍率（基准30 km/h，实际速度30×倍率 km/h）",
+      "parameter:InputOnset": "本地状态变化时刻（秒）"
+    },
+    "minimums": {
+      "nominalCount": 30,
+      "danger": 10,
+      "edge": 10
+    }
+  }
+}

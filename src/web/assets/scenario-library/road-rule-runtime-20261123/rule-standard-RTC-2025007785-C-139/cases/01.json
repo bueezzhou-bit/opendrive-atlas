@@ -1,0 +1,150 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-139-01",
+  "requirementId": "RTC-2025007785-C-139",
+  "templateId": "rule-standard-RTC-2025007785-C-139",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 39,
+    "printedPage": 35,
+    "table": "C.1",
+    "row": 17,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十九条",
+    "legalTextFragment": "机动车在有禁止掉头或者禁止左转弯标志、标线的地点以及在铁路道口、人行横道、桥梁、急弯、陡坡、隧道或者容易发生危险的路段，不得掉头。机动车在没有禁止掉头或者没有禁止左转弯标志、标线的地点可以掉头，但不得妨碍正常行驶的其他车辆和行人的通行。"
+  },
+  "title": "铁路区域掉头决策",
+  "parameters": {
+    "RuleSpeedFactor": 0.91
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-139/cases/01.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-139/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-139/RuleActors.xosc"
+  ],
+  "sceneSha256": "1122ccb9a30e1ecdd6360a62f127b82ea9c09144c2ba691095f30ece794aebc6",
+  "mapSha256": "16f9a6ec373fd22bab5f94686495ec403fb5964fe906c9669227e5db67703f7a",
+  "duration": 15,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-065",
+  "localPlan": {
+    "id": "RTC-2025007785-C-139",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "铁路区域掉头决策",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "ef1698445f67f96ecd149d8d9a4a1fd91d649d474148e15f57b457b77bfeca06",
+    "duration": 12,
+    "facilities": [
+      {
+        "kind": "rail",
+        "points": [
+          [
+            79.2825,
+            0,
+            38
+          ],
+          [
+            79.2825,
+            0,
+            -38
+          ]
+        ]
+      },
+      {
+        "kind": "rail",
+        "points": [
+          [
+            80.7175,
+            0,
+            38
+          ],
+          [
+            80.7175,
+            0,
+            -38
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          80,
+          0,
+          0
+        ],
+        "label": "铁路平交道口"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "rail-crossing",
+        "roadId": "1",
+        "crossS": 80
+      },
+      {
+        "kind": "cross-line",
+        "roadId": "1",
+        "lineS": 80,
+        "laneId": -1
+      },
+      {
+        "kind": "no-uturn",
+        "roadId": "1"
+      }
+    ],
+    "assumptions": [
+      "在内置道路副本上增加同高程铁路平交道口；轨距 1.435 m、铁路车道宽 3 m 为明确的工程建模参数。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "railroad-not-declared",
+        "message": "测试要求含铁路道口，但当前地图未声明铁路拓扑；需核对具体子用例并补齐道口设施。"
+      }
+    ],
+    "railCrossing": {
+      "roadId": "900001",
+      "mainRoadId": "1",
+      "mainS": 80,
+      "railS": 40,
+      "gauge": 1.435
+    },
+    "selectedCase": "铁路区域掉头决策：铁路道路不得掉头",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "98ca1c5ae897bbdad3e7478195c95f12353db9b5083b92b4309838deddcad816",
+    "mapSha256": "dc8e9ef92aca2217a1309c176f208a6b6aaec8c80fa2c8dd642b718725a5df89",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "1122ccb9a30e1ecdd6360a62f127b82ea9c09144c2ba691095f30ece794aebc6",
+    "mapSha256": "16f9a6ec373fd22bab5f94686495ec403fb5964fe906c9669227e5db67703f7a",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

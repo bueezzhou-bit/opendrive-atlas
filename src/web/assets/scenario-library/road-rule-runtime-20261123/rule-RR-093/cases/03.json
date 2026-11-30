@@ -1,0 +1,145 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-209-03",
+  "requirementId": "RTC-2025007785-C-209",
+  "templateId": "rule-RR-093",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 43,
+    "printedPage": 39,
+    "table": "C.1",
+    "row": 5,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十九条",
+    "legalTextFragment": "车或者遇有紧急情况时，应当减速慢行，并鸣喇叭示意。"
+  },
+  "title": "行驶突发险情下的声光提示",
+  "parameters": {
+    "RuleSpeedFactor": 0.93
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-093/cases/03.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-093/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-093/RuleActors.xosc"
+  ],
+  "sceneSha256": "c412584ea06f969b701b66720cdfcb6eb0cdd032c6ec7cafe8a3b63d779dfd33",
+  "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-093",
+  "localPlan": {
+    "id": "RTC-2025007785-C-209",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "行驶突发险情下的声光提示",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "5de7a42d8e062861d5308f10e290bf01ce3fb27b966cf1d9a7bca7b4a441946b",
+    "facilities": [
+      {
+        "kind": "label",
+        "position": [
+          45,
+          0,
+          5
+        ],
+        "label": "紧急情况"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {
+      "RuleState_emergency": [
+        {
+          "time": 0,
+          "value": "inactive"
+        },
+        {
+          "time": 2,
+          "value": "active"
+        }
+      ],
+      "RuleState_hornCommand": [
+        {
+          "time": 0,
+          "value": "off"
+        },
+        {
+          "time": 2,
+          "value": "on"
+        },
+        {
+          "time": 3,
+          "value": "off"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "kind": "state",
+        "name": "RuleState_emergency",
+        "value": "active",
+        "from": 2.1,
+        "to": 20
+      },
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-紧急情况",
+        "facility": "紧急情况"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "行驶突发险情下的声光提示：行驶遇有紧急情况",
+    "interfaceUnverified": true,
+    "sceneSha256": "bb7fd584727d8274a73d31e0b8c7b5a9cc950960b322cf999fc332dbb24afbe2",
+    "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "c412584ea06f969b701b66720cdfcb6eb0cdd032c6ec7cafe8a3b63d779dfd33",
+    "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

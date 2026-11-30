@@ -1,0 +1,583 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "functional-road-fr-001",
+      "standardCaseId": "FR-001",
+      "title": "直线路段车道保持",
+      "description": "高速公路通行的几何与预编排参考轨迹。速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。",
+      "file": "FR-001.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "高速公路通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-001",
+        "associatedUnitIds": [],
+        "capability": "直线路段通行能力",
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "source": "工程参考；公开测试规程与用户素材提供测试方向，参数不宣称来自正式条款",
+      "scenario": "functional-expansion/FR-001/scene.xosc",
+      "map": "functional-expansion/FR-001/map.xodr",
+      "catalogs": [
+        "functional-expansion/FR-001/FunctionalActors.xosc"
+      ],
+      "preview": "functional-expansion/FR-001/preview.json",
+      "mapPreview": "functional-expansion/FR-001/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-expansion/FR-001/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "高速公路通行"
+        ],
+        "ego": [
+          "参考轨迹"
+        ],
+        "other": [
+          "工程示例"
+        ]
+      },
+      "tags": [
+        "高速公路通行",
+        "车道跟随功能（无交通流、无环境影响、静态因素）",
+        "工程示例"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统。",
+        "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "referenceSources": [
+        {
+          "name": "现有功能单元目录及本轮工程设计",
+          "scope": "所选几何与输入参考；不是完整功能验收，也不是全部43项覆盖"
+        },
+        {
+          "name": "标准场景集.xlsx",
+          "scope": "应用场景参考；384条来源记录独立保留，不宣称均已转为可执行模板"
+        }
+      ],
+      "executionValidated": true,
+      "validation": "所选工程参考组合执行校核通过，非完整标准或被测系统验收"
+    },
+    {
+      "id": "functional-road-fr-002",
+      "standardCaseId": "FR-002",
+      "title": "城市快速路车道保持",
+      "description": "城市快速路通行的几何与预编排参考轨迹。速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。",
+      "file": "FR-002.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "城市快速路通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-001",
+        "associatedUnitIds": [],
+        "capability": "直线路段通行能力",
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-001",
+            "associatedUnitIds": [],
+            "capability": "直线路段通行能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "source": "工程参考；公开测试规程与用户素材提供测试方向，参数不宣称来自正式条款",
+      "scenario": "functional-expansion/FR-002/scene.xosc",
+      "map": "functional-expansion/FR-002/map.xodr",
+      "catalogs": [
+        "functional-expansion/FR-002/FunctionalActors.xosc"
+      ],
+      "preview": "functional-expansion/FR-002/preview.json",
+      "mapPreview": "functional-expansion/FR-002/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-expansion/FR-002/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "城市快速路通行"
+        ],
+        "ego": [
+          "参考轨迹"
+        ],
+        "other": [
+          "工程示例"
+        ]
+      },
+      "tags": [
+        "城市快速路通行",
+        "车道跟随功能（无交通流、无环境影响、静态因素）",
+        "工程示例"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统。",
+        "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "referenceSources": [
+        {
+          "name": "现有功能单元目录及本轮工程设计",
+          "scope": "所选几何与输入参考；不是完整功能验收，也不是全部43项覆盖"
+        },
+        {
+          "name": "标准场景集.xlsx",
+          "scope": "应用场景参考；384条来源记录独立保留，不宣称均已转为可执行模板"
+        }
+      ],
+      "executionValidated": true,
+      "validation": "所选工程参考组合执行校核通过，非完整标准或被测系统验收"
+    },
+    {
+      "id": "functional-road-fr-003",
+      "standardCaseId": "FR-003",
+      "title": "低照明隧道通行参考",
+      "description": "隧道通行的几何与预编排参考轨迹。速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。",
+      "file": "FR-003.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "隧道通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-016",
+        "associatedUnitIds": [],
+        "capability": "应对隧道明暗变化能力",
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-016",
+            "associatedUnitIds": [],
+            "capability": "应对隧道明暗变化能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-016",
+            "associatedUnitIds": [],
+            "capability": "应对隧道明暗变化能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-016",
+            "associatedUnitIds": [],
+            "capability": "应对隧道明暗变化能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-016",
+            "associatedUnitIds": [],
+            "capability": "应对隧道明暗变化能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "source": "工程参考；公开测试规程与用户素材提供测试方向，参数不宣称来自正式条款",
+      "scenario": "functional-expansion/FR-003/scene.xosc",
+      "map": "functional-expansion/FR-003/map.xodr",
+      "catalogs": [
+        "functional-expansion/FR-003/FunctionalActors.xosc"
+      ],
+      "preview": "functional-expansion/FR-003/preview.json",
+      "mapPreview": "functional-expansion/FR-003/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-expansion/FR-003/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "隧道通行"
+        ],
+        "ego": [
+          "参考轨迹"
+        ],
+        "other": [
+          "工程示例"
+        ]
+      },
+      "tags": [
+        "隧道通行",
+        "隧道通行功能",
+        "工程示例"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统。",
+        "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。",
+        "低照明仅记录夜间环境与隧道结构，不模拟真实传感器明暗适应。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "referenceSources": [
+        {
+          "name": "现有功能单元目录及本轮工程设计",
+          "scope": "所选几何与输入参考；不是完整功能验收，也不是全部43项覆盖"
+        },
+        {
+          "name": "隧道通行第2部分征求意见稿，6.6",
+          "scope": "低照明输入方向参考；未验证明暗适应、真实接管及全部通过要求"
+        }
+      ],
+      "executionValidated": true,
+      "validation": "所选工程参考组合执行校核通过，非完整标准或被测系统验收"
+    },
+    {
+      "id": "functional-road-fr-004",
+      "standardCaseId": "FR-004",
+      "title": "曲线匝道通行参考",
+      "description": "匝道通行的几何与预编排参考轨迹。速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。",
+      "file": "FR-004.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "匝道通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-017",
+        "associatedUnitIds": [],
+        "capability": "进入匝道的能力",
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-017",
+            "associatedUnitIds": [],
+            "capability": "进入匝道的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-017",
+            "associatedUnitIds": [],
+            "capability": "进入匝道的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-017",
+            "associatedUnitIds": [],
+            "capability": "进入匝道的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-017",
+            "associatedUnitIds": [],
+            "capability": "进入匝道的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "source": "工程参考；公开测试规程与用户素材提供测试方向，参数不宣称来自正式条款",
+      "scenario": "functional-expansion/FR-004/scene.xosc",
+      "map": "functional-expansion/FR-004/map.xodr",
+      "catalogs": [
+        "functional-expansion/FR-004/FunctionalActors.xosc"
+      ],
+      "preview": "functional-expansion/FR-004/preview.json",
+      "mapPreview": "functional-expansion/FR-004/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-expansion/FR-004/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "匝道通行"
+        ],
+        "ego": [
+          "参考轨迹"
+        ],
+        "other": [
+          "工程示例"
+        ]
+      },
+      "tags": [
+        "匝道通行",
+        "匝道通行功能",
+        "工程示例"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统。",
+        "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "referenceSources": [
+        {
+          "name": "现有功能单元目录及本轮工程设计",
+          "scope": "所选几何与输入参考；不是完整功能验收，也不是全部43项覆盖"
+        },
+        {
+          "name": "标准场景集.xlsx",
+          "scope": "应用场景参考；384条来源记录独立保留，不宣称均已转为可执行模板"
+        }
+      ],
+      "executionValidated": true,
+      "validation": "所选工程参考组合执行校核通过，非完整标准或被测系统验收"
+    },
+    {
+      "id": "functional-road-fr-005",
+      "standardCaseId": "FR-005",
+      "title": "环岛驶入与环行参考",
+      "description": "环岛通行的几何与预编排参考轨迹。速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。",
+      "file": "FR-005.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "环岛通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-018",
+        "associatedUnitIds": [],
+        "capability": "有信号灯环岛通行能力",
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-018",
+            "associatedUnitIds": [],
+            "capability": "有信号灯环岛通行能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-018",
+            "associatedUnitIds": [],
+            "capability": "有信号灯环岛通行能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-018",
+            "associatedUnitIds": [],
+            "capability": "有信号灯环岛通行能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-018",
+            "associatedUnitIds": [],
+            "capability": "有信号灯环岛通行能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "source": "工程参考；公开测试规程与用户素材提供测试方向，参数不宣称来自正式条款",
+      "scenario": "functional-expansion/FR-005/scene.xosc",
+      "map": "functional-expansion/FR-005/map.xodr",
+      "catalogs": [
+        "functional-expansion/FR-005/FunctionalActors.xosc"
+      ],
+      "preview": "functional-expansion/FR-005/preview.json",
+      "mapPreview": "functional-expansion/FR-005/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-expansion/FR-005/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "环岛通行"
+        ],
+        "ego": [
+          "参考轨迹"
+        ],
+        "other": [
+          "工程示例"
+        ]
+      },
+      "tags": [
+        "环岛通行",
+        "环岛通行功能",
+        "工程示例"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统。",
+        "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "referenceSources": [
+        {
+          "name": "现有功能单元目录及本轮工程设计",
+          "scope": "所选几何与输入参考；不是完整功能验收，也不是全部43项覆盖"
+        },
+        {
+          "name": "智能网联汽车自动驾驶功能测试规程（试行，2018），环形路口通行",
+          "scope": "测试方向参考；不是本包速度和几何尺寸的出处",
+          "url": "https://www.caa.org.cn/Public/FCKuploads/tong.pdf"
+        }
+      ],
+      "executionValidated": true,
+      "validation": "所选工程参考组合执行校核通过，非完整标准或被测系统验收"
+    },
+    {
+      "id": "functional-road-fr-006",
+      "standardCaseId": "FR-006",
+      "title": "U型掉头参考",
+      "description": "掉头通行的几何与预编排参考轨迹。速度、观察窗口与派生道路尺寸为工程示例，不是标准指定值。",
+      "file": "FR-006.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "掉头通行",
+      "functional": {
+        "primaryUnitId": "fu-20260413-012",
+        "associatedUnitIds": [],
+        "capability": "通过专用掉头路口的能力",
+        "levelConfigurations": {
+          "L2": {
+            "primaryUnitId": "fu-20260413-012",
+            "associatedUnitIds": [],
+            "capability": "通过专用掉头路口的能力",
+            "automationLevel": "L2"
+          },
+          "L3": {
+            "primaryUnitId": "fu-20260413-012",
+            "associatedUnitIds": [],
+            "capability": "通过专用掉头路口的能力",
+            "automationLevel": "L3"
+          },
+          "L4": {
+            "primaryUnitId": "fu-20260413-012",
+            "associatedUnitIds": [],
+            "capability": "通过专用掉头路口的能力",
+            "automationLevel": "L4"
+          },
+          "L5": {
+            "primaryUnitId": "fu-20260413-012",
+            "associatedUnitIds": [],
+            "capability": "通过专用掉头路口的能力",
+            "automationLevel": "L5"
+          }
+        }
+      },
+      "source": "工程参考；公开测试规程与用户素材提供测试方向，参数不宣称来自正式条款",
+      "scenario": "functional-expansion/FR-006/scene.xosc",
+      "map": "functional-expansion/FR-006/map.xodr",
+      "catalogs": [
+        "functional-expansion/FR-006/FunctionalActors.xosc"
+      ],
+      "preview": "functional-expansion/FR-006/preview.json",
+      "mapPreview": "functional-expansion/FR-006/map-preview.json",
+      "referenceReplay": {
+        "file": "functional-expansion/FR-006/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "掉头通行"
+        ],
+        "ego": [
+          "参考轨迹"
+        ],
+        "other": [
+          "工程示例"
+        ]
+      },
+      "tags": [
+        "掉头通行",
+        "U型掉头功能",
+        "工程示例"
+      ],
+      "issues": [
+        "预编排参考动作；未接入被测系统。",
+        "本包只验证所选几何与输入，不代表完整功能单元通过或全部标准场景覆盖。"
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "referenceSources": [
+        {
+          "name": "现有功能单元目录及本轮工程设计",
+          "scope": "所选几何与输入参考；不是完整功能验收，也不是全部43项覆盖"
+        },
+        {
+          "name": "标准场景集.xlsx",
+          "scope": "应用场景参考；384条来源记录独立保留，不宣称均已转为可执行模板"
+        }
+      ],
+      "executionValidated": true,
+      "validation": "所选工程参考组合执行校核通过，非完整标准或被测系统验收"
+    }
+  ]
+}

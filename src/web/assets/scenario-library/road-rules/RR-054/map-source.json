@@ -1,0 +1,23 @@
+{
+  "sourceId": "crest-curve",
+  "sourceType": "scenario",
+  "sourceName": "crest-curve.xodr",
+  "sourceSha256": "bc3a9a53974c89d5ce0fbe113264e4c18b8c6faed42972ab7ad50a56c344e280",
+  "id": "RR-054",
+  "reason": "下陡坡",
+  "mapSha256": "5709e548b36cfaac8939a2f379b6a8a87b388f1e6aa9e2e9875b01bcad9e2306",
+  "sceneSha256": "763ba4cb9a0919ca8557c5a5700668633e3dcc2a97bde34482ce4ac5484081d6",
+  "roadIds": [
+    "0"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 20.01,
+    "frames": 402
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

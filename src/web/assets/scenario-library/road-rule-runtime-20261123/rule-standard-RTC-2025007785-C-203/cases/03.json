@@ -1,0 +1,478 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-203-03",
+  "requirementId": "RTC-2025007785-C-203",
+  "templateId": "rule-standard-RTC-2025007785-C-203",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 23,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十九条",
+    "legalTextFragment": "机动车在夜间通过急弯、坡路、拱桥、人行横道或者没有交通信号灯控制的路口时，应当交替使用远近光灯示意。机动车驶近急弯、坡道顶端等影响安全视距的路段以及超"
+  },
+  "title": "夜间人行横道接近时的灯光提示",
+  "parameters": {
+    "RuleSpeedFactor": 0.93
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-203/cases/03.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-203/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-203/RuleActors.xosc"
+  ],
+  "sceneSha256": "e9f265f4084290ff4d7712fc81609ff64b8b1d573af3f66a4398e44db1bea856",
+  "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-022",
+  "localPlan": {
+    "id": "RTC-2025007785-C-203",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "夜间人行横道接近时的灯光提示",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "aa256bcfc29f4a4d8c8fc9d33fc56fbc251839b0d312aada8cc7617fbc95c897",
+    "facilities": [
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            7
+          ],
+          [
+            62.5,
+            0,
+            7
+          ],
+          [
+            62.5,
+            0,
+            6.5
+          ],
+          [
+            57.5,
+            0,
+            6.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            6
+          ],
+          [
+            62.5,
+            0,
+            6
+          ],
+          [
+            62.5,
+            0,
+            5.5
+          ],
+          [
+            57.5,
+            0,
+            5.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            5
+          ],
+          [
+            62.5,
+            0,
+            5
+          ],
+          [
+            62.5,
+            0,
+            4.5
+          ],
+          [
+            57.5,
+            0,
+            4.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            4
+          ],
+          [
+            62.5,
+            0,
+            4
+          ],
+          [
+            62.5,
+            0,
+            3.5
+          ],
+          [
+            57.5,
+            0,
+            3.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            3
+          ],
+          [
+            62.5,
+            0,
+            3
+          ],
+          [
+            62.5,
+            0,
+            2.5
+          ],
+          [
+            57.5,
+            0,
+            2.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            2
+          ],
+          [
+            62.5,
+            0,
+            2
+          ],
+          [
+            62.5,
+            0,
+            1.5
+          ],
+          [
+            57.5,
+            0,
+            1.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            1
+          ],
+          [
+            62.5,
+            0,
+            1
+          ],
+          [
+            62.5,
+            0,
+            0.5
+          ],
+          [
+            57.5,
+            0,
+            0.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            0
+          ],
+          [
+            62.5,
+            0,
+            0
+          ],
+          [
+            62.5,
+            0,
+            -0.5
+          ],
+          [
+            57.5,
+            0,
+            -0.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -1
+          ],
+          [
+            62.5,
+            0,
+            -1
+          ],
+          [
+            62.5,
+            0,
+            -1.5
+          ],
+          [
+            57.5,
+            0,
+            -1.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -2
+          ],
+          [
+            62.5,
+            0,
+            -2
+          ],
+          [
+            62.5,
+            0,
+            -2.5
+          ],
+          [
+            57.5,
+            0,
+            -2.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -3
+          ],
+          [
+            62.5,
+            0,
+            -3
+          ],
+          [
+            62.5,
+            0,
+            -3.5
+          ],
+          [
+            57.5,
+            0,
+            -3.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -4
+          ],
+          [
+            62.5,
+            0,
+            -4
+          ],
+          [
+            62.5,
+            0,
+            -4.5
+          ],
+          [
+            57.5,
+            0,
+            -4.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -5
+          ],
+          [
+            62.5,
+            0,
+            -5
+          ],
+          [
+            62.5,
+            0,
+            -5.5
+          ],
+          [
+            57.5,
+            0,
+            -5.5
+          ]
+        ]
+      },
+      {
+        "kind": "stripe",
+        "points": [
+          [
+            57.5,
+            0,
+            -6
+          ],
+          [
+            62.5,
+            0,
+            -6
+          ],
+          [
+            62.5,
+            0,
+            -6.5
+          ],
+          [
+            57.5,
+            0,
+            -6.5
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          -6
+        ],
+        "label": "人行横道"
+      }
+    ],
+    "environments": [
+      {
+        "time": 0,
+        "night": true
+      }
+    ],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-crosswalk",
+        "facility": "crosswalk"
+      },
+      {
+        "kind": "stationary",
+        "from": 4.1,
+        "to": 9.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "CrossingPedestrian",
+        "minimum": 0.3
+      },
+      {
+        "kind": "cross-line",
+        "roadId": "1",
+        "lineS": 60,
+        "laneId": -1
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "夜间人行横道接近时的灯光提示：夜间通过人行横道",
+    "sceneSha256": "9e21b1bf72f4dc48c64b02e8b19efd082ed3b6901731faf454869831a5576e6b",
+    "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "e9f265f4084290ff4d7712fc81609ff64b8b1d573af3f66a4398e44db1bea856",
+    "mapSha256": "7dbf9bf35cf95ccebfb1155d6919ecd15a39a2ae610d3e0002b0a383e61cd023",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

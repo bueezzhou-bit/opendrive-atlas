@@ -1,0 +1,76 @@
+{
+  "id": "RR-091",
+  "version": 1,
+  "scope": "selected-reference-subcase",
+  "title": "夜间通过急弯、坡路、拱桥、人行横道、非信控路口",
+  "source": {
+    "id": "RR-091",
+    "sourceType": "scenario",
+    "sourceId": "curves_elevation",
+    "sourceName": "curves_elevation.xodr",
+    "reason": "弯道与高程变化",
+    "sourceSha256": "ef603f34dea746abfd8cb2629aa4374ff3fb50791bf033a403b4c4ebcb4f7cc7",
+    "compatibility": [],
+    "mapSha256": "ef603f34dea746abfd8cb2629aa4374ff3fb50791bf033a403b4c4ebcb4f7cc7",
+    "roadIds": [
+      "1"
+    ],
+    "laneIds": [
+      -1
+    ],
+    "routeLength": 120.49410387847055,
+    "native": {
+      "ended": true,
+      "duration": 12.01,
+      "frames": 242
+    },
+    "matchedAt": "2026-11-11"
+  },
+  "originalSceneSha256": "ba49b6883bb5072fb8f7d2aa1c281cc3ec0eeefa155e9c09356685872f5cccd0",
+  "duration": 12,
+  "facilities": [],
+  "environments": [
+    {
+      "time": 0,
+      "id": "RuleEnvironment-RR-091",
+      "night": true,
+      "fog": false,
+      "snow": false,
+      "visibility": 10000,
+      "friction": 1,
+      "wetness": "dry"
+    }
+  ],
+  "controls": [],
+  "localStates": {},
+  "checks": [
+    {
+      "kind": "light",
+      "actor": "Ego",
+      "type": "lowBeam",
+      "mode": 1,
+      "from": 0,
+      "to": 12
+    }
+  ],
+  "assumptions": [],
+  "limitations": [
+    "预编排参考轨迹，不代表被测自动驾驶系统通过测试。"
+  ],
+  "originalFindings": [
+    {
+      "code": "environment-not-declared",
+      "message": "测试项涉及光照、天气或路面条件，但 XOSC 未声明 EnvironmentAction；不能凭标题认定已实现。"
+    }
+  ],
+  "environmentBasis": "时间、能见度、降水与摩擦参数在 XOSC 显式声明；天气和物理参数是当前所选工程示例，不作为法规规定的定值。",
+  "selectedCase": "夜间弯道子情况，交替使用远近光；不扩大为坡路、拱桥、人行横道等其他子情况",
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "sceneSha256": "3224159cc7377432e48375deadafd66497d0c4ce0028ef5e4e27e903c0f23e9f",
+  "mapSha256": "cb9f8e8f00a363f1f34546e9e1ddb50c64790d723363b6cc31f96cf38f10d39a"
+}

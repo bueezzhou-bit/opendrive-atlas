@@ -1,0 +1,23 @@
+{
+  "sourceId": "straight_500m_signs",
+  "sourceType": "scenario",
+  "sourceName": "straight_500m_signs.xodr",
+  "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84",
+  "id": "RR-095",
+  "reason": "内置城市道路",
+  "mapSha256": "a5d07d3de3e12ba1d5d8b394842567d2b9a2196e9392ddacc74a343cbc870446",
+  "sceneSha256": "057fbc5ea5daf60e5d5c1f5e30ab253752607bfda8aec673e6a3cde3a7465068",
+  "roadIds": [
+    "1"
+  ],
+  "laneIds": [
+    -1
+  ],
+  "native": {
+    "ended": true,
+    "duration": 12.01,
+    "frames": 242
+  },
+  "matchedAt": "2026-11-12",
+  "augmentation": "execution-plan.json"
+}

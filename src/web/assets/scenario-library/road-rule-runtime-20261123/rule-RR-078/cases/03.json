@@ -1,0 +1,122 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-LEGACY-RR-078-03",
+  "requirementId": "RTC-LEGACY-RR-078",
+  "templateId": "rule-RR-078",
+  "source": {
+    "status": "原测试大纲；未推断地方试点适用性",
+    "sha256": "fad797bb10988d6533c1a96f85a7066ff270b91704783acead19e69580aeeb77",
+    "pdfPage": null,
+    "law": "原测试大纲",
+    "article": "RR-078",
+    "legalTextFragment": "《条例》第五十二条"
+  },
+  "title": "无信控无优先标志路口右侧来车交互",
+  "parameters": {
+    "RuleSpeedFactor": 0.93
+  },
+  "scenario": "road-rule-runtime-20261123/rule-RR-078/cases/03.xosc",
+  "map": "road-rule-runtime-20261123/rule-RR-078/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-RR-078/RuleActors.xosc"
+  ],
+  "sceneSha256": "d96d825d993b492a7299a3410b986e308aad53c935e1a931dd8b68e638a4c175",
+  "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-078",
+  "localPlan": {
+    "id": "RTC-LEGACY-RR-078",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "无信控无优先标志路口右侧来车交互",
+    "duration": 20,
+    "source": {
+      "sourceId": "fabriksgatan_traffic_lights",
+      "sourceType": "scenario",
+      "sourceName": "fabriksgatan_traffic_lights.xodr",
+      "sourceSha256": "93239b80a0a591521c887e17638640c78466b84c3417ea25c69798d25d319f25"
+    },
+    "originalSceneSha256": "5e48c8007952dda4da9068c1d0e68b85cfc08ca235d528cfe68852aaf79634ad",
+    "facilities": [],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "movement",
+        "connectorId": "12",
+        "turn": "straight",
+        "complete": true
+      },
+      {
+        "kind": "stationary",
+        "from": 4.1,
+        "to": 9.9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "PriorityVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "priority-order",
+        "priority": "PriorityVehicle",
+        "egoConnector": "12",
+        "priorityConnector": "9"
+      },
+      {
+        "kind": "priority-from-right",
+        "actor": "PriorityVehicle"
+      },
+      {
+        "kind": "no-dynamic-signals"
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "3",
+      "12",
+      "1"
+    ],
+    "routeLaneIds": [
+      -1,
+      -1,
+      -1
+    ],
+    "selectedCase": "无信控无优先标志路口右侧来车交互：无信控、无优先标志路口停车瞭望并让右方来车",
+    "sceneSha256": "fad797bb10988d6533c1a96f85a7066ff270b91704783acead19e69580aeeb77",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "d96d825d993b492a7299a3410b986e308aad53c935e1a931dd8b68e638a4c175",
+    "mapSha256": "ddbbb4e9eb7181bfb6b38267c0f2aad047047c5570637ca4e092963b73395ce1",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

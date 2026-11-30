@@ -1,0 +1,121 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-014",
+  "templateId": "rule-RR-010",
+  "title": "在容易发生危险的路段行驶",
+  "category": "交通风险预测与应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 33,
+    "printedPage": 29,
+    "table": "C.1",
+    "row": 3,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十二条",
+    "legalTextFragment": "险的路段行驶，以及遇有沙尘、冰雹、雨、雪、雾、结冰等气象条件时，应当降低行驶速度。"
+  },
+  "existingReference": {
+    "id": "rule-RR-010",
+    "scene": "road-rules/RR-010/scene.xosc",
+    "map": "road-rules/RR-010/map.xodr",
+    "selectedCase": "内置曲线路段急弯子情况；在容易发生危险的路段行驶"
+  },
+  "executionStatus": "reference-validation-pending",
+  "bindingReason": "已有同名参考子情况；仍不代表新附件的全部要求通过",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-014-01",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/01.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-02",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/02.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-03",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/03.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-04",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/04.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-05",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/05.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-06",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/06.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-07",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/07.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-08",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/08.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-09",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/09.xosc"
+    },
+    {
+      "id": "RTC-2025007785-C-014-10",
+      "file": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1
+      },
+      "executionStatus": "queued",
+      "scenario": "road-rule-standard-20261123/RTC-2025007785-C-014/cases/10.xosc"
+    }
+  ]
+}

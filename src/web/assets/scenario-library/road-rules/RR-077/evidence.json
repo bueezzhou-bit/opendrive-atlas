@@ -1,0 +1,168 @@
+{
+  "id": "RR-077",
+  "title": "遵守优先通行标志标线",
+  "originalTitle": "遵守优先通行标志标线",
+  "subject": "motor",
+  "category": "路口通行与优先权",
+  "subcategory": "无信控路口优先权",
+  "outlineReference": "《条例》第五十二条",
+  "lawIds": [
+    "regulation:52"
+  ],
+  "legalStatus": "article-linked",
+  "clauseHint": "第一项",
+  "matchStatus": "reference-only",
+  "requiredTags": [
+    "路口通行与优先权",
+    "无信控路口优先权",
+    "遵守优先通行标志标线"
+  ],
+  "references": {
+    "book-1": [],
+    "book-2": []
+  },
+  "correction": "",
+  "confirmationItems": [
+    "仅验收所选参考子情况，不代表复合条文的全部情况或被测系统通过。",
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "packageAudit": {
+    "sceneSha256": "ceb53cf117d05f0fbaa261e8648f38ed33234fc821f3a3aa2e156c2141209d3c",
+    "mapSha256": "1a36106f6348da31c32b91ad1b3c1b245329d6f1c5a0c5884d6aec96153b95d1",
+    "native": {
+      "ended": true,
+      "duration": 20.01,
+      "frames": 402
+    },
+    "signalReferences": [],
+    "findings": [],
+    "acceptance": "selected-case-validated",
+    "executionReview": {
+      "version": 1,
+      "id": "RR-077",
+      "sceneSha256": "ceb53cf117d05f0fbaa261e8648f38ed33234fc821f3a3aa2e156c2141209d3c",
+      "mapSha256": "1a36106f6348da31c32b91ad1b3c1b245329d6f1c5a0c5884d6aec96153b95d1",
+      "scope": "selected-reference-subcase",
+      "batch": "remaining-77",
+      "pendingConfirmations": [],
+      "acceptance": "selected-case-validated",
+      "semanticPending": false,
+      "native": {
+        "model": "reference-subcase-checks-v1",
+        "scope": "selected-reference-subcase",
+        "id": "RR-077",
+        "passed": true,
+        "checks": [
+          {
+            "name": "native-natural-end",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "bounded-complete-samples",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "native-observation-profile",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "movement",
+            "pass": true,
+            "detail": "使用实际 XYZ 样本对照连接段 20%/50%/80% 的车道几何、出口道路和首尾航向；交叠段保留内核最近道路编号，不伪改为设计连接段"
+          },
+          {
+            "name": "stationary",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "actor-gap",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          },
+          {
+            "name": "priority-order",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "facility-Atlas-减速让行",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "no-dynamic-signals",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "object-stations",
+            "pass": true,
+            "detail": ""
+          },
+          {
+            "name": "sampled-body-clearance",
+            "pass": true,
+            "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+          }
+        ],
+        "failed": [],
+        "sutEvaluated": false,
+        "thresholdPending": false,
+        "limitations": [
+          "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+        ],
+        "evidenceInputs": {
+          "sceneSha256": "ceb53cf117d05f0fbaa261e8648f38ed33234fc821f3a3aa2e156c2141209d3c",
+          "mapSha256": "1a36106f6348da31c32b91ad1b3c1b245329d6f1c5a0c5884d6aec96153b95d1",
+          "planSha256": "a06c358af9335b88bce111acc127cc3298789222ce204d53de2aa4b539711436"
+        },
+        "nativeEvidenceSha256": "25ce7b59b3513db52707eac09f47427d025489dac1d55fc3980cc836c98056c7"
+      },
+      "ruleInputs": {
+        "model": "xosc-local-rule-inputs-v1",
+        "profile": "rule-template-v1",
+        "definitions": [],
+        "changes": [],
+        "notice": "XOSC 明示的本地输入与事件，不代表真实外部接口已验证。"
+      },
+      "controls": [],
+      "visual": {
+        "id": "RR-077",
+        "passed": true,
+        "sceneSha256": "ceb53cf117d05f0fbaa261e8648f38ed33234fc821f3a3aa2e156c2141209d3c",
+        "mapSha256": "1a36106f6348da31c32b91ad1b3c1b245329d6f1c5a0c5884d6aec96153b95d1",
+        "screenshots": [
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-077-2.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-077-8.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-077-14.00.png",
+          "D:/Atlas-runtime/rule-remaining77-20261112/browser-7izsTe/screens/RR-077-19.95.png"
+        ],
+        "times": [
+          2,
+          8,
+          14,
+          19.95
+        ]
+      },
+      "selectedCase": "实际直行子情况；遵守优先通行标志标线",
+      "assumptions": [
+        "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+      ],
+      "limitations": [
+        "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+      ],
+      "thresholdPending": false,
+      "interfaceUnverified": false,
+      "decisions": {
+        "localInterfaceScope": "用户确认采用本地状态与事件，真实接口分开验收",
+        "engineeringThresholds": "用户确认先用工程示例，装备阈值继续待确认"
+      },
+      "verifiedOn": "2026-11-12"
+    }
+  }
+}

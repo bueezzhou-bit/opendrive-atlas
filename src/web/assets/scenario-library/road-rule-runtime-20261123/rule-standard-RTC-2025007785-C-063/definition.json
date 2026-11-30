@@ -1,0 +1,137 @@
+{
+  "schema": "atlas-rule-definition-v1",
+  "id": "RTC-2025007785-C-063",
+  "templateId": "rule-standard-RTC-2025007785-C-063",
+  "title": "客运车辆货物装载检查",
+  "category": "交通风险预测与应对",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 35,
+    "printedPage": 31,
+    "table": "C.1",
+    "row": 8,
+    "law": "《中华人民共和国道路交通安全法》",
+    "article": "第四十九条",
+    "legalTextFragment": "机动车载人不得超过核定的人数，客运机动车不得违反规定载货。"
+  },
+  "sourceRequirement": "不得违反规定载货",
+  "executionStatus": "reference-native-visual-validated",
+  "bindingReason": "10例具体场景完成本地原生执行与浏览器回放检查；真实接口与被测 ADS 符合性独立验证。",
+  "sutEvaluated": false,
+  "requiredRepeats": 3,
+  "caseCount": 10,
+  "cases": [
+    {
+      "id": "RTC-2025007785-C-063-01",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/01.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.91,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 500
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/01.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-02",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/02.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.92,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 600
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/02.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-03",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/03.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.93,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 700
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/03.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-04",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/04.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.94,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 800
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/04.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-05",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/05.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.95,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 900
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/05.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-06",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/06.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.96,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 1000
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/06.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-07",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/07.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.97,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 1100
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/07.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-08",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/08.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.98,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 1200
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/08.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-09",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/09.json",
+      "parameters": {
+        "RuleSpeedFactor": 0.99,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 1300
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/09.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    },
+    {
+      "id": "RTC-2025007785-C-063-10",
+      "file": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/10.json",
+      "parameters": {
+        "RuleSpeedFactor": 1,
+        "EngineeringRatedLoadKg": 1000,
+        "EngineeringActualLoadKg": 1400
+      },
+      "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-063/cases/10.xosc",
+      "executionStatus": "reference-native-visual-validated"
+    }
+  ],
+  "localModel": true
+}

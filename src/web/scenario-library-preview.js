@@ -1,24 +1,39 @@
-import {readTemplate,libraryURL} from './scenario-library-data.js';
+import {decodeProjectValue} from '/domain/atlas-project-codec.js';
+import {scenarioPreviewHeading,previewPlanePoint} from '/domain/scenario-preview-frame.js';
+import {readTemplate,readTemplateForRepair,libraryURL} from './scenario-library-data.js';
 import {getLocalTemplate} from './scenario-library-storage.js';
-import {inspectScenario,inferScenarioDuration} from '/domain/scenario-import.js';
+import {inspectScenario} from '/domain/scenario-import.js';
+import {LIBRARY_REPLAY_DURATION_CAP,scenarioTerminationPlan} from '/domain/scenario-termination-policy.js';
+import {createScenarioCompiler} from './viewer-scenario-compile.js';
 import {sampleScenario} from '/domain/scenario-adapt.js';
 import {boundSignalStates} from '/domain/scenario-signal-binding.js';
+import {drawRuleConditions,drawRuleSignal,drawRuleVehicleLights} from './scenario-rule-preview.js';
 
 const cache=new Map(),renderCache=new WeakMap();
+const mapPreviews=new Map();
+async function libraryMapPreview(file){
+ if(!mapPreviews.has(file)){
+  const pending=fetch(libraryURL(file),{cache:'no-cache'}).then(async response=>{if(!response.ok)throw Error('匹配地图示意读取失败');return response.json();});
+  mapPreviews.set(file,pending);pending.catch(()=>mapPreviews.delete(file));
+  if(mapPreviews.size>16)mapPreviews.delete(mapPreviews.keys().next().value);
+ }
+ return mapPreviews.get(file);
+}
 export async function libraryPreviewData(entry){
  if(cache.has(entry.id))return cache.get(entry.id);
- let data;if(entry.local){const record=await getLocalTemplate(entry.id);data={preview:record.preview,run:record.run};}
+ let data;if(entry.local){const response=entry.overviewLocal?null:await fetch('/api/storage/template-preview?id='+encodeURIComponent(entry.id));const projected=response?.ok?await response.json():null;if(projected?.preview){data=await decodeProjectValue(projected,async ref=>{const r=await fetch('/api/projects/blob/'+ref.hash);if(!r.ok)throw Error('模板示意资源不可用');return r.blob();});}else{const record=await getLocalTemplate(entry.id);data={preview:record.preview,run:record.run};}}
  else{let preview={shapes:[],points:[],signals:[]};if(entry.preview){const response=await fetch(libraryURL(entry.preview),{cache:'no-cache'});if(response.ok)preview=await response.json();}data={preview};}
+ if(entry.mapPreview){const map=await libraryMapPreview(entry.mapPreview);data.preview={...data.preview,shapes:map.shapes,signals:data.preview.signals?.length?data.preview.signals:map.signals};}
  cache.set(entry.id,data);if(cache.size>8)cache.delete(cache.keys().next().value);return data;
 }
-export function renderLibraryPreview(canvas,data,time=0){
- const rect=canvas.getBoundingClientRect(),height=Math.max(160,Math.min(800,Math.round(800*(rect.height||200)/(rect.width||400)))),unit=800/Math.max(200,rect.width)*.7,textSize=Math.round(14*unit);if(canvas.width!==800||canvas.height!==height){canvas.width=800;canvas.height=height;}const ctx=canvas.getContext('2d'),{preview,run}=data;let prepared=renderCache.get(canvas);if(prepared?.data!==data||prepared.height!==height||prepared.unit!==unit){ctx.fillStyle='#10242d';ctx.fillRect(0,0,800,height);
+export function renderLibraryPreview(canvas,data,time=0,{horizontal=false}={}){
+ const rect=canvas.getBoundingClientRect(),height=Math.max(160,Math.min(800,Math.round(800*(rect.height||200)/(rect.width||400)))),unit=800/Math.max(200,rect.width)*.7,textSize=Math.round(14*unit);if(canvas.width!==800||canvas.height!==height){canvas.width=800;canvas.height=height;}const ctx=canvas.getContext('2d'),{preview,run}=data;let prepared=renderCache.get(canvas);if(prepared?.data!==data||prepared.height!==height||prepared.unit!==unit||prepared.horizontal!==horizontal){const heading=horizontal?scenarioPreviewHeading(data):0;ctx.fillStyle='#10242d';ctx.fillRect(0,0,800,height);
  const world=[];for(const shape of preview.shapes??[])for(let i=0;i<shape.positions.length;i+=3)world.push([shape.positions[i],-shape.positions[i+2]]);
  const track=run?.frames.flatMap(f=>f.states.filter(s=>s.visible!==false&&!run.entities.find(e=>e.name===s.name)?.referenceOnly).map(s=>[s.position[0],-s.position[2]]))??(preview.tracks??[]).flatMap(t=>t.points.map(p=>[p[0],-p[2]]));
- const focus=track.length?track:(preview.points??[]).map(p=>[p.point[0],-p.point[2]]),bounds=focus.length?focus:world;
+ const focus=track.length?track:(preview.points??[]).map(p=>[p.point[0],-p.point[2]]),rulePlan=run?.rulePresentation??preview.rulePresentation,facilities=[...(rulePlan?.facilities??[]).flatMap(f=>f.points??(f.position?[f.position]:[])),...(rulePlan?.controls??[]).flatMap(c=>c.position?[c.position]:[])].filter(p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)).map(p=>[p[0],-p[2]]),bounds=focus.length?[...focus,...facilities]:world;
  if(!bounds.length){ctx.fillStyle='#a9bfcc';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText('暂无可解析的地图或轨迹',400,height/2);canvas.dataset.ready='true';return;}
- let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;for(const [x,y]of bounds){xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);}const margin=track.length?12:focus.length?30:4;xmin-=margin;xmax+=margin;ymin-=margin;ymax+=margin;
- const scale=Math.min(748/Math.max(30,xmax-xmin),(height-40)/Math.max(30,ymax-ymin)),project=p=>[400+(p[0]-(xmin+xmax)/2)*scale,height/2-(-p[2]-(ymin+ymax)/2)*scale];
+ let xmin=Infinity,xmax=-Infinity,ymin=Infinity,ymax=-Infinity;for(const [x,y]of bounds.map(([x,y])=>previewPlanePoint([x,0,-y],heading))){xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);ymin=Math.min(ymin,y);ymax=Math.max(ymax,y);}const margin=track.length?12:focus.length?30:4;xmin-=margin;xmax+=margin;ymin-=margin;ymax+=margin;
+ const scale=Math.min(748/Math.max(30,xmax-xmin),(height-40)/Math.max(30,ymax-ymin)),project=p=>{const [x,y]=previewPlanePoint(p,heading);return [400+(x-(xmin+xmax)/2)*scale,height/2-(y-(ymin+ymax)/2)*scale];};
  function mesh(field,color){ctx.fillStyle=color;ctx.beginPath();for(const shape of preview.shapes??[]){const p=shape[field]??[];for(let i=0;i+8<p.length;i+=9){ctx.moveTo(...project(p.slice(i,i+3)));ctx.lineTo(...project(p.slice(i+3,i+6)));ctx.lineTo(...project(p.slice(i+6,i+9)));ctx.closePath();}}ctx.fill();}
  mesh('positions','#415460');mesh('white','#dce5e7');mesh('yellow','#d9c25f');
  const entities=run?.entities??[],names=entities.length?entities.filter(e=>!e.referenceOnly).map(e=>e.name):(preview.points??[]).map(p=>p.name),palette=['#5de0c7','#f596a8','#ffd479','#a5bcff'];
@@ -27,25 +42,63 @@ export function renderLibraryPreview(canvas,data,time=0){
   for(const frame of run.frames){const s=frame.states.find(s=>s.name===name);if(!s||s.visible===false){started=false;continue;}const p=project(s.position);if(!started||s.jump)ctx.moveTo(...p);else ctx.lineTo(...p);started=true;}ctx.stroke();ctx.setLineDash([]);
  }
  if(!run)for(const [i,track]of (preview.tracks??[]).entries()){ctx.strokeStyle=palette[i%palette.length];ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();track.points.forEach((p,j)=>j?ctx.lineTo(...project(p)):ctx.moveTo(...project(p)));ctx.stroke();ctx.setLineDash([]);}
- const background=document.createElement('canvas');background.width=800;background.height=height;background.getContext('2d').drawImage(canvas,0,0);prepared={data,background,project,names,palette,entities,scale,height,unit};renderCache.set(canvas,prepared);}
+ const background=document.createElement('canvas');background.width=800;background.height=height;background.getContext('2d').drawImage(canvas,0,0);prepared={data,horizontal,heading,background,project,names,palette,entities,scale,height,unit};renderCache.set(canvas,prepared);}
  ctx.drawImage(prepared.background,0,0);const {project,names,palette,entities,scale}=prepared;
- const states=run?sampleScenario(run,time).filter(s=>s.visible!==false&&!entities.find(e=>e.name===s.name)?.referenceOnly):preview.points?.map(p=>({name:p.name,position:p.point,heading:p.heading??0}))??[];
- for(const [i,s]of states.entries()){const [x,y]=project(s.position),entity=entities.find(e=>e.name===s.name),length=Math.max(12*unit,Math.min(28*unit,(entity?.dimensions?.length??4.5)*scale)),width=Math.max(7*unit,Math.min(14*unit,(entity?.dimensions?.width??1.8)*scale));ctx.save();ctx.translate(x,y);ctx.rotate(-(s.heading??0));ctx.fillStyle=palette[names.indexOf(s.name)%palette.length]??palette[i%palette.length];ctx.strokeStyle='#06151d';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(-length/2,-width/2,length,width,2);ctx.fill();ctx.stroke();ctx.fillStyle='#183442';ctx.fillRect(length*.06,-width*.34,length*.18,width*.68);ctx.strokeStyle='#e4fbff';ctx.beginPath();ctx.moveTo(length/2+3,0);ctx.lineTo(length/2+10,0);ctx.lineTo(length/2+6,-3);ctx.stroke();ctx.restore();ctx.fillStyle='#e3f2f5';ctx.font=textSize+'px sans-serif';ctx.fillText(s.name,x+10,y+(i%2?18*unit:-12*unit));}
+ drawRuleConditions(ctx,data,project,time,unit,height);
+ const states=run?sampleScenario(run,time).filter(s=>s.visible!==false&&!entities.find(e=>e.name===s.name)?.referenceOnly):preview.points?.map(p=>({name:p.name,position:p.point,heading:p.heading??0,lights:p.lights}))??[];
+ for(const [i,s]of states.entries()){const [x,y]=project(s.position),entity=entities.find(e=>e.name===s.name),length=Math.max(12*unit,Math.min(28*unit,(entity?.dimensions?.length??4.5)*scale)),width=Math.max(7*unit,Math.min(14*unit,(entity?.dimensions?.width??1.8)*scale));ctx.save();ctx.translate(x,y);ctx.rotate(-((s.heading??0)-prepared.heading));ctx.fillStyle=palette[names.indexOf(s.name)%palette.length]??palette[i%palette.length];ctx.strokeStyle='#06151d';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(-length/2,-width/2,length,width,2);ctx.fill();ctx.stroke();ctx.fillStyle='#183442';ctx.fillRect(length*.06,-width*.34,length*.18,width*.68);ctx.strokeStyle='#e4fbff';ctx.beginPath();ctx.moveTo(length/2+3,0);ctx.lineTo(length/2+10,0);ctx.lineTo(length/2+6,-3);ctx.stroke();drawRuleVehicleLights(ctx,s,length,width,unit);if(s.name==='Ego'&&run?.rulePresentation?.cargoPlacard&&run.frames.findLast(f=>f.time<=time)?.ruleStates?.RuleState_warningLabel==='present-local'){ctx.fillStyle='#ffb13a';ctx.fillRect(-length*.2,-width*.32,length*.4,width*.64);ctx.fillStyle='#17212b';ctx.font=Math.max(7,Math.round(width*.7))+'px sans-serif';ctx.textAlign='center';ctx.fillText('!',0,width*.22);ctx.textAlign='start';}ctx.restore();ctx.fillStyle='#e3f2f5';ctx.font=textSize+'px sans-serif';ctx.fillText(s.name,x+10,y+(i%2?18*unit:-12*unit));}
  const frame=run?.frames.findLast(f=>f.time<=time)??run?.frames[0];
  const heads=run?.bindings?.length?boundSignalStates(run,frame,run.bindings,time):run?.sourceSignals?.length?boundSignalStates(run,frame,run.sourceSignals.map(s=>({...s,key:JSON.stringify([s.roadId,s.id]),source:'signal:'+s.id})),time):(preview.signals??[]);
- for(const head of heads){const p=head.position??head.p;if(!p)continue;const [x,y]=project(p);ctx.fillStyle='#07131b';ctx.fillRect(x-5*unit,y-14*unit,10*unit,28*unit);for(const [i,color]of ['red','yellow','green'].entries()){ctx.beginPath();ctx.arc(x,y+(-9+i*9)*unit,3*unit,0,Math.PI*2);ctx.fillStyle=head[color]?({red:'#ff646c',yellow:'#ffd768',green:'#56e4ae'})[color]:'#46515a';ctx.fill();}}
- if(!canvas.closest('.thumbnail')){ctx.fillStyle='#a7beca';ctx.font='14px sans-serif';ctx.fillText(run?'本地执行回放 · '+time.toFixed(1)+' s':'来源地图 · 初始位置 / 朝向示意',14,height-12);if(preview.unresolved?.length)ctx.fillText('部分初始位置待执行解析',535,height-12);}canvas.dataset.ready='true';canvas.dataset.time=String(time);
+ for(const head of heads){const p=head.position??head.p;if(!p)continue;const [x,y]=project(p);if(drawRuleSignal(ctx,data,head,x,y,unit))continue;ctx.fillStyle='#07131b';ctx.fillRect(x-5*unit,y-14*unit,10*unit,28*unit);for(const [i,color]of ['red','yellow','green'].entries()){ctx.beginPath();ctx.arc(x,y+(-9+i*9)*unit,3*unit,0,Math.PI*2);ctx.fillStyle=head[color]?({red:'#ff646c',yellow:'#ffd768',green:'#56e4ae'})[color]:'#46515a';ctx.fill();}}
+ if(!canvas.closest('.thumbnail')){ctx.fillStyle='#a7beca';ctx.font='14px sans-serif';ctx.fillText(run?(data.recording?'原控制器实录 · ':'本地执行回放 · ')+time.toFixed(1)+' s':preview.label??'来源地图 · 初始位置 / 朝向示意',14,height-12);if(preview.unresolved?.length)ctx.fillText('部分初始位置待执行解析',535,height-12);}canvas.dataset.ready='true';canvas.dataset.time=String(time);canvas.dataset.heading=String(prepared.heading);
+}
+export function buildLibraryMapPreview(file,{signal}={}){
+ signal?.throwIfAborted();
+ const worker=new Worker('/scenario-library-preview-worker.js',{type:'module'});
+ return new Promise((resolve,reject)=>{
+  const finish=(error,value)=>{signal?.removeEventListener('abort',cancel);worker.terminate();if(error)reject(error);else resolve(value);};
+  const cancel=()=>finish(signal.reason);
+  signal?.addEventListener('abort',cancel,{once:true});
+  worker.onmessage=({data})=>finish(data.error?Error(data.error):null,data.preview);
+  worker.onerror=()=>finish(Error('地图示意生成失败'));
+  worker.onmessageerror=()=>finish(Error('地图示意读取失败'));
+  try{worker.postMessage({file});}catch(error){finish(error);}
+ });
 }
 export async function loadLibraryReplay(entry,{signal,onStatus}={}){
  const cached=await libraryPreviewData(entry);if(cached.run)return cached;
+ if(entry.local){const record=await getLocalTemplate(entry.id);if(record?.run?.frames?.length){const data={...cached,run:record.run};cache.set(entry.id,data);return data;}}
+ if(entry.controllerRecording||entry.referenceReplay){
+  onStatus?.(entry.referenceReplay?'正在加载测试项参考轨迹…':'正在加载原控制器的本机实录…');
+  const recordingInfo=entry.controllerRecording??entry.referenceReplay;
+  const response=await fetch(libraryURL(recordingInfo.file),{signal,cache:'no-cache'});
+  if(!response.ok||!response.body)throw Error('原控制器实录读取失败');
+  const recording=new Response(response.body.pipeThrough(new DecompressionStream('gzip')));
+  const run=await recording.json();
+  if(!run.frames?.length)throw Error('原控制器实录没有可用帧');
+  const data={preview:cached.preview,run,recording:entry.controllerRecording,reference:entry.referenceReplay};cache.set(entry.id,data);return data;
+ }
+ if(entry.replayWithoutRoad){
+  onStatus?.('正在执行世界坐标场景…');
+  const {xml,catalogs}=await readTemplateForRepair(entry,{signal}),{root}=inspectScenario(xml);
+  const {prepareLibraryUpload}=await import('/domain/scenario-library-upload.js');
+  const map=new File(['<OpenDRIVE><header revMajor="1" revMinor="4"/></OpenDRIVE>'],'empty-preview.xodr',{type:'application/xml'});
+  const checked=await prepareLibraryUpload({xml,fileName:entry.file,map,catalogs},{detailed:true});
+  if(!checked.entry.importable)throw Error(checked.entry.issues.join('；'));
+  const plan=scenarioTerminationPlan(root);
+  const run=await createScenarioCompiler().executeSource(map,{xml,catalogs:checked.catalogs.map(c=>c.xml),duration:plan.duration,terminationPolicy:plan.source},{signal});
+  if(!run.frames.length)throw Error('内核未返回有效回放帧');
+  const data={preview:cached.preview,run};cache.set(entry.id,data);return data;
+ }
  if(!entry.importable)throw Error(entry.issues.join('；')||'源场景含当前不支持的动作，无法执行回放');
  onStatus?.('正在读取来源地图与目录…');const files=await readTemplate(entry);if(signal?.aborted)throw new DOMException('已取消','AbortError');
- const worker=new Worker('/scenario-library-preview-worker.js',{type:'module'});let rejectMap;const cancel=()=>{worker.terminate();rejectMap?.(new DOMException('已取消','AbortError'));};signal?.addEventListener('abort',cancel,{once:true});
- try{
-  const preview=await new Promise((resolve,reject)=>{rejectMap=reject;worker.onmessage=({data})=>{rejectMap=null;data.error?reject(Error(data.error)):resolve(data.preview);};worker.onerror=()=>reject(Error('地图示意生成失败'));worker.postMessage({file:files.map});});
-  onStatus?.('正在后台执行源场景，生成轨迹与信号回放…');const upload=await fetch('/api/scenario/map',{method:'POST',body:files.map,signal}),map=await upload.json();if(!upload.ok)throw Error(map.error??'来源地图读取失败');
-  const xml=await files.scenario.text(),info=inspectScenario(xml),duration=Math.min(180,inferScenarioDuration(info.root)??30);
-  const response=await fetch('/api/scenario/compile',{method:'POST',headers:{'content-type':'application/json'},signal,body:JSON.stringify({xml,mapToken:map.token,catalogs:files.catalogs.map(c=>c.xml),duration})}),run=await response.json();if(!response.ok)throw Error(run.error??'源场景执行失败');
+ const preview=await buildLibraryMapPreview(files.map,{signal});
+  onStatus?.('正在后台执行源场景，生成轨迹与信号回放…');
+  const xml=await files.scenario.text(),run=await executeLibrarySource(createScenarioCompiler(),entry,files,xml,{},signal);
   const data={preview,run};cache.set(entry.id,data);return data;
- }finally{worker.terminate();signal?.removeEventListener('abort',cancel);}
+}
+export function executeLibrarySource(compiler,entry,files,xml,parameters,signal){
+ const {root}=inspectScenario(xml),libraryReplay=entry.extendedReplay===true&&!entry.local;
+ const plan=scenarioTerminationPlan(root,{parameters,...(libraryReplay?{libraryReplay,maxDuration:LIBRARY_REPLAY_DURATION_CAP}:{})});
+ return compiler.executeSource(files.map,{xml,catalogs:files.catalogs.map(c=>c.xml),parameters,duration:plan.duration,terminationPolicy:plan.source,libraryReplay},{signal});
 }

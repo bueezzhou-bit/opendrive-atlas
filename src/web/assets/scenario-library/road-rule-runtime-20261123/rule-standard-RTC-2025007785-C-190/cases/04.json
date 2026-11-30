@@ -1,0 +1,161 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-190-04",
+  "requirementId": "RTC-2025007785-C-190",
+  "templateId": "rule-standard-RTC-2025007785-C-190",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 42,
+    "printedPage": 38,
+    "table": "C.1",
+    "row": 10,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第五十七条",
+    "legalTextFragment": "机动车应当按照下列规定使用转向灯：（一）向左转弯、向左变更车道、准备超车、驶离停车地点或者掉头时，应当提前开启左转向灯；（二）向右转弯、向右变更车道、超车完毕驶回原车道、靠路边停车时，应当提前开启右转向灯。"
+  },
+  "title": "路侧停车前的右转向灯时序",
+  "parameters": {
+    "RuleSpeedFactor": 0.94
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-190/cases/04.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-190/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-190/RuleActors.xosc"
+  ],
+  "sceneSha256": "b5ba0e35046c707737e1b23a14c2988bc914d3b0831ed967f6d4a7f869fcc4e0",
+  "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-032",
+  "localPlan": {
+    "id": "RTC-2025007785-C-190",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "路侧停车前的右转向灯时序",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "9fd1966105b7f67076a110bc5d88ccc08c8d662922212c49695acc300cf3f56b",
+    "facilities": [
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            55,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            3.5
+          ],
+          [
+            55,
+            0,
+            3.5
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          5.25
+        ],
+        "label": "parking-boundary"
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "路侧停车前的右转向灯时序"
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "facility",
+        "id": "Atlas-parking-space",
+        "facility": "parking-space"
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-parking-boundary",
+        "facility": "parking-boundary"
+      },
+      {
+        "kind": "stationary",
+        "from": 15,
+        "to": 20
+      },
+      {
+        "kind": "parked-in-lane",
+        "laneId": -2,
+        "from": 9
+      },
+      {
+        "kind": "actor-gap",
+        "actor": "ThroughVehicle",
+        "minimum": 0.3
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "路侧停车前的右转向灯时序：靠路边停车提前开启右转向灯",
+    "sceneSha256": "441cfc64c6d17a0a5dffa07a06a288fee4c02cd063ece81b094605fc3974f6a7",
+    "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "b5ba0e35046c707737e1b23a14c2988bc914d3b0831ed967f6d4a7f869fcc4e0",
+    "mapSha256": "a0c8bae460f2cbc962ff3428f11d6b86b1550de82751135806587580be0734f1",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

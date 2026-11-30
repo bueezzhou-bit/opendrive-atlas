@@ -1,0 +1,61 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-093",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "state",
+      "pass": true,
+      "detail": "本地参数输入/事件轨道；不代表外部接口调用成功"
+    },
+    {
+      "name": "stationary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "facility-Atlas-紧急情况",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "紧急鸣笛以本地命令记录，未验收真实声音接口。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "bb7fd584727d8274a73d31e0b8c7b5a9cc950960b322cf999fc332dbb24afbe2",
+    "mapSha256": "6fde653558b801d36ff67a7c0c4adcc402c4896e11a329f3b35298ec7af52115",
+    "planSha256": "796f403a41129990d96a546b4c0390b0bb83dcd6e9d99e5a3543a1ce7f98bacb"
+  },
+  "nativeEvidenceSha256": "08bc4fbc978cd1f322b54357d035ae9000468f9211ed48b1f7b9c2d5021630f6"
+}

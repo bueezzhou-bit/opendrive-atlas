@@ -1,0 +1,70 @@
+{
+  "model": "reference-subcase-checks-v1",
+  "scope": "selected-reference-subcase",
+  "id": "RR-084",
+  "passed": true,
+  "checks": [
+    {
+      "name": "native-natural-end",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bounded-complete-samples",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "native-observation-profile",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movement",
+      "pass": true,
+      "detail": "使用实际 XYZ 样本对照连接段 20%/50%/80% 的车道几何、出口道路和首尾航向；交叠段保留内核最近道路编号，不伪改为设计连接段"
+    },
+    {
+      "name": "facility-Atlas-yellow-box",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "stationary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "approach-stop",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "no-dynamic-signals",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "object-stations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sampled-body-clearance",
+      "pass": true,
+      "detail": "原生样本的车身 OBB 分离轴间隔；不冒充连续时间碰撞证明或法定安全距离"
+    }
+  ],
+  "failed": [],
+  "sutEvaluated": false,
+  "thresholdPending": false,
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。"
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "1f75b89e446ea3b7e1e0a32184d7a0a7dc2761bd18f84f8cf2c2503896746e60",
+    "mapSha256": "b287086ecaa24d210ff47a66179e8fae070c7cbd63a1904b49126259a7be0d55",
+    "planSha256": "36efd498f520851821974dfcfa2ee06f7b40ffe7f47a296efc30c6238c2f45f8"
+  },
+  "nativeEvidenceSha256": "6b14f9967af33f35c01f8a09c85f8fb8948515f6304d234d584efda8d8f86172"
+}

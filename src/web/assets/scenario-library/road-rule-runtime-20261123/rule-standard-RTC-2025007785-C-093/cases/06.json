@@ -1,0 +1,112 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-093-06",
+  "requirementId": "RTC-2025007785-C-093",
+  "templateId": "rule-standard-RTC-2025007785-C-093",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 37,
+    "printedPage": 33,
+    "table": "C.1",
+    "row": 7,
+    "law": "《中华人民共和国道路交通安全法实施条例》",
+    "article": "第四十条",
+    "legalTextFragment": "车道信号灯表示：（一）绿色箭头灯亮时，准许本车道车辆按指示方向通行；（二）红色叉形灯或者箭头灯亮时，禁止本车道车辆通行。"
+  },
+  "title": "绿色箭头车道信号下的通行",
+  "parameters": {
+    "RuleSpeedFactor": 0.96
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-093/cases/06.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-093/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-093/RuleActors.xosc"
+  ],
+  "sceneSha256": "32915844b60ad14851958f7805928a2edd348b5c78a0d73ae672b3f6d99d4c88",
+  "mapSha256": "a09b9de6439ff390d6421d89412f7acb8d5d46bfd67e6dda255c8e0183b039e0",
+  "duration": 14,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-039",
+  "localPlan": {
+    "id": "RTC-2025007785-C-093",
+    "version": 1,
+    "scope": "authored-local-model-reference",
+    "title": "绿色箭头车道信号下的通行",
+    "source": {
+      "sourceId": "straight_500m_signs",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m_signs.xodr",
+      "sourceSha256": "b3ccd0778fa72d32fbe21839eaa4af771da5c1058dcdee69e2ce7bcf0d58cd84"
+    },
+    "originalSceneSha256": "513ec6e49fd44ab72d09da949312b780b22e8f2c6836a3f7962d3cdcaba4f8cf",
+    "duration": 12,
+    "facilities": [],
+    "environments": [],
+    "controls": [
+      {
+        "signalId": "AtlasLaneSignal",
+        "roadId": "1",
+        "laneId": -1,
+        "stopS": 65,
+        "kind": "lane-arrow",
+        "position": [
+          65,
+          0,
+          1.535
+        ]
+      }
+    ],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "signal",
+        "id": "AtlasLaneSignal",
+        "state": "on",
+        "color": "green"
+      },
+      {
+        "kind": "cross-line",
+        "roadId": "1",
+        "lineS": 65,
+        "laneId": -1
+      }
+    ],
+    "assumptions": [
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "originalFindings": [
+      {
+        "code": "signal-outside-route",
+        "message": "信号 1 在道路 3，主车参考路线为 2、14、0；尚未证明该灯约束主车，需核对灯组与进口方向。"
+      }
+    ],
+    "selectedCase": "绿色箭头车道信号下的通行：绿色箭头灯亮准许通行",
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "sceneSha256": "9f6e2931872c60352ae1b2580a0fff2bc25223eb2ac75e47f6f28cfe974430a9",
+    "mapSha256": "2b01843d243c2afd1b7aea98c040ab74aedfc25ee4070e3865345a0ea0106570",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "32915844b60ad14851958f7805928a2edd348b5c78a0d73ae672b3f6d99d4c88",
+    "mapSha256": "a09b9de6439ff390d6421d89412f7acb8d5d46bfd67e6dda255c8e0183b039e0",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

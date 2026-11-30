@@ -1,0 +1,84 @@
+{
+  "id": "WZ-002",
+  "passed": true,
+  "ended": true,
+  "duration": 40,
+  "frames": 801,
+  "checks": [
+    {
+      "name": "natural-stop-trigger",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "finite-replay",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "complete-actors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ego-motion",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "initial-speed-units",
+      "pass": true,
+      "detail": "native m/s converted to km/h"
+    },
+    {
+      "name": "ego-construction-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reference-actor-clearance",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "three-deterministic-native-runs",
+      "pass": true,
+      "detail": "同一输入重复三次；仅验证参考输入和轨迹，不是被测系统试验"
+    }
+  ],
+  "repetitions": [
+    {
+      "number": 1,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "25d68ba46d9059c60b8943d9f9123c203ef7440b48154ad76a309e7061a3cb23"
+    },
+    {
+      "number": 2,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "25d68ba46d9059c60b8943d9f9123c203ef7440b48154ad76a309e7061a3cb23"
+    },
+    {
+      "number": 3,
+      "ended": true,
+      "duration": 40,
+      "frames": 801,
+      "trajectorySha256": "25d68ba46d9059c60b8943d9f9123c203ef7440b48154ad76a309e7061a3cb23"
+    }
+  ],
+  "evidenceInputs": {
+    "sceneSha256": "a559d8c42122470c65c9f7cf7c544082e083773927fb36c83df8936effaaa63a",
+    "mapSha256": "72dfb3d5cd8d9930a68f04d3c61a237d6e5253231679eb051812c0bc7272c250",
+    "catalogSha256": "4278724cb8a7cc1351baea919763d61f861dc97549dfcb8da45d6aa121b3be2b",
+    "planSha256": "0b2d6afff00b3cadcf18c4335f0624a30fdaf323a31495fad8ec6109ea81e5d8"
+  },
+  "replaySha256": "2b7302a718ed48f007f182177154c8dde413672db1b70fcdb2ae49a6439cab8c",
+  "diagnostics": [
+    "[] [warn] Traffic sign mapping file traffic_signals/deu_traffic_signals.txt not located, using specified file path",
+    "[] [warn] Traffic sign mapping file traffic_signals/deu_traffic_signals.txt not located",
+    "[] [warn] In Sun, intensity is deprecated in v1.1. Use illuminance instead, Accepting it anyway."
+  ]
+}

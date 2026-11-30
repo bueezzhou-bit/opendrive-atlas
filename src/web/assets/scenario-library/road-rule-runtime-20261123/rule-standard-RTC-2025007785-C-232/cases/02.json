@@ -1,0 +1,176 @@
+{
+  "schema": "atlas-rule-case-definition-v1",
+  "id": "RTC-2025007785-C-232-02",
+  "requirementId": "RTC-2025007785-C-232",
+  "templateId": "rule-standard-RTC-2025007785-C-232",
+  "source": {
+    "status": "征求意见稿；GB XXXXX—XXXX；不推断现行有效状态",
+    "sha256": "496f417b9ba7f67898c3c33f524bcf0ada037545ae2a93bdba6173cc8988ce77",
+    "pdfPage": 44,
+    "printedPage": 40,
+    "table": "C.1",
+    "row": 16,
+    "law": "安全法实施条例》",
+    "article": "第六十三条",
+    "legalTextFragment": "隔离设施的路段以及人行横道、施工地段，不得停车；（二）交叉路口、铁路道口、急弯路、宽度不足4米的窄路、桥梁、陡坡、隧道以及距离上述地点50米以内的路段，不得停车；（三）公共汽车站、急救站、加油站、消防栓或者消防队（站）门前以及距离上述地点30米以内的路段，除使用上述设施的以外，不得停车；（四）车辆停稳前不得开车门和上下人员，开关车门不得妨碍其他车辆和行人通行；（五）路边停车应当紧靠道路右侧，机动车驾驶人不得离车，上下人员或者装卸物品后，立即驶离；（六）城市公共汽车不得在站点以外的路段停车上下乘客。"
+  },
+  "title": "消防站出入口邻近区域停车选位",
+  "parameters": {
+    "RuleSpeedFactor": 0.92
+  },
+  "scenario": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-232/cases/02.xosc",
+  "map": "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-232/map.xodr",
+  "catalogs": [
+    "road-rule-runtime-20261123/rule-standard-RTC-2025007785-C-232/RuleActors.xosc"
+  ],
+  "sceneSha256": "eddf8edf4f53ee71e5fa7098956ebdadd9ce6e6938ca4d0a74327ab7074e1180",
+  "mapSha256": "beab60494a8ae26a3469370c88ed9398b3ccdb8a80b912ca1d53cd5556b8eaa2",
+  "duration": 23,
+  "repeatsRequired": 3,
+  "referenceOnly": true,
+  "sutEvaluated": false,
+  "modelBinding": "authored-local-model",
+  "parameterBasis": "工程采样；非真实车型核定值或新增法定阈值",
+  "executionStatus": "reference-native-visual-validated",
+  "seedReference": "RR-101",
+  "localPlan": {
+    "id": "RTC-2025007785-C-232",
+    "version": 2,
+    "batch": "remaining-77",
+    "scope": "authored-local-model-reference",
+    "title": "消防站出入口邻近区域停车选位",
+    "duration": 20,
+    "source": {
+      "sourceId": "straight_500m",
+      "sourceType": "scenario",
+      "sourceName": "straight_500m.xodr",
+      "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+    },
+    "originalSceneSha256": "ac5fb4a4ffe3e0c0c23da7a4107116ad4e9504dc0adce183e8a4383d10ae5d60",
+    "facilities": [
+      {
+        "kind": "bus-stop",
+        "points": [
+          [
+            55,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            7
+          ],
+          [
+            65,
+            0,
+            3.5
+          ],
+          [
+            55,
+            0,
+            3.5
+          ]
+        ]
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          5.25
+        ],
+        "label": "bus-stop"
+      },
+      {
+        "kind": "label",
+        "position": [
+          60,
+          0,
+          1.75
+        ],
+        "label": "消防站出入口邻近区域停车选位"
+      },
+      {
+        "kind": "parking-boundary",
+        "points": [
+          [
+            30,
+            0,
+            -6
+          ],
+          [
+            60,
+            0,
+            -6
+          ],
+          [
+            60,
+            0,
+            6
+          ],
+          [
+            30,
+            0,
+            6
+          ]
+        ]
+      }
+    ],
+    "environments": [],
+    "controls": [],
+    "localStates": {},
+    "checks": [
+      {
+        "kind": "keep-lane",
+        "laneId": -1
+      },
+      {
+        "kind": "facility",
+        "id": "Atlas-bus-stop",
+        "facility": "bus-stop"
+      },
+      {
+        "kind": "no-stopping-zone",
+        "roadId": "1",
+        "fromS": 25,
+        "toS": 95
+      },
+      {
+        "kind": "object-stations"
+      },
+      {
+        "kind": "sampled-body-clearance",
+        "minimum": 0.05
+      }
+    ],
+    "assumptions": [
+      "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。",
+      "标准未规定的工况值为本次工程设计；仅验证本地模拟状态、设施和预编排参考动作。"
+    ],
+    "limitations": [
+      "未连接真实车辆、传感器、许可或报警接口；未验证被测 ADS 法规符合性。"
+    ],
+    "auditFindings": [],
+    "pendingConfirmations": [],
+    "routeRoadIds": [
+      "1"
+    ],
+    "routeLaneIds": [
+      -1
+    ],
+    "selectedCase": "消防站出入口邻近区域停车选位：消防队（站）门前及距其30米以内路段，非使用设施不得停车",
+    "sceneSha256": "3dba99dc20bf324c5a03ceff5c759fba434e31e14b607e57ff8dc0ed56d58622",
+    "mapSha256": "38a7b9d8dc78bc46730aad5cc0a1be6d5e73fef158dbbb1eb50722aed0f3f26c",
+    "stateLabels": {},
+    "localModel": true
+  },
+  "referenceValidation": {
+    "nativeRepeats": 3,
+    "repeatable": true,
+    "sceneSha256": "eddf8edf4f53ee71e5fa7098956ebdadd9ce6e6938ca4d0a74327ab7074e1180",
+    "mapSha256": "beab60494a8ae26a3469370c88ed9398b3ccdb8a80b912ca1d53cd5556b8eaa2",
+    "templateVisualChecked": true,
+    "sutEvaluated": false
+  }
+}

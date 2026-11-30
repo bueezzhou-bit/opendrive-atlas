@@ -8,5 +8,5 @@ export async function queryAtlasRuntime({fetchImpl=globalThis.fetch,signal,timeo
  const validRuntime=runtime?.protocolVersion===1&&/^[a-f0-9]{20}$/.test(runtime.buildId)&&/^[a-f0-9]{20}$/.test(runtime.sourceBuildId)&&Number.isFinite(Date.parse(runtime.startedAt));
  const validCapacity=Number.isInteger(capacity?.maxConcurrency)&&capacity.maxConcurrency>=1&&capacity.maxConcurrency<=4&&Number.isInteger(capacity.active)&&capacity.active>=0&&capacity.active<=capacity.maxConcurrency;
  const reasons=[];if(!validRuntime)reasons.push('当前后台未提供构建信息');if(!validCapacity)reasons.push(responses[1].status===404?'当前后台未加载并行接口':'当前后台并行能力不可用');if(validRuntime&&runtime.buildId!==runtime.sourceBuildId)reasons.push('磁盘源码已更新，运行进程尚未加载');
- return {state:reasons.length?'outdated':'ready',version:health.version??'未提供',runtime:validRuntime?runtime:null,capacity:validCapacity?capacity:null,reasons};
+ return {restartSupported:health.capabilities?.restartSupported===true,state:reasons.length?'outdated':'ready',version:health.version??'未提供',runtime:validRuntime?runtime:null,capacity:validCapacity?capacity:null,reasons};
 }

@@ -1,0 +1,658 @@
+{
+  "id": "FM-091-danger-005",
+  "templateId": "functional-matrix-fm-091",
+  "requirementId": "FM-091",
+  "title": "停车场入口闸机凭证确认",
+  "kind": "danger",
+  "source": {
+    "scenario": "functional-matrix/FM-091/scene.xosc",
+    "originalSceneSha256": "1b0cba8e41e7146b8f08d38166c427d57ee2151139182d8aaf01bf2136692454",
+    "originalMapSha256": "da69710e3ee21fd54922e5eb29d138ef7cbb05e58eed8e8168cbd1e76b487062"
+  },
+  "scenario": "functional-review-20261124/92803eb99df4/cases/FM-091-danger-005.xosc",
+  "map": "functional-review-20261124/92803eb99df4/map.xodr",
+  "catalogs": [
+    "functional-review-20261124/92803eb99df4/FunctionalActors.xosc"
+  ],
+  "sceneSha256": "5c6d631c0bfeef56677d3d65364cf62d14165e3182a629f63144c87d81e98b4a",
+  "mapSha256": "da69710e3ee21fd54922e5eb29d138ef7cbb05e58eed8e8168cbd1e76b487062",
+  "parameters": {
+    "StudyTrafficEnabled": "true",
+    "StudySpeedPercent": "102.6",
+    "StudyArrival": "32",
+    "StudyLateral": "0"
+  },
+  "values": {
+    "parameter:StudySpeedPercent": 102.6,
+    "parameter:StudyArrival": 32,
+    "parameter:StudyLateral": 0
+  },
+  "provenance": {
+    "model": "parameter-sampling-v1",
+    "seed": "functional-review-20261124-FM-091-danger",
+    "index": 5,
+    "distributions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "distribution": "uniform",
+        "step": 0.1
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "distribution": "uniform",
+        "step": 0.05
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "distribution": "uniform",
+        "step": 0.05
+      }
+    ],
+    "complexity": 0,
+    "rarityEstimate": {
+      "score": 0.992,
+      "binMass": 0.008000000000000002,
+      "bins": 5,
+      "assumption": "独立参数分箱概率质量估计，不是真实事故概率或真实交通发生率"
+    },
+    "sourceFingerprint": "3936675ff53f543d",
+    "validation": "参数类型、显式取值约束及用户组合约束通过；未验证道路、触发可达性、动力学或真实博弈"
+  },
+  "duration": 40,
+  "localPlan": {
+    "id": "FM-091",
+    "scope": "engineering-scenario-matrix",
+    "source": {
+      "file": "functional-expansion/FR-001",
+      "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+    },
+    "duration": 40,
+    "egoSpeedKmh": 30.000000000000085,
+    "actors": [
+      {
+        "name": "GateArm",
+        "kind": "gate"
+      },
+      {
+        "name": "Ego",
+        "kind": "car"
+      }
+    ],
+    "controls": [
+      {
+        "signalId": "GateSignal",
+        "roadId": "1",
+        "laneId": -1,
+        "stopS": 115,
+        "kind": "round",
+        "position": [
+          115,
+          0,
+          1.75
+        ],
+        "initial": "on;off;off",
+        "change": [
+          12,
+          "off;off;on"
+        ]
+      }
+    ],
+    "facilities": [
+      {
+        "kind": "tunnel",
+        "label": "隧道/地下区间",
+        "points": [
+          [
+            120,
+            0,
+            -3.5
+          ],
+          [
+            125,
+            0,
+            -3.5
+          ],
+          [
+            130,
+            0,
+            -3.5
+          ],
+          [
+            135,
+            0,
+            -3.5
+          ],
+          [
+            140,
+            0,
+            -3.5
+          ],
+          [
+            145,
+            0,
+            -3.5
+          ],
+          [
+            150,
+            0,
+            -3.5
+          ],
+          [
+            155,
+            0,
+            -3.5
+          ],
+          [
+            160,
+            0,
+            -3.5
+          ],
+          [
+            165,
+            0,
+            -3.5
+          ],
+          [
+            170,
+            0,
+            -3.5
+          ],
+          [
+            175,
+            0,
+            -3.5
+          ],
+          [
+            180,
+            0,
+            -3.5
+          ],
+          [
+            185,
+            0,
+            -3.5
+          ],
+          [
+            190,
+            0,
+            -3.5
+          ],
+          [
+            195,
+            0,
+            -3.5
+          ],
+          [
+            200,
+            0,
+            -3.5
+          ],
+          [
+            205,
+            0,
+            -3.5
+          ],
+          [
+            210,
+            0,
+            -3.5
+          ],
+          [
+            215,
+            0,
+            -3.5
+          ],
+          [
+            220,
+            0,
+            -3.5
+          ],
+          [
+            225,
+            0,
+            -3.5
+          ],
+          [
+            230,
+            0,
+            -3.5
+          ],
+          [
+            235,
+            0,
+            -3.5
+          ],
+          [
+            240,
+            0,
+            -3.5
+          ],
+          [
+            245,
+            0,
+            -3.5
+          ],
+          [
+            250,
+            0,
+            -3.5
+          ],
+          [
+            255,
+            0,
+            -3.5
+          ],
+          [
+            260,
+            0,
+            -3.5
+          ],
+          [
+            265,
+            0,
+            -3.5
+          ],
+          [
+            270,
+            0,
+            -3.5
+          ],
+          [
+            275,
+            0,
+            -3.5
+          ],
+          [
+            280,
+            0,
+            -3.5
+          ],
+          [
+            285,
+            0,
+            -3.5
+          ],
+          [
+            290,
+            0,
+            -3.5
+          ],
+          [
+            295,
+            0,
+            -3.5
+          ],
+          [
+            300,
+            0,
+            -3.5
+          ],
+          [
+            305,
+            0,
+            -3.5
+          ],
+          [
+            310,
+            0,
+            -3.5
+          ],
+          [
+            315,
+            0,
+            -3.5
+          ],
+          [
+            320,
+            0,
+            -3.5
+          ],
+          [
+            320,
+            0,
+            7
+          ],
+          [
+            315,
+            0,
+            7
+          ],
+          [
+            310,
+            0,
+            7
+          ],
+          [
+            305,
+            0,
+            7
+          ],
+          [
+            300,
+            0,
+            7
+          ],
+          [
+            295,
+            0,
+            7
+          ],
+          [
+            290,
+            0,
+            7
+          ],
+          [
+            285,
+            0,
+            7
+          ],
+          [
+            280,
+            0,
+            7
+          ],
+          [
+            275,
+            0,
+            7
+          ],
+          [
+            270,
+            0,
+            7
+          ],
+          [
+            265,
+            0,
+            7
+          ],
+          [
+            260,
+            0,
+            7
+          ],
+          [
+            255,
+            0,
+            7
+          ],
+          [
+            250,
+            0,
+            7
+          ],
+          [
+            245,
+            0,
+            7
+          ],
+          [
+            240,
+            0,
+            7
+          ],
+          [
+            235,
+            0,
+            7
+          ],
+          [
+            230,
+            0,
+            7
+          ],
+          [
+            225,
+            0,
+            7
+          ],
+          [
+            220,
+            0,
+            7
+          ],
+          [
+            215,
+            0,
+            7
+          ],
+          [
+            210,
+            0,
+            7
+          ],
+          [
+            205,
+            0,
+            7
+          ],
+          [
+            200,
+            0,
+            7
+          ],
+          [
+            195,
+            0,
+            7
+          ],
+          [
+            190,
+            0,
+            7
+          ],
+          [
+            185,
+            0,
+            7
+          ],
+          [
+            180,
+            0,
+            7
+          ],
+          [
+            175,
+            0,
+            7
+          ],
+          [
+            170,
+            0,
+            7
+          ],
+          [
+            165,
+            0,
+            7
+          ],
+          [
+            160,
+            0,
+            7
+          ],
+          [
+            155,
+            0,
+            7
+          ],
+          [
+            150,
+            0,
+            7
+          ],
+          [
+            145,
+            0,
+            7
+          ],
+          [
+            140,
+            0,
+            7
+          ],
+          [
+            135,
+            0,
+            7
+          ],
+          [
+            130,
+            0,
+            7
+          ],
+          [
+            125,
+            0,
+            7
+          ],
+          [
+            120,
+            0,
+            7
+          ]
+        ]
+      }
+    ],
+    "localStates": {
+      "RuleState_payment": [
+        {
+          "time": 0,
+          "value": "pending"
+        },
+        {
+          "time": 10,
+          "value": "accepted-local"
+        }
+      ],
+      "RuleState_gate": [
+        {
+          "time": 0,
+          "value": "closed"
+        },
+        {
+          "time": 12,
+          "value": "open"
+        }
+      ]
+    },
+    "stateLabels": {
+      "RuleState_payment": "闸机凭证输入",
+      "RuleState_gate": "闸机状态"
+    },
+    "environments": [
+      {
+        "time": 0,
+        "visibility": 10000,
+        "night": true,
+        "friction": 1
+      }
+    ],
+    "routeRoadIds": [
+      "1"
+    ],
+    "parameters": [],
+    "assumptions": [
+      "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+    ],
+    "limitations": [
+      "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+      "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+      "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。"
+    ],
+    "referenceSpeedKmh": 30.000000000000085,
+    "expectStationary": false,
+    "sceneSha256": "1b0cba8e41e7146b8f08d38166c427d57ee2151139182d8aaf01bf2136692454",
+    "mapSha256": "da69710e3ee21fd54922e5eb29d138ef7cbb05e58eed8e8168cbd1e76b487062",
+    "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+    "matrixCase": {
+      "unit": 24,
+      "group": "停车场闸机",
+      "title": "停车场入口闸机凭证确认",
+      "mode": "gate-pay",
+      "environment": "地下停车场"
+    },
+    "gateMotionCorrection": {
+      "method": "visibility-proxy",
+      "releaseSeconds": 12,
+      "mechanicalActuatorModel": false,
+      "reason": "Remove 12m/0.1s lateral teleport; preserve the original local gate-open timing and Ego actions"
+    }
+  },
+  "studyPlan": {
+    "templateId": "functional-matrix-fm-091",
+    "id": "FM-091",
+    "sourceSceneSha256": "d4769e99fbb5c43a1387bc95fdfe8eb87d407a6a26a1b86174b75a42eaac96ed",
+    "sourceMapSha256": "da69710e3ee21fd54922e5eb29d138ef7cbb05e58eed8e8168cbd1e76b487062",
+    "sourceRequirement": {
+      "templateId": "functional-matrix-fm-091",
+      "title": "停车场入口闸机凭证确认",
+      "source": {
+        "scenario": "functional-matrix/FM-091/scene.xosc",
+        "originalSceneSha256": "1b0cba8e41e7146b8f08d38166c427d57ee2151139182d8aaf01bf2136692454",
+        "originalMapSha256": "da69710e3ee21fd54922e5eb29d138ef7cbb05e58eed8e8168cbd1e76b487062"
+      },
+      "engineeringExtension": true
+    },
+    "intrusionModel": "opposing-on-road",
+    "anchor": {
+      "time": 32,
+      "roadId": "1",
+      "s": 218.33333333333331,
+      "t": -1.750000000000875,
+      "homeLaneId": -2,
+      "homeT": -5.25,
+      "extent": 40,
+      "window": 4
+    },
+    "dimensions": [
+      {
+        "id": "parameter:StudySpeedPercent",
+        "min": 90,
+        "max": 110,
+        "step": 0.1,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyArrival",
+        "min": 31.5,
+        "max": 32.5,
+        "step": 0.05,
+        "distribution": "uniform"
+      },
+      {
+        "id": "parameter:StudyLateral",
+        "min": -0.3,
+        "max": 0.3,
+        "step": 0.05,
+        "distribution": "uniform"
+      }
+    ],
+    "assumptions": [
+      "采样域为工程选例，不等同制造商ODC边界或真实交通分布。",
+      "单独启用逆向侵入；保留原功能动作与环境，属于工程扩展。",
+      "危险/边缘由原生执行及现有双制动互斥分类确认；原附件建议分类另存。"
+    ],
+    "riskOptions": {
+      "deceleration": 6,
+      "comparisonDeceleration": 3,
+      "comparisonModel": "dual-braking-v1",
+      "reactionTime": 0.2,
+      "leadMin": 0.8,
+      "leadMax": 2.2,
+      "leadStep": 0.1,
+      "maxSampleGap": 0.1,
+      "maxChecks": 1000000,
+      "timeTolerance": 0.001
+    },
+    "riskWindow": "full-native-recorded-reference"
+  },
+  "engineeringExtension": true
+}

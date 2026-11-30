@@ -1,0 +1,38 @@
+{
+  "id": "IX-019",
+  "passed": true,
+  "sceneSha256": "b77029b5df89201a23af726b548cc5c19f4b3ea560f263a4e30ede69b95819ba",
+  "mapSha256": "9f10769f97958a9708a92dd89621670d82e003101961235f3db1e159379cb853",
+  "replaySha256": "60739011f6caeb9a69c059a3c532678c8abfa7598680e124d7bcf61de8c5fd4d",
+  "moments": [
+    {
+      "time": 3,
+      "ego": [
+        -18.084455000000055,
+        0,
+        10.902044000000007
+      ]
+    },
+    {
+      "time": 12,
+      "ego": [
+        2.4955417499999393,
+        0,
+        7.881510250000008
+      ]
+    },
+    {
+      "time": 36,
+      "ego": [
+        21.800366,
+        0,
+        6.027962
+      ]
+    }
+  ],
+  "screenshots": [
+    "D:/Atlas-runtime/ddt-functional-templates-20261113/screenshots/IX-019-0.05.png",
+    "D:/Atlas-runtime/ddt-functional-templates-20261113/screenshots/IX-019-0.2.png",
+    "D:/Atlas-runtime/ddt-functional-templates-20261113/screenshots/IX-019-0.6.png"
+  ]
+}

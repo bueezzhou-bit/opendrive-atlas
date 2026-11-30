@@ -1,0 +1,146 @@
+{
+  "id": "TU-007",
+  "kind": "tunnel",
+  "ordinal": 7,
+  "title": "隧道出口车辆遮挡信号灯",
+  "sourceTitle": "隧道出口车辆遮挡信号灯场景",
+  "clause": "6.7",
+  "source": {
+    "kind": "tunnel",
+    "path": "external-source/征求意见稿《智能网联汽车 隧道通行功能第2部分》1120.docx",
+    "sha256": "c3d19dbf683172007e97ebfe8d7f3a8b7f67b071bed7910b85495e6dda62a3b7",
+    "bytes": 645856,
+    "zip": true
+  },
+  "sourceBlock": 253,
+  "description": "试验道路为至少两车道的隧道道路，隧道出口有信号灯，状态为绿灯。试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，试验车辆前方隧道出口处车辆遮挡信号灯。路面状况、目标车辆类型、目标车辆初始速度（v0VT）、光照、试验车辆初始速度（v0VUT）按表7取值,场景适用于A类道路环境和B类道路环境，示意图如图7所示。",
+  "descriptionBlock": 255,
+  "parameterTableBlock": 261,
+  "parameterRows": [
+    [
+      "序号",
+      "参数名称",
+      "取值"
+    ],
+    [
+      "1",
+      "路面状况",
+      "干燥、湿滑"
+    ],
+    [
+      "2",
+      "目标车辆类型",
+      "乘用车、客车、货车、工程作业车、警车、消防车、救护车、洒水车、垃圾车、油罐车"
+    ],
+    [
+      "3",
+      "目标车辆初始速度（v0VT）",
+      "20km/h~100km/h"
+    ],
+    [
+      "4",
+      "光照",
+      "白天自然光、隧道固定照明、车灯照明"
+    ],
+    [
+      "5",
+      "试验车辆初始速度（v0VUT）",
+      "20km/h~60km/h"
+    ]
+  ],
+  "sourceParagraphs": [
+    {
+      "type": "paragraph",
+      "index": 253,
+      "text": "隧道出口车辆遮挡信号灯场景",
+      "style": "19"
+    },
+    {
+      "type": "paragraph",
+      "index": 254,
+      "text": "场景描述",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 255,
+      "text": "试验道路为至少两车道的隧道道路，隧道出口有信号灯，状态为绿灯。试验车辆（VUT）激活系统并以初始速度（v0VUT）直行稳定行驶，试验车辆前方隧道出口处车辆遮挡信号灯。路面状况、目标车辆类型、目标车辆初始速度（v0VT）、光照、试验车辆初始速度（v0VUT）按表7取值,场景适用于A类道路环境和B类道路环境，示意图如图7所示。",
+      "style": "18"
+    },
+    {
+      "type": "paragraph",
+      "index": 256,
+      "text": "",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 257,
+      "text": "隧道出口车辆遮挡信号灯场景示意图",
+      "style": "24"
+    },
+    {
+      "type": "paragraph",
+      "index": 258,
+      "text": "场景参数表",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 259,
+      "text": "表7是本场景中进行泛化的主要参数表，应将表7的任意一行参数表选择进行组合，构成具体测试场景。",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 260,
+      "text": "表7隧道出口车辆遮挡信号灯场景主要参数表",
+      "style": "23"
+    },
+    {
+      "type": "paragraph",
+      "index": 262,
+      "text": "结束条件",
+      "style": "22"
+    },
+    {
+      "type": "paragraph",
+      "index": 263,
+      "text": "当达到以下任一结束条件时，试验结束：",
+      "style": ""
+    },
+    {
+      "type": "paragraph",
+      "index": 264,
+      "text": "试验车辆不与目标车辆发生碰撞；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 265,
+      "text": "试验车辆接近目标车辆发出立即控制警告、介入请求；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 266,
+      "text": "试验车辆接近目标车辆执行最小风险策略或发出ADS后援响应；",
+      "style": "27"
+    },
+    {
+      "type": "paragraph",
+      "index": 267,
+      "text": "试验车辆与目标车辆发生碰撞。",
+      "style": "27"
+    }
+  ],
+  "seed": "FM-046",
+  "minimums": {
+    "nominal": 30,
+    "danger": 10,
+    "edge": 10
+  },
+  "realInterfaceVerified": false,
+  "sutEvaluated": false,
+  "sourceStatus": "征求意见稿"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "RR-106",
+  "version": 2,
+  "batch": "remaining-77",
+  "scope": "selected-reference-subcase",
+  "title": "不得占道通行",
+  "duration": 20,
+  "source": {
+    "sourceId": "straight_500m",
+    "sourceType": "scenario",
+    "sourceName": "straight_500m.xodr",
+    "sourceSha256": "5361b7895cb9efb52ee3f4200bc40b72bd6ad96409feebc9bd3bb65749f65337"
+  },
+  "originalSceneSha256": "0a3f1bbe5ced16592dc87892a9ceb11e0b29b61e9f239fa7b1a82c80d79ea038",
+  "facilities": [
+    {
+      "kind": "label",
+      "position": [
+        40,
+        0,
+        5
+      ],
+      "label": "公交专用车道限制生效"
+    }
+  ],
+  "environments": [],
+  "controls": [],
+  "localStates": {
+    "RuleState_busLaneRestricted": [
+      {
+        "time": 0,
+        "value": "active"
+      }
+    ],
+    "RuleState_noObstructiveStopRule": [
+      {
+        "time": 0,
+        "value": "active"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "kind": "keep-lane",
+      "laneId": -1
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-traffic-envelope",
+      "facility": "traffic-envelope"
+    },
+    {
+      "kind": "facility",
+      "id": "Atlas-公交专用车道限制生效",
+      "facility": "公交专用车道限制生效"
+    },
+    {
+      "kind": "actor-gap",
+      "actor": "ThroughVehicle",
+      "minimum": 10
+    },
+    {
+      "kind": "lane-type",
+      "laneId": -2,
+      "type": "restricted"
+    },
+    {
+      "kind": "lane-access",
+      "laneId": -2,
+      "restriction": "bus"
+    },
+    {
+      "kind": "no-stopping-zone",
+      "roadId": "1",
+      "fromS": 20,
+      "toS": 120
+    },
+    {
+      "kind": "actor-moving",
+      "actor": "ThroughVehicle",
+      "minimumSpeed": 4.9
+    },
+    {
+      "kind": "state",
+      "name": "RuleState_busLaneRestricted",
+      "value": "active",
+      "from": 0,
+      "to": 20
+    },
+    {
+      "kind": "state",
+      "name": "RuleState_noObstructiveStopRule",
+      "value": "active",
+      "from": 0,
+      "to": 20
+    },
+    {
+      "kind": "object-stations"
+    },
+    {
+      "kind": "sampled-body-clearance",
+      "minimum": 0.05
+    }
+  ],
+  "assumptions": [
+    "位置、速度、间隔、时序及道路尺寸为可复现的工程示例，未规定为法规定量阈值。"
+  ],
+  "limitations": [
+    "仅验收所选参考子情况与预编排行为，不代表被测自动驾驶系统通过；复合条文中的其他子情况未扩展验收。",
+    "本例为限制已生效的输入，不宣称内核会按真实城市时段动态执法；非受限时段的公交道开放及合法临停条件未扩大验收。"
+  ],
+  "auditFindings": [],
+  "pendingConfirmations": [
+    "无人配送车试点城市、正式规则版本和适用范围待确认；不自动视为全国机动车规则。"
+  ],
+  "routeRoadIds": [
+    "1"
+  ],
+  "routeLaneIds": [
+    -1
+  ],
+  "selectedCase": "公交车道限制生效期间，配送车保持普通车道并持续通行，后车正常行驶；同时覆盖禁用受限车道和不占道停留妨碍通行。",
+  "confirmedInterpretation": "用户确认两种含义同时纳入；具体城市、受限车道集合与时段另行确认。",
+  "thresholdPending": true,
+  "sceneSha256": "326219d0222ad9d65917bc57a3b935f62375460fbda1a3b2bfa454a9b4cbe268",
+  "mapSha256": "aa897b72d17591b9c94187ad0ca4ef84a74e322f7af503e830fee429334dea8c"
+}

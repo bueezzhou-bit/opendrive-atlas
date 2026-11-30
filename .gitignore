@@ -39,6 +39,7 @@ __pycache__/
 *.py[cod]
 *.tsbuildinfo
 *.obj
+!/src/web/assets/scenario-actors/makehuman-sources/base.obj
 *.o
 *.pdb
 *.ilk
@@ -118,3 +119,37 @@ test-results/
 /docs/optimization-plan-*.md
 /docs/optimization-cycle-*.md
 /docs/optimization-implementation-*.md
+
+# Workstation captures, exported deliverables and imported test maps.
+/.playwright-cli/
+/deliverables/
+/*.osm
+
+# Derived archive labels/assessments belong to local runtime data.
+/src/web/assets/scenario-assessments/
+/src/web/assets/scenario-labels/*
+!/src/web/assets/scenario-labels/bundled-manifest.json
+!/src/web/assets/scenario-labels/bundled/
+/src/web/assets/scenario-library/.*/
+
+# Local audit reports and machine-specific QA/generation runs.
+/docs/*-results.md
+/docs/*-audit*.md
+/docs/*-2026-*.md
+/docs/*-2026*.json
+/docs/*-2026*.md
+
+# One-off workstation jobs with local browser/profile or source-document paths.
+/scripts/assess-functional-review-batch.mjs
+/scripts/assess-functional-review-cases.mjs
+/scripts/build-functional-review-previews.mjs
+/scripts/check-scene-tag-ui.mjs
+/scripts/execute-functional-review-cases.mjs
+/scripts/prepare-functional-review-cases.mjs
+/scripts/publish-functional-review.mjs
+/scripts/smoke-functional-review-ui.mjs
+/scripts/validate-scene-tag-schema.ps1
+/scripts/verify-functional-review-roundtrip.mjs
+/scripts/verify-functional-review-store.py
+/scripts/visualize-functional-review.mjs
+
