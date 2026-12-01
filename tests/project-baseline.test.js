@@ -18,9 +18,11 @@ async function fixture(t){
 }
 test('baseline captures modified and untracked code, excludes private paths and has deterministic content identity',async t=>{
  const {folder,root,put}=await fixture(t);await put('README.md','Updated working tree');
+ await put('LICENSE','Noncommercial license fixture');await put('NOTICE.md','Third-party notices fixture');
  const a=await createBaseline(root,path.join(folder,'one')),b=await createBaseline(root,path.join(folder,'two'));
  assert.equal(a.baselineId,b.baselineId);assert.equal(await readFile(path.join(a.directory,'README.md'),'utf8'),'Updated working tree');
  const manifest=JSON.parse(await readFile(path.join(a.directory,'atlas-baseline.json'),'utf8'));assert(manifest.files.some(f=>f.path==='scripts/new.mjs'));assert(!manifest.files.some(f=>/EXCLUDED|\.env|MEMORY|private/.test(f.path)));
+ assert.equal(await readFile(path.join(a.directory,'LICENSE'),'utf8'),'Noncommercial license fixture');assert.equal(await readFile(path.join(a.directory,'NOTICE.md'),'utf8'),'Third-party notices fixture');
  await assert.rejects(createBaseline(root,a.directory),/EEXIST/);
  const token=['ghp','a'.repeat(36)].join('_');await put('scripts/private.mjs','const token="'+token+'";');
  await assert.rejects(createBaseline(root,path.join(folder,'rejected')),error=>{assert.match(error.message,/sensitive findings/);assert(!error.message.includes(token));return true;});

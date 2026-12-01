@@ -9,7 +9,7 @@ import {forbiddenRepositoryPath,sensitiveMatches} from './check-repository.mjs';
 const project=fileURLToPath(new URL('../',import.meta.url));
 const manifestName='atlas-baseline.json';
 const roots=new Set(['src','scripts','tests','docs','vendor','.githooks']);
-const rootFiles=new Set(['package.json','README.md','start.cmd','repository-assets.json','.gitignore','.gitattributes','.dockerignore','Dockerfile']);
+const rootFiles=new Set(['package.json','README.md','LICENSE','NOTICE.md','start.cmd','repository-assets.json','.gitignore','.gitattributes','.dockerignore','Dockerfile']);
 const bridges=['src/domain/scenario-local','scripts/scenario-runtime','src/web/assets/scenario-actors'];
 const textFile=name=>/\.(js|mjs|cjs|py|json|html|css|md|txt|xml|xosc|xodr|svg|cmd|ps1|ya?ml)$/.test(name)||rootFiles.has(name)||name.startsWith('.githooks/');
 const inside=(root,file)=>{const rel=path.relative(root,file);return rel!==''&&rel!=='..'&&!rel.startsWith('..'+path.sep)&&!path.isAbsolute(rel);};

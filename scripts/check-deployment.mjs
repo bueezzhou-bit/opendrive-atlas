@@ -15,7 +15,7 @@ const root=rootIndex<0?fileURLToPath(new URL('../',import.meta.url)):path.resolv
 if(Number(process.versions.node.split('.')[0])<24)throw Error('Node.js 24 or newer is required');
 const baselineFile=await stat(path.join(root,'atlas-baseline.json')).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
 const baseline=baselineFile?await verifyBaseline(root):null;
-const required=['package.json','src/server.js','src/domain/xml-lite.js','src/domain/scenario-local/geometry.js','src/web/viewer.html','src/web/viewer.js','src/web/scenario-library.html','src/web/task-center.html','src/web/assets/scenario-library/index.json','scripts/scenario-runtime/run-scenario.py','vendor/three.module.js','vendor/proj4.cjs','vendor/scenario/ESMINI-LICENSE.txt','vendor/scenario/manifest.json'];
+const required=['package.json','LICENSE','NOTICE.md','src/server.js','src/domain/xml-lite.js','src/domain/scenario-local/geometry.js','src/web/viewer.html','src/web/viewer.js','src/web/scenario-library.html','src/web/task-center.html','src/web/assets/scenario-library/index.json','scripts/scenario-runtime/run-scenario.py','vendor/three.module.js','vendor/proj4.cjs','vendor/scenario/ESMINI-LICENSE.txt','vendor/scenario/manifest.json'];
 // Discover the actual retained bridge path instead of requiring any machine junction target.
 const localFiles=await import('node:fs/promises').then(fs=>fs.readdir(path.join(root,'src/domain/scenario-local')));
 required.splice(required.indexOf('src/domain/scenario-local/geometry.js'),1,...localFiles.filter(name=>name.endsWith('.js')).map(name=>'src/domain/scenario-local/'+name));
