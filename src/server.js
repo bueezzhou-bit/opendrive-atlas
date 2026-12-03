@@ -1,3 +1,4 @@
+import {convertSceneArchive} from './server/scene-archive-convert.js';
 import os from 'node:os';
 import {validateRestartRequest} from './server/runtime-restart.js';
 import {createProjectAPI} from './server/atlas-project-api.js';
@@ -44,6 +45,7 @@ export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??'',da
    if(restarting&&url.pathname.startsWith('/api/'))return json(res,503,{error:'后台正在保存检查点并重启，请稍后重连'});
    if(await projects.handle(req,res,url))return;
    if(url.pathname==='/api/scenario/capacity'&&req.method==='GET')return json(res,200,scenarios.capacity());
+   if(url.pathname==='/api/scenario/archive'&&req.method==='POST')return await convertSceneArchive(req,res,{publicOrigin});
    if(url.pathname==='/api/scenario/map'&&req.method==='POST')return json(res,200,await scenarios.upload(req));
    if(url.pathname==='/api/scenario/compile'&&req.method==='POST')return json(res,200,await scenarios.compile(req,res));
    if(url.pathname==='/api/scenario/dependencies'&&req.method==='POST')return json(res,200,await scenarios.dependencies(req));

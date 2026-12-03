@@ -46,10 +46,11 @@ test('red/orange are dangerous, green must pass validity and edge review, and un
  assert.throws(()=>validateAutomaticSettings({...settings(),brakingClass:'green'}),/危险分类仅允许/);
 });
 
-async function executorFixture({proposalLimit=256,stagnationLimit=10,rejectAll=false,roundLimit=1,parallel=1,capacity=1,candidateLimit=2}={}){
+async function executorFixture({proposalLimit=256,stagnationLimit=10,rejectAll=false,roundLimit=1,parallel=1,capacity=1,candidateLimit=2,additional=false}={}){
  const job={parallel,automatic:{...settings(),proposalLimit,stagnationLimit,roundLimit,candidateLimit},planId:'plan',context:'context',preflight:{requiredElements:[]},rounds:[],roundLimit,items:[],pipeline:{sampled:0,rejected:0,duplicate:0,executed:0,assessed:0,published:0,candidate:0},status:'running'};
+ if(additional){delete job.planId;job.automatic.targetBasis='additional';job.automatic.targets={nominal:0,nominalCount:1,danger:0,edge:0};}
  let calls=0,executed=0,running=0,peak=0;const events=[];
- const store={root:'unused',readArtifact:async ref=>ref==='context'?{template:{id:'template'},executionSettings:{}}:{entry:{}},artifact:async value=>value,database:{automaticSamples:()=>[]}};
+ const store={root:'unused',encode:async value=>value,readArtifact:async ref=>ref==='context'?{template:{id:'template'},executionSettings:{}}:{entry:{}},artifact:async value=>value,database:{automaticSamples:()=>additional?[{key:'existing',kinds:['nominal'],values:{'parameter:EgoSpeed':36,'parameter:TargetSpeedFactor':1}}]:[]}};
  const execute=createAutomaticExecutor({store,scenarios:{capacity:()=>({active:0,maxConcurrency:capacity})},hasPriority:()=>false,availableSpace:async()=>1e12,persist:async(j,e)=>events.push(e),
   work:async action=>{if(action==='automatic-proofs')return [];calls++;return {attempted:64,rejected:calls===1||rejectAll?64:0,planner:{feasibilityRejected:calls===1||rejectAll?64:0},nextCursor:calls*64,variants:calls===1||rejectAll?[]:[{id:'candidate-'+calls,values:{'parameter:EgoSpeed':36+calls,'parameter:TargetSpeedFactor':1.2}}]};},
   makeItem:async(j,v)=>({id:v.id,status:'queued',asset:{},ordinal:j.items.length}),processItem:async(j,i)=>{executed++;peak=Math.max(peak,++running);await Promise.resolve();running--;i.status='completed';i.qualified=false;i.feedback={admission:{metrics:{valid:false}}};}});
@@ -126,4 +127,10 @@ test('after the configured coverage goal, quantity filling retains safe neighbor
  const options={...settings(),kind:'nominal',targets:{nominal:0,nominalCount:30,danger:0,edge:0},attemptLimit:64,dispatchIndex:1},values={'parameter:EgoSpeed':40,'parameter:TargetSpeedFactor':1.2},samples=[{values,kinds:['nominal']}],attempts=[{values,completed:true,valid:true,qualified:true,classification:'nominal',activeMs:1000}];
  const fill=generateAutomaticSample(xml,options,samples,attempts);assert.equal(fill.planner.quantityMode,true);assert.equal(fill.variants.length,1);assert.notDeepEqual(fill.variants[0].values,values);assert.equal(automaticCoverageState(options,samples)[0].total,16);
  const coverage=generateAutomaticSample(xml,{...options,targets:{nominal:1,nominalCount:30,danger:0,edge:0}},samples,attempts);assert.equal(coverage.planner.quantityMode,false);assert.equal(automaticCoverageState(options,samples)[0].covered,1);
+});
+
+test('coverage gap is added once to the existing plan baseline',async()=>{
+ const f=await executorFixture({additional:true});
+ assert.equal(f.job.coverageBaseline.nominal,1);assert.equal(f.job.automatic.targets.nominalCount,2);assert.equal(f.job.progress.missing.nominalCount,1);assert(f.executed>0);
+ await f.execute(f.job,new AbortController().signal);assert.equal(f.job.automatic.targets.nominalCount,2);
 });

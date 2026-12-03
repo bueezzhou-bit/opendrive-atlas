@@ -4,6 +4,8 @@ import {inflateRawSync} from 'node:zlib';
 import {readFile} from 'node:fs/promises';
 import {scenarioZip,buildScenarioPackage} from '../src/domain/scenario-package.js';
 import {parseXml,descendants} from '../src/domain/xml-lite.js';
+import {createSceneTags} from '../src/domain/scenario-labels.js';
+import {exportAdaptedScenario} from '../src/domain/scenario-export.js';
 
 // An independent reader checks ZIP headers, DEFLATE, sizes and CRC rather than the packing call order.
 async function unpack(blob){const buffer=Buffer.from(await blob.arrayBuffer()),files=new Map();let offset=0;
@@ -11,6 +13,9 @@ async function unpack(blob){const buffer=Buffer.from(await blob.arrayBuffer()),f
  assert.equal(buffer.readUInt32LE(offset),0x02014b50);assert.equal(buffer.readUInt32LE(buffer.length-22),0x06054b50);assert.equal(buffer.readUInt16LE(buffer.length-12),files.size);assert.equal(buffer.readUInt32LE(buffer.length-6),offset);return files;
 }
 const asset=name=>readFile(new URL('../src/web/assets/scenarios/cut-in/'+name,import.meta.url),'utf8');
+test('archived replay tags retain native observations and the configured original source parameters',async()=>{
+ const source=await asset('scene.xosc'),catalog=await asset('VehicleCatalog.xosc'),map=new Blob(['<OpenDRIVE><header/></OpenDRIVE>']),parameters={HeadwayTime_Brake:2.5},run={ego:'Ego',ended:true,duration:1,entities:[{name:'Ego',model:'car',category:'car',dimensions:{length:4,width:2,height:1.5}}],frames:[0,1].map(time=>({time,states:[{name:'Ego',visible:true,position:[time*10,0,0],heading:0,speed:10}]}))},labels=await createSceneTags({id:'configured',xml:source,mapXml:await map.text(),parameters,run}),xml=exportAdaptedScenario(run,'maps/source.xodr',{sourceXml:source,parameters}),files=await unpack(await buildScenarioPackage({xml,name:'configured',sourceMap:map,originalSourceMap:map,catalogs:[{xml:catalog}],originalParameters:parameters,sceneTags:labels,tagContext:{id:'configured',sourceXml:source}})),tags=JSON.parse(files.get('scenario-tags.json'));assert.equal(tags.scenario.execution_verified,true);assert.equal(tags.scenario.representation,'retained_native_reference');assert.equal(tags.parameters.find(p=>p.name==='HeadwayTime_Brake').value,'2.5');assert.equal(descendants(parseXml(files.get('source/scenario.xosc').toString()),'ParameterDeclaration').find(p=>p.attributes.name==='HeadwayTime_Brake').attributes.value,'2.5');
+});
 test('archived replay exports retain original commands against their original map',async()=>{
  const source=await asset('scene.xosc'),catalog=await asset('VehicleCatalog.xosc'),adapted=source.replace(/<LaneChangeAction\b[\s\S]*?<\/LaneChangeAction>/g,'');
  const files=await unpack(await buildScenarioPackage({xml:adapted,name:'archived',catalogs:[{xml:catalog}],sourceMap:new Blob(['<OpenDRIVE><header name="target"/></OpenDRIVE>']),originalSourceMap:new Blob(['<OpenDRIVE><header name="original"/></OpenDRIVE>']),originalParameters:{HeadwayTime_Brake:2.5},tagContext:{sourceXml:source}}));

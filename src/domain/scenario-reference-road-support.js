@@ -1,0 +1,8 @@
+import {lanesAt,roadTypes} from './scenario-road-fit-lanes.js';
+const allowed=new Set([...roadTypes,'parking','bidirectional','shoulder']);
+/** Native road coordinates provide a road-centre support screen, not full vehicle swept-area proof. */
+export function referenceRoadSupport(run,roads){const names=new Set(run.entities.filter(e=>!e.referenceOnly&&['car','sedan','suv','van','bus','truck','motorbike','motorcycle'].includes(e.category)).map(e=>e.name));let checked=0,unsupported=0,unknown=0;const examples=[];
+ for(const frame of run.frames)for(const s of frame.states){if(!names.has(s.name)||!s.visible||s.jump||Math.abs(s.speed)<.2)continue;const road=roads.get(String(s.sourceRoadId));if(!road||!Number.isFinite(s.sourceS)||!Number.isFinite(s.sourceT)){unknown++;continue;}checked++;const supported=s.sourceS>=-.1&&s.sourceS<=road.length+.1&&lanesAt(road,s.sourceS).some(l=>allowed.has(l.type)&&s.sourceT>=l.low-.2&&s.sourceT<=l.high+.2);if(!supported){unsupported++;if(examples.length<12)examples.push({actor:s.name,time:frame.time,roadId:s.sourceRoadId,s:s.sourceS,t:s.sourceT});}}
+ return {checked,unsupported,unknown,unsupportedFraction:checked?unsupported/checked:null,examples,scope:'Native road-centre coordinates; shoulder/parking allowed; not full footprint, collision-free or road-rule certification'};
+}
+export function compareReferenceRoadSupport(before,after){return {passed:before.unsupportedFraction!==null&&after.unsupportedFraction!==null&&after.unknown<=Math.max(10,before.unknown*1.02)&&after.unsupportedFraction<=before.unsupportedFraction+.02,before,after,scope:'Does not permit more than two percentage points of newly unsupported moving-centre samples; existing intentional off-road references remain explicit'};}

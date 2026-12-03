@@ -1,6 +1,7 @@
 import {parseXml,child,children,descendants} from './xml-lite.js';
 import {evaluateScenarioRisk} from './scenario-risk.js';
 import {brakingReferenceOutcome} from './scenario-braking-comparison.js';
+import {inspectVehicleKinematics} from './scenario-vehicle-kinematics.js';
 
 /** Only source-declared attachments confirmed against native names AND models may be grouped. */
 export function referenceVehicleGroup(xml,catalogs,run,ego){
@@ -17,6 +18,11 @@ export function referenceVehicleGroup(xml,catalogs,run,ego){
  follow(ego,vehicle(objects.get(ego)));return {members:[...new Set([ego,...links.map(l=>l.to)])],links};
 }
 
+/** Passive bodies are identified only by the same source/native attachment proof as the towing group. */
+export function referenceAttachedVehicleNames(xml,catalogs,run){
+ const names=new Set();for(const actor of run.entities)for(const name of referenceVehicleGroup(xml,catalogs,run,actor.name).members.slice(1))names.add(name);return [...names];
+}
+
 export function assessReferenceBaseline({xml,catalogs=[],run,ego,riskOptions={}}){
  const options={deceleration:8,reactionTime:0,leadMin:.8,leadMax:2.2,leadStep:.1,...riskOptions},source={...run,ego},group=referenceVehicleGroup(xml,catalogs,source,ego),bodyProfiles=[];
  for(const name of group.members){const scoped={...source,ego:name,entities:source.entities.map(e=>group.members.includes(e.name)&&e.name!==name?{...e,referenceOnly:true}:e)},risk=evaluateScenarioRisk(scoped,options);bodyProfiles.push({actor:name,risk});}
@@ -27,11 +33,13 @@ export function assessReferenceBaseline({xml,catalogs=[],run,ego,riskOptions={}}
   const frames=source.frames.slice(lastHidden+1);if(frames.length>2&&frames.at(-1)===source.frames.at(-1)){const candidate=evaluateScenarioRisk({...source,frames},options),paired=brakingReferenceOutcome(candidate,2);if(['red','orange'].includes(paired.state)){risk=candidate;outcome=paired;window={start:frames[0].time,end:frames.at(-1).time,scope:'Confirmed danger after final visibility activation; full native source retained; no safety conclusion for earlier hidden interval'};}}
  }
  const kind=['red','orange'].includes(outcome.state)?'danger':['none','green'].includes(outcome.state)?'nominal':null;
- return {model:'fixed-authored-reference-dual-braking-v1',kind,accepted:source.ended===true&&kind!==null,risk,outcome,window,vehicleGroup:group,bodyProfiles,scope:'Fixed authored reference, with recorded-motion collision evidence; no sampling rarity or articulated braking capability inferred'};
+ const kinematics=inspectVehicleKinematics(source);
+ return {model:'fixed-authored-reference-dual-braking-v1',kind,accepted:source.ended===true&&kind!==null&&kinematics.passed,risk,outcome,window,vehicleGroup:group,bodyProfiles,kinematics,scope:'Fixed authored reference, with recorded-motion collision evidence; no sampling rarity or articulated braking capability inferred'};
 }
 
 export function referenceBaselineAdmission(assessment,expectedKind=assessment.kind){
  const reasons=[];if(!assessment.accepted)reasons.push({code:'reference-assessment-incomplete',message:'原始动作参考场景尚未取得完整分类证据。'});
+ if(assessment.kinematics?.passed===false)reasons.push({code:'vehicle-kinematics-invalid',message:'车辆参考轨迹未通过运动一致性检查，不能以碰撞结果计入有效危险场景。'});
  if(expectedKind!==assessment.kind)reasons.push({code:'reference-class-changed',message:'重新评估后的类别与原类别不同，请另存新分类场景。'});
  return {model:'fixed-authored-reference-admission-v1',kind:expectedKind,accepted:reasons.length===0,reasons,warnings:[],scope:assessment.scope,assessmentWindow:assessment.window};
 }

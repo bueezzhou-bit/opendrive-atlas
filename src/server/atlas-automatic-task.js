@@ -11,7 +11,15 @@ export function createAutomaticExecutor({store,scenarios,work,persist,makeItem,p
   const retryIds=Array.isArray(job.retryItems)?new Set(job.retryItems):null;
   if(adaptive){if(job.stopReason==='no-progress'){job.noGainCount=0;job.stopReason=null;}for(const round of job.rounds??[])round.attempted=job.items.reduce((n,i)=>n+(i.dispatchReserved?(i.dispatchRounds??[i.round]).filter(r=>r===round.number).length:0),0);if(job.pipeline)job.pipeline.dispatched=job.items.reduce((n,i)=>n+(i.dispatchReserved?(i.dispatchRounds?.length??1):0),0);}
   if(settings.policyVersion>=2&&!job.preflight){job.preflight=await work('automatic-preflight',{xml:context.sourceXml,options:{...settings,catalogs:context.catalogs??[],parameters:context.parameters??{}}},signal);settings.dimensions=job.preflight.dimensions.map(({id,label,unit,integer,min,max,step,distribution,mean,std,values})=>({id,label,unit,integer,min,max,step,distribution,mean,std,values}));await persist(job,{event:'template-preflight'});}
-  if(!job.planId){const {id,template,...environment}=context;job.planId=hash(automaticSemanticConfiguration(settings,await store.encode({...environment,templateId:template.id})));job.rounds??=[];job.pipeline??={sampled:0,rejected:0,duplicate:0,executed:0,assessed:0,published:0,candidate:0};await persist(job,{event:'automatic-plan',planId:job.planId});}
+  if(!job.planId){const {id,template,...environment}=context;job.planId=hash(automaticSemanticConfiguration(settings,await store.encode({...environment,templateId:template.id})));if(settings.targetBasis==='additional'){
+    const initial=automaticProgress(settings,store.database.automaticSamples(job.planId));
+    job.coverageBaseline={nominal:initial.nominal,danger:initial.danger,edge:initial.edge};
+    job.requestedAdditional={...settings.targets};
+    settings.targets={...settings.targets};
+    for(const [key,kind] of [['nominalCount','nominal'],['danger','danger'],['edge','edge']]){
+     if(settings.targets[key]>0)settings.targets[key]+=initial[kind];
+    }
+   }job.rounds??=[];job.pipeline??={sampled:0,rejected:0,duplicate:0,executed:0,assessed:0,published:0,candidate:0};await persist(job,{event:'automatic-plan',planId:job.planId});}
   if(adaptive&&job.coverageProofs===undefined){
    job.coverageProofs=await work('automatic-proofs',{xml:context.sourceXml,options:{...settings,catalogs:context.catalogs??[],parameters:context.parameters??{},fallbackDuration:Number(context.executionSettings?.duration??30)}},signal);
    if(!Array.isArray(job.coverageProofs))job.coverageProofs=[];

@@ -62,7 +62,7 @@ let workingFile=null,connectionWorker=null,fromRoad=null,toRoad=null,modified=fa
 let batchRoadIds=[];
 let mapGroupsUI=null,activeMapGroup=null,groupFocusWorker=null,replaceNextMap=false;
 let draftFile=null,draftCatalog=new Map(),draftChanges=[],draftHistory=[],draftHistoryEntries=[],editSelected=null,applyingDraft=false;
-const routePlanner=setupRoutePlanner({scene:()=>scene,file:()=>workingFile,inspectFile:()=>draftFile||workingFile,hasDraft:()=>Boolean(draftFile),hasRepairDraft:()=>Boolean(draftFile&&draftHistoryEntries.some(entry=>entry.module==='连接问题修复')),origin:()=>mapOrigin,busy:()=>Boolean(worker||connectionWorker||draftFile||pendingShape),editBusy:()=>Boolean(worker||connectionWorker||pendingShape),applyDraft:()=>$('applyDraft').click(),repairIssue:(diagnostic,expectedFile)=>new Promise((resolve,reject)=>{if(expectedFile!==(draftFile||workingFile))return reject(Error('地图或草稿已变化，请重新检查连接'));stageEdit('repairRouteIssue',{diagnostic},result=>result.error?reject(Error(result.error)):resolve(result));})});
+const routePlanner=setupRoutePlanner({loadPackageMap:file=>new Promise((resolve,reject)=>load(file,false,null,null,{resolve,reject})),scene:()=>scene,file:()=>workingFile,inspectFile:()=>draftFile||workingFile,hasDraft:()=>Boolean(draftFile),hasRepairDraft:()=>Boolean(draftFile&&draftHistoryEntries.some(entry=>entry.module==='连接问题修复')),origin:()=>mapOrigin,busy:()=>Boolean(worker||connectionWorker||draftFile||pendingShape),editBusy:()=>Boolean(worker||connectionWorker||pendingShape),applyDraft:()=>$('applyDraft').click(),repairIssue:(diagnostic,expectedFile)=>new Promise((resolve,reject)=>{if(expectedFile!==(draftFile||workingFile))return reject(Error('地图或草稿已变化，请重新检查连接'));stageEdit('repairRouteIssue',{diagnostic},result=>result.error?reject(Error(result.error)):resolve(result));})});
 const floating=createFloatingPanels(id=>{if(id==='connectionPanel'){renderDraftPicker();updateConnectionControls();}});
 function status(message){$('status').textContent=message;}
 try{scene=createMapScene($('viewport'),(road,inspect=false)=>{if(!road){if(selectRoad(null)!==false)status('已取消选择');return;}if($('inspectionType').value==='roundabout'){const group=roundabouts.get(road.roundaboutId);if(group){selectRoundabout(group);if(inspect)openInspection();}else status('此道路不属于已标记的环岛。');}else if($('inspectionType').value==='junction'){const junction=junctions.get(String(road.junction));if(junction){selectJunction(junction);if(inspect)openInspection();}else status('此道路不是路口连接段；可切换为道路点选。');}else if(selectRoad(road)!==false&&inspect)openInspection();});}catch(error){status(`无法启动 WebGL：${error.message}`);$('open').disabled=true;$('demo').disabled=true;}
@@ -126,21 +126,23 @@ function list(){
   const p=document.createElement('p');p.className='note';p.textContent=matched.length?`匹配 ${matched.length} 项 · 显示前 80 项`:junctionMode?'没有匹配的路口连接道路':'没有匹配道路';$('results').append(p);
 }
 function busy(value){scene?.setLoading(value);$('progress').hidden=!value;$('cancel').hidden=!value;}
+let packageMapCompletion=null;
 function cancel(message='已取消读取'){
+  packageMapCompletion?.reject(Error(message));packageMapCompletion=null;
   if(osmWorker){osmWorker.terminate();osmWorker=null;importSerial++;busy(false);updateConnectionControls();status('已取消 OSM 转换，当前地图保留');return;}
   if(!worker)return;worker.terminate();worker=null;
   if(applyingDraft){applyingDraft=false;$('connectStatus').textContent=message+'，原地图和草稿已保留。';}
   else{scene.clear();roads=[];selectRoad(null);list();$('roadcount').textContent='—';$('distance').textContent='—';$('empty').hidden=false;}
   busy(false);updateConnectionControls();status(message);
 }
-function load(file,apply=false,conversion=null,undoState=null){
+function load(file,apply=false,conversion=null,undoState=null,completion=null){
   const preserveView=apply&&!conversion;
   const preservedMapGroup=preserveView?activeMapGroup:null;
   clearPreview();
   importSerial++;
-  if(!scene||!file)return;
-  if(file.size>512*1024*1024){status('文件超过 512 MiB，请分区后打开');return;}
-  cancel();stopConnection();applyingDraft=apply;
+  if(!scene||!file){completion?.reject(Error('地图视口未就绪'));return;}
+  if(file.size>512*1024*1024){status('文件超过 512 MiB，请分区后打开');completion?.reject(Error('地图大小超过限制'));return;}
+  cancel();stopConnection();packageMapCompletion=completion;applyingDraft=apply;
   if(!apply){document.dispatchEvent(new Event('map-source-change'));scene.restoreEnvironments([]);pendingShape=null;geoLayers.reset();workingFile=file;setTrafficLightMap(file.name+':'+file.size);modified=false;draftFile=null;draftChanges=[];draftHistory=[];draftHistoryEntries=[];draftHighlights.clear();$('optimizationReport').replaceChildren();draftCatalog=new Map();fromRoad=null;toRoad=null;editSelected=null;scene.clear();roads=[];selectRoad(null);$('search').value='';list();$('roadcount').textContent='—';$('distance').textContent='—';$('filename').textContent=file.name;$('filemeta').textContent=(file.size/1024/1024).toFixed(1)+' MiB · 后台解析';}
   gisController?.abort();$('empty').hidden=true;busy(true);$('progress').value=0;started=performance.now();status(apply?'正在校验并更新草稿地图…':'开始读取地图…');
   const pending=[];worker=createIndexedMapWorker('/viewer-worker.js',{type:'module'});const loadWorker=worker;updateConnectionControls();
@@ -165,7 +167,7 @@ function load(file,apply=false,conversion=null,undoState=null){
       if(preservedMapGroup?.kind==='map'&&roads.some(r=>r.mapGroupId===preservedMapGroup.id)){activeMapGroup=preservedMapGroup;scene.selectRoads(roads.filter(r=>r.mapGroupId===preservedMapGroup.id).map(r=>r.id));document.dispatchEvent(new Event('road-selection-change'));}
       const seconds=((performance.now()-started)/1000).toFixed(1);$('roadcount').textContent=roads.length.toLocaleString();$('distance').textContent=(roads.reduce((n,r)=>n+r.length,0)/1000).toFixed(1);$('filename').textContent=file.name;$('filemeta').textContent=(file.size/1024/1024).toFixed(1)+' MiB · '+seconds+' 秒 · 本地读取';
       $('connectStatus').textContent=apply?'草稿已统一应用，地图已更新。可以导出修改版。':'可选择道路开始编辑，修改后点击更新地图。';
-      status((apply?'地图已更新':'载入完成')+' · '+roads.length+' 条道路 · '+seconds+' 秒');if(undoState){draftHistory.pop();restoreDraftState(undoState);}finishRecovery();cacheSave();
+      status((apply?'地图已更新':'载入完成')+' · '+roads.length+' 条道路 · '+seconds+' 秒');if(undoState){draftHistory.pop();restoreDraftState(undoState);}finishRecovery();cacheSave();packageMapCompletion?.resolve();packageMapCompletion=null;
     }
   };worker.postMessage({file,origin:preserveView?mapOrigin:undefined,backpressure:true});
 }

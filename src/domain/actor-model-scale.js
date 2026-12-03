@@ -1,4 +1,8 @@
 /** Display scaling preserves authored proportions; it never edits XOSC dimensions. */
+export function actorDisplayModel(entity){
+ const selected=typeof entity.displayModel==='string'&&entity.displayModel.trim()?entity.displayModel:entity.category;
+ return selected==='car'?'sedan':selected;
+}
 export function actorModelScale(kind,entity,size){
  const source={width:size.x,height:size.y,length:size.z},requested=entity.dimensions??{},height=Number(requested.height),length=Number(requested.length);
  let scale=1,reason=null;

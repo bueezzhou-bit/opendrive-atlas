@@ -17,13 +17,26 @@ function fixedLampColor(value,head){
  return {red:key==='red',yellow:key==='yellow',green:key==='green',...(value==='flashing'?{flashing:[key]}:{})};
 }
 /** Bridge unsupported signal sequencing through native parameter actions/conditions. */
-export function bridgeScenarioSignals(root,mapControllers=[],colorOverrides={},mapSignals=[]){
+export function bridgeScenarioSignals(root,mapControllers=[],colorOverrides={},mapSignals=[],{previewOnly=false}={}){
  const declarations=child(root,'ParameterDeclarations')??node('ParameterDeclarations');if(!child(root,'ParameterDeclarations'))root.children.unshift(declarations);
  const parameterValues=Object.fromEntries(children(declarations,'ParameterDeclaration').map(p=>[p.attributes.name,p.attributes.value]));
  const resolve=value=>String(value??'').replace(/^\$(\w+)$/,(_,key)=>parameterValues[key]??'$'+key);
+ const unmapped=new Map();
  const allStates=new Map(),program={controllers:[],signals:[],actions:[],colors:{green:{red:false,yellow:false,green:true}},headColors:Object.create(null),defined:false};
  const declare=(name,type,value)=>{if(children(declarations,'ParameterDeclaration').some(p=>p.attributes.name===name))throw Error('场景使用了保留的 _atlas_ 参数名');declarations.children.push(node('ParameterDeclaration',{name,parameterType:type,value}));return name;};
- function color(state,semantics,id){const value=resolve(state),explicit=colorOverrides[value]??signalColors(value,semantics),heads=mapSignals.filter(h=>h.id===id),colors=explicit??(heads.length===1?fixedLampColor(value,heads[0]):null);if(!colors)throw Error(`无法识别灯态“${value}”，请配置红黄绿灯映射`);const normalized={red:colors.red===true,yellow:colors.yellow===true,green:colors.green===true,...(colors.flashing?.length?{flashing:colors.flashing.filter(k=>['red','yellow','green'].includes(k))}: {})};if(explicit)program.colors[value]=normalized;if(id!==undefined){program.headColors[id]??=Object.create(null);program.headColors[id][value]=normalized;}return value;}
+ function color(state,semantics,id){
+  const value=resolve(state);
+  const explicit=(Object.hasOwn(colorOverrides,value)?colorOverrides[value]:null)??signalColors(value,semantics);
+  const heads=mapSignals.filter(head=>head.id===id);
+  const colors=explicit??(heads.length===1?fixedLampColor(value,heads[0]):null);
+  if(!colors&&!previewOnly)throw Error(`无法识别灯态“${value}”，请配置红黄绿灯映射`);
+  if(!colors&&!unmapped.has(value))unmapped.set(value,new Set());
+  if(!colors&&id!==undefined)unmapped.get(value).add(String(id));
+  const normalized={red:colors?.red===true,yellow:colors?.yellow===true,green:colors?.green===true,...(colors?.flashing?.length?{flashing:colors.flashing.filter(k=>['red','yellow','green'].includes(k))}:{})};
+  if(explicit)program.colors[value]=normalized;
+  if(id!==undefined){program.headColors[id]??=Object.create(null);program.headColors[id][value]=normalized;}
+  return value;
+ }
  function signal(id){if(allStates.has(id))return allStates.get(id);const i=allStates.size,item={id,controlled:false,var:declare('_atlas_light_'+i,'string','green'),command:declare('_atlas_lightcmd_'+i,'string',''),counter:declare('_atlas_lightcnt_'+i,'int','0')};allStates.set(id,item);program.signals.push(item);return item;}
  for(const [i,controller] of descendants(child(root,'RoadNetwork'),'TrafficSignalController').entries()){
   if(controller.attributes.reference)throw Error('带 reference 的相位联动需先展开为独立控制器');const name=controller.attributes.name,group=mapControllers.find(c=>c.id===name)?.signals??[];
@@ -53,5 +66,7 @@ export function bridgeScenarioSignals(root,mapControllers=[],colorOverrides={},m
  walk(root);for(const c of program.controllers)for(const p of c.phases)for(const id of Object.keys(p.states))signal(id).controlled=true;
  for(const p of descendants(root,'ParameterAction'))delete p.attributes._counter;
  // Signal phases are handled by this bridge, not handed to an unsupported native sequencer.
- const network=child(root,'RoadNetwork');if(network)network.children=network.children.filter(n=>n.name!=='TrafficSignals');return program;
+ const network=child(root,'RoadNetwork');if(network)network.children=network.children.filter(n=>n.name!=='TrafficSignals');
+ if(unmapped.size)program.warnings=[...unmapped].map(([state,heads])=>`灯态“${state}”未映射${heads.size?'（信号 '+[...heads].join('、')+'）':''}，预览中不点亮对应灯色，原状态仍参与场景条件判断。`);
+ return program;
 }

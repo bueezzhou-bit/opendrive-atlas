@@ -124,3 +124,14 @@
 #assetTable.asset-concrete-table :is(th,td):nth-child(10){width:94px;text-align:center}
 #assetTable.asset-concrete-table :is(th,td):last-child{width:260px}
 @media(max-width:1350px){#assetTable.asset-concrete-table :is(th,td):last-child{position:static;box-shadow:none}}
+.motion-quarantine{margin:12px 0;padding:12px;border:1px solid #9c7a49;border-radius:8px;background:#182b36}.motion-quarantine summary{cursor:pointer;color:#f2c989}.motion-quarantine article{padding:10px 0;border-top:1px solid #344b5b}.motion-quarantine p{font-size:12px;line-height:1.6}.motion-quarantine a{display:inline-block;margin-right:16px;color:#70dacd}
+#coverageMatrix {margin: 0 0 1rem; padding:.8rem; border:1px solid #355064; border-radius:8px}
+#coverageMatrix > summary {cursor:pointer;font-weight:600}
+#coverageMatrix .asset-table-wrap {margin-top:.6rem; max-height:55vh;overflow:auto;}
+#coverageMatrix table {min-width:580px}
+#coverageCases section details {padding:.45rem 0;border-bottom:1px solid #355064}
+#coverageCases pre {overflow-wrap:anywhere}
+.scenario-delivery-dialog [data-templates] {max-height:14rem;overflow:auto;border:1px solid #355064;border-radius:6px;padding:.35rem .6rem;margin:.75rem 0}
+.scenario-delivery-dialog [data-templates] label {display:flex;align-items:center;gap:.5rem;padding:.4rem 0;cursor:pointer}
+.scenario-delivery-dialog [data-templates] input[type=checkbox] {flex:none;width:16px;height:16px;margin:0;padding:0}
+.scenario-delivery-dialog [data-jobs] p {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem}

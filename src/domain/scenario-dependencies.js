@@ -18,7 +18,7 @@ function requestedPath(value,scenarioPath,rootName){
 }
 
 /** File entries are supplied only by an explicitly selected browser directory. No disk/network paths are opened here. */
-export async function resolveScenarioDependencies(xml,scenarioName,entries,{parameters={},collectConflicts=false,inspectOnly=false}={}){
+export async function resolveScenarioDependencies(xml,scenarioName,entries,{parameters={},collectConflicts=false,inspectOnly=false,packageCatalogFallback=false}={}){
  if(entries.length>20000)throw Error('场景文件夹条目过多，请选择更小的共同上级文件夹');
  let info;
  if(inspectOnly){
@@ -35,9 +35,9 @@ export async function resolveScenarioDependencies(xml,scenarioName,entries,{para
  if(matches.length!==1)throw Error(matches.length?'找到多个内容相同的同名场景，请选择更小的文件夹':'所选文件夹中找不到当前 XOSC，请选择包含该文件及 Catalogs 的共同上级文件夹');
  const scenarioPath=matches[0].path,locations=child(info.root,'CatalogLocations'),directories=[];
  const unused=unusedControllerCatalog(info.root);
- for(const location of (locations?.children??[]).filter(item=>item!==unused))for(const dir of descendants(location,'Directory'))directories.push(requestedPath(expand(dir.attributes.path,values),scenarioPath,rootName));
+ if(!packageCatalogFallback)for(const location of (locations?.children??[]).filter(item=>item!==unused))for(const dir of descendants(location,'Directory'))directories.push(requestedPath(expand(dir.attributes.path,values),scenarioPath,rootName));
  const required=references(info.root,values,parameters),documents=[];let bytes=0;
- const candidates=[...files.values()].filter(f=>/\.xosc$/i.test(f.path)&&directories.some(dir=>key(f.path)===key(dir)||key(f.path).startsWith(key(dir?dir+'/':''))));
+ const candidates=[...files.values()].filter(f=>/\.xosc$/i.test(f.path)&&(packageCatalogFallback&&f.path!==scenarioPath||directories.some(dir=>key(f.path)===key(dir)||key(f.path).startsWith(key(dir?dir+'/':'')))));
  if(candidates.length>256)throw Error('声明的目录中 XOSC 超过 256 个，请缩小场景项目范围或手动选择目录');
  for(const entry of candidates){
   const file=await entry.getFile();if(file.size>8*1024*1024)throw Error(`目录文件超过 8 MiB：${entry.path}`);bytes+=file.size;if(bytes>64*1024*1024)throw Error('目录扫描超过 64 MiB，请手动选择所需目录');

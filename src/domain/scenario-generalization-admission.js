@@ -1,4 +1,5 @@
 import {brakingReferenceOutcome} from './scenario-braking-comparison.js';
+import {inspectVehicleKinematics} from './scenario-vehicle-kinematics.js';
 
 const collisionLevels=new Set(['low','medium','high','unavoidable']);
 const fittedVehicleCategories=new Set(['car','van','bus','truck','motorbike','motorcycle']);
@@ -28,7 +29,11 @@ function roadMatchWarnings(run,visible){
 /** Admission is deliberately separate from the sampler and does not certify physical feasibility. */
 export function evaluateGeneralizationAdmission(entry,{run,risk=entry?.risk,target=entry?.target}={}){
  const kind=entry?.kind,reasons=[],warnings=[],metrics={complexity:null,rarity:null,level:risk?.level??null,routeMatched:false,needsRoadCorrection:false,roadMatchStatus:'unverified'},visible=new Set(),reject=(code,message)=>{if(!reasons.some(reason=>reason.code===code))reasons.push({code,message});};
- const result=()=>({model:'generalization-admission-v3',kind:kind??null,accepted:reasons.length===0,reasons,warnings,metrics});
+ const result=()=>({model:'generalization-admission-v4',kind:kind??null,accepted:reasons.length===0,reasons,warnings,metrics});
+ if(Array.isArray(run?.frames)&&Array.isArray(run?.entities)){
+  const motion=inspectVehicleKinematics(run);metrics.kinematics={policy:motion.policy,passed:motion.passed,violations:motion.violations};
+  if(!motion.passed)reject('vehicle-kinematics-invalid','参考车辆存在持续横滑或过大的位置加速度，未通过运动一致性检查，不能计入有效测试场景：'+[...new Set(motion.violations.map(v=>v.actor))].join('、'));
+ }
  if(kind==='nominal'){if(run&&run.ended!==true)reject('execution-incomplete','标称场景的参考执行未自然结束，不能计为运行达标。');if(run&&(!Array.isArray(run.frames)||run.frames.length<2))reject('execution-evidence-missing','缺少完整参考轨迹。');if(Array.isArray(run?.frames)){const names=new Set(run.frames.flatMap(frame=>(Array.isArray(frame?.states)?frame.states:[]).filter(state=>state?.visible).map(state=>state.name))),road=roadMatchWarnings(run,names);warnings.push(...road.warnings);for(const key of ['routeMatched','needsRoadCorrection','roadMatchStatus'])metrics[key]=road[key];}return result();}
  if(!['danger','edge'].includes(kind)){reject('unsupported-kind','未知泛化类型，不能加入最终结果。');return result();}
 

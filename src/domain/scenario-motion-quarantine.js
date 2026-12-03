@@ -1,0 +1,8 @@
+/** Retain source XML, maps, replay and historical risk; remove only formal classification eligibility. */
+export function quarantineScenarioMotion(asset,review,{replacementIds=[],at=new Date().toISOString()}={}){
+ if(asset.deletedAt)throw Error('Deleted archives must not be modified');
+ if(review.archiveVersion!==asset.archiveVersion)throw Error('Motion review does not match this archive');
+ if(review.passed!==false)throw Error('Only a failed motion review can quarantine an archive');
+ const scalar=v=>v?.$atlas==='undefined'?undefined:v,prior=scalar(asset.entry.admission)??{},recovery=scalar(asset.recovery)??{},actors=[...new Set(review.violations.map(v=>v.actor))],codes=[...new Set(review.violations.map(v=>v.code))],reason='工程运动一致性检查未通过：'+actors.join('、')+'；'+codes.map(c=>c==='sustained-vehicle-sideslip'?'车头与持续运动方向不一致':c==='gross-vehicle-acceleration'?'参考位置加速度超过 20 m/s² 审查阈值':c).join('，')+'。原始记录保留，暂不计入有效场景；这不是实车动力学认证结论。',motionReview={passed:false,policy:review.policy,archiveVersion:asset.archiveVersion,originalRecordVersion:review.recordVersion,originalKind:recovery.motionReview?.originalKind??asset.kind,at,reason,violations:review.violations,actors:review.actors,replacementIds};
+ return {...asset,kind:'quarantined',historicalKind:asset.historicalKind??asset.kind,entry:{...asset.entry,motionReview,historicalAdmission:asset.entry.historicalAdmission??asset.entry.admission,admission:{...prior,accepted:false,model:'motion-quarantine-v1',reasons:[...(prior.reasons??[]),{code:'vehicle-kinematics-invalid',message:reason}]},targetMatched:false,reached:false},recovery:{...recovery,status:'kinematic-review',qualified:false,motionReview}};
+}

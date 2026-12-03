@@ -120,3 +120,13 @@ test('diagnostic replay re-executes an unqualified candidate without changing th
  assert.equal((await f.service.results(replay.id)).total,0);
  await assert.rejects(f.service.command(replay.id,'publish'),/复跑诊断/);
 });
+
+test('a coverage-gap task is submitted, persisted and publishes a qualified result',async t=>{
+ const f=await fixture(t),a=settings();
+ Object.assign(a,{policyVersion:3,targetBasis:'additional',proposalLimit:64,stagnationLimit:10,targets:{nominal:0,nominalCount:1,danger:0,edge:0}});
+ a.functional.automationLevel='L3';a.dimensions=a.dimensions.map(d=>({...d,step:.05}));
+ const job=await f.service.create({type:'automatic',...f.version,automatic:a,riskOptions:a.riskOptions});
+ const done=await until(async()=>{const j=await f.service.get(job.id);if(j.error)throw Error(j.error);return j.resultVersionId&&!j.resultPublishing&&j;});
+ assert.equal(done.requestedAdditional.nominalCount,1);assert.equal(done.coverageBaseline.nominal,0);
+ assert.equal(done.progress.nominal,1);assert.equal(done.progress.missing.nominalCount,0);assert.equal(done.counts.qualified,1);
+});

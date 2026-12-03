@@ -1,3 +1,4 @@
+import {createDeliveryService} from './atlas-delivery-service.js';
 import functionalCatalog from '../domain/data/functional-units.json' with {type:'json'};
 import {currentFunctionalCatalogue} from '../domain/functional-catalogues.js';
 import tagCatalog from '../domain/data/scenario-tags.json' with {type:'json'};
@@ -21,12 +22,27 @@ const json=(res,value)=>{res.writeHead(200,{'content-type':'application/json; ch
 async function body(req,max=128*1024*1024){let bytes=0;const chunks=[];for await(const chunk of req){bytes+=chunk.length;if(bytes>max)throw Error('项目请求超过大小预算');chunks.push(chunk);}return JSON.parse(Buffer.concat(chunks).toString('utf8'));}
 export function createProjectAPI(directory,scenarios,{publicOrigin='',locationFile,directoryPicker=selectStorageDirectory}={}){
  if(!directory)return {enabled:false,handle:()=>false,close:async()=>{}};
- const bootstrap=path.resolve(directory),configFile=path.resolve(locationFile??path.join(bootstrap,'storage-location.json'));let configuration=loadStorageLocation(bootstrap,configFile);const store=createProjectStore(configuration.localPath),storage=createStorageAdapter(store),tasks=createTaskService(store,scenarios);let initialized=false,migrating=false,pickingDirectory=false,directoryController=null;
+ const bootstrap=path.resolve(directory),configFile=path.resolve(locationFile??path.join(bootstrap,'storage-location.json'));let configuration=loadStorageLocation(bootstrap,configFile);const store=createProjectStore(configuration.localPath),storage=createStorageAdapter(store),tasks=createTaskService(store,scenarios),deliveries=createDeliveryService(store);let initialized=false,migrating=false,pickingDirectory=false,directoryController=null;
  async function dispatch(req,res,url){
   if(!url.pathname.startsWith('/api/projects')&&!url.pathname.startsWith('/api/tasks')&&!url.pathname.startsWith('/api/storage'))return false;assertScenarioOrigin(req,{publicOrigin});
   await store.ready();if(!initialized&&(url.pathname.startsWith('/api/tasks')||req.method!=='GET'&&url.pathname!=='/api/storage/select-directory')){await tasks.ready();initialized=true;}const parts=url.pathname.split('/').filter(Boolean),method=req.method;
   if((migrating||configuration.localPath!==store.root)&&method!=='GET')throw Object.assign(Error(migrating?'正在复制本地存储，请稍后再试':'存储路径已更改，请重启后台后再写入'),{statusCode:409});
   if(parts[1]==='storage'){
+   if(parts[2]==='deliveries'){
+    const id=parts[3],action=parts[4];
+    if(method==='GET'&&!id){json(res,{jobs:await deliveries.list()});return true;}
+    if(method==='POST'&&id==='baseline'){json(res,await deliveries.registerBaseline(await body(req,24*1024*1024)));return true;}
+    if(method==='POST'&&id==='preview'){json(res,await deliveries.plan(await body(req,256*1024)));return true;}
+    if(method==='POST'&&!id){json(res,await deliveries.create(await body(req,256*1024)));return true;}
+    if(method==='POST'&&action==='resume'){json(res,await deliveries.resume(id));return true;}
+    if(method==='GET'&&action==='download'){
+     const job=await deliveries.status(id);if(job.state!=='completed'||job.baselineOnly)throw Error('交付版本尚未完成');
+     res.writeHead(200,{'content-type':'application/zip','content-disposition':`attachment; filename="atlas-delivery-${id}.zip"`});
+     await pipeline(createReadStream(deliveries.download(id)),res);return true;
+    }
+    return false;
+   }
+
    if(parts[2]==='select-directory'&&method==='POST'){
     assertLocalDirectoryRequest(req,{publicOrigin});const input=await body(req,8192);
     if(input.initialPath!==undefined&&(typeof input.initialPath!=='string'||input.initialPath.length>4096||input.initialPath.includes('\0')||input.initialPath&&!path.isAbsolute(input.initialPath)))throw Error('请选择或输入本机绝对路径');
@@ -44,7 +60,7 @@ export function createProjectAPI(directory,scenarios,{publicOrigin='',locationFi
   if(parts[2]==='template-preview'&&method==='GET'){const id=url.searchParams.get('id')??'';if(!id||id.length>512)throw Error('模板标识无效');json(res,store.database.templatePreview(id));return true;}
   if(parts[2]==='template-context'&&method==='GET'){json(res,{context:store.database.templateContext(url.searchParams.get('template')??'')});return true;}
    if(parts[2]==='functional-catalogue'&&method==='GET'){json(res,{functional:functionalCatalog,functionalV2:currentFunctionalCatalogue,tags:tagCatalog});return true;}
-   if(parts[2]==='status'&&method==='GET'){const disk=await statfs(store.root);json(res,{enabled:true,availableBytes:disk.bavail*disk.bsize,automaticReserveBytes:512*1024*1024,capabilities:{storageDirectoryPicker:process.platform==='win32'||directoryPicker!==selectStorageDirectory,assetDeletion:true,nominalQuantityTarget:true,automaticGeneralization:true,automationLevels:true,coverageDirectedSampling:true,xoscStopPolicy:true,adaptiveSamplingV3:true,representativeSampling:true,automaticParallel:true,parameterDistributionTasks:true},engine:'SQLite',directory:store.root,database:store.database.file,configuredPath:configuration.localPath,configurationFile:configFile,restartRequired:store.root!==configuration.localPath,cloud:configuration.cloud,records:store.database.countRecords()});return true;}
+   if(parts[2]==='status'&&method==='GET'){const disk=await statfs(store.root);json(res,{enabled:true,availableBytes:disk.bavail*disk.bsize,automaticReserveBytes:512*1024*1024,capabilities:{storageDirectoryPicker:process.platform==='win32'||directoryPicker!==selectStorageDirectory,assetDeletion:true,nominalQuantityTarget:true,coverageGapTargets:true,automaticGeneralization:true,automationLevels:true,coverageDirectedSampling:true,xoscStopPolicy:true,adaptiveSamplingV3:true,representativeSampling:true,automaticParallel:true,parameterDistributionTasks:true},engine:'SQLite',directory:store.root,database:store.database.file,configuredPath:configuration.localPath,configurationFile:configFile,restartRequired:store.root!==configuration.localPath,cloud:configuration.cloud,records:store.database.countRecords()});return true;}
    if(parts[2]==='delete-asset'&&method==='POST'){const input=await body(req,8192);if(typeof input.id!=='string'||!input.id||input.id.length>512||typeof input.expectedVersion!=='string')throw Error('删除归档请求无效');json(res,store.database.deleteAsset(input.id,input.expectedVersion));return true;}
    if(parts[2]==='batch'&&method==='POST'){const input=await body(req,4096);assertProjectId(input.id);json(res,{code:store.database.reserveBatch(input.id,new Date().toISOString())});return true;}
    if(parts[2]==='functional-stats'&&method==='GET'){json(res,store.database.functionalStatistics({associated:url.searchParams.get('associated')==='true',templateId:url.searchParams.get('template')??'',level:url.searchParams.get('level')??''}));return true;}
@@ -92,5 +108,5 @@ export function createProjectAPI(directory,scenarios,{publicOrigin='',locationFi
   throw Object.assign(Error('项目或任务接口不存在'),{statusCode:404});
  }
  let writeSerial=Promise.resolve();function handle(req,res,url){if(!/^\/api\/(?:projects|tasks|storage)(?:\/|$)/.test(url.pathname))return false;if(req.method==='GET'||req.method==='HEAD'||req.method==='POST'&&url.pathname==='/api/storage/select-directory')return dispatch(req,res,url);const next=writeSerial.catch(()=>{}).then(()=>dispatch(req,res,url));writeSerial=next;return next;}
- return {enabled:true,handle,store,tasks,cancelInteractions:()=>directoryController?.abort(),close:async()=>{await tasks.close();store.database.close();}};
+ return {enabled:true,handle,store,tasks,cancelInteractions:()=>directoryController?.abort(),close:async()=>{await Promise.all([tasks.close(),deliveries.close()]);store.database.close();}};
 }

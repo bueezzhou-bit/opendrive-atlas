@@ -10,12 +10,18 @@ async function write(output,bytes){if(output.destroyed)throw Error('项目下载
 /** Streaming ZIP32 with data descriptors: large maps never accumulate in a single buffer. */
 export async function exportProjectZip(store,version,output){
  const refs=projectBlobReferences(version.state);for(const ref of refs)await store.verifyBlob(ref);
- const files=[{name:'manifest.json',stream:()=>Readable.from([Buffer.from(JSON.stringify(version))])},...refs.map(ref=>({name:'blobs/'+ref.hash,stream:()=>createReadStream(store.blobPath(ref.hash))}))],central=[];let offset=0;
+ const files=[{name:'manifest.json',stream:()=>Readable.from([Buffer.from(JSON.stringify(version))])},...refs.map(ref=>({name:'blobs/'+ref.hash,stream:()=>createReadStream(store.blobPath(ref.hash))}))];
  output.writeHead?.(200,{'content-type':'application/zip','content-disposition':`attachment; filename="atlas-${version.projectId}-${version.versionId}.zip"`});
- for(const file of files){const name=Buffer.from(file.name),local=Buffer.alloc(30);u32(local,0,0x04034b50);u16(local,4,20);u16(local,6,8);u16(local,26,name.length);const start=offset;await write(output,local);await write(output,name);offset+=30+name.length;let crc=0xffffffff,size=0;
-  for await(const bytes of file.stream()){crc=checksum(crc,bytes);size+=bytes.length;offset+=bytes.length;if(offset>0xffffffff)throw Error('项目包超出ZIP32预算');await write(output,bytes);}crc=(crc^0xffffffff)>>>0;
+ await streamStoredZip(files,output);
+}
+
+export async function streamStoredZip(files,output){
+ if(files.length>65535)throw Error('ZIP 文件数超出限制');
+ const central=[];let offset=0;
+ for(const file of files){const name=Buffer.from(file.name),local=Buffer.alloc(30);u32(local,0,0x04034b50);u16(local,4,20);u16(local,6,2056);u16(local,26,name.length);const start=offset;await write(output,local);await write(output,name);offset+=30+name.length;let crc=0xffffffff,size=0;
+  for await(const chunk of file.stream()){const bytes=typeof chunk==='string'?Buffer.from(chunk):chunk;crc=checksum(crc,bytes);size+=bytes.length;offset+=bytes.length;if(offset>0xffffffff)throw Error('项目包超出ZIP32预算');await write(output,bytes);}crc=(crc^0xffffffff)>>>0;
   const descriptor=Buffer.alloc(16);u32(descriptor,0,0x08074b50);u32(descriptor,4,crc);u32(descriptor,8,size);u32(descriptor,12,size);await write(output,descriptor);offset+=16;
-  const header=Buffer.alloc(46);u32(header,0,0x02014b50);u16(header,4,20);u16(header,6,20);u16(header,8,8);u32(header,16,crc);u32(header,20,size);u32(header,24,size);u16(header,28,name.length);u32(header,42,start);central.push(Buffer.concat([header,name]));
+  const header=Buffer.alloc(46);u32(header,0,0x02014b50);u16(header,4,20);u16(header,6,20);u16(header,8,2056);u32(header,16,crc);u32(header,20,size);u32(header,24,size);u16(header,28,name.length);u32(header,42,start);central.push(Buffer.concat([header,name]));
  }
  const centralOffset=offset;for(const bytes of central){await write(output,bytes);offset+=bytes.length;}const end=Buffer.alloc(22);u32(end,0,0x06054b50);u16(end,8,central.length);u16(end,10,central.length);u32(end,12,offset-centralOffset);u32(end,16,centralOffset);await write(output,end);output.end();
 }

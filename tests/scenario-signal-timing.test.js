@@ -36,3 +36,12 @@ test('adapted XOSC expands custom flashing to exact finite timed on/off events b
  const root=parseXml(exportAdaptedScenario(run,'target.xodr')),events=descendants(root,'Event');assert(events.length>=11);const at=events.map(event=>({time:Number(descendants(event,'SimulationTimeCondition')[0].attributes.value),state:descendants(event,'TrafficSignalStateAction')[0].attributes.state}));assert(at.some(e=>Math.abs(e.time-.1)<1e-8&&e.state==='off;off;off'));assert(at.some(e=>Math.abs(e.time-.2)<1e-8&&e.state==='off;off;on'));assert(at.some(e=>e.time===1&&e.state==='on;off;off'));assert(at.every(e=>e.time<=run.duration));
  assert.throws(()=>exportAdaptedScenario({...run,bindings:[target,{...target,roadId:'another',key:'another'}]},'target.xodr'),/多条道路重复/);
 });
+
+test('preview permits unmapped signal colors without altering raw action or condition state',()=>{
+ const xml='<OpenSCENARIO><Storyboard><Init><Actions><GlobalAction><InfrastructureAction><TrafficSignalAction><TrafficSignalStateAction name="S1" state="unknown"/></TrafficSignalAction></InfrastructureAction></GlobalAction></Actions></Init><StopTrigger><ConditionGroup><Condition><ByValueCondition><TrafficSignalCondition name="S1" state="unknown"/></ByValueCondition></Condition></ConditionGroup></StopTrigger></Storyboard></OpenSCENARIO>';
+ assert.throws(()=>bridgeScenarioSignals(parseXml(xml)),/无法识别灯态/);
+ const root=parseXml(xml),program=bridgeScenarioSignals(root,[],{},[],{previewOnly:true});
+ assert.deepEqual(program.headColors.S1.unknown,{red:false,yellow:false,green:false});
+ assert.match(program.warnings[0],/unknown.*S1/);
+ assert.equal(root.children.find(n=>n.name==='Storyboard').children[1].children[0].children[0].children[0].children[0].attributes.value,'unknown');
+});

@@ -49,7 +49,7 @@ export function inspectScenario(xml){
  const catalogs=[...new Set(descendants(root,'CatalogReference').map(r=>r.attributes.catalogName))];
  return {root,version:`1.${header.attributes.revMinor}`,entities,parameters,catalogs,sourceMap:child(child(root,'RoadNetwork'),'LogicFile')?.attributes.filepath??'',positionTypes:[...new Set(descendants(root,'Position').flatMap(p=>p.children.map(n=>n.name)))],actionTypes:[...new Set(descendants(root,'PrivateAction').flatMap(p=>p.children.map(n=>n.name)))],description:header.attributes.description??'',...(scenarioRuleInputProgram(root)?{ruleInputs:scenarioRuleInputProgram(root)}:{})};
 }
-export function prepareScenario(xml,mapPath,catalogs=[],parameters={},mapMetadata={},colorOverrides={}){
+export function prepareScenario(xml,mapPath,catalogs=[],parameters={},mapMetadata={},colorOverrides={},signalOptions={}){
  const info=inspectScenario(xml),root=info.root;
  for(const parameter of children(child(root,'ParameterDeclarations'),'ParameterDeclaration'))if(Object.hasOwn(parameters,parameter.attributes.name)){
   const value=String(parameters[parameter.attributes.name]);if(value.length>256)throw Error('参数值过长');if(!['string','boolean'].includes(parameter.attributes.parameterType)&&!Number.isFinite(Number(value)))throw Error(`参数 ${parameter.attributes.name} 需要数值`);parameter.attributes.value=value;
@@ -65,7 +65,7 @@ export function prepareScenario(xml,mapPath,catalogs=[],parameters={},mapMetadat
   object.children=object.children.filter(n=>n!==external);object.children.unshift(make('MiscObject',{name:object.attributes.name,miscObjectCategory:'obstacle',mass:'1'},[make('ParameterDeclarations'),make('BoundingBox',{},[make('Center',{x:'0',y:'0',z:String(dimensions.height/2)}),make('Dimensions',dimensions)]),make('Properties')]));
   const actions=child(child(child(root,'Storyboard'),'Init'),'Actions');if(!actions)throw Error('缺少场景 Init Actions');actions.children.push(make('Private',{entityRef:object.attributes.name},[make('PrivateAction',{},[make('TeleportAction',{},[make('Position',{},[make('WorldPosition',{x:data.position[0],y:-data.position[2],z:data.position[1],h:data.heading,p:'0',r:'0'})])])])]));referenceNames.push(object.attributes.name);
  }
- const signals=bridgeScenarioSignals(root,mapMetadata.controllers??[],colorOverrides,mapMetadata.signals??[]);
+ const signals=bridgeScenarioSignals(root,mapMetadata.controllers??[],colorOverrides,mapMetadata.signals??[],signalOptions);
  const ruleInputs=scenarioRuleInputProgram(root);if(ruleInputs)info.ruleInputs=ruleInputs;else delete info.ruleInputs;
  validateScenarioTrajectories(root,{parameters});
  return {xml:'<?xml version="1.0" encoding="UTF-8"?>\n'+writeScenarioXml(root),catalogFiles,signals,referenceNames,motionActions:scenarioMotionActions(root,catalogFiles.map(c=>parseXml(c.xml))),ruleObservations:scenarioRuleObservations(root),info:{...info,root:undefined}};

@@ -1,8 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {actorModelScale} from '../src/domain/actor-model-scale.js';
+import {actorModelScale,actorDisplayModel} from '../src/domain/actor-model-scale.js';
 
 const bus={x:3.084,y:3.427,z:12.198};
+test('ordinary cars default to Model 3 while explicit display choices and other vehicle classes survive',()=>{
+ const car={category:'car',dimensions:{length:4.5}};assert.equal(actorDisplayModel(car),'sedan');assert.equal(actorDisplayModel({...car,displayModel:'truck'}),'truck');assert.equal(actorDisplayModel({category:'bus'}),'bus');assert.equal(actorDisplayModel({category:'pedestrian'}),'pedestrian');assert.equal(car.category,'car');
+});
 test('a 12 metre bus keeps its authored proportions instead of shrinking to car or pedestrian catalog stubs',()=>{
  for(const [category,dimensions]of [['bus',{length:4.5,width:1.8,height:1.5}],['sedan',{length:4.5}],['pedestrian',{length:.6,height:1.75}]]){
   const entity={category,dimensions},before=structuredClone(entity),result=actorModelScale('bus',entity,bus);

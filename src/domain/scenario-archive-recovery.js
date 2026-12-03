@@ -4,6 +4,7 @@ import {projectGeneralizationResults} from './scenario-generalization-snapshot.j
 import {referenceBaselineAdmission} from './scenario-reference-classification.js';
 export const DEFAULT_ARCHIVE_RISK=Object.freeze({deceleration:8,reactionTime:0,comparisonDeceleration:3,comparisonModel:'dual-braking-v1',baselineModel:'unbraked-route-v1'});
 export function archiveNeedsWork(record){
+ if(record.kind==='quarantined'||record.entry?.motionReview?.passed===false)return false;
  const entry=record.entry??record.analysisRow??record,risk=entry.risk;
  const missingReplayStation=risk?.status==='inconclusive'&&hasMissingRouteStation(risk)&&!record.recovery?.routeStationRepairAttempted;
  return Boolean(!entry.isSource&&(entry.sourceStale||entry.status!=='adapted'||entry.adaptationStatus==='stale'||record.recovery?.status==='failed'||risk?.coverage?.naturalEnd===false||missingReplayStation||!(risk&&['evaluated','inconclusive'].includes(risk.status)&&risk.comparison?.model==='dual-braking-v1'&&(['unbraked-route-v1','low-speed-signed-motion-v1'].includes(risk.baseline?.model)||risk.baseline?.model==='recorded-ego-motion-v1'&&entry.provenance?.model==='authored-reference-v1'))||(record.entry&&(!entry.adaptedXml||!record.packet))));

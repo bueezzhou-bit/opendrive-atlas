@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {nativeExampleReplacement} from '../src/domain/scenario-native-example-replacement.js';
+import {parseXml,descendants} from '../src/domain/xml-lite.js';
+test('native routing alternative keeps route/acquisition actions and binds every lane reference to its new map',()=>{
+ const xml='<OpenSCENARIO><RoadNetwork><LogicFile filepath="old.xodr"/></RoadNetwork><Storyboard><Init><Actions><Private entityRef="Ego"><PrivateAction><RoutingAction><AssignRouteAction><CatalogReference catalogName="R" entryName="old"/></AssignRouteAction></RoutingAction></PrivateAction><PrivateAction><TeleportAction><Position><RoutePosition/></Position></TeleportAction></PrivateAction></Private></Actions></Init><Story><Event name="Acquire event"><Action><PrivateAction><RoutingAction><AcquirePositionAction><Position><LanePosition roadId="old"/></Position></AcquirePositionAction></RoutingAction></PrivateAction></Action><ReachPositionCondition><Position><LanePosition roadId="old"/></Position></ReachPositionCondition></Event><Event name="Stop event"><ReachPositionCondition><Position><LanePosition roadId="old"/></Position></ReachPositionCondition></Event></Story></Storyboard></OpenSCENARIO>';
+ const result=nativeExampleReplacement(xml,'esmini-routing-test'),root=parseXml(result.xml);assert.equal(descendants(root,'AssignRouteAction').length,1);assert.equal(descendants(root,'AcquirePositionAction').length,1);assert(descendants(root,'LanePosition').every(n=>n.attributes.roadId==='1'));assert.equal(descendants(parseXml(result.mapXml),'lane').length,5);assert.equal(nativeExampleReplacement(xml,'unknown'),null);
+});

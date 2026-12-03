@@ -5,6 +5,7 @@ export const AUTOMATIC_PRIORITY=['danger','edge','nominal'];
 export const exclusiveAutomaticKind=kinds=>AUTOMATIC_PRIORITY.find(kind=>kinds.includes(kind));
 const integer=(v,min,max,label)=>{if(!Number.isInteger(v)||v<min||v>max)throw Error(label+'超出范围');return v;};
 export function validateAutomaticSettings(input){
+ if(input.targetBasis!==undefined&&(input.targetBasis!=='additional'||input.policyVersion!==3||input.targets?.nominal!==0))throw Error('补生成只支持新版按数量目标');
  if(input.policyVersion!==undefined&&![2,3].includes(input.policyVersion))throw Error('自动泛化算法版本不受支持');
  if(input.policyVersion===3){integer(input.proposalLimit??Math.min(100000,input.candidateLimit*64),64,100000,'单轮廉价提案上限');integer(input.stagnationLimit??80,1,1000,'无增量暂停阈值');if(!['any','red','orange'].includes(input.brakingClass??'any'))throw Error('新危险分类仅允许红/橙，绿色需重新评定标称或边缘');if(input.dimensions?.some(d=>d.distribution!=='uniform'||!Number.isFinite(d.step)||d.step<.05))throw Error('分层采样需要均匀分布及不小于0.05的界面步长');}
  if(input.samplingMethod!==undefined&&(input.policyVersion!==3||!['lhs','qmc','hybrid'].includes(input.samplingMethod)))throw Error('采样方法无效');

@@ -33,6 +33,19 @@ test('native text-map execution preserves participant motion while unsupported p
   const plainMap=(await post('/api/scenario/map',original)).data,baseRun=await post('/api/scenario/compile',{mapToken:plainMap.token,xml,catalogs,duration:1});assert.equal(baseRun.status,200,JSON.stringify(baseRun.data));
   const textMap=(await post('/api/scenario/map',withText)).data,textRun=await post('/api/scenario/compile',{mapToken:textMap.token,xml,catalogs,duration:1});assert.equal(textRun.status,200,JSON.stringify(textRun.data));assert.deepEqual(textRun.data.entities,baseRun.data.entities);assert.deepEqual(textRun.data.frames,baseRun.data.frames);assert(textRun.data.diagnostics.some(d=>/文字对象兼容提示/.test(d)));assert.equal(await asset('map.xodr'),original);
   const signal='<signal id="900" s="80" t="-3" dynamic="yes" orientation="+" country="CN" type="1000001" subtype="-1" zOffset="5" width="1" height="1"/>',referenced=withText.replace('<signals>','<signals>'+signal+'<signalReference id="900" s="80" t="-3" orientation="+"/>'),refMap=(await post('/api/scenario/map',referenced)).data,refRun=await post('/api/scenario/compile',{mapToken:refMap.token,xml,catalogs,duration:1});assert.equal(refRun.status,200,JSON.stringify(refRun.data));assert.deepEqual(refRun.data.frames,textRun.data.frames);assert(refRun.data.diagnostics.some(d=>/signalReference/.test(d)));
+  const invalidMark=original.replace(/(<roadMark\s+sOffset=")[^"]+/, (_match,prefix)=>prefix+'99999');assert.notEqual(invalidMark,original);
+  const markMap=(await post('/api/scenario/map',invalidMark)).data;
+  const input={mapToken:markMap.token,xml,catalogs,duration:1};
+  const strict=await post('/api/scenario/compile',input);assert.equal(strict.status,400,JSON.stringify(strict.data).slice(0,500));assert.match(strict.data.error,/Roadmark sOffset.*ignoring roadmark/);
+  const markPreview=await post('/api/scenario/compile',{...input,previewOnly:true});assert.equal(markPreview.status,200,JSON.stringify(markPreview.data).slice(0,500));assert.deepEqual(markPreview.data.frames,baseRun.data.frames);assert.match(markPreview.data.previewWarnings[0],/超出道路长度/);
   const parameter=inspectScenario(xml).parameters.find(p=>['double','int'].includes(p.parameterType));assert(parameter);const action=`<GlobalAction><ParameterAction parameterRef="${parameter.name}"><ModifyAction><Rule><AddValue value="1"/></Rule></ModifyAction></ParameterAction></GlobalAction>`,unsupported=xml.replace('<Actions>','<Actions>'+action),rejected=await post('/api/scenario/compile',{mapToken:textMap.token,xml:unsupported,catalogs,duration:1});assert.equal(rejected.status,400);assert.match(rejected.data.error,/ModifyAction.*not supported/);assert(!rejected.data.error.includes(fallback),'the true failure must not be hidden behind the compatible object');
  }finally{await new Promise(r=>server.close(r));await server.cleanup;}
+});
+
+test('only exact ignored road marks are demoted, and only for preview',()=>{
+ const mark='[] [error] Roadmark sOffset 49.39 beyond road length 35.23, ignoring roadmark';
+ const errors=[mark+'; invalid lane','[] [error] Roadmark sOffset 49.39 beyond road length 35.23','[] [error] Geometry length is invalid'];
+ assert.deepEqual(scenarioLogDiagnostics(mark).errors,[mark]);
+ const preview=scenarioLogDiagnostics([mark,mark,...errors].join('\n'),{previewOnly:true});
+ assert.deepEqual(preview.errors,errors);assert.match(preview.previewWarnings[0],/2 条.*49.39.*35.23/);
 });

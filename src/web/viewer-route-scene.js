@@ -1,3 +1,4 @@
+import {actorDisplayModel} from '/domain/actor-model-scale.js';
 import {setupEgoPath} from '/domain/scenario-local/ego-path.js';
 import {createRouteSpeedProfile,sampleRouteSpeedProfile} from '/domain/route-speed.js';
 import * as THREE from 'three';
@@ -36,7 +37,7 @@ export function setupRouteScene(scene,camera,controls,prepareSurface){
  if(settling){cameraOffset.set(-Math.sin(heading)*10,4,-Math.cos(heading)*10).add(controls.target);camera.position.lerp(cameraOffset,followBlend(dt,4));if(camera.position.distanceToSquared(cameraOffset)<.01)settling=false;}
  camera.up.set(0,1,0);camera.lookAt(controls.target);
  }
- let points=[],origin=[0,0,0],running=false,at=0,cursor=0,last=0,speed=8,callback=null,profile=null,elapsed=0,currentSpeed=0,arrived=false,playbackReady=false,playbackLoading=false;
+ let points=[],origin=[0,0,0],running=false,at=0,cursor=0,last=0,speed=8,callback=null,profile=null,elapsed=0,currentSpeed=0,arrived=false,playbackReady=false,playbackLoading=false,playbackRate=1;
  // Visibility is authored scene state; only a fully started playback session may resume.
  const canPause=()=>playbackReady&&!playbackLoading&&!arrived;
  const canStop=()=>playbackReady||playbackLoading;
@@ -51,12 +52,22 @@ export function setupRouteScene(scene,camera,controls,prepareSurface){
   while(signalCursor<scenarioRun.frames.length-1&&scenarioRun.frames[signalCursor+1].time<=elapsed)signalCursor++;setPreviewTrafficLights(boundSignalStates(scenarioRun,scenarioRun.frames[signalCursor],scenarioRun.bindings??[],elapsed));
  }
  function update(time){diagnostics.update(time);const dt=last?Math.min(.5,(time-last)/1000):0;last=time;
-  if(running&&(scenarioRun?.frames?.length||points.length>=2)){elapsed+=dt;if(scenarioRun){elapsed=Math.min(elapsed,scenarioRun.duration);scenarioPose(dt);if(time-statusAt>=200){statusAt=time;callback?.(`场景 ${elapsed.toFixed(1)} / ${scenarioRun.duration.toFixed(1)} 秒 · ${(currentSpeed*3.6).toFixed(0)} km/h${groundMisses?' · 部分参与者需核对道路覆盖':''}`);}if(elapsed>=scenarioRun.duration){running=false;arrived=true;callback?.('动态场景预览结束');}}
-   else{const motion=profile.intervals?sampleRouteSpeedProfile(profile,elapsed):sampleStopProfile(profile,elapsed);at=motion.distance;currentSpeed=motion.speed;asset.setBrake(motion.braking?1:0);pose(dt);if(time-statusAt>=200){statusAt=time;callback?.(`预览 ${at.toFixed(1)} / ${points.at(-1).distance.toFixed(1)} m · ${(currentSpeed*3.6).toFixed(0)} km/h${motion.braking?' · 制动':''}${groundMisses?' · 部分轮胎超出道路边界':''}`);}if(motion.done){running=false;arrived=true;callback?.('已到达终点');}}
+  if(running&&(scenarioRun?.frames?.length||points.length>=2)){const advance=dt*playbackRate;elapsed=Math.min(elapsed+advance,playbackDuration());if(scenarioRun){scenarioPose(advance);if(time-statusAt>=200){statusAt=time;callback?.(`场景 ${elapsed.toFixed(1)} / ${scenarioRun.duration.toFixed(1)} 秒 · ${(currentSpeed*3.6).toFixed(0)} km/h${groundMisses?' · 部分参与者需核对道路覆盖':''}`);}if(elapsed>=scenarioRun.duration){running=false;arrived=true;callback?.('动态场景预览结束');}}
+   else{const motion=profile.intervals?sampleRouteSpeedProfile(profile,elapsed):sampleStopProfile(profile,elapsed);at=motion.distance;currentSpeed=motion.speed;asset.setBrake(motion.braking?1:0);pose(advance);if(time-statusAt>=200){statusAt=time;callback?.(`预览 ${at.toFixed(1)} / ${points.at(-1).distance.toFixed(1)} m · ${(currentSpeed*3.6).toFixed(0)} km/h${motion.braking?' · 制动':''}${groundMisses?' · 部分轮胎超出道路边界':''}`);}if(motion.done){running=false;arrived=true;callback?.('已到达终点');}}
   }updateCamera(dt);
  }
+ const playbackDuration=()=>scenarioRun?.duration??(playbackReady?profile?.duration:0)??0;
+ function playbackProgress(){return {elapsed,duration:playbackDuration(),enabled:playbackReady&&!playbackLoading};}
+ function seek(seconds){
+  if(!playbackProgress().enabled||!Number.isFinite(seconds))return false;
+  const duration=playbackDuration();elapsed=Math.min(duration,Math.max(0,seconds));
+  running=false;arrived=elapsed>=duration;cursor=signalCursor=0;lastState=null;odometer=0;
+  if(scenarioRun){actors.resetMotion();scenarioPose(0);}
+  else{const motion=profile.intervals?sampleRouteSpeedProfile(profile,elapsed):sampleStopProfile(profile,elapsed);at=motion.distance;currentSpeed=motion.speed;asset.setBrake(motion.braking?1:0);pose(0);}
+  callback?.(arrived?'已定位到预览终点':'已定位 · '+elapsed.toFixed(1)+' 秒');return true;
+ }
  async function play(kmh,onStatus){if(!scenarioRun?.frames?.length&&points.length<2)return;stop();const token=playToken;callback=onStatus;playbackLoading=true;callback?.('正在加载参与者模型…');try{
-  const entity=scenarioRun?.entities.find(e=>e.name===scenarioRun.ego),kind=entity?.displayModel??'sedan',key=entity?kind+JSON.stringify([entity.dimensions,entity.center]):'sedan';if(key!==assetKind){assetKind=key;for(const value of asset?.owned??[])value.dispose();assetPromise=null;asset=null;car.clear();shadow.position.set(0,.006,0);car.add(shadow);}car.position.set(0,0,0);car.quaternion.identity();
+  const entity=scenarioRun?.entities.find(e=>e.name===scenarioRun.ego),kind=entity?actorDisplayModel(entity):'sedan',key=entity?kind+JSON.stringify([entity.dimensions,entity.center]):'sedan';if(key!==assetKind){assetKind=key;for(const value of asset?.owned??[])value.dispose();assetPromise=null;asset=null;car.clear();shadow.position.set(0,.006,0);car.add(shadow);}car.position.set(0,0,0);car.quaternion.identity();
   shadow.visible=true;assetPromise??=entity?loadScenarioActor(car,entity):loadRouteCar(car);asset=await assetPromise;if(token!==playToken)return;
   if(scenarioRun){const valid=await actors.load(scenarioRun.entities.filter(e=>e.name!==scenarioRun.ego));if(token!==playToken||!valid)return;actors.show();}
  if(token!==playToken)return;
@@ -68,11 +79,11 @@ export function setupRouteScene(scene,camera,controls,prepareSurface){
 
  function lightingState(){
   const entity=scenarioRun?.entities.find(value=>value.name===scenarioRun.ego),state=scenarioRun&&lastState?{...lastState,visible:car.visible}:{heading:Math.atan2(-forward.z,forward.x),speed:currentSpeed,visible:car.visible};
-  const vehicles=[{name:scenarioRun?.ego??'Ego',ego:true,kind:entity?.displayModel??asset?.kind??'sedan',object:car,asset,entity,state} ,...actors.lightingActors()];
+  const vehicles=[{name:scenarioRun?.ego??'Ego',ego:true,kind:entity?actorDisplayModel(entity):asset?.kind??'sedan',object:car,asset,entity,state} ,...actors.lightingActors()];
   for(const vehicle of vehicles)vehicle.futureHeading=vehicle.state&&vehicle.state.visible&&isPreviewCar(vehicle.kind)?scenarioRun?futureScenarioHeading(scenarioRun.frames,vehicle.name,elapsed):futureRouteHeading(points,at,currentSpeed):null;
   return {time:elapsed,scenarioRun,ended:arrived,playing:running,revision:scenarioRun??points,vehicles};
  }
- return {update,lightingState,setScenario:run=>{stop();actors.clear();scenarioRun=run;surface=(points.length||run?.frames?.length)?prepareSurface(new Set([...points.flatMap(p=>p.surfaceRoads??[p.roadId]),...(run?.frames??[]).flatMap(frame=>frame.states.flatMap(state=>state.surfaceRoads??[state.roadId]))])):null;showEgoPath(run);},showRoute,showStops,setPathVisible:value=>{pathGroup.visible=Boolean(value);},stop,canPause,canStop,showIssues:(items,o)=>diagnostics.show(items,o),setIssuesVisible:value=>diagnostics.setVisible(value),highlightIssue:item=>diagnostics.focus(item),pickIssue:ray=>diagnostics.pick(ray),play,pause(){if(!canPause())return false;running=!running;callback?.(running?'继续预览':'已暂停');return true;},clear(){showRoute();dispose(markers);diagnostics.clear();},setFollow:value=>{follow=value;if(!follow)restoreCamera();else if(car.visible)beginFollow();},inspect:()=>({pathVisible:pathGroup.visible,diagnostics:diagnostics.inspect(),playback:{status:playbackLoading?'loading':playbackReady?arrived?'arrived':running?'running':'paused':'stopped',canPause:canPause(),canStop:canStop()},scenario:scenarioRun?{time:elapsed,duration:scenarioRun.duration,actors:actors.inspect(),signals:boundSignalStates(scenarioRun,scenarioRun.frames[signalCursor],scenarioRun.bindings??[],elapsed)}:null,model:asset?.source,brake:asset?.inspectBrake?.(),bounds:asset?.bounds,modelScale:asset?.modelScale,motion:asset?.inspectMotion?.(),contactErrors,groundMisses,speed:currentSpeed,arrived,steering:asset?.layout.map(w=>({name:w.name,angle:w.steer,roll:w.spin.rotation.x})),following:Boolean(savedView),camera:camera.position.toArray(),quaternion:car.quaternion.toArray(),running,distance:at,position:car.position.toArray(),visible:car.visible})};
+ return {update,lightingState,playbackProgress,seek,setPlaybackRate(rate){if(Number.isFinite(rate)&&rate>=.25&&rate<=4)playbackRate=rate;},setScenario:run=>{stop();actors.clear();scenarioRun=run;surface=(points.length||run?.frames?.length)?prepareSurface(new Set([...points.flatMap(p=>p.surfaceRoads??[p.roadId]),...(run?.frames??[]).flatMap(frame=>frame.states.flatMap(state=>state.surfaceRoads??[state.roadId]))])):null;showEgoPath(run);},showRoute,showStops,setPathVisible:value=>{pathGroup.visible=Boolean(value);},stop,canPause,canStop,showIssues:(items,o)=>diagnostics.show(items,o),setIssuesVisible:value=>diagnostics.setVisible(value),highlightIssue:item=>diagnostics.focus(item),pickIssue:ray=>diagnostics.pick(ray),play,pause(){if(!canPause())return false;running=!running;callback?.(running?'继续预览':'已暂停');return true;},clear(){showRoute();dispose(markers);diagnostics.clear();},setFollow:value=>{follow=value;if(!follow)restoreCamera();else if(car.visible)beginFollow();},inspect:()=>({pathVisible:pathGroup.visible,diagnostics:diagnostics.inspect(),playback:{status:playbackLoading?'loading':playbackReady?arrived?'arrived':running?'running':'paused':'stopped',canPause:canPause(),canStop:canStop()},scenario:scenarioRun?{time:elapsed,duration:scenarioRun.duration,actors:actors.inspect(),signals:boundSignalStates(scenarioRun,scenarioRun.frames[signalCursor],scenarioRun.bindings??[],elapsed)}:null,model:asset?.source,brake:asset?.inspectBrake?.(),bounds:asset?.bounds,modelScale:asset?.modelScale,motion:asset?.inspectMotion?.(),contactErrors,groundMisses,speed:currentSpeed,arrived,steering:asset?.layout.map(w=>({name:w.name,angle:w.steer,roll:w.spin.rotation.x})),following:Boolean(savedView),camera:camera.position.toArray(),quaternion:car.quaternion.toArray(),running,distance:at,position:car.position.toArray(),visible:car.visible})};
 }
 
 

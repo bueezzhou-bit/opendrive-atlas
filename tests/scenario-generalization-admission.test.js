@@ -29,7 +29,7 @@ test('nominal road warnings and edge targets remain independent of the common du
 test('a genuine sampled variant and complete collision grade qualify only for the requested danger level',()=>{
  const item=entry(),adapted=run(),risk=evaluateScenarioRisk(adapted),before=structuredClone({item,adapted,risk});
  assert.equal(risk.status,'evaluated');assert.equal(risk.level,'low');
- const accepted=evaluateGeneralizationAdmission(item,{run:adapted,risk});assert.equal(accepted.model,'generalization-admission-v3');assert.equal(accepted.accepted,true);assert.equal(accepted.metrics.level,'low');assert.equal(accepted.metrics.routeMatched,true);
+ const accepted=evaluateGeneralizationAdmission(item,{run:adapted,risk});assert.equal(accepted.model,'generalization-admission-v4');assert.equal(accepted.accepted,true);assert.equal(accepted.metrics.level,'low');assert.equal(accepted.metrics.routeMatched,true);
  assert.equal(evaluateGeneralizationAdmission(item,{run:adapted,risk,target:{level:'low'}}).accepted,true);
  assert(codes(evaluateGeneralizationAdmission(item,{run:adapted,risk,target:{level:'medium'}})).includes('danger-level-unmet'));
  assert.deepEqual({item,adapted,risk},before);assert.deepEqual(JSON.parse(JSON.stringify(accepted)),accepted);

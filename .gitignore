@@ -54,6 +54,13 @@ __pycache__/
 /*.xodr
 /*.xosc
 /*.zip
+/*.7z
+/*.rar
+/*.tar
+/*.tgz
+/*.tar.gz
+/*.tar.bz2
+/*.tar.xz
 /MEMORY.md
 /docs/browser-verification*.json
 /docs/test-report-*.md
