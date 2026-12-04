@@ -1,4 +1,7 @@
 import test from 'node:test';
+import proj4 from '../vendor/proj4.cjs';
+import {mapDraftImpact,mapImpactOnRoute} from '../src/domain/viewer-map-impact.js';
+import {exportViewerMapGroup} from '../src/domain/viewer-map-group-export.js';
 import assert from 'node:assert/strict';
 import {mergeViewerMaps,indexMapGroups} from '../src/domain/viewer-map-merge.js';
 import {parseXml,child,children} from '../src/domain/xml-lite.js';
@@ -49,4 +52,34 @@ test('existing template groups remain independent and foreign XML namespaces sta
  const base=map(road('1',0,extra)),incoming=map(road('1',100,extra+'<ext:data ext:roadId="1">A &amp; B<!--keep--></ext:data>')).replace('<OpenDRIVE>','<OpenDRIVE xmlns:ext="urn:foreign">');
  const result=mergeViewerMaps(base,incoming),rows=members(result.xml);assert.equal(rows[0].templateId,'T');assert.notEqual(rows[1].templateId,'T');assert(result.xml.includes('ext:roadId="1"'));assert(result.xml.includes('<!--keep-->'));assert(result.xml.includes('xmlns:ext="urn:foreign"'));
  const moved=moveViewerGroup(result.xml,{kind:'template',id:rows[1].templateId},{x:3});assert.equal(members(moved.xml)[0].geometrySegments[0].x,0);assert.equal(members(moved.xml)[1].geometrySegments[0].x,103);
+});
+
+
+test('geographic merge uses the first projection and preserves connections and elevations',()=>{
+ const a='+proj=tmerc +lat_0=31 +lon_0=121 +k=1 +x_0=2000 +y_0=3000 +datum=WGS84 +units=m +no_defs';
+ const b=a.replace('x_0=2000','x_0=2100').replace('y_0=3000','y_0=3200');
+ const h=(proj,x,y,z)=>`<header><geoReference><![CDATA[${proj}]]></geoReference><offset x="${x}" y="${y}" z="${z}" hdg="0"/></header>`;
+ const base=map(road('first'),'',h(a,2000,3000,8)),source=map(road('a',0,'<link><successor elementType="road" elementId="b" contactPoint="start"/></link><elevationProfile><elevation s="0" a="3" b="0" c="0" d="0"/></elevationProfile>')+road('b',20),'',h(b,2110,3215,22));
+ const merged=mergeViewerMaps(base,source,{placement:{mode:'geographic'},proj4});
+ const rows=members(merged.xml);
+ assert.deepEqual(rows[0].geometrySegments,members(base)[0].geometrySegments);
+ assert.ok(Math.abs(rows[1].geometrySegments[0].x-10)<1e-6);
+ assert.ok(Math.abs(rows[1].geometrySegments[0].y-15)<1e-6);
+ assert.equal(rows[1].elevation[0].a,17);
+ assert.equal(rows[1].links[0].elementId,rows[2].id);
+ const exported=exportViewerMapGroup(merged.xml,{kind:'map',id:merged.mapGroupId});
+ assert.equal(exported.georeference,a);
+ assert.deepEqual(members(exported.xml).map(r=>r.geometrySegments),rows.slice(1).map(r=>r.geometrySegments));
+ const distorting=b.replace('+k=1','+k=0.9');
+ assert.throws(()=>mergeViewerMaps(base,source.replace(b,distorting),{placement:{mode:'geographic'},proj4}),/几何/);
+});
+
+test('draft impact distinguishes route links, signal changes, geography and untouched roads',()=>{
+ const a=map(road('1')+road('2',20));
+ const b=map(road('1',0,'<link><successor elementType="road" elementId="2"/></link><signals><signal id="new"/></signals>')+road('2',20)+road('3',40));
+ const impact=mapDraftImpact(a,b);
+ assert.deepEqual(impact.changes.map(({id,kinds})=>[id,kinds]),[['1',['topology','signals']],['3',['added']]]);
+ assert.deepEqual(mapImpactOnRoute(impact,{dense:[{roadId:'1'}]}),{status:'affected',roads:['1']});
+ assert.equal(mapImpactOnRoute(impact,{dense:[{roadId:'2'}]}).status,'unknown');
+ assert.equal(mapDraftImpact(a,b.replace('<header revMajor="1" revMinor="6"/>','<header><offset x="1"/></header>')).geoChanged,true);
 });

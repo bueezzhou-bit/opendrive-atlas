@@ -27,7 +27,8 @@ export function setupRoutePlanner(context){
   box.querySelector('summary').textContent=warnings?.length?`预览警告（${warnings.length}）`:'';
   box.querySelector('ul').replaceChildren(...(warnings??[]).map(message=>{const item=document.createElement('li');item.textContent=message;return item;}));
  }
- function playbackControls(){const current=scenario?.inspect();renderPreviewWarnings(current?.run?.previewWarnings);panel.dataset.previewCompact=String(sceneMode==='dynamic'&&['boundary','generalization'].includes(current?.workflow)&&(!current.ready||current.workflow==='boundary'));const playback=context.scene()?.routing,blocked=pending||fixing||Boolean(routeEditor?.active())||Boolean(scenario?.busy())||Boolean(scenario&&!scenario.ready());$('routePause').disabled=blocked||!playback?.canPause?.();$('routeStop').disabled=blocked||!playback?.canStop?.();const progress=playback?.playbackProgress?.(),duration=progress?.duration??0,elapsed=progress?.elapsed??0;const seek=$('routeSeek');seek.disabled=blocked||!progress?.enabled||duration<=0;seek.max=String(duration||1);seek.value=String(elapsed);$('routePlaybackTime').textContent=`${elapsed.toFixed(1)} / ${duration.toFixed(1)} 秒`;}
+ let seekFrame=null,requestedSeek=null;
+ function playbackControls(){const current=scenario?.inspect();renderPreviewWarnings(current?.run?.previewWarnings);panel.dataset.previewCompact=String(sceneMode==='dynamic'&&['boundary','generalization'].includes(current?.workflow)&&(!current.ready||current.workflow==='boundary'));const playback=context.scene()?.routing,blocked=pending||fixing||Boolean(routeEditor?.active())||Boolean(scenario?.busy())||Boolean(scenario&&!scenario.ready());$('routePause').disabled=blocked||!playback?.canPause?.();$('routeStop').disabled=blocked||!playback?.canStop?.();const progress=playback?.playbackProgress?.(),duration=progress?.duration??0,elapsed=progress?.elapsed??0;const seek=$('routeSeek');seek.disabled=blocked||!progress?.enabled||duration<=0;seek.max=String(duration||1);if(!requestedSeek)seek.value=String(elapsed);$('routePlaybackTime').textContent=`${elapsed.toFixed(1)} / ${duration.toFixed(1)} 秒`;}
  function repairNotice(text='',state='info'){const box=$('routeRepairStatus');box.textContent=text;box.dataset.state=state;box.hidden=!text;}
  const stops=()=>selected;
  function request(action,payload){return new Promise((resolve,reject)=>{if(!worker||!ready||source!==networkFile())return reject(Error('地图已变化，请重新检查连接'));const requestId=++requestSerial;requests.set(requestId,{resolve,reject});worker.postMessage({action,...payload,requestId});});}
@@ -90,11 +91,22 @@ export function setupRoutePlanner(context){
  $('routePlan').onclick=()=>{if(routeEditor?.active())return;if(context.busy())return say('请先更新地图或放弃草稿');invalidateRoute();picking=false;context.scene().routePick(null);pending=true;controls();worker.postMessage({action:'plan',stops:stops()});say('正在搜索最短可行路线…');};
  $('routeClear').onclick=()=>{context.scene().routePick(null);selected=[];picking=false;invalidateRoute();render();};
  $('routeFollow').onchange=()=>context.scene().routing.setFollow($('routeFollow').checked);
- $('routePreview').onclick=async()=>{if(routeEditor?.active()||(!route&&!scenario?.inspect().run)||pending||fixing||scenario?.busy()||scenario&&!scenario.ready()||scenario?.beforePreview?.()===false)return;context.scene().routing.setPlaybackRate(Number($('routePlaybackRate').value));await context.scene().routing.play(null,say);playbackControls();};
- $('routeSeek').oninput=event=>{if(scenario?.beforePreview?.()===false)return;context.scene()?.routing.seek(Number(event.target.value));playbackControls();};
+ function clearSeek(){if(seekFrame!==null)cancelAnimationFrame(seekFrame);seekFrame=requestedSeek=null;}
+ function commitSeek(){
+  const request=requestedSeek;clearSeek();
+  if(request&&request.route===route&&request.run===scenario?.inspect()?.run&&request.map===networkFile()&&
+    !$('routeSeek').disabled&&scenario?.beforePreview?.()!==false)context.scene()?.routing.seek(request.time);
+  playbackControls();
+ }
+ $('routePreview').onclick=async()=>{clearSeek();if(routeEditor?.active()||(!route&&!scenario?.inspect().run)||pending||fixing||scenario?.busy()||scenario&&!scenario.ready()||scenario?.beforePreview?.()===false)return;context.scene().routing.setPlaybackRate(Number($('routePlaybackRate').value));await context.scene().routing.play(null,say);playbackControls();};
+ $('routeSeek').oninput=event=>{
+  requestedSeek={time:Number(event.target.value),route,run:scenario?.inspect()?.run,map:networkFile()};
+  if(seekFrame===null)seekFrame=requestAnimationFrame(commitSeek);
+ };
+ $('routeSeek').onchange=()=>{if(requestedSeek)commitSeek();};
  $('routePlaybackRate').onchange=event=>context.scene()?.routing.setPlaybackRate(Number(event.target.value));
  $('routePause').onclick=()=>{const playback=context.scene()?.routing;if(!playback?.canPause()||scenario&&!scenario.ready()||scenario?.beforePreview?.()===false)return;playback.pause();playbackControls();};
- $('routeStop').onclick=()=>{context.scene()?.routing.stop();playbackControls();};
+ $('routeStop').onclick=()=>{clearSeek();context.scene()?.routing.stop();playbackControls();};
  $('routeExport').onclick=()=>{if(!route||routeEditor?.active())return;const edited=Boolean(route.geometryEdited),data={version:edited?2:1,egoLocalRoute:scenario?.inspect().run?.egoLocalRoute??null,criterion:edited?'free-horizontal-smoothed-route':'sampled-distance-with-legal-lane-changes',...(edited?{provenanceMode:'reference-only',shapeEdit:route.shapeEdit,referenceSegments:route.referenceSegments,referenceLaneChanges:route.referenceLaneChanges}:{}),laneChanges:route.laneChanges,speedLimits:route.speedLimits,source:source.name,distance:route.distance,stops:stops(),waypoints:route.waypoints.map(p=>({...edited?{referenceRoadId:p.roadId,referenceLaneId:p.laneId,referenceSection:p.section,referenceS:p.s}:{roadId:p.roadId,laneId:p.laneId,section:p.section,s:p.s},x:p.position[0],y:-p.position[2],z:p.position[1]}))},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='atlas-route.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
  async function moveSurface(pick){const hit=context.scene()?.routeSurface(pick.position,context.origin());if(hit?.status!=='inside')throw Error('该位置未覆盖当前高度的路面，请选择道路上的位置');return {...pick,position:[pick.position[0],hit.height,pick.position[2]],surfaceRoads:[hit.roadId]};}
  async function smooth({route:base,controls:points}){const candidate=await request('smooth-route',{route:base,controls:points}),scene=context.scene(),origin=context.origin(),result=finalizeRouteSurface(candidate,position=>scene?.routeSurface(position,origin));if(!result.shapeEdit.surfaceVerified){const error=Error('平滑轨迹部分超出路面或高度不匹配，请调整红色路段附近的控制点');error.candidateRoute=result;throw error;}return result;}
@@ -121,5 +133,8 @@ export function setupRoutePlanner(context){
 
  new MutationObserver(()=>{const inactive=panel.hidden||panel.inert||panel.classList.contains('dock-inactive');if(inactive){picking=false;context.scene()?.routePick(null);context.scene()?.routing.stop();}syncSceneScope();}).observe(panel,{attributes:true,attributeFilter:['hidden','class','inert']});syncSceneScope();
  document.addEventListener('map-source-change',()=>{repairFlow=false;reset();});document.addEventListener('map-applied',()=>{const recheck=repairFlow;reset();if(recheck)queueMicrotask(()=>checkNetwork('修复草稿已应用，连接检查完成。'));});document.addEventListener('road-draft-restored',()=>{if(repairFlow)queueMicrotask(()=>checkNetwork('撤销或放弃已生效，连接检查已刷新。'));});document.addEventListener('road-edit-staged',reset);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){picking=false;context.scene()?.routePick(null);say('已取消选点');controls();}});
- return {reset,captureProject:()=>({route:structuredClone(route),stops:structuredClone(selected),scenario:scenario.captureProject()}),async restoreProject(saved){if(saved?.route)restoreStoredRoute({...saved,projectRestore:true});else{route=null;selected=[];context.scene()?.routing.showRoute(null,context.origin());routeSummary();render();}await scenario.restoreProject(saved?.scenario);},inspect:()=>({route,stops:selected,controlEditor:routeEditor.inspect()})};
+ return {reset,impactReferences(){
+  const {imported,run}=scenario.inspect();
+  return {route,scenario:imported?{signalHeads:run?.bindings??[]}:null};
+ },captureProject:()=>({route:structuredClone(route),stops:structuredClone(selected),scenario:scenario.captureProject()}),async restoreProject(saved){if(saved?.route)restoreStoredRoute({...saved,projectRestore:true});else{route=null;selected=[];context.scene()?.routing.showRoute(null,context.origin());routeSummary();render();}await scenario.restoreProject(saved?.scenario);},inspect:()=>({route,stops:selected,controlEditor:routeEditor.inspect()})};
 }

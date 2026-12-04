@@ -6,8 +6,8 @@ import {resolveTrafficLight} from './traffic-lights.js';
 import {resolveTrafficSign,configuredTrafficSignKinds} from './traffic-signs.js';
 import {speedKmh} from './route-speed.js';
 
-const fields={kind:'atlas.traffic.kind',face:'atlas.traffic.face',sign:'atlas.traffic.sign',value:'atlas.traffic.value',unit:'atlas.traffic.unit'};
-const faces=new Set(['round','left','right','straight','uturn']);
+const fields={kind:'atlas.traffic.kind',face:'atlas.traffic.face',sign:'atlas.traffic.sign',value:'atlas.traffic.value',unit:'atlas.traffic.unit',countdown:'atlas.traffic.countdownTarget'};
+const faces=new Set(['round','left','right','straight','uturn','countdown']);
 const signs=new Set(configuredTrafficSignKinds);
 const kinds=new Set(['light','sign']);
 
@@ -15,6 +15,8 @@ const kinds=new Set(['light','sign']);
 export function readTrafficMetadata(node){
  const values=new Map(children(node,'userData').map(n=>[n.attributes.code,n.attributes.value]));
  const kind=values.get(fields.kind),sign=values.get(fields.sign),result={...(kinds.has(kind)?{atlasTrafficKind:kind}:{}),...(kind!=='sign'&&faces.has(values.get(fields.face))?{atlasTrafficFace:values.get(fields.face)}:{}),...(kind!=='light'&&signs.has(sign)?{atlasTrafficSign:sign}:{})};
+ if(node.name==='signal'&&/^countdown[\s_-]*timer$/i.test(values.get('type')??''))result.atlasCountdownDevice=true;
+ if(values.has(fields.countdown))result.atlasCountdownTarget=values.get(fields.countdown);
  // Objects have no standard value/unit attributes. Invalid extension pairs must
  // not fall back to a stale vendor attribute and create a different speed limit.
  if(node.name==='object'&&kind!=='light'&&['speed-limit','minimum-speed'].includes(sign)&&(values.has(fields.value)||values.has(fields.unit))){
@@ -78,11 +80,20 @@ export function patchJunctionTraffic(xml,junctionId,patch,{approachDistance=80}=
  const current=inventory(xml,junctionId,approachDistance),matches=current.items.filter(item=>item.roadId===patch.roadId&&item.id===patch.id&&item.element===patch.element);
  if(!current.exists)throw Error('草稿中找不到该路口');
  if(matches.length!==1||matches[0].ambiguous)throw Error('当前路口中找不到唯一交通信号，无法修改');
- const target=matches[0],kind=patch.kind??target.kind,updates={[fields.value]:null,[fields.unit]:null};
+ const target=matches[0],kind=patch.kind??target.kind,updates={[fields.value]:null,[fields.unit]:null,[fields.countdown]:null};
  if(!kinds.has(kind))throw Error('请先明确配置为交通信号灯或交通标志');
  if(kind==='light'){
   if(patch.signKind!==undefined||patch.value!==undefined||patch.unit!==undefined)throw Error('交通信号灯不能配置标志限速');
   const face=patch.face??target.face;if(!faces.has(face))throw Error('信号灯灯面无效');
+  if(face==='countdown'){
+   const binding=patch.countdownTarget??target.attributes.atlasCountdownTarget;
+   if(binding){
+    const candidates=current.items.filter(item=>JSON.stringify([item.roadId,item.id])===binding&&
+     item.kind==='light'&&item.face!=='countdown'&&!item.ambiguous&&item!==target);
+    if(candidates.length!==1)throw Error('请选择当前路口中唯一有效的交通灯作为倒计时时序来源');
+    updates[fields.countdown]=binding;
+   }
+  }
   updates[fields.face]=face;updates[fields.sign]=null;
  }else{
   if(patch.face!==undefined)throw Error('交通标志不能配置灯面');

@@ -5,6 +5,7 @@ import {createProjectAPI} from './server/atlas-project-api.js';
 import {rasterCORS} from './server/raster-origin.js';
 import {proxyOpenRaster} from './server/open-raster.js';
 import {createScenarioService} from './server/scenario-service.js';
+import {createScenarioQualityAPI} from './server/scenario-quality-api.js';
 import {createServer} from 'node:http';
 import {createReadStream} from 'node:fs';
 import {stat} from 'node:fs/promises';
@@ -22,6 +23,7 @@ export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??'',da
  const scenarios=createScenarioService({publicOrigin});
  const runtime=createRuntimeInfo({root});
  const projects=createProjectAPI(dataDirectory,scenarios,{publicOrigin,locationFile:storageLocationFile,directoryPicker});
+ const quality=createScenarioQualityAPI({root,store:projects.store,publicOrigin});
  let restarting=false;
  const server=createServer(async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','same-origin');
@@ -44,6 +46,7 @@ export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??'',da
    }
    if(restarting&&url.pathname.startsWith('/api/'))return json(res,503,{error:'后台正在保存检查点并重启，请稍后重连'});
    if(await projects.handle(req,res,url))return;
+   if(url.pathname==='/api/scenario/quality'&&req.method==='GET')return json(res,200,await quality(req,res,url));
    if(url.pathname==='/api/scenario/capacity'&&req.method==='GET')return json(res,200,scenarios.capacity());
    if(url.pathname==='/api/scenario/archive'&&req.method==='POST')return await convertSceneArchive(req,res,{publicOrigin});
    if(url.pathname==='/api/scenario/map'&&req.method==='POST')return json(res,200,await scenarios.upload(req));
@@ -58,7 +61,13 @@ export function createAtlasServer({publicOrigin=process.env.PUBLIC_ORIGIN??'',da
    const file=path.resolve(base,target),relative=path.relative(base,file);
    if(relative.startsWith('..')||path.isAbsolute(relative)||target.includes('\0'))return json(res,403,{error:'Forbidden'});
    const info=await stat(file);if(!info.isFile())return json(res,404,{error:'Not found'});
-   res.writeHead(200,{'content-type':mime[path.extname(file)]??'application/octet-stream','content-length':info.size,'cache-control':pathname.startsWith('/assets/')?'public, max-age=3600':'no-cache'});
+   const asset=pathname.startsWith('/assets/'),cacheControl=asset?'public, max-age=3600':'no-cache';
+   const etag=asset?`W/"${info.size}-${info.mtimeMs}"`:null;
+   if(etag&&req.headers['if-none-match']?.split(',').some(tag=>tag.trim()===etag||tag.trim()==='*')){
+    res.writeHead(304,{etag,'cache-control':cacheControl});
+    return res.end();
+   }
+   res.writeHead(200,{'content-type':mime[path.extname(file)]??'application/octet-stream','content-length':info.size,'cache-control':cacheControl,...etag?{etag}:{}});
    if(req.method==='HEAD')return res.end();createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   }catch(error){if(res.headersSent)return res.destroy();json(res,error.code==='ENOENT'?404:error.statusCode??400,{error:error.code==='ENOENT'?'Not found':error.message});}
  });

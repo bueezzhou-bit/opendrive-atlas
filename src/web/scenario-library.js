@@ -5,9 +5,6 @@ import {drawRuleDefinition,mountRuleDefinitions} from './scenario-rule-definitio
 import {mountLibraryTree} from './scenario-library-tree.js';
 import {mountRuleEvidence} from './scenario-rule-evidence.js';
 import {mountStandardEvidence} from './scenario-standard-evidence.js';
-import {mountLibraryDistribution} from './scenario-library-distribution.js';
-import {mountLibraryRepair} from './scenario-library-repair.js';
-import {mountRecordingTemplate} from './scenario-recording-template.js';
 import {setupLibraryManagement} from './scenario-library-management.js';
 import {readLibraryInventory,filterLibrary,libraryPage} from './scenario-library-data.js';
 import {BUILT_IN_LIBRARY_CATEGORIES,addLibraryCategory,saveLibraryMetadata,libraryMetadataExpectation} from './scenario-library-storage.js';
@@ -18,6 +15,7 @@ import {libraryAvailability} from './scenario-library-availability.js';
 import {summarizeScenarioAssets} from '/domain/scenario-asset-summary.js';
 const $=id=>document.getElementById(id),token=new URLSearchParams(location.hash.slice(1)).get('session');
 const builtInGroups=BUILT_IN_LIBRARY_CATEGORIES,facetLabels={road:'道路环境',participants:'参与者',ego:'主车行为',target:'目标行为',other:'其他要素'};
+let filteredCount=0;
 let allEntries=[],management={categories:[],hiddenCategories:[],deletedTemplates:{}},entries=[],groups=[],selected=null,group='',page=1,detailEntry=null,importing=false,detailVersion=0,replayAbort=null,animation=null,reloadVersion=0,assetCounts=new Map(),countsPending=false,countsMigration=null,countsError='';
 function node(tag,text,className){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;}
 const tree=mountLibraryTree($('categories'),{onChange:name=>{group=name;page=1;render();manager.update();}});
@@ -28,7 +26,7 @@ const observer=new IntersectionObserver(items=>{for(const item of items)if(item.
 function render(){
  $('cardScroll').scrollTop=0;
  const filtered=filterLibrary(entries.filter(tree.match),{query:$('search').value,tag:$('tagSearch').value,status:$('status').value}),view=libraryPage(filtered,page,48);page=view.page;observer.disconnect();$('cards').replaceChildren();
- $('count').textContent=`${filtered.length} 个筛选结果 / 共 ${entries.length} 个模板${countsError?' · 数量暂不可用':countsPending?' · 历史归档后台同步中':''}`;$('count').title=countsError;$('page').textContent=`${view.page} / ${view.pages}`;$('previous').disabled=page===1;$('next').disabled=page===view.pages;$('pagination').hidden=view.pages===1;
+ filteredCount=filtered.length;updateCountLabel();$('page').textContent=`${view.page} / ${view.pages}`;$('previous').disabled=page===1;$('next').disabled=page===view.pages;$('pagination').hidden=view.pages===1;
  const pendingRules=tree.ruleItems($('search').value);
  if(!view.rows.length&&!pendingRules.length)$('cards').append(node('p','没有匹配的模板，请调整搜索或标签。','empty'));
  if(pendingRules.length){
@@ -61,8 +59,22 @@ async function showDetails(entry){
   mountRuleReferences(body,entry,{onFilter:filterByRule});
   mountRuleDefinitions(body,entry,{signal:repairAbort.signal});mountTemplateTagDetails(body,entry);$('details').showModal();return;
  }
- stopDetail();const version=detailVersion;let metadataExpected=libraryMetadataExpectation(entry);detailEntry=entry;choose(entry);$('detailTitle').textContent=entry.title;let auto=document.getElementById('detailAutomatic');if(!auto){auto=node('button','自动泛化','primary');auto.id='detailAutomatic';auto.type='button';$('detailImport').before(auto);}auto.disabled=!entry.importable;auto.onclick=()=>openAutomatic(entry);const body=$('detailBody');body.replaceChildren();const layout=node('div',undefined,'detail-grid'),left=node('section',undefined,'preview-stage'),right=node('section'),canvas=node('canvas');left.append(canvas);if(entry.standardDescription){right.append(node('h3','标准化描述'),node('p',entry.standardDescription));}
+ stopDetail();const version=detailVersion;
+ const tools=await Promise.all([
+  import('./scenario-library-repair.js'),import('./scenario-recording-template.js')
+ ]).catch(error=>{if(version===detailVersion)$('message').textContent='场景详情工具加载失败：'+error.message;return null;});
+ if(!tools||version!==detailVersion)return;
+ const [{mountLibraryRepair},{mountRecordingTemplate}]=tools;
+ let metadataExpected=libraryMetadataExpectation(entry);detailEntry=entry;choose(entry);$('detailTitle').textContent=entry.title;let auto=document.getElementById('detailAutomatic');if(!auto){auto=node('button','自动泛化','primary');auto.id='detailAutomatic';auto.type='button';$('detailImport').before(auto);}auto.disabled=!entry.importable;auto.onclick=()=>openAutomatic(entry);const body=$('detailBody');body.replaceChildren();const layout=node('div',undefined,'detail-grid'),left=node('section',undefined,'preview-stage'),right=node('section'),canvas=node('canvas');left.append(canvas);if(entry.standardDescription){right.append(node('h3','标准化描述'),node('p',entry.standardDescription));}
  const controls=node('div',undefined,'replay-controls'),play=node('button','暂停'),seek=node('input'),time=node('output','0.0 s');seek.type='range';seek.min='0';seek.step='0.01';seek.value='0';seek.setAttribute('aria-label','回放时间');seek.disabled=play.disabled=true;controls.append(play,seek,time);const status=node('p','正在加载场景示意…','replay-status');left.append(controls,status);const desc=node('p',entry.description);right.append(desc);if(entry.executionNote)right.append(node('p',entry.executionNote));const assetsBar=$('detailAssetActions');assetsBar.replaceChildren();for(const [label,url]of [['具体场景列表（'+(countsPending?'…':assetCounts.get(entry.id)?.total??0)+'）','/scenario-library-dashboard.html#template='],['模板统计看板 ↗','/generalization-results.html#template=']]){const a=node('a',label);a.href=url+encodeURIComponent(entry.id);a.target='_blank';a.rel='noopener';assetsBar.append(a);}
+ if(entry.qualityRevisionId){
+  const revision=entries.find(item=>item.id===entry.qualityRevisionId);
+  if(revision){
+   const parking=revision.id.startsWith('parking-review-v1-');
+   const button=node('button',parking?'打开泊车复核版':'打开运动复核版');button.type='button';button.onclick=()=>showDetails(revision);
+   right.append(node('p',parking?'原始回放的车辆轮廓超出目标车位，复核版已校正轨迹。':'原始回放存在运动异常，可查看重新执行验证的复核版。'),button);
+  }
+ }
  const facets=node('div',undefined,'detail-facets');for(const group of keyTagGroups(entry.displayTags))facets.append(node('p',group.text));right.append(facets);
  const source=node('details'),summary=node('summary','源文件与依赖'),dl=node('dl');source.append(summary,dl);for(const [label,value]of [['源文件',entry.file],['原始描述',entry.sourceDescription||'—'],['来源',entry.source],['版本','OpenSCENARIO '+entry.version],['道路地图',entry.road],['参与者',entry.actors.map(a=>a.name+'（'+a.type+'）').join('；')],['源参数',entry.parameters+' 项'],['目录依赖',entry.catalogs.map(c=>c.split('/').at(-1)).join('、')||'无']])dl.append(node('dt',label),node('dd',value));right.append(source);repairAbort=new AbortController();const repair=mountLibraryRepair(right,entry,{signal:repairAbort.signal,onSaved:()=>reload()});const availability=libraryAvailability(entry),availabilityButton=node('button',availability.label);availabilityButton.title=availability.detail;availabilityButton.className=availability.warning?'warning':'';availabilityButton.onclick=()=>{if(entry.parameterDistribution){right.querySelector('.library-distribution')?.scrollIntoView({block:'nearest'});return;}repair.open=true;repair.scrollIntoView({block:'nearest'});};if(entry.parameterDistribution)repair.hidden=true;right.prepend(availabilityButton);for(const issue of entry.issues)right.append(node('p',issue,'warning'));
  mountRecordingTemplate(right,entry,{signal:repairAbort.signal,onSaved:async saved=>{await reload();choose(entries.find(e=>e.id===saved.id)??saved);}});
@@ -98,7 +110,8 @@ async function showDetails(entry){
  }
  if(entry.parameterDistribution){
   status.textContent='配套模板示意。批量运行的历史回放在任务中心查看。';
-  await mountLibraryDistribution(right,entry,entries,{signal});return;
+  const {mountLibraryDistribution}=await import('./scenario-library-distribution.js');
+  if(!signal.aborted)await mountLibraryDistribution(right,entry,entries,{signal});return;
  }
  try{
   data=await loadLibraryReplay(entry,{signal,onStatus:text=>{if(!signal.aborted)status.textContent=text;}});if(signal.aborted)return;
@@ -117,9 +130,29 @@ function redrawCards(){for(const canvas of $('cards').querySelectorAll('canvas')
 $('size').onchange=()=>{document.body.dataset.size=$('size').value;requestAnimationFrame(redrawCards);};let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(redrawCards,120);});document.body.dataset.size=$('size').value;
 $('previous').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};$('import').onclick=sendImport;$('detailImport').onclick=sendImport;$('detailDelete').onclick=()=>{if(detailEntry)manager.deleteTemplate(detailEntry);};$('close').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{stopDetail();redrawCards();});$('back').onclick=()=>{if(window.opener&&!window.opener.closed)window.opener.focus();else location.href='/';};
 $('addCategory').onclick=()=>{$('categoryForm').hidden=!$('categoryForm').hidden;if(!$('categoryForm').hidden)$('categoryName').focus();};$('categoryForm').onsubmit=async event=>{event.preventDefault();try{const name=await addLibraryCategory($('categoryName').value,allEntries);group=name;$('categoryForm').hidden=true;$('categoryName').value='';await reload();}catch(error){$('message').textContent=error.message;}};
-async function reload(){const version=++reloadVersion;try{const [inventory,assets]=await Promise.all([readLibraryInventory(),readTemplateCounts().catch(error=>({groups:[],pending:true,error:error.message}))]);if(version!==reloadVersion)return;const {entries:list,management:state}=inventory;allEntries=list;management=state;entries=list.filter(e=>!Object.hasOwn(state.deletedTemplates,e.id));assetCounts=new Map(assets.groups.map(g=>[g.id,g]));countsPending=assets.pending;countsError=assets.error??'';const hidden=new Set(state.hiddenCategories);groups=[...new Set([...builtInGroups,...state.categories,...entries.map(e=>e.group)])].filter(name=>!hidden.has(name));if(group&&!groups.includes(group))group='';selected=selected?entries.find(e=>e.id===selected.id)??null:null;if(detailEntry&&!entries.some(e=>e.id===detailEntry.id)){$('details').close();detailEntry=null;$('detailImport').disabled=$('detailDelete').disabled=true;}else if(detailEntry){detailEntry=entries.find(e=>e.id===detailEntry.id);const category=$('details').querySelector('.metadata-form select[name=group]');if(category){const previous=category.value;category.replaceChildren(...groups.map(name=>new Option(name,name)));category.value=groups.includes(previous)?previous:detailEntry.group;}}$('total').textContent=`本地模板 · ${entries.length} 个`;tree.update(entries,groups,group);const tags=[...new Set(entries.flatMap(e=>e.tags??[]))].sort();$('tagOptions').replaceChildren(...tags.map(t=>new Option(t,t)));if(selected)choose(selected);else{$('selection').textContent='尚未选择模板';$('import').disabled=true;}render();manager.update();if(countsPending&&!countsError&&!countsMigration){countsMigration=migrateCachedScenarioCounts().then(()=>reload()).catch(error=>{countsError='历史归档同步未完成：'+error.message;render();}).finally(()=>{countsMigration=null;});}}catch(error){$('count').textContent='场景库加载失败：'+error.message;throw error;}}
+function updateCountLabel(){
+ $('count').textContent=`${filteredCount} 个筛选结果 / 共 ${entries.length} 个模板${countsError?' · 数量暂不可用':countsPending?' · 历史归档后台同步中':''}`;
+ $('count').title=countsError;
+}
+async function reload(){const version=++reloadVersion;try{countsPending=true;countsError='';
+ const counts=readTemplateCounts().catch(error=>({groups:[],pending:true,error:error.message}));
+ const inventory=await readLibraryInventory();if(version!==reloadVersion)return;const {entries:list,management:state}=inventory;allEntries=list;management=state;entries=list.filter(e=>!Object.hasOwn(state.deletedTemplates,e.id));const hidden=new Set(state.hiddenCategories);groups=[...new Set([...builtInGroups,...state.categories,...entries.map(e=>e.group)])].filter(name=>!hidden.has(name));if(group&&!groups.includes(group))group='';selected=selected?entries.find(e=>e.id===selected.id)??null:null;if(detailEntry&&!entries.some(e=>e.id===detailEntry.id)){$('details').close();detailEntry=null;$('detailImport').disabled=$('detailDelete').disabled=true;}else if(detailEntry){detailEntry=entries.find(e=>e.id===detailEntry.id);const category=$('details').querySelector('.metadata-form select[name=group]');if(category){const previous=category.value;category.replaceChildren(...groups.map(name=>new Option(name,name)));category.value=groups.includes(previous)?previous:detailEntry.group;}}$('total').textContent=`本地模板 · ${entries.length} 个`;tree.update(entries,groups,group);const tags=[...new Set(entries.flatMap(e=>e.tags??[]))].sort();$('tagOptions').replaceChildren(...tags.map(t=>new Option(t,t)));if(selected)choose(selected);else{$('selection').textContent='尚未选择模板';$('import').disabled=true;}render();manager.update();
+ void counts.then(assets=>applyTemplateCounts(assets,version));
+ }catch(error){$('count').textContent='场景库加载失败：'+error.message;throw error;}}
 
-const updates=new BroadcastChannel('atlas-scenario-library');updates.onmessage=()=>reload().catch(()=>{});const assetUpdates=new BroadcastChannel('atlas-scenario-assets');assetUpdates.onmessage=()=>reload().catch(()=>{});window.addEventListener('pagehide',()=>{stopDetail();updates.close();assetUpdates.close();});$('count').textContent='正在读取模板目录…';$('cards').replaceChildren(node('p','正在读取模板目录…','empty'));await reload().catch(()=>{});
+function applyTemplateCounts(assets,version){
+ if(version!==reloadVersion)return;
+ assetCounts=new Map(assets.groups.map(group=>[group.id,group]));countsPending=assets.pending;countsError=assets.error??'';
+ updateCountLabel();
+ const templates=new Map(entries.map(entry=>[entry.id,entry]));
+ for(const card of $('cards').querySelectorAll('.card')){
+  const entry=templates.get(card.dataset.id);
+  if(entry&&entry.templateType!=='definition')card.querySelector('.library-assets-link').textContent='场景 '+(countsPending?'…':assetCounts.get(entry.id)?.total??0);
+ }
+ manager.update();
+ if(countsPending&&!countsError&&!countsMigration){countsMigration=migrateCachedScenarioCounts().then(()=>reload()).catch(error=>{countsError='历史归档同步未完成：'+error.message;render();}).finally(()=>{countsMigration=null;});}}
+
+const updates=new BroadcastChannel('atlas-scenario-library');updates.onmessage=()=>reload().catch(()=>{});const assetUpdates=new BroadcastChannel('atlas-scenario-assets');assetUpdates.onmessage=()=>reload().catch(()=>{});window.addEventListener('pagehide',()=>{stopDetail();updates.close();assetUpdates.close();});$('count').textContent='正在读取模板目录…';$('cards').replaceChildren(node('p','正在读取模板目录…','empty'));await reload().then(()=>{const id=new URLSearchParams(location.search).get('template');const entry=entries.find(item=>item.id===id);if(entry)showDetails(entry);}).catch(()=>{});
 setupLibraryAdd({button:$('addTemplate'),getGroups:()=>groups,onSaved:async entry=>{group='';page=1;$('search').value=$('tagSearch').value=$('status').value='';await reload();choose(entries.find(e=>e.id===entry.id)??entry);$('message').textContent='已添加到场景库：'+entry.title;}});
 
 const automaticWindows=new Map(),environmentRequests=new Map();

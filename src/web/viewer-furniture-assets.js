@@ -2,6 +2,8 @@ import {drawTrafficSigns} from './viewer-traffic-signs.js';
 import {furnitureKind} from '/domain/road-furniture.js';
 import {drawFurniture} from './viewer-furniture.js';
 import {furnitureAssetKind,furnitureAssetPlacements} from '/domain/furniture-assets.js';
+import {resolveTrafficLight} from '/domain/traffic-lights.js';
+import {addCountdownDisplay} from './viewer-countdown-display.js';
 
 /** Batch authored traffic assets in their source object/signal layer, including repeats. */
 export function drawAssetFurniture(group,sources,near,assets,grounded=true,limit=10000){
@@ -10,6 +12,10 @@ export function drawAssetFurniture(group,sources,near,assets,grounded=true,limit
   const repeat=source.renderRepeat,placements=repeat&&(repeat.placements.length||repeat.truncated)?repeat.placements:[source],remaining=[];let shown=false;
   for(const o of placements){
    if(!near(o.p)&&!(o.end&&near(o.end.p)))continue;
+   if(furnitureKind(o)==='light'&&resolveTrafficLight(o)==='countdown'){
+    if(instances+signs.length>=limit){truncated++;continue;}
+    addCountdownDisplay(group,o,grounded);instances++;shown=true;continue;
+   }
    if(furnitureKind(o)==='sign'){if(instances+signs.length>=limit){truncated++;continue;}signs.push(o);shown=true;continue;}
    const kind=furnitureAssetKind(o),items=assets?.has(kind)?furnitureAssetPlacements(o,grounded):[];
    if(!items.length){remaining.push(o);continue;}

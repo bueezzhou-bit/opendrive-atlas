@@ -1,6 +1,7 @@
 /** Reparent existing controls so GIS event contracts and layer state remain intact. */
 export function setupGISWorkspace(){
  const $=id=>document.getElementById(id),body=$('gisPanel').querySelector('.floating-body'),raster=$('rasterKind').closest('section');
+ const cityGml=$('cityGmlPanel');cityGml.remove();
  const buildings=document.createElement('div');for(const node of [...body.children])if(node!==raster)buildings.append(node);body.append(buildings);
  const acquisition=document.createElement('section'),display=document.createElement('section'),models=document.createElement('section');
  acquisition.id='gisAcquirePage';display.id='gisDisplayPage';models.id='gisModelsPage';body.append(acquisition,display,models);
@@ -8,7 +9,7 @@ export function setupGISWorkspace(){
  for(const node of remaining){if(node.id==='geoLayerStatus'||node.id==='rasterCancel'||node.id==='rasterFit'||node.id==='rasterRetry')continue;if(node.id==='datasetSearch'){node.open=true;acquisition.append(node);continue;}if(node.id==='geoAlignment'){node.open=true;display.append(node);continue;}if(node.tagName==='H3')modelPart=true;if(node.querySelector?.('#tileTemplate')){acquisition.append(node);continue;}if(modelPart){models.append(node);continue;}if(node.tagName==='H2')continue;const isDisplay=['roadTerrain','imageryVisible','imageryOpacity','terrainVisible','rasterClear'].some(id=>node.id===id||node.querySelector?.('#'+id));(isDisplay?display:acquisition).append(node);}
  const manual=document.createElement('details');manual.id='gisManualImport';manual.innerHTML='<summary>本地文件 / GeoTIFF 地址</summary>';for(const node of [...acquisition.children])if(node.id!=='datasetSearch'&&!node.querySelector('#tileTemplate'))manual.append(node);acquisition.insertBefore(manual,acquisition.children[1]??null);
  const region=document.createElement('div');region.className='gis-region';for(const id of ['gisCenter','gisExtent'])region.append($(id).closest('label'));region.append($('gisPreview'));acquisition.prepend(region);
- const buildingDetails=document.createElement('details');buildingDetails.innerHTML='<summary>OSM 建筑与轮廓</summary>';buildingDetails.append(buildings);models.prepend(buildingDetails);
+ const buildingDetails=document.createElement('details');buildingDetails.innerHTML='<summary>OSM 建筑与轮廓</summary>';buildingDetails.append(buildings);models.prepend(buildingDetails,cityGml);
  const tabs=document.createElement('nav');tabs.className='gis-tabs';tabs.setAttribute('aria-label','GIS 功能');tabs.setAttribute('role','tablist');
  const pages=[['acquire','获取数据',acquisition],['display','显示与配准',display],['models','建筑与模型',models]];
  function show(key){for(const [id,,page]of pages){page.hidden=id!==key;const b=$('gisTab-'+id);b.setAttribute('aria-selected',String(id===key));b.tabIndex=id===key?0:-1;}scroll.scrollTop=0;}

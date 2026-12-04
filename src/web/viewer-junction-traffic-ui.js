@@ -3,7 +3,7 @@ import {manualTrafficLightState,setTrafficLightOverride} from './viewer-traffic-
 import {canFocusSelection} from '/domain/viewer-inspection.js';
 
 const signKinds=[['unknown','未明确 · 蓝底矩形'],['speed-limit','最高限速'],['minimum-speed','最低限速'],['no-entry','禁止驶入'],['prohibited','禁止通行'],['no-stopping','禁止临时或长时停车'],['no-parking','禁止长时停车'],['stop','停车让行'],['yield','减速让行'],['parking','停车场'],['turn-left','向左转弯'],['turn-right','向右转弯'],['straight','直行'],['warning','警告']];
-const faces=[['round','圆灯'],['left','左转箭头'],['straight','直行箭头'],['right','右转箭头'],['uturn','掉头箭头']];
+const faces=[['round','圆灯'],['left','左转箭头'],['straight','直行箭头'],['right','右转箭头'],['uturn','掉头箭头'],['countdown','倒计时显示屏']];
 const names={light:'交通信号灯',sign:'交通标志',unknown:'未识别信号'};
 
 /** Read and edit the current draft, never a cached inventory from another map. */
@@ -33,13 +33,21 @@ export function setupJunctionTraffic(context){
   meta.textContent=`${item.element} ${item.id} · 道路 ${item.roadId} · ${names[item.kind]??names.unknown} · type ${attrs.type??'—'} / subtype ${attrs.subtype??attrs.subType??'—'}`;meta.title=meta.textContent;
   const kind=select(Object.entries(names),item.kind,'信号类型');form.append(field('信号类型',kind));
   const options=document.createElement('div');options.className='junction-traffic-options';form.append(options);
-  let face,sign,value,unit;
+  let face,sign,value,unit,countdownTarget;
   function controls(){
    options.replaceChildren();
    if(kind.value==='light'){
     face=select(faces,item.face??'round','信号灯灯面');options.append(field('灯面',face));
     const colors=document.createElement('div');colors.className='traffic-light-colors';const signal={...attrs,roadId:item.roadId,id:item.id},manual=manualTrafficLightState(signal);
     for(const [color,text]of [['red','红灯'],['yellow','黄灯'],['green','绿灯']]){const input=document.createElement('input');input.type='checkbox';input.checked=manual[color];input.dataset.light=color;input.onchange=()=>{manual[color]=input.checked;setTrafficLightOverride(signal,manual);};const label=document.createElement('label');label.append(input,document.createTextNode(text));colors.append(label);}options.append(colors);
+    const bindingKey=light=>JSON.stringify([light.roadId,light.id]);
+    const candidates=items.filter(light=>light.kind==='light'&&!light.ambiguous&&light.face!=='countdown'&&light!==item);
+    countdownTarget=select([['','使用本信号的场景时序'],...candidates.map(light=>[bindingKey(light),light.id+' · '+light.roadId])],attrs.atlasCountdownTarget??'','倒计时时序来源');
+    if(countdownTarget.selectedIndex<0)countdownTarget.value='';
+    const timing=field('时序来源',countdownTarget),hint=document.createElement('p');
+    hint.className='note';hint.textContent='在场景编辑中配置所选信号的时序。缺少可核对的相位结束记录时显示 --。';
+    const sync=()=>{const timer=face.value==='countdown';colors.hidden=timer;timing.hidden=hint.hidden=!timer;};
+    face.onchange=sync;options.append(timing,hint);sync();
    }else if(kind.value==='sign'){
     const source=item.sign??{};const choices=signKinds.some(([id])=>id===source.kind)?signKinds:[...signKinds,[source.kind,'已识别 · '+source.kind]];
     sign=select(choices,source.kind??'unknown','交通标志类型');value=document.createElement('input');value.type='number';value.min='0.001';value.max='300';value.step='any';value.value=source.value??'';value.setAttribute('aria-label','限速值');
@@ -55,7 +63,7 @@ export function setupJunctionTraffic(context){
    if(context.busy()||loadedFile!==context.file()||loadedId!==$('junctionId').value.trim()){state.textContent='地图或路口已变化，请重新读取。';return;}
    const patch={roadId:item.roadId,id:item.id,element:item.element,kind:kind.value};
    if(kind.value==='unknown'){state.textContent='请先明确配置为交通信号灯或交通标志。';return;}
-   if(kind.value==='light')patch.face=face.value;
+   if(kind.value==='light'){patch.face=face.value;if(face.value==='countdown')patch.countdownTarget=countdownTarget.value;}
    if(kind.value==='sign'){patch.signKind=sign.value;if(['speed-limit','minimum-speed'].includes(sign.value)){if(!value.checkValidity()||!value.value){state.textContent='请输入大于 0 的有效速度，换算后不超过 300 km/h。';value.reportValidity();return;}patch.value=Number(value.value);patch.unit=unit.value;}}
    state.textContent='正在写入信号配置草稿…';save.disabled=true;
    context.stage('configureJunctionTraffic',{traffic:patch},result=>{

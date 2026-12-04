@@ -34,5 +34,21 @@
 .atlas-analysis .axis-range{gap:6px}
 .atlas-analysis .range-actions{gap:6px}
 @media(max-width:760px){.atlas-editor{--atlas-control-height:30px}.atlas-analysis .joint-controls{gap:8px;padding:10px}.atlas-analysis .axis-field{gap:6px}.atlas-analysis .axis-range :is(input,select){height:30px;min-height:30px}}
-button[data-atlas-close],button[data-close-panel],button[aria-label^="关闭"]{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 28px;box-sizing:border-box;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;padding:0!important;font-size:20px!important;line-height:1!important;font-weight:400;cursor:pointer}
-button[data-atlas-close]:focus-visible,button[data-close-panel]:focus-visible{outline:2px solid #70efcf;outline-offset:2px}
+/* Close controls belong in the top-right heading of their own surface. */
+.atlas-close-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;height:auto;min-height:28px;padding-inline:0}
+header.atlas-close-heading{padding-block:0 8px;border:0;background:transparent}
+header.atlas-close-heading>:is(h2,h3){margin-block:0}
+.atlas-close-heading>:first-child{min-width:0;overflow-wrap:anywhere}
+button:is([data-atlas-close],[data-close-panel],[aria-label^="关闭"]):not([hidden]){
+ display:inline-flex!important;position:relative;align-items:center;justify-content:center;flex:none;box-sizing:border-box;
+ width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important;margin-inline-start:auto;
+ padding:0!important;font-size:0!important;line-height:1!important;color:#ff7785!important;
+ background:#34242f;border:1px solid #85505e;border-radius:5px;cursor:pointer;
+}
+button:is([data-atlas-close],[data-close-panel],[aria-label^="关闭"])::before,
+button:is([data-atlas-close],[data-close-panel],[aria-label^="关闭"])::after{
+ content:"";position:absolute;width:14px;height:2px;background:currentColor;border-radius:1px;pointer-events:none;transform:rotate(45deg)
+}
+button:is([data-atlas-close],[data-close-panel],[aria-label^="关闭"])::after{transform:rotate(-45deg)}
+button:is([data-atlas-close],[data-close-panel],[aria-label^="关闭"]):not([hidden]):hover:not(:disabled){background:#52303d;border-color:#ff7785}
+button:is([data-atlas-close],[data-close-panel],[aria-label^="关闭"]):focus-visible{outline:2px solid #70efcf;outline-offset:2px}

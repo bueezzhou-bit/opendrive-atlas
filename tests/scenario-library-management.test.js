@@ -22,7 +22,11 @@ class MemoryTransaction{
 const db=new MemoryDatabase(),messages=[],original={indexedDB:globalThis.indexedDB,BroadcastChannel:globalThis.BroadcastChannel,fetch:globalThis.fetch};let created=false,indexEntries=[],ruleEntries=[],lastNotifiedWrite=0;
 globalThis.indexedDB={open(){const request={};setImmediate(()=>{request.result=db;if(!created){created=true;request.onupgradeneeded?.();}request.onsuccess?.();});return request;}};
 globalThis.BroadcastChannel=class{postMessage(message){assert(db.committedWrites>lastNotifiedWrite,'notifications must follow a new committed write');lastNotifiedWrite=db.committedWrites;messages.push(message);}close(){}};
-globalThis.fetch=async url=>({ok:true,json:async()=>({entries:structuredClone(/(?:functional-(?:standards|expansion|matrix|capabilities)|road-rule-standard-20261123|functional-unit-standards-20261123|functional-review-20261124|runtime-remediation-20261128)\/index.json/.test(String(url))?[]:String(url).includes('road-rules/index.json')?ruleEntries:indexEntries)})});
+globalThis.fetch=async url=>{
+ if(url==='/assets/scenario-library/index.json')return {ok:true,json:async()=>({entries:structuredClone(indexEntries)})};
+ if(url==='/assets/scenario-library/road-rules/index.json')return {ok:true,json:async()=>({entries:structuredClone(ruleEntries)})};
+ return {ok:false,status:404};
+};
 const storage=await import('../src/web/scenario-library-storage.js'),{readLibrary}=await import('../src/web/scenario-library-data.js');
 const baseEntry=(id,group='跟驰与调速')=>({id,title:id,group,description:'Original description',tags:['original'],actions:[],actors:[],importable:false});
 const localRecord=(id,group='跟驰与调速')=>({id,entry:baseEntry(id,group),xml:'<OpenSCENARIO/>',map:null,created:'2026-10-20T08:00:00Z'});

@@ -7,6 +7,7 @@
       "description": "两辆轿车在信控 T 字路口交互：一车沿来向行驶，另一车在指定绿灯相位触发后启动，路口信号按设定时序切换。可用于观察通行行为与相位触发关系。",
       "file": "Signalized_T_Intersection.xosc",
       "scenario": "/assets/scenarios/asam-t/scene.xosc",
+      "executionScenario": "/assets/scenarios/asam-t/atlas-scene.xosc",
       "map": "/assets/scenarios/asam-t/map.xodr",
       "catalogs": [],
       "actors": [

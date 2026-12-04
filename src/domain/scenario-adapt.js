@@ -44,4 +44,24 @@ export function adaptScenario(run,route,{ego,mode='route',fit=false,models={},so
  const egoLocalRoute={globalRouteUnchanged:true,maxLateralOffset:maxOffset,waypoints:simplifyTimedStates(egoStates).map(s=>({time:s.time,position:s.position,heading:s.heading,distance:s.distance,speed:s.speed,roadId:s.roadId}))};
  return {...run,ego,frames,egoLocalRoute,entities:run.entities.map(e=>({...e,displayModel:models[e.name]??(/suv|q7|tucson|duster|crossover|hummer/i.test(e.model)?'suv':e.category==='car'?'sedan':e.category==='van'?'truck':e.category)})),adaptation:{mode,scale,sourceOrigin:start.position,targetOrigin:targetStart.position,sourceHeading:start.heading,targetHeading:targetStart.h,...(roadFit?{roadFit:roadFit.roadFit}:{})},diagnostics};
 }
-export function sampleScenario(run,time){if(time>=run.frames.at(-1).time)return run.frames.at(-1).states;let lo=0,hi=run.frames.length-1;while(lo+1<hi){const mid=(lo+hi)>>1;if(run.frames[mid].time<=time)lo=mid;else hi=mid;}const a=run.frames[lo],b=run.frames[hi],t=Math.max(0,Math.min(1,(time-a.time)/Math.max(1e-9,b.time-a.time))),byName=new Map(b.states.map(s=>[s.name,s]));return a.states.map(s=>{const next=byName.get(s.name);if(!next||next.jump)return s;return {...s,position:s.position.map((v,i)=>v+(next.position[i]-v)*t),heading:s.heading+angle(next.heading-s.heading)*t,speed:s.speed+(next.speed-s.speed)*t,distance:s.distance!==undefined?s.distance+(next.distance-s.distance)*t:undefined,steer:s.steer+(next.steer-s.steer)*t,wheel:s.wheel+(next.wheel-s.wheel)*t};});}
+// Last recorded frame at or before the requested time, clamped to the replay.
+export function scenarioFrameIndex(frames,time){
+ let lo=0,hi=frames.length;
+ while(lo+1<hi){const mid=(lo+hi)>>1;if(frames[mid].time<=time)lo=mid;else hi=mid;}
+ return lo;
+}
+export function sampleScenario(run,time){
+ const {frames}=run;
+ const i=scenarioFrameIndex(frames,time),a=frames[i],b=frames[i+1];
+ if(!b)return a.states;
+ const t=Math.max(0,Math.min(1,(time-a.time)/Math.max(1e-9,b.time-a.time)));
+ let byName;
+ return a.states.map((s,index)=>{
+  const candidate=b.states[index];
+  const next=candidate?.name===s.name?candidate:(byName??=new Map(b.states.map(state=>[state.name,state]))).get(s.name);
+  if(!next||next.jump)return s;
+  return {...s,position:s.position.map((v,i)=>v+(next.position[i]-v)*t),heading:s.heading+angle(next.heading-s.heading)*t,
+   speed:s.speed+(next.speed-s.speed)*t,distance:s.distance!==undefined?s.distance+(next.distance-s.distance)*t:undefined,
+   steer:s.steer+(next.steer-s.steer)*t,wheel:s.wheel+(next.wheel-s.wheel)*t};
+ });
+}

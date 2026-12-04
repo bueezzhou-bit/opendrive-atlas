@@ -1,13 +1,47 @@
 import {resolveTrafficLight} from '/domain/traffic-lights.js';
+import {signalPhaseRemaining} from '/domain/scenario-signal-timing.js';
+import {scenarioFrameIndex} from '/domain/scenario-adapt.js';
 let global={red:false,yellow:false,green:false,shape:'auto'},overrides={},mapKey='',revision=0;const preview=new Map();
+const nativeEdges=new WeakMap();
+let playbackRun=null,playbackTime=0;
 try{const saved=JSON.parse(localStorage.getItem('atlas-traffic-lights')||'null');if(saved)global=clean(saved);}catch{/* Invalid saved display settings use defaults. */}
 function clean(value){return {red:value?.red===true,yellow:value?.yellow===true,green:value?.green===true,shape:['auto','round','left','right','straight','uturn'].includes(value?.shape)?value.shape:'auto'};}
 const key=o=>JSON.stringify([o.roadId,o.id]);
 export const trafficLightRevision=()=>revision;
 export function manualTrafficLightState(o){return {...overrides[key(o)]??global};}
-export function trafficLightState(o){const state=overrides[key(o)]??global;return {...state,...preview.get(key(o)),shape:state.shape==='auto'?resolveTrafficLight(o):state.shape};}
+export function trafficLightState(o){
+ const id=key(o),state=overrides[id]??global,active=preview.get(id);
+ const colors=active?{red:active.red,yellow:active.yellow,green:active.green}:null;
+ return {...state,...colors,shape:state.shape==='auto'?resolveTrafficLight(o):state.shape};
+}
 export function setTrafficLightOverride(o,value){overrides[key(o)]=clean(value);try{localStorage.setItem('atlas-traffic-lights:'+mapKey,JSON.stringify(overrides));}catch{/* Display controls remain usable when storage is unavailable. */}changed();}
-export function setPreviewTrafficLights(items=[]){preview.clear();for(const item of items)preview.set(key(item),{red:item.red===true,yellow:item.yellow===true,green:item.green===true});}
+export function setPreviewTrafficLights(items=[],run=null,time=0){
+ preview.clear();playbackRun=run;playbackTime=time;
+ for(const item of items)preview.set(key(item),{red:item.red===true,yellow:item.yellow===true,green:item.green===true,source:item.source});
+}
+export function countdownDisplay(object){
+ const target=object.atlasCountdownTarget||key(object),state=preview.get(target),run=playbackRun;
+ if(!run||!state||!state.source||!state.red&&!state.yellow&&!state.green)return {text:'--',color:'#839394'};
+ let remaining=null;
+ if(state.source==='timing'&&run.signalTimings?.[target])remaining=signalPhaseRemaining(run.signalTimings[target],playbackTime);
+ if(state.source.startsWith('signal:')){
+  const id=state.source.slice(7);
+  if(!nativeEdges.has(run))nativeEdges.set(run,new Map());
+  const signals=nativeEdges.get(run);
+  if(!signals.has(id)){
+   const edges=[];let last;
+   for(const frame of run.frames){
+    const current=frame.signals?.[id];
+    if(current!==last){edges.push({time:frame.time});last=current;}
+   }
+   signals.set(id,edges);
+  }
+  const edges=signals.get(id),next=edges[scenarioFrameIndex(edges,playbackTime)+1];
+  if(next&&next.time>playbackTime)remaining=next.time-playbackTime;
+ }
+ if(!Number.isFinite(remaining))return {text:'--',color:'#839394'};
+ return {text:String(Math.max(1,Math.ceil(remaining-1e-8))),color:state.red?'#ff6969':state.yellow?'#ffd575':'#6affad'};
+}
 export function setTrafficLightMap(value){mapKey=value;try{const saved=JSON.parse(localStorage.getItem('atlas-traffic-lights:'+mapKey)||'{}');overrides=Object.fromEntries(Object.entries(saved??{}).filter(([,value])=>value&&typeof value==='object').map(([key,value])=>[key,clean(value)]));}catch{overrides={};}revision++;}
 function changed(){revision++;document.dispatchEvent(new Event('traffic-lights-change'));}
 function form(state,onChange){const root=document.createElement('div');root.className='traffic-light-controls';const colors=document.createElement('div');colors.className='traffic-light-colors';

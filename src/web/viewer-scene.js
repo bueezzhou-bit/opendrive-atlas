@@ -42,8 +42,41 @@ export function createMapScene(container,onSelect) {
   const shapeEditor=shapeHandles(scene,camera,renderer,controls);
   const ambient=new THREE.HemisphereLight(0xdcefff,0x526343,2.1),sun=new THREE.DirectionalLight(0xffefda,3.2);
   sun.position.set(300,600,250);sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0003;scene.add(ambient,sun,sun.target);
-  const layers=Object.fromEntries(['roads','markings','edges','centers','objects','signals','buildings','trees','lamps','ground','gis','imagery','terrain','customModels','features','tiles'].map(name=>{const g=new THREE.Group();g.name=name;scene.add(g);return [name,g];}));
+  const layers=Object.fromEntries(['roads','markings','edges','centers','objects','signals','buildings','trees','lamps','ground','gis','cityGml','imagery','terrain','customModels','features','tiles'].map(name=>{const g=new THREE.Group();g.name=name;scene.add(g);return [name,g];}));
   const trafficSelection=setupTrafficSelection(scene,camera,container);
+  const surfaceMarkFrame=new THREE.Group(),markRoads=new Map(),draftMarkRoads=new Map();
+  scene.add(surfaceMarkFrame);
+  let selectedSurfaceMark=null,surfaceMarkPicker=null;
+  function refreshSurfaceMark(){
+    disposeImported(surfaceMarkFrame);surfaceMarkFrame.clear();
+    if(!selectedSurfaceMark)return;
+    const {roadId,objectId}=selectedSurfaceMark;
+    const road=draftMarkRoads.get(roadId)??markRoads.get(roadId);
+    const mark=road?.objects.find(item=>item.id===objectId);
+    if(!mark)return;
+    const height=mark.groundY??mark.p[1];
+    const extent=mark.surfaceMarkExtent??[-.3,height,-.3,.3,height,.3];
+    const box=new THREE.Box3(new THREE.Vector3(extent[0]-.14,extent[1]-.03,extent[2]-.14),
+      new THREE.Vector3(extent[3]+.14,extent[4]+.34,extent[5]+.14));
+    const marker=new THREE.Box3Helper(box,0xffcd63);
+    marker.material.depthTest=false;marker.renderOrder=35;
+    surfaceMarkFrame.position.set(mark.p[0],0,mark.p[2]);
+    surfaceMarkFrame.rotation.y=mark.heading;
+    surfaceMarkFrame.add(marker);
+  }
+  function surfaceMarkAt(road,point){
+    let closest=null,distance=Infinity;
+    for(const mark of road?.objects??[]){
+      if(!mark.surfaceMarkExtent)continue;
+      const [u0,y0,v0,u1,y1,v1]=mark.surfaceMarkExtent;
+      const dx=point.x-mark.p[0],dz=point.z-mark.p[2],c=Math.cos(mark.heading),s=Math.sin(mark.heading);
+      const u=c*dx-s*dz,v=s*dx+c*dz;
+      if(u<u0-.15||u>u1+.15||v<v0-.15||v>v1+.15||point.y<y0-1||point.y>y1+1)continue;
+      const score=Math.hypot(u-(u0+u1)/2,v-(v0+v1)/2);
+      if(score<distance){distance=score;closest=mark;}
+    }
+    return closest;
+  }
   let trajectoryCoverage=null;
   function roadCoverage(position,origin=[0,0,0]){if(!trajectoryCoverage){const parts=[];for(const mesh of layers.roads.children){const positions=mesh.geometry.getAttribute('position').array;for(const range of mesh.userData.ranges??[])parts.push({roadId:range.road.id,bounds:range.road.bounds,positions:positions.subarray(range.start*9,range.end*9)});}trajectoryCoverage=createRoadSurfaceCoverage(parts);}return trajectoryCoverage(position.map((value,index)=>value-origin[index]));}
   function routeSurface(position,origin=[0,0,0]){const hit=roadCoverage(position,origin);return Number.isFinite(hit.height)?{...hit,height:hit.height+origin[1]}:hit;}
@@ -72,13 +105,14 @@ export function createMapScene(container,onSelect) {
   const routing=setupRouteScene(scene,camera,controls,ids=>{const samplers=new Map();for(const mesh of layers.roads.children)for(const range of mesh.userData.ranges||[])if(ids.has(range.road.id)){const positions=mesh.geometry.getAttribute('position').array;samplers.set(range.road.id,createSurfaceSampler(positions.subarray(range.start*9,range.end*9)));}return (x,z,roadIds,expected)=>{let best=null;for(const id of roadIds){const y=samplers.get(id)?.(x,z);if(y!==null&&y!==undefined&&(best===null||Math.abs(y-expected)<Math.abs(best-expected)))best=y;}return best;}});let routePickCallback=null;
   function clear(){interactions.setLaneTargets([]);
     pointMeasurement.clear();
+    selectedSurfaceMark=null;markRoads.clear();draftMarkRoads.clear();refreshSurfaceMark();
     trajectoryCoverage=null;
     routeEditor.clear();
     scenarioTrajectory.clear();
     trafficSelection.clear();
     routing.clear();vehicleLighting.clear();routePickCallback=null;roadLighting.setFixtures([]);
     drawCallback=null;drawHover=null;geoPick=null;interactions.setLanePorts([]);interactions.selectRoads([]);interactions.boxSelect(null);showDrawPoints([]);showPlacement();
-    lastGIS=null;shapeEditor.clear();select(null);for(const [name,group] of Object.entries(layers)){if(['imagery','terrain','customModels','features','tiles'].includes(name)){disposeImported(group);group.clear();group.position.set(0,0,0);group.rotation.set(0,0,0);group.userData={};continue;}group.traverse(o=>{disposeOwnedMaps(o);o.geometry?.dispose();if(name!=='roads'&&name!=='markings')disposeMaterial(o.material);});group.clear();group.userData={};}
+    lastGIS=null;shapeEditor.clear();select(null);for(const [name,group] of Object.entries(layers)){if(['imagery','terrain','customModels','features','tiles','cityGml'].includes(name)){disposeImported(group);group.clear();group.position.set(0,0,0);group.rotation.set(0,0,0);group.userData={};continue;}group.traverse(o=>{disposeOwnedMaps(o);o.geometry?.dispose();if(name!=='roads'&&name!=='markings')disposeMaterial(o.material);});group.clear();group.userData={};}
     bounds=new THREE.Box3();allAnchors=[];allObjects=[];allSignals=[];occupied=new Set();totalTriangles=0;denseMap=false;weather.refreshControls();
   }
   function batch(roads){
@@ -97,7 +131,7 @@ export function createMapScene(container,onSelect) {
     const mesh=new THREE.Mesh(geometry,roadMaterial);mesh.receiveShadow=true;mesh.userData.ranges=ranges;layers.roads.add(mesh);totalTriangles+=size/9;
     if(totalTriangles>450000&&!denseMap){denseMap=true;renderer.shadowMap.enabled=false;sun.castShadow=false;}
     mesh.userData.markings=[];
-    for(const road of roads)road.mesh=mesh;
+    for(const road of roads){road.mesh=mesh;markRoads.set(road.id,road);}
     for(const [name,material] of [['white',whiteMaterial],['yellow',yellowMaterial],['edges',new THREE.LineBasicMaterial({color:0xff9e42})],['centers',new THREE.LineBasicMaterial({color:0x41ddff})]]){
       const lines=new Float32Array(roads.reduce((n,r)=>n+r[name].length,0));let cursor=0;for(const r of roads){lines.set(r[name],cursor);cursor+=r[name].length;}
       if(lines.length){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(lines,3));const line=material.isMeshBasicMaterial?new THREE.Mesh(g,material):new THREE.LineSegments(g,material);(layers[name]??layers.markings).add(line);line.userData.ranges=[];let start=0;for(const r of roads){line.userData.ranges.push({id:r.id,start,end:start+r[name].length/3});start+=r[name].length/3;}mesh.userData.markings.push(line);}
@@ -109,6 +143,7 @@ export function createMapScene(container,onSelect) {
     trajectoryCoverage=null;
     select(null);
     const incoming=batches.flat(),byId=new Map(incoming.map(r=>[r.id,r])),retained=new Map();
+    for(const id of markRoads.keys())if(!byId.has(id))markRoads.delete(id);
     // Preserve unchanged GPU batches, including their lane markings.
     for(const mesh of [...layers.roads.children]){
       const previous=mesh.userData.ranges.map(range=>range.road);
@@ -126,6 +161,7 @@ export function createMapScene(container,onSelect) {
     totalTriangles=layers.roads.children.reduce((n,m)=>n+m.geometry.attributes.position.count/3,0);
     for(let i=0;i<pending.length;i+=400)batch(pending.slice(i,i+400));
     allAnchors=anchors;allObjects=objects;allSignals=signals;
+    refreshSurfaceMark();
     return incoming.map(r=>retained.get(r.id)||r);
   }
   function fit(road,close=false){
@@ -297,12 +333,15 @@ export function createMapScene(container,onSelect) {
         const index=[];for(const r of object===mesh?ranges:object.userData.ranges){if(changed.has(r.road?.id??r.id))continue;const factor=object===mesh?3:1;for(let i=r.start*factor;i<r.end*factor;i++)index.push(i);}object.geometry.setIndex(index);object.userData.draftMasked=true;
       }
     }
-    if(!batches)return;
+    draftMarkRoads.clear();
+    if(!batches){refreshSurfaceMark();return;}
     for(const road of batches.flat()){
+      draftMarkRoads.set(road.id,road);
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(road.positions,3));const surface=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0x32dfb6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1}));surface.userData.roadId=road.id;draftPreview.add(surface);
       for(const [key,color] of [['white',0xf0eee0],['yellow',0xf9cb52]])if(road[key]?.length){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(road[key],3));const marking=new THREE.Mesh(geometry,new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide}));marking.userData.diagnostic='markings';marking.visible=layers.markings.visible;draftPreview.add(marking);}
       for(const [key,color] of [['edges',0xff9e42],['centers',0x41ddff]])if(road[key]?.length){const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.BufferAttribute(road[key],3));const line=new THREE.LineSegments(geometry,new THREE.LineBasicMaterial({color}));line.userData.diagnostic=key;line.visible=layers[key].visible;draftPreview.add(line);}
     }
+    refreshSurfaceMark();
   }
   layers.edges.visible=false;layers.centers.visible=false;
   let down,lastPickedRoad=null,geoPick=null,drawCallback=null,drawHover=null;const drawn=new THREE.Group();scene.add(drawn);
@@ -322,6 +361,16 @@ export function createMapScene(container,onSelect) {
     ray.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);
     const hit=ray.intersectObjects(layers.roads.children,false)[0];
     if(!routePickCallback&&routing.pickIssue(ray))return;
+    if(!routePickCallback&&layers.markings.visible&&surfaceMarkPicker?.active()){
+      const draftSurfaces=draftPreview.children.filter(item=>item.userData.roadId!==undefined);
+      const draftHit=ray.intersectObjects(draftSurfaces,false)[0];
+      const front=draftHit&&(!hit||draftHit.distance<hit.distance)?draftHit:hit;
+      const face=front?.object.geometry.index?front.object.geometry.index.getX(front.faceIndex*3)/3:front?.faceIndex;
+      const road=front===draftHit?draftMarkRoads.get(front?.object.userData.roadId):
+        front?.object.userData.ranges?.find(range=>face>=range.start&&face<range.end)?.road;
+      const mark=front&&surfaceMarkAt(road,front.point);
+      if(mark&&surfaceMarkPicker.select(road,mark.id))return;
+    }
     if(hit){const face=hit.object.geometry.index?hit.object.geometry.index.getX(hit.faceIndex*3)/3:hit.faceIndex;const range=hit.object.userData.ranges.find(r=>face>=r.start&&face<r.end);if(range){if(routePickCallback){const callback=routePickCallback;routePickCallback=null;renderer.domElement.style.cursor='';callback(range.road.id,hit.point.toArray());return;}lastPickedRoad=range.road;onSelect(range.road);}else onSelect(null);}else onSelect(null);
   });
   renderer.domElement.addEventListener('dblclick',e=>{if(e.button===0&&lastPickedRoad&&!drawCallback&&!geoPick)onSelect(lastPickedRoad,true);});
@@ -330,7 +379,8 @@ export function createMapScene(container,onSelect) {
   weather.refreshControls();camera.position.set(100,100,100);
   let lodTick=0,loading=false,lastLoadingFrame=-Infinity,lastRender=-Infinity;
   renderer.setAnimationLoop(time=>{const scheduled=renderSchedule(time,lastRender,weather.profile().maxFps);if(scheduled===null)return;lastRender=scheduled;if(loading&&time-lastLoadingFrame<200)return;lastLoadingFrame=time;controls.update();shapeEditor.update();interactions.update();routing.update(time);const playback=routing.lightingState();weather.update(time,playback);lightDirection.copy(sun.position).sub(sun.target.position).normalize();vehicleLighting.update(playback,camera);trafficSelection.update();scenarioTrajectory.update();routeEditor.update();pointMeasurement.update();roadLighting.update(camera,layers.lamps.visible);if((lodTick++&3)===0)assets?.updateLOD(camera,container.clientHeight);weather.reflect(time);renderer.render(scene,camera);frames++;if(time-lastTime>1000){document.querySelector('#performance').textContent=`${Math.round(frames*1000/(time-lastTime))} FPS · ${renderer.info.render.triangles.toLocaleString()} 三角面 · ${renderer.info.render.calls} 次绘制${denseMap?' · 大地图几何优化（保持清晰度）':''}`;frames=0;lastTime=time;}});
-  return {...interactions,pointMeasurement:{...pointMeasurement,begin(onPoint,onCancel,options){routePickCallback=null;geoPick=null;drawCallback=null;drawHover=null;interactions.boxSelect(null);pointMeasurement.begin(onPoint,onCancel,options);}},routing,scenarioTrajectory,routeEditor,routeSurface,selectTrafficHead,selectTraffic:item=>trafficSelection.show(item,document.getElementById('furnitureGround').checked),clearTrafficSelection:()=>trafficSelection.clear(),focusTraffic:()=>{const target=trafficSelection.inspect();if(!target)return false;environment({bounds:target.bounds});fit({bounds:target.bounds},true);trafficSelection.update();return true;},routePick:callback=>{if(callback){pointMeasurement.stop();geoPick=null;drawCallback=null;drawHover=null;}routePickCallback=callback;renderer.domElement.style.cursor=callback?'crosshair':'';},setLoading:value=>{loading=value;},setRoadEnvironment:(id,kind)=>{if(kind==='auto')environmentOverrides.delete(id);else environmentOverrides.set(id,kind);},getRoadEnvironment:id=>environmentOverrides.get(id)||'auto',saveEnvironments:()=>[...environmentOverrides],restoreEnvironments:entries=>{environmentOverrides.clear();for(const [id,kind] of entries||[])if(typeof id==='string'&&typeof kind==='string')environmentOverrides.set(id,kind);},drawRoad:(callback,hover=null)=>{if(callback)pointMeasurement.stop();drawCallback=callback;drawHover=hover;},showPlacement,showDrawPoints,addGeoPart:(name,object)=>{layers[name].add(object);if(name==='terrain')refreshGISGround();},removeGeoPart:(name,object)=>{layers[name].remove(object);disposeImported(object);if(name==='terrain')refreshGISGround();},fitGeoPart:object=>{object.updateWorldMatrix(true,true);const box=new THREE.Box3().setFromObject(object);if(!box.isEmpty())fit({bounds:[...box.min.toArray(),...box.max.toArray()]});},restoreView:v=>{if(v?.camera?.length===3&&v?.target?.length===3){camera.position.fromArray(v.camera);controls.target.fromArray(v.target);top=Boolean(v.top);controls.update();}},saveView:()=>({camera:camera.position.toArray(),target:controls.target.toArray(),top}),focusPoint:p=>{const direction=camera.position.clone().sub(controls.target).normalize();controls.target.fromArray(p);camera.position.copy(controls.target).addScaledVector(direction,25);controls.update();},setBuildingTerrain:value=>{terrainDrape=value;refreshGISGround();},shapeEditor,roadReferenceHeight:()=>bounds.isEmpty()?0:(bounds.min.y+bounds.max.y)/2,fitGeo:names=>{const box=new THREE.Box3();for(const name of names){layers[name].updateMatrixWorld(true);for(const o of layers[name].children)box.expandByObject(o);}if(!box.isEmpty())fit({bounds:[...box.min.toArray(),...box.max.toArray()]});},pickGeoPoint:(names,local=false,callback=()=>{})=>{if(names)pointMeasurement.stop();geoPick=names?{names,local,callback}:null;},alignGeo:(names,t)=>{for(const name of names){layers[name].position.set(t.x,t.z,-t.y);layers[name].rotation.y=t.angle;layers[name].updateMatrixWorld(true);}refreshGISGround();},setGeoLayer:(name,object)=>{const g=layers[name];disposeImported(g);g.clear();if(object)g.add(object);if(name==='terrain')refreshGISGround();},inspect,restoreWeatherControls:()=>weather.refreshControls(),update,previewDraft,clear,batch,fit,select,environment,lighting,assetsReady,setGIS,previewRegion,regionCenter:()=>controls.target.toArray(),gisOffset:(x,y,z,angle=0)=>{for(const name of ['gis','customModels','features']){layers[name].position.set(x,z,-y);layers[name].rotation.y=angle;layers[name].updateMatrixWorld(true);}refreshGISGround();},view:(value)=>{top=value==='top';const d=camera.position.distanceTo(controls.target);camera.position.copy(controls.target).add(top?new THREE.Vector3(0,d,.01):new THREE.Vector3(d*.4,d*.7,d*.65));controls.update();},toggle:(name,visible)=>{layers[name].visible=visible;for(const o of draftPreview.children)if(o.userData.diagnostic===name)o.visible=visible;if(name==='roads'&&selection)selection.visible=visible;}};
+  return {...interactions,setSurfaceMarkPicker:picker=>{surfaceMarkPicker=picker;},trafficSignalMetadata:()=>allSignals,
+    highlightSurfaceMark:mark=>{selectedSurfaceMark=mark;refreshSurfaceMark();},pointMeasurement:{...pointMeasurement,begin(onPoint,onCancel,options){routePickCallback=null;geoPick=null;drawCallback=null;drawHover=null;interactions.boxSelect(null);pointMeasurement.begin(onPoint,onCancel,options);}},routing,scenarioTrajectory,routeEditor,routeSurface,selectTrafficHead,selectTraffic:item=>trafficSelection.show(item,document.getElementById('furnitureGround').checked),clearTrafficSelection:()=>trafficSelection.clear(),focusTraffic:()=>{const target=trafficSelection.inspect();if(!target)return false;environment({bounds:target.bounds});fit({bounds:target.bounds},true);trafficSelection.update();return true;},routePick:callback=>{if(callback){pointMeasurement.stop();geoPick=null;drawCallback=null;drawHover=null;}routePickCallback=callback;renderer.domElement.style.cursor=callback?'crosshair':'';},setLoading:value=>{loading=value;},setRoadEnvironment:(id,kind)=>{if(kind==='auto')environmentOverrides.delete(id);else environmentOverrides.set(id,kind);},getRoadEnvironment:id=>environmentOverrides.get(id)||'auto',saveEnvironments:()=>[...environmentOverrides],restoreEnvironments:entries=>{environmentOverrides.clear();for(const [id,kind] of entries||[])if(typeof id==='string'&&typeof kind==='string')environmentOverrides.set(id,kind);},drawRoad:(callback,hover=null)=>{if(callback)pointMeasurement.stop();drawCallback=callback;drawHover=hover;},showPlacement,showDrawPoints,addGeoPart:(name,object)=>{layers[name].add(object);if(name==='terrain')refreshGISGround();},removeGeoPart:(name,object)=>{layers[name].remove(object);disposeImported(object);if(name==='terrain')refreshGISGround();},fitGeoPart:object=>{object.updateWorldMatrix(true,true);const box=new THREE.Box3().setFromObject(object);if(!box.isEmpty())fit({bounds:[...box.min.toArray(),...box.max.toArray()]});},restoreView:v=>{if(v?.camera?.length===3&&v?.target?.length===3){camera.position.fromArray(v.camera);controls.target.fromArray(v.target);top=Boolean(v.top);controls.update();}},saveView:()=>({camera:camera.position.toArray(),target:controls.target.toArray(),top}),focusPoint:p=>{const direction=camera.position.clone().sub(controls.target).normalize();controls.target.fromArray(p);camera.position.copy(controls.target).addScaledVector(direction,25);controls.update();},setBuildingTerrain:value=>{terrainDrape=value;refreshGISGround();},shapeEditor,roadReferenceHeight:()=>bounds.isEmpty()?0:(bounds.min.y+bounds.max.y)/2,fitGeo:names=>{const box=new THREE.Box3();for(const name of names){layers[name].updateMatrixWorld(true);for(const o of layers[name].children)box.expandByObject(o);}if(!box.isEmpty())fit({bounds:[...box.min.toArray(),...box.max.toArray()]});},pickGeoPoint:(names,local=false,callback=()=>{})=>{if(names)pointMeasurement.stop();geoPick=names?{names,local,callback}:null;},alignGeo:(names,t)=>{for(const name of names){layers[name].position.set(t.x,t.z,-t.y);layers[name].rotation.y=t.angle;layers[name].updateMatrixWorld(true);}refreshGISGround();},setGeoLayer:(name,object)=>{const g=layers[name];disposeImported(g);g.clear();if(object)g.add(object);if(name==='terrain')refreshGISGround();},inspect,restoreWeatherControls:()=>weather.refreshControls(),update,previewDraft,clear,batch,fit,select,environment,lighting,assetsReady,setGIS,previewRegion,regionCenter:()=>controls.target.toArray(),gisOffset:(x,y,z,angle=0)=>{for(const name of ['gis','customModels','features']){layers[name].position.set(x,z,-y);layers[name].rotation.y=angle;layers[name].updateMatrixWorld(true);}refreshGISGround();},view:(value)=>{top=value==='top';const d=camera.position.distanceTo(controls.target);camera.position.copy(controls.target).add(top?new THREE.Vector3(0,d,.01):new THREE.Vector3(d*.4,d*.7,d*.65));controls.update();},toggle:(name,visible)=>{layers[name].visible=visible;for(const o of draftPreview.children)if(o.userData.diagnostic===name)o.visible=visible;if(name==='roads'&&selection)selection.visible=visible;if(name==='roads'||name==='markings')surfaceMarkFrame.visible=layers.roads.visible&&layers.markings.visible;}};
 }
 
 

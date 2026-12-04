@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {evaluateScenarioRisk,createScenarioBrakingPreview} from '../src/domain/scenario-risk.js';
-import {sampleScenario} from '../src/domain/scenario-adapt.js';
+import {sampleScenario,scenarioFrameIndex} from '../src/domain/scenario-adapt.js';
 const entity=name=>({name,category:'car',center:[0,0,1],dimensions:{length:4,width:2,height:2}});
 function replay(speed=20,collision=6){return {ego:'Ego',duration:12,ended:true,entities:[entity('Ego'),entity('Target')],frames:Array.from({length:241},(_,i)=>({time:i/20,states:[{name:'Ego',position:[speed*i/20,0,0],distance:speed*i/20,speed,heading:0,visible:true},{name:'Target',position:[speed*collision+4,0,0],speed:0,heading:0,visible:true}]}))};}
 
@@ -24,4 +24,15 @@ test('preview retains baseline motion during reaction delay and never fabricates
 
 test('inserted observation samples retain original frame signal metadata without changing bindings',()=>{
  const run=replay();run.bindings=[{signal:'head'}];for(const frame of run.frames)frame.signals=[{id:'head',state:frame.time<5?'green':'red'}];const preview=createScenarioBrakingPreview(run,evaluateScenarioRisk(run));assert.deepEqual(preview.run.bindings,run.bindings);for(const frame of preview.run.frames)assert.equal(frame.signals[0].state,frame.time<5?'green':'red');assert.notEqual(preview.run.frames[0].signals,run.frames[0].signals);
+});
+test('seeking interpolates matching actors through reordered samples and keeps jumps discrete',()=>{
+ const actor=(name,x,extra={})=>({name,position:[x,0,0],heading:0,speed:1,steer:0,wheel:0,...extra});
+ const frames=[
+  {time:0,states:[actor('A',0),actor('B',10)]},
+  {time:1,states:[actor('B',12,{jump:true}),actor('A',2)]}
+ ];
+ assert.equal(scenarioFrameIndex(frames,-1),0);
+ assert.equal(scenarioFrameIndex(frames,1),1);
+ assert.deepEqual(sampleScenario({frames},.5).map(state=>state.position[0]),[1,10]);
+ assert.deepEqual(sampleScenario({frames},2),frames[1].states);
 });

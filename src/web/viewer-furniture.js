@@ -52,6 +52,12 @@ export function drawFurniture(group,sources,near,limit=10000,grounded=true) {
     }else if(kind==='cone'){
       add('box',dark,0,h*.035,0,w,h*.07,l);
       add('cone',0xe98723,0,h*.52,0,w*.7,h*.96,l*.7);
+    }else if(kind==='garageBeam'){
+      add('box',0xb4b2a7,0,h/2,0,l,h,w);
+    }else if(kind==='garageColumn'){
+      add('box',0xb4b2a7,0,h/2,0,l,h,w);
+      add('box',0x333c40,0,.45,0,l+.012,.9,w+.012);
+      add('box',0xf3c44d,0,.69,0,l+.016,.15,w+.016);
     }else if(kind==='pole'){
       const diameter=dimension(Number(o.radius)*2,Math.max(.1,Math.min(w,l)));
       add('cylinder',metal,0,h/2,0,diameter,h,diameter);

@@ -1,0 +1,212 @@
+{
+  "id": "fm-73",
+  "scope": "engineering-scenario-matrix",
+  "source": {
+    "file": "functional-expansion/FR-001",
+    "sha256": "ca10a2215b702a4f1742b5c05f56cd6ff751fbe2c6b3253b9d8ef1f3af34d6df"
+  },
+  "duration": 100,
+  "egoSpeedKmh": 0.000414932484531505,
+  "actors": [
+    {
+      "name": "Parked-50",
+      "kind": "car"
+    },
+    {
+      "name": "Parked-110",
+      "kind": "car"
+    },
+    {
+      "name": "Parked-140",
+      "kind": "car"
+    },
+    {
+      "name": "Ego",
+      "kind": "car"
+    }
+  ],
+  "controls": [],
+  "facilities": [
+    {
+      "label": "车位-50",
+      "points": [
+        [
+          46,
+          0,
+          6.1
+        ],
+        [
+          54,
+          0,
+          6.1
+        ],
+        [
+          54,
+          0,
+          2.9
+        ],
+        [
+          46,
+          0,
+          2.9
+        ]
+      ],
+      "kind": "parking-boundary"
+    },
+    {
+      "label": "车位-80",
+      "points": [
+        [
+          81.6,
+          0,
+          7.5
+        ],
+        [
+          81.6,
+          0,
+          1.5
+        ],
+        [
+          78.4,
+          0,
+          1.5
+        ],
+        [
+          78.4,
+          0,
+          7.5
+        ]
+      ],
+      "kind": "parking-boundary"
+    },
+    {
+      "label": "车位-110",
+      "points": [
+        [
+          106,
+          0,
+          6.1
+        ],
+        [
+          114,
+          0,
+          6.1
+        ],
+        [
+          114,
+          0,
+          2.9
+        ],
+        [
+          106,
+          0,
+          2.9
+        ]
+      ],
+      "kind": "parking-boundary"
+    },
+    {
+      "label": "车位-140",
+      "points": [
+        [
+          136,
+          0,
+          6.1
+        ],
+        [
+          144,
+          0,
+          6.1
+        ],
+        [
+          144,
+          0,
+          2.9
+        ],
+        [
+          136,
+          0,
+          2.9
+        ]
+      ],
+      "kind": "parking-boundary"
+    }
+  ],
+  "localStates": {
+    "RuleState_parkingBay": [
+      {
+        "time": 0,
+        "value": "searching"
+      },
+      {
+        "time": 8,
+        "value": "bay-80-free"
+      },
+      {
+        "time": 54,
+        "value": "occupied-by-ego"
+      }
+    ],
+    "RuleState_routeMemory": [
+      {
+        "time": 0,
+        "value": "loaded-local"
+      },
+      {
+        "time": 4,
+        "value": "replaying-local"
+      },
+      {
+        "time": 54,
+        "value": "reference-ended"
+      }
+    ]
+  },
+  "stateLabels": {
+    "RuleState_parkingBay": "车位状态",
+    "RuleState_routeMemory": "记忆路径参考"
+  },
+  "environments": [
+    {
+      "time": 0,
+      "visibility": 10000,
+      "night": false,
+      "friction": 1
+    }
+  ],
+  "routeRoadIds": [],
+  "parameters": [],
+  "assumptions": [
+    "道路尺寸、触发时刻、速度和间距为可追溯工程示例，不是正式标准指定值。"
+  ],
+  "limitations": [
+    "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+    "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+    "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+    "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。"
+  ],
+  "targetParkingBay": {
+    "x": 80,
+    "y": -4.5,
+    "length": 6,
+    "width": 3.2,
+    "heading": 1.5707963267948966
+  },
+  "parkingDirection": "in",
+  "referenceSpeedKmh": 8,
+  "expectStationary": false,
+  "sceneSha256": "227d0636bee32bd75dd648aafa16f38450c2e8b9a40244c54a77ba827396fa86",
+  "mapSha256": "bf122c7393504f4783cd816dbb8d318d2d286b66e269acca705d9456d38ca4c8",
+  "catalogSha256": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+  "matrixCase": {
+    "unit": 22,
+    "group": "记忆循迹",
+    "title": "路侧停车位 · 路侧停车位 · 记忆路线复现及泊入（复核版）",
+    "mode": "park-memory",
+    "environment": "路侧停车位",
+    "id": "fm-73",
+    "original": 73,
+    "parkingRevision": true,
+    "duration": 100
+  }
+}

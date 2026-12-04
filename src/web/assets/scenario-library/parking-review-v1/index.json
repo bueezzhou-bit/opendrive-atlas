@@ -1,0 +1,2469 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "parking-review-v1-parallel-in",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "parallel-in",
+      "title": "路侧停车位 · 平行泊入（复核版）",
+      "file": "parallel-in.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路侧停车位",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "parallel-in",
+        "contextFamilies": [
+          "路侧停车位",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 平行泊入（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/parallel-in/scene.xosc",
+      "map": "parking-review-v1/parallel-in/map.xodr",
+      "catalogs": [
+        "parking-review-v1/parallel-in/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/parallel-in/preview.json",
+      "mapPreview": "parking-review-v1/parallel-in/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/parallel-in/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "路侧停车位",
+          "路侧停车位"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-in"
+        ]
+      },
+      "tags": [
+        "路侧停车位",
+        "车位泊入功能",
+        "park-in",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。"
+    },
+    {
+      "id": "parking-review-v1-parallel-out",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "parallel-out",
+      "title": "路侧停车位 · 平行泊出（复核版）",
+      "file": "parallel-out.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "路侧停车位",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "parallel-out",
+        "contextFamilies": [
+          "路侧停车位",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 平行泊出（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/parallel-out/scene.xosc",
+      "map": "parking-review-v1/parallel-out/map.xodr",
+      "catalogs": [
+        "parking-review-v1/parallel-out/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/parallel-out/preview.json",
+      "mapPreview": "parking-review-v1/parallel-out/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/parallel-out/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "路侧停车位",
+          "路侧停车位"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out"
+        ]
+      },
+      "tags": [
+        "路侧停车位",
+        "车位泊出功能",
+        "park-out",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。"
+    },
+    {
+      "id": "parking-review-v1-perpendicular-in",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "perpendicular-in",
+      "title": "地下停车场 · 垂直泊入（复核版）",
+      "file": "perpendicular-in.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "地下停车场",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "perpendicular-in",
+        "contextFamilies": [
+          "地下停车场",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "地下停车场 · 垂直泊入（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/perpendicular-in/scene.xosc",
+      "map": "parking-review-v1/perpendicular-in/map.xodr",
+      "catalogs": [
+        "parking-review-v1/perpendicular-in/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/perpendicular-in/preview.json",
+      "mapPreview": "parking-review-v1/perpendicular-in/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/perpendicular-in/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "地下停车场",
+          "地下停车场"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-in"
+        ]
+      },
+      "tags": [
+        "地下停车场",
+        "车位泊入功能",
+        "park-in",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-084"
+      }
+    },
+    {
+      "id": "parking-review-v1-perpendicular-out",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "perpendicular-out",
+      "title": "地下停车场 · 垂直泊出（复核版）",
+      "file": "perpendicular-out.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "地下停车场",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "perpendicular-out",
+        "contextFamilies": [
+          "地下停车场",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "地下停车场 · 垂直泊出（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/perpendicular-out/scene.xosc",
+      "map": "parking-review-v1/perpendicular-out/map.xodr",
+      "catalogs": [
+        "parking-review-v1/perpendicular-out/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/perpendicular-out/preview.json",
+      "mapPreview": "parking-review-v1/perpendicular-out/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/perpendicular-out/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "地下停车场",
+          "地下停车场"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out"
+        ]
+      },
+      "tags": [
+        "地下停车场",
+        "车位泊出功能",
+        "park-out",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-086"
+      }
+    },
+    {
+      "id": "parking-review-v1-diagonal-in",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "diagonal-in",
+      "title": "露天停车场 · 斜列泊入（复核版）",
+      "file": "diagonal-in.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "露天停车场",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "diagonal-in",
+        "contextFamilies": [
+          "露天停车场",
+          "露天停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "露天停车场 · 斜列泊入（复核版）。环境：露天停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/diagonal-in/scene.xosc",
+      "map": "parking-review-v1/diagonal-in/map.xodr",
+      "catalogs": [
+        "parking-review-v1/diagonal-in/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/diagonal-in/preview.json",
+      "mapPreview": "parking-review-v1/diagonal-in/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/diagonal-in/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "露天停车场",
+          "露天停车场"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-in"
+        ]
+      },
+      "tags": [
+        "露天停车场",
+        "车位泊入功能",
+        "park-in",
+        "工程矩阵",
+        "露天停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-077"
+      }
+    },
+    {
+      "id": "parking-review-v1-diagonal-out",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "diagonal-out",
+      "title": "露天停车场 · 斜列泊出（复核版）",
+      "file": "diagonal-out.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "露天停车场",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "diagonal-out",
+        "contextFamilies": [
+          "露天停车场",
+          "露天停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "露天停车场 · 斜列泊出（复核版）。环境：露天停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/diagonal-out/scene.xosc",
+      "map": "parking-review-v1/diagonal-out/map.xodr",
+      "catalogs": [
+        "parking-review-v1/diagonal-out/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/diagonal-out/preview.json",
+      "mapPreview": "parking-review-v1/diagonal-out/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/diagonal-out/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "露天停车场",
+          "露天停车场"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out"
+        ]
+      },
+      "tags": [
+        "露天停车场",
+        "车位泊出功能",
+        "park-out",
+        "工程矩阵",
+        "露天停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。"
+    },
+    {
+      "id": "parking-review-v1-fm-68",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-68",
+      "title": "路侧停车位 · 路侧停车位 · 垂直车位泊入（复核版）",
+      "file": "fm-68.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊入",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-68",
+        "contextFamilies": [
+          "车位泊入",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 路侧停车位 · 垂直车位泊入（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-68/scene.xosc",
+      "map": "parking-review-v1/fm-68/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-68/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-68/preview.json",
+      "mapPreview": "parking-review-v1/fm-68/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-68/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊入",
+          "路侧停车位"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-in"
+        ]
+      },
+      "tags": [
+        "车位泊入",
+        "车位泊入功能",
+        "park-in",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-068"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-69",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-69",
+      "title": "路侧停车位 · 路侧停车位 · 斜列车位泊入（复核版）",
+      "file": "fm-69.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊入",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-69",
+        "contextFamilies": [
+          "车位泊入",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 路侧停车位 · 斜列车位泊入（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-69/scene.xosc",
+      "map": "parking-review-v1/fm-69/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-69/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-69/preview.json",
+      "mapPreview": "parking-review-v1/fm-69/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-69/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊入",
+          "路侧停车位"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-angle"
+        ]
+      },
+      "tags": [
+        "车位泊入",
+        "车位泊入功能",
+        "park-angle",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-069"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-70",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-70",
+      "title": "路侧停车位 · 路侧停车位 · 泊出并入通道（复核版）",
+      "file": "fm-70.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊出",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-70",
+        "contextFamilies": [
+          "车位泊出",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 路侧停车位 · 泊出并入通道（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-70/scene.xosc",
+      "map": "parking-review-v1/fm-70/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-70/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-70/preview.json",
+      "mapPreview": "parking-review-v1/fm-70/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-70/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊出",
+          "路侧停车位"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out"
+        ]
+      },
+      "tags": [
+        "车位泊出",
+        "车位泊出功能",
+        "park-out",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-070"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-71",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-71",
+      "title": "路侧停车位 · 路侧停车位 · 泊出遇行人停车（复核版）",
+      "file": "fm-71.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊出",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-71",
+        "contextFamilies": [
+          "车位泊出",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 路侧停车位 · 泊出遇行人停车（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-71/scene.xosc",
+      "map": "parking-review-v1/fm-71/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-71/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-71/preview.json",
+      "mapPreview": "parking-review-v1/fm-71/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-71/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "ParkingPedestrian",
+          "type": "person"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊出",
+          "路侧停车位"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out-wait"
+        ]
+      },
+      "tags": [
+        "车位泊出",
+        "车位泊出功能",
+        "park-out-wait",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-071"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-73",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-73",
+      "title": "路侧停车位 · 路侧停车位 · 记忆路线复现及泊入（复核版）",
+      "file": "fm-73.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "记忆循迹",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-022",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-73",
+        "contextFamilies": [
+          "记忆循迹",
+          "路侧停车位"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-022",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "路侧停车位 · 路侧停车位 · 记忆路线复现及泊入（复核版）。环境：路侧停车位。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-73/scene.xosc",
+      "map": "parking-review-v1/fm-73/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-73/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-73/preview.json",
+      "mapPreview": "parking-review-v1/fm-73/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-73/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "记忆循迹",
+          "路侧停车位"
+        ],
+        "ego": [
+          "记忆循迹功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-memory"
+        ]
+      },
+      "tags": [
+        "记忆循迹",
+        "记忆循迹功能",
+        "park-memory",
+        "工程矩阵",
+        "路侧停车位"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-073"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-76",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-76",
+      "title": "露天停车场 · 露天停车场 · 垂直车位泊入（复核版）",
+      "file": "fm-76.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊入",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-76",
+        "contextFamilies": [
+          "车位泊入",
+          "露天停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "露天停车场 · 露天停车场 · 垂直车位泊入（复核版）。环境：露天停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-76/scene.xosc",
+      "map": "parking-review-v1/fm-76/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-76/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-76/preview.json",
+      "mapPreview": "parking-review-v1/fm-76/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-76/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊入",
+          "露天停车场"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-in"
+        ]
+      },
+      "tags": [
+        "车位泊入",
+        "车位泊入功能",
+        "park-in",
+        "工程矩阵",
+        "露天停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-076"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-78",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-78",
+      "title": "露天停车场 · 露天停车场 · 泊出并入通道（复核版）",
+      "file": "fm-78.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊出",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-78",
+        "contextFamilies": [
+          "车位泊出",
+          "露天停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "露天停车场 · 露天停车场 · 泊出并入通道（复核版）。环境：露天停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-78/scene.xosc",
+      "map": "parking-review-v1/fm-78/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-78/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-78/preview.json",
+      "mapPreview": "parking-review-v1/fm-78/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-78/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊出",
+          "露天停车场"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out"
+        ]
+      },
+      "tags": [
+        "车位泊出",
+        "车位泊出功能",
+        "park-out",
+        "工程矩阵",
+        "露天停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-078"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-79",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-79",
+      "title": "露天停车场 · 露天停车场 · 泊出遇行人停车（复核版）",
+      "file": "fm-79.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊出",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-79",
+        "contextFamilies": [
+          "车位泊出",
+          "露天停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "露天停车场 · 露天停车场 · 泊出遇行人停车（复核版）。环境：露天停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-79/scene.xosc",
+      "map": "parking-review-v1/fm-79/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-79/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-79/preview.json",
+      "mapPreview": "parking-review-v1/fm-79/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-79/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "ParkingPedestrian",
+          "type": "person"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊出",
+          "露天停车场"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out-wait"
+        ]
+      },
+      "tags": [
+        "车位泊出",
+        "车位泊出功能",
+        "park-out-wait",
+        "工程矩阵",
+        "露天停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-079"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-81",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-81",
+      "title": "露天停车场 · 露天停车场 · 记忆路线复现及泊入（复核版）",
+      "file": "fm-81.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "记忆循迹",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-022",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-81",
+        "contextFamilies": [
+          "记忆循迹",
+          "露天停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-022",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "露天停车场 · 露天停车场 · 记忆路线复现及泊入（复核版）。环境：露天停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-81/scene.xosc",
+      "map": "parking-review-v1/fm-81/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-81/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-81/preview.json",
+      "mapPreview": "parking-review-v1/fm-81/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-81/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "记忆循迹",
+          "露天停车场"
+        ],
+        "ego": [
+          "记忆循迹功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-memory"
+        ]
+      },
+      "tags": [
+        "记忆循迹",
+        "记忆循迹功能",
+        "park-memory",
+        "工程矩阵",
+        "露天停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-081"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-85",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-85",
+      "title": "地下停车场 · 地下停车场 · 斜列车位泊入（复核版）",
+      "file": "fm-85.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊入",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-019",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-85",
+        "contextFamilies": [
+          "车位泊入",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-019",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "地下停车场 · 地下停车场 · 斜列车位泊入（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-85/scene.xosc",
+      "map": "parking-review-v1/fm-85/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-85/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-85/preview.json",
+      "mapPreview": "parking-review-v1/fm-85/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-85/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊入",
+          "地下停车场"
+        ],
+        "ego": [
+          "车位泊入功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-angle"
+        ]
+      },
+      "tags": [
+        "车位泊入",
+        "车位泊入功能",
+        "park-angle",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-085"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-87",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-87",
+      "title": "地下停车场 · 地下停车场 · 泊出遇行人停车（复核版）",
+      "file": "fm-87.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车位泊出",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-020",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-87",
+        "contextFamilies": [
+          "车位泊出",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-020",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "地下停车场 · 地下停车场 · 泊出遇行人停车（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-87/scene.xosc",
+      "map": "parking-review-v1/fm-87/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-87/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-87/preview.json",
+      "mapPreview": "parking-review-v1/fm-87/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-87/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "ParkingPedestrian",
+          "type": "person"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车位泊出",
+          "地下停车场"
+        ],
+        "ego": [
+          "车位泊出功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-out-wait"
+        ]
+      },
+      "tags": [
+        "车位泊出",
+        "车位泊出功能",
+        "park-out-wait",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-087"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-89",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-89",
+      "title": "地下停车场 · 地下停车场 · 记忆路线复现及泊入（复核版）",
+      "file": "fm-89.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "记忆循迹",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-022",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-89",
+        "contextFamilies": [
+          "记忆循迹",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-022",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "地下停车场 · 地下停车场 · 记忆路线复现及泊入（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-89/scene.xosc",
+      "map": "parking-review-v1/fm-89/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-89/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-89/preview.json",
+      "mapPreview": "parking-review-v1/fm-89/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-89/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "记忆循迹",
+          "地下停车场"
+        ],
+        "ego": [
+          "记忆循迹功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-memory"
+        ]
+      },
+      "tags": [
+        "记忆循迹",
+        "记忆循迹功能",
+        "park-memory",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-089"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-128",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-128",
+      "title": "地下停车场 · 云端空闲泊位预约（复核版）",
+      "file": "fm-128.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车路云协同类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-042",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-128",
+        "contextFamilies": [
+          "车路云协同类功能单元",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-042",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "地下停车场 · 云端空闲泊位预约（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-128/scene.xosc",
+      "map": "parking-review-v1/fm-128/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-128/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-128/preview.json",
+      "mapPreview": "parking-review-v1/fm-128/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-128/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车路云协同类功能单元",
+          "地下停车场"
+        ],
+        "ego": [
+          "泊车协同控制功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-memory"
+        ]
+      },
+      "tags": [
+        "车路云协同类功能单元",
+        "泊车协同控制功能",
+        "park-memory",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-128"
+      }
+    },
+    {
+      "id": "parking-review-v1-fm-130",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "fm-130",
+      "title": "地下停车场 · 可用充电位引导（复核版）",
+      "file": "fm-130.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "车路云协同类功能单元",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-043",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "fm-130",
+        "contextFamilies": [
+          "车路云协同类功能单元",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-043",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "地下停车场 · 可用充电位引导（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/fm-130/scene.xosc",
+      "map": "parking-review-v1/fm-130/map.xodr",
+      "catalogs": [
+        "parking-review-v1/fm-130/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/fm-130/preview.json",
+      "mapPreview": "parking-review-v1/fm-130/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/fm-130/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "Parked-50",
+          "type": "car"
+        },
+        {
+          "name": "Parked-110",
+          "type": "car"
+        },
+        {
+          "name": "Parked-140",
+          "type": "car"
+        },
+        {
+          "name": "ChargingPedestal",
+          "type": "charger"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "车路云协同类功能单元",
+          "地下停车场"
+        ],
+        "ego": [
+          "充换电协同控制功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-memory"
+        ]
+      },
+      "tags": [
+        "车路云协同类功能单元",
+        "充换电协同控制功能",
+        "park-memory",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。",
+      "parkingReview": {
+        "originalTemplateId": "functional-matrix-fm-130"
+      }
+    },
+    {
+      "id": "parking-review-v1-cross-floor-in",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "cross-floor-in",
+      "title": "地下停车场 · 跨楼层驶入上层垂直车位（复核版）",
+      "file": "cross-floor-in.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "地下停车场",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-021",
+        "associatedUnitIds": [
+          "fu-20260524-019"
+        ],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "cross-floor-in",
+        "contextFamilies": [
+          "地下停车场",
+          "地下停车场"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-021",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          },
+          {
+            "unitId": "fu-20260524-019",
+            "role": "associated",
+            "capabilityIds": [],
+            "evidence": "input-only"
+          }
+        ]
+      },
+      "description": "地下停车场 · 跨楼层驶入上层垂直车位（复核版）。环境：地下停车场。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "泊车轨迹复核 v1",
+      "scenario": "parking-review-v1/cross-floor-in/scene.xosc",
+      "map": "parking-review-v1/cross-floor-in/map.xodr",
+      "catalogs": [
+        "parking-review-v1/cross-floor-in/FunctionalActors.xosc"
+      ],
+      "preview": "parking-review-v1/cross-floor-in/preview.json",
+      "mapPreview": "parking-review-v1/cross-floor-in/map-preview.json",
+      "referenceReplay": {
+        "file": "parking-review-v1/cross-floor-in/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "UpperParked-230",
+          "type": "car"
+        },
+        {
+          "name": "UpperParked-290",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "地下停车场",
+          "地下停车场"
+        ],
+        "ego": [
+          "车位寻找功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "park-in"
+        ]
+      },
+      "tags": [
+        "地下停车场",
+        "车位寻找功能",
+        "park-in",
+        "工程矩阵",
+        "地下停车场"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "寻位与记忆路线为已知输入和预编排参考，不代表真实搜索、定位或学习算法已接入。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "parking-reference-native-replay",
+      "validation": "esmini 完整回放及车位、挡位与楼层匹配校核。工程参考场景。"
+    }
+  ]
+}

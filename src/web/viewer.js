@@ -1,3 +1,6 @@
+import {mountGeoreferenceCalibration} from './viewer-georeference-calibration-ui.js';
+import {mountMapImpact} from './viewer-map-impact-ui.js';
+import {setupCityGML} from './viewer-citygml.js';
 import {registerAtlasRestartSave} from './atlas-runtime-status.js';
 import {setupProjectUI} from './viewer-project-ui.js';
 import {createIndexedMapWorker} from './viewer-indexed-worker.js';
@@ -6,6 +9,7 @@ import {appendTrafficLightControl,setTrafficLightMap} from './viewer-traffic-lig
 import {furnitureKind} from '/domain/road-furniture.js';
 import {setupRoutePlanner} from './viewer-route-ui.js';
 import {setupJunctionTraffic} from './viewer-junction-traffic-ui.js';
+import {mountSurfaceMarks} from './viewer-surface-mark-ui.js';
 import {setupJunctionWorkspace} from './viewer-junction-workspace.js';
 import {setupHelpTips} from './viewer-help.js';
 import {environmentKinds,resolveEnvironment} from '/domain/viewer-environment.js';
@@ -90,7 +94,7 @@ function selectRoad(road){
     const section=document.createElement('details'),title=document.createElement('summary');title.textContent=label+' · '+items.length;section.append(title);
     for(const item of items.slice(0,20)){
       const p=document.createElement('p');p.className='note';
-      p.textContent=Object.entries(item).filter(([key])=>!['p','heading','complex','kind','renderRepeat','localOutlines','groundY'].includes(key)).map(([key,value])=>key+': '+(typeof value==='object'?JSON.stringify(value):value)).join(' · ');section.append(p);if(furnitureKind(item)==='light')appendTrafficLightControl(item,section);
+      p.textContent=Object.entries(item).filter(([key])=>!['p','heading','complex','kind','renderRepeat','localOutlines','groundY','surfaceMarkExtent'].includes(key)).map(([key,value])=>key+': '+(typeof value==='object'?JSON.stringify(value):value)).join(' · ');section.append(p);if(furnitureKind(item)==='light')appendTrafficLightControl(item,section);
       if(item.kind==='object'||item.kind==='signal'){
         const reason=item.renderRepeat?.placements.length?'':furnitureOmission(item);
         if(reason)p.textContent+=' · 显示：'+reason;
@@ -117,7 +121,7 @@ function describe(environment){
   $('diagnostics').textContent=`目标物 object ${environment.objects} 个（显示 ${environment.displayed}）；交通信号 signal ${environment.signals} 个（显示 ${environment.displayedSignals}）。细节模型 ${o.detailed+s.detailed} 个，未能可靠建模而省略 ${o.omitted+s.omitted} 个（保留源记录，不绘制占位实体）。标志牌使用本地牌面模型，未知类型显示蓝底矩形，不推断指令；交通灯可独立控制红黄绿灯，未配置时关闭。护栏沿 repeat 与零高度局部轮廓线铺设 PBR 波形梁。渲染各层上限 10000 个实例/线段；截断记录 ${o.truncated+s.truncated} 个，未支持的沿线定义 ${o.unsupported+s.unsupported} 个。复杂定义共 ${environment.complex} 个，其他实体轮廓尚未重建。缺失尺寸使用模型默认值；pitch/roll 未渲染。当前示意建筑 ${environment.buildings} 栋、树木 ${environment.trees} 棵、路灯 ${environment.lamps} 盏；选中道路后补充周边环境。地面不是实测地形；模型仅用于显示，不修改源文件。`;
 }
 function list(){
-  setBatchRoads(batchRoadIds.filter(id=>draftCatalog.has(id)));junctions=indexJunctions(roads);roundabouts=indexRoundabouts(roads);
+  setBatchRoads(batchRoadIds.filter(id=>draftCatalog.has(id)));junctions=indexJunctions(roads);roundabouts=indexRoundabouts(roads);updateMapStructureStats();
   const junctionMode=$('inspectionType').value==='junction',roundaboutMode=$('inspectionType').value==='roundabout';
   const roadIds=new Set(roads.map(r=>r.id));
   const query=$('search').value.trim().toLowerCase(),matched=(roundaboutMode?[...roundabouts.values()]:junctionMode?[...junctions.values()]:[...roads,...[...draftCatalog.values()].filter(r=>!roadIds.has(r.id))]).filter(r=>`${r.id} ${r.name}`.toLowerCase().includes(query));
@@ -132,8 +136,14 @@ function cancel(message='已取消读取'){
   if(osmWorker){osmWorker.terminate();osmWorker=null;importSerial++;busy(false);updateConnectionControls();status('已取消 OSM 转换，当前地图保留');return;}
   if(!worker)return;worker.terminate();worker=null;
   if(applyingDraft){applyingDraft=false;$('connectStatus').textContent=message+'，原地图和草稿已保留。';}
-  else{scene.clear();roads=[];selectRoad(null);list();$('roadcount').textContent='—';$('distance').textContent='—';$('empty').hidden=false;}
+  else{scene.clear();roads=[];selectRoad(null);list();$('roadcount').textContent='—';$('distance').textContent='—';updateMapStructureStats(false);$('empty').hidden=false;}
   busy(false);updateConnectionControls();status(message);
+}
+function updateMapStructureStats(loaded=true){
+ const ids=new Set();let ramp=0,tunnel=0,bridge=0;
+ if(loaded)for(const road of roads){const structure=road.structureSummary;if(!structure)continue;if(structure.ramp)ramp++;if(structure.tunnel)tunnel++;if(structure.bridge)bridge++;if(structure.interchange)ids.add(structure.interchange.trim().toLowerCase());}
+ const counts={Junction:junctions.size,Roundabout:roundabouts.size,Ramp:ramp,Tunnel:tunnel,Bridge:bridge,Interchange:ids.size};
+ for(const [key,value] of Object.entries(counts))$('mapStat'+key).textContent=loaded?value.toLocaleString():'—';
 }
 function load(file,apply=false,conversion=null,undoState=null,completion=null){
   const preserveView=apply&&!conversion;
@@ -143,7 +153,7 @@ function load(file,apply=false,conversion=null,undoState=null,completion=null){
   if(!scene||!file){completion?.reject(Error('地图视口未就绪'));return;}
   if(file.size>512*1024*1024){status('文件超过 512 MiB，请分区后打开');completion?.reject(Error('地图大小超过限制'));return;}
   cancel();stopConnection();packageMapCompletion=completion;applyingDraft=apply;
-  if(!apply){document.dispatchEvent(new Event('map-source-change'));scene.restoreEnvironments([]);pendingShape=null;geoLayers.reset();workingFile=file;setTrafficLightMap(file.name+':'+file.size);modified=false;draftFile=null;draftChanges=[];draftHistory=[];draftHistoryEntries=[];draftHighlights.clear();$('optimizationReport').replaceChildren();draftCatalog=new Map();fromRoad=null;toRoad=null;editSelected=null;scene.clear();roads=[];selectRoad(null);$('search').value='';list();$('roadcount').textContent='—';$('distance').textContent='—';$('filename').textContent=file.name;$('filemeta').textContent=(file.size/1024/1024).toFixed(1)+' MiB · 后台解析';}
+  if(!apply){document.dispatchEvent(new Event('map-source-change'));scene.restoreEnvironments([]);pendingShape=null;geoLayers.reset();workingFile=file;setTrafficLightMap(file.name+':'+file.size);modified=false;draftFile=null;draftChanges=[];draftHistory=[];draftHistoryEntries=[];draftHighlights.clear();$('optimizationReport').replaceChildren();draftCatalog=new Map();fromRoad=null;toRoad=null;editSelected=null;scene.clear();roads=[];selectRoad(null);$('search').value='';list();$('roadcount').textContent='—';$('distance').textContent='—';updateMapStructureStats(false);$('filename').textContent=file.name;$('filemeta').textContent=(file.size/1024/1024).toFixed(1)+' MiB · 后台解析';}
   gisController?.abort();$('empty').hidden=true;busy(true);$('progress').value=0;started=performance.now();status(apply?'正在校验并更新草稿地图…':'开始读取地图…');
   const pending=[];worker=createIndexedMapWorker('/viewer-worker.js',{type:'module'});const loadWorker=worker;updateConnectionControls();
   worker.onerror=()=>{if(worker===loadWorker)cancel('读取失败：后台解析器异常');};
@@ -163,7 +173,7 @@ function load(file,apply=false,conversion=null,undoState=null,completion=null){
       osmReport=conversion??(apply?osmReport:null);if(conversion)$('search').value='';mapMetadata=data.metadata;mapOrigin=data.origin;
       if(!preserveView){gisResult=null;renderGISRegions();scene.previewRegion(null);$('gisReset').click();$('gisClear').disabled=true;$('gisExport').disabled=true;$('gisFit').disabled=true;$('giscredit').hidden=true;$('gisstatus').textContent='尚未匹配 GIS 建筑。';}
       worker.terminate();worker=null;applyingDraft=false;busy(false);draftCatalog=new Map(roads.map(r=>[r.id,{id:r.id,name:r.name,vertexCount:r.vertexCount,templateId:r.templateId,templateName:r.templateName,mapGroupId:r.mapGroupId,mapGroupName:r.mapGroupName}]));
-      setBatchRoads(batchRoadIds.filter(id=>draftCatalog.has(id)));junctions=indexJunctions(roads);roundabouts=indexRoundabouts(roads);resetJunctionArms();if(preserveView&&roundaboutId&&roundabouts.has(roundaboutId))selectRoundabout(roundabouts.get(roundaboutId));else if(preserveView&&junctionId&&junctions.has(junctionId))selectJunction(junctions.get(junctionId));else selectRoad(preserveView?roads.find(r=>r.id===selectedId)||null:null);updateGISControls();if(!selected)describe(scene.environment());if(!preserveView)scene.fit();renderDraftPicker();updateConnectionControls();
+      setBatchRoads(batchRoadIds.filter(id=>draftCatalog.has(id)));junctions=indexJunctions(roads);roundabouts=indexRoundabouts(roads);updateMapStructureStats();resetJunctionArms();if(preserveView&&roundaboutId&&roundabouts.has(roundaboutId))selectRoundabout(roundabouts.get(roundaboutId));else if(preserveView&&junctionId&&junctions.has(junctionId))selectJunction(junctions.get(junctionId));else selectRoad(preserveView?roads.find(r=>r.id===selectedId)||null:null);updateGISControls();if(!selected)describe(scene.environment());if(!preserveView)scene.fit();renderDraftPicker();updateConnectionControls();
       if(preservedMapGroup?.kind==='map'&&roads.some(r=>r.mapGroupId===preservedMapGroup.id)){activeMapGroup=preservedMapGroup;scene.selectRoads(roads.filter(r=>r.mapGroupId===preservedMapGroup.id).map(r=>r.id));document.dispatchEvent(new Event('road-selection-change'));}
       const seconds=((performance.now()-started)/1000).toFixed(1);$('roadcount').textContent=roads.length.toLocaleString();$('distance').textContent=(roads.reduce((n,r)=>n+r.length,0)/1000).toFixed(1);$('filename').textContent=file.name;$('filemeta').textContent=(file.size/1024/1024).toFixed(1)+' MiB · '+seconds+' 秒 · 本地读取';
       $('connectStatus').textContent=apply?'草稿已统一应用，地图已更新。可以导出修改版。':'可选择道路开始编辑，修改后点击更新地图。';
@@ -322,6 +332,9 @@ $('discardDraft').onclick=()=>{if(draftFile||pendingShape)rememberEdit(captureDr
 $('applyDraft').onclick=()=>{if(pendingShape){$('shapeStatus').textContent='请先完成控制点调整并预览。';return;}if(draftFile&&!worker&&!connectionWorker)load(draftFile,true);};
 $('exportMap').onclick=async()=>{if(!workingFile||!modified||draftFile||worker||connectionWorker||exportingXml)return;const source=workingFile;exportingXml=true;updateConnectionControls();try{const formatted=await formattedXmlFile(source),url=URL.createObjectURL(formatted),a=document.createElement('a');a.href=url;a.download=source.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);if(source===workingFile)$('connectStatus').textContent='已导出排版后的修改版，请查看下载记录。';}catch(error){status('导出失败：'+error.message);}finally{exportingXml=false;updateConnectionControls();}};
 const mapGroupExport=setupMapGroupExport({file:()=>draftFile||workingFile,hasDraft:()=>Boolean(draftFile),busy:()=>Boolean(worker||connectionWorker||pendingShape||osmWorker||exportingXml),message:text=>{mapGroupsUI?.message(text);status(text);}});
+mountMapImpact({apply:$('applyDraft'),files:()=>({base:workingFile,draft:draftFile}),references:()=>routePlanner.impactReferences(),
+  locate:id=>{const road=roads.find(item=>item.id===id);if(road){selectRoad(road);scene?.fit(road,true);}},commit:()=>$('applyDraft').click()});
+mountGeoreferenceCalibration({after:$('replaceMap'),current:()=>draftFile||workingFile});
 const mapImportPlacement=setupMapImportPlacement({file:()=>draftFile||workingFile,busy:()=>Boolean(worker||connectionWorker||pendingShape||osmWorker),stage:(file,placement)=>stageEdit('mergeMap',{importedFile:file,baseName:workingFile.name,placement}),message:text=>{mapGroupsUI?.message(text);status(text);}});
 async function importMap(file,{replace=false}={}){
   if(!file)return;
@@ -341,6 +354,7 @@ async function importMap(file,{replace=false}={}){
 $('exportConverted').onclick=()=>$('exportMap').click();
 $('osmReportDownload').onclick=()=>{if(!osmReport)return;const url=URL.createObjectURL(new Blob([JSON.stringify(osmReport,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='osm-conversion-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 
+setupCityGML(()=>({scene,metadata:mapMetadata,origin:mapOrigin}));
 const geoLayers=setupGISLayers(()=>({scene,metadata:mapMetadata,origin:mapOrigin,gis:gisResult}));
 
 // Compact entry points preserve the existing panel IDs and draft pipeline.
@@ -459,13 +473,45 @@ window.addEventListener('pagehide',()=>{try{sessionCache?.saveView(scene?.saveVi
 const globalSearch=document.createElement('section');globalSearch.id='globalSearch';globalSearch.setAttribute('aria-label','全局地图搜索');
 const searchHead=document.createElement('div');searchHead.className='global-search-head';searchHead.append($('search'));
 const searchToggle=document.createElement('button');searchToggle.textContent='⌄';searchToggle.title='展开或收起搜索结果';searchToggle.setAttribute('aria-label',searchToggle.title);searchHead.append(searchToggle);
-const searchBody=document.createElement('div');searchBody.className='global-search-body';searchBody.append($('inspectionType').closest('label'),$('results'));globalSearch.append(searchHead,searchBody);$('viewport').append(globalSearch);
+const searchBody=document.createElement('div');searchBody.className='global-search-body';searchBody.append($('inspectionType').closest('label'),$('results'));const weatherPopover=$('weatherPopover'),weatherButton=$('openWeather');globalSearch.append(searchHead,searchBody,weatherPopover);$('viewport').append(globalSearch);
 $('inspectorPanel').querySelector('h2').remove();
-searchToggle.onclick=()=>globalSearch.classList.toggle('expanded');$('search').addEventListener('focus',()=>globalSearch.classList.add('expanded'));$('search').addEventListener('input',()=>globalSearch.classList.add('expanded'));
-globalSearch.addEventListener('keydown',e=>{if(e.key==='Escape'){globalSearch.classList.remove('expanded');$('search').blur();}});
-document.addEventListener('pointerdown',e=>{if(!globalSearch.contains(e.target))globalSearch.classList.remove('expanded');});
-
-function openInspection(){if(!(selectedRoundabout||selectedJunction||selected))return;globalSearch.classList.add('expanded');if($('inspectorPanel').hidden)$('openInspector').click();}
+function setWeatherPopover(open){
+  weatherPopover.hidden=!open;
+  weatherButton.setAttribute('aria-expanded',String(open));
+  if(open){
+    globalSearch.classList.remove('expanded');
+    $('weatherAuto').focus({preventScroll:true});
+  }
+}
+function showSearch(){
+  setWeatherPopover(false);
+  globalSearch.classList.add('expanded');
+}
+searchToggle.onclick=()=>globalSearch.classList.contains('expanded')?globalSearch.classList.remove('expanded'):showSearch();
+$('search').addEventListener('focus',showSearch);
+$('search').addEventListener('input',showSearch);
+weatherButton.onclick=()=>setWeatherPopover(weatherPopover.hidden);
+$('closeWeather').onclick=()=>{
+  setWeatherPopover(false);
+  weatherButton.focus();
+};
+function dismissSearchOverlay(event){
+  if(event.key!=='Escape')return;
+  if(!weatherPopover.hidden){
+    event.stopPropagation();
+    $('closeWeather').click();
+  }else{
+    globalSearch.classList.remove('expanded');
+    $('search').blur();
+  }
+}
+globalSearch.addEventListener('keydown',dismissSearchOverlay);
+weatherButton.addEventListener('keydown',event=>{if(!weatherPopover.hidden)dismissSearchOverlay(event);});
+document.addEventListener('pointerdown',event=>{
+  if(!globalSearch.contains(event.target))globalSearch.classList.remove('expanded');
+  if(!weatherPopover.hidden&&!weatherPopover.contains(event.target)&&!weatherButton.contains(event.target))setWeatherPopover(false);
+});
+function openInspection(){if(!(selectedRoundabout||selectedJunction||selected))return;showSearch();if($('inspectorPanel').hidden)$('openInspector').click();}
 searchBody.prepend($('openInspector'));$('openInspector').innerHTML='查看选中对象属性 · F';$('openInspector').title='查看选中道路或路口属性';$('openInspector').setAttribute('aria-label',$('openInspector').title);
 
 // Inspection shares the search dropdown instead of a second floating window.
@@ -483,6 +529,27 @@ document.addEventListener('editor-mode-sync',compactJunction);$('editorMode').ad
 
 setupJunctionWorkspace({stage:stageEdit,ids:()=>[...junctions.keys()],resetPair:()=>{fromRoad=null;toRoad=null;invalidateLanes();},file:()=>draftFile||workingFile,selected:()=>selected,selectedJunction:()=>selectedJunction,addArm:addJunctionArm,refresh:updateConnectionControls});
 junctionTraffic=setupJunctionTraffic({scene:()=>scene,origin:()=>mapOrigin,file:()=>draftFile||workingFile,busy:()=>Boolean(worker||connectionWorker||pendingShape),stage:stageEdit});
+let surfaceMarkHighlightOwner=null;
+const surfaceMarkContext={road:()=>editSelected??selected,junction:()=>$('junctionId').value.trim(),file:()=>draftFile||workingFile,
+  busy:()=>Boolean(worker||connectionWorker||pendingShape),stage:stageEdit,
+  selectRoad:id=>{const road=roads.find(item=>item.id===id);if(road)selectRoad(road);else{
+    editSelected=draftCatalog.get(id)||null;$('draftRoadPicker').value=editSelected?.id??'';
+    document.dispatchEvent(new Event('road-selection-change'));updateConnectionControls();
+  }},
+  highlight:(owner,mark)=>{
+    if(!mark&&owner!==surfaceMarkHighlightOwner)return;
+    surfaceMarkHighlightOwner=mark?owner:null;scene?.highlightSurfaceMark(mark);
+  }
+};
+const roadMarkHost=document.createElement('section'),junctionMarkHost=document.createElement('section');
+$('roadPropertiesPanel').append(roadMarkHost);
+$('junctionTools').querySelector('.road-edit-tabs').before(junctionMarkHost);
+const roadMarks=mountSurfaceMarks(roadMarkHost,surfaceMarkContext);
+const junctionMarks=mountSurfaceMarks(junctionMarkHost,surfaceMarkContext,{junction:true});
+scene?.setSurfaceMarkPicker({
+  active:()=>!surfaceMarkContext.busy()&&(roadMarks.active()||junctionMarks.active()),
+  select:(road,id)=>roadMarks.selectFromMap(road,id)||junctionMarks.selectFromMap(road,id)
+});
 setupHelpTips();
 
 function focusMapGroup(){

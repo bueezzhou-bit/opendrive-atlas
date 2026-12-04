@@ -10,6 +10,7 @@ This specification describes the current local engineering workbench, not a new 
 | Text | Segoe UI / Microsoft YaHei; dense body 12 px with 1.5 leading; labels 11–12 px | Metadata 10–11 px; chart axes preserve units and their established readable density |
 | Groups | Clear subheading, related fields together, one main action per subfunction | Validation/status belongs beside the affected controls; detailed evidence stays accessible through hover/focus/click |
 | Actions | Mint primary, bordered secondary, red destructive; consistent focus/disabled feedback | Scene types nominal/green, dangerous/red and edge/yellow stay distinct from risk severity colors |
+| Close controls | Place a 28 px red X at the right edge of the dialog, drawer or floating-panel heading. | Use an accessible close label and preserve the existing dismiss or cancel handler. |
 | Dialogs | Fixed header, internally scrolling body, reachable right-aligned main action | Do not place required save/import actions below an inaccessible outer scroll area |
 | Editor viewport | No forced 1000 px body on narrow screens; real-width canvas; overlay sidebar using the existing toggle | Keep map import reachable and floating panels inside viewport bounds |
 | Empty state | Explain which scope has no records and provide a next action | Do not render manufactured chart data or conflate empty with zero risk |

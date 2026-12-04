@@ -1,6 +1,6 @@
 import {parseXml,child,children,serializeXml,xmlEscape} from './xml-lite.js';
 import {spans} from './viewer-delete.js';
-import {readCoordinateFrame,sameCoordinateFrame,headerRegistration,nearbyRegistration,transformRegisteredRoads} from './viewer-map-registration.js';
+import {readCoordinateFrame,sameCoordinateFrame,headerRegistration,projectionRegistration,nearbyRegistration,transformRegisteredRoads} from './viewer-map-registration.js';
 
 const groupCode='atlas.map.group',nameCode='atlas.map.name';
 const definitionKinds=new Set(['road','junction','controller','junctionGroup','signal','object','bridge','tunnel','switch','station']);
@@ -9,11 +9,12 @@ const visit=(root,fn)=>{const walk=(node,parent=null)=>{if(node.name.includes(':
 const groupTag=road=>children(road,'userData').find(n=>n.attributes.code===groupCode)?.attributes.value;
 function document(xml){const root=parseXml(xml);if(root.name!=='OpenDRIVE')throw Error('请选择 OpenDRIVE 地图');return root;}
 /** Import one independent network; never infer cross-file links from repeated IDs or proximity. */
-export function mergeViewerMaps(xml,incomingXml,{baseName='原地图',name='导入地图',placement}={}){
+export function mergeViewerMaps(xml,incomingXml,{baseName='原地图',name='导入地图',placement,proj4}={}){
  const base=document(xml);let incoming=document(incomingXml);const baseFrame=readCoordinateFrame(base),incomingFrame=readCoordinateFrame(incoming),mode=placement?.mode??'unchanged';let registration=null;
- if(!['unchanged','header','nearby','original'].includes(mode))throw Error('请选择有效的导入定位方式');
+ if(!['unchanged','header','geographic','nearby','original'].includes(mode))throw Error('请选择有效的导入定位方式');
  if(mode==='unchanged'&&!sameCoordinateFrame(baseFrame,incomingFrame))throw Error('两张地图的 geoReference 或 header.offset 不一致，请选择坐标系处理与定位配准方式后合并');
  if(mode==='header')registration=headerRegistration(baseFrame,incomingFrame);
+ if(mode==='geographic')registration=projectionRegistration(baseFrame,incomingFrame,incoming,proj4);
  if(mode==='nearby')registration=nearbyRegistration(base,incoming);
  if(registration){incomingXml=transformRegisteredRoads(incomingXml,children(incoming,'road').map(r=>r.attributes.id),registration);incoming=document(incomingXml);}
  if(base.namespaceURI!==incoming.namespaceURI)throw Error('两张地图的 OpenDRIVE 命名空间不一致，请先统一后合并');
@@ -37,6 +38,11 @@ export function mergeViewerMaps(xml,incomingXml,{baseName='原地图',name='导�
   if(['mainTrack','sideTrack'].includes(n.name)&&a.id!==undefined)a.id=remap('road',a.id);
   if(n.name==='partner'&&parent?.name==='switch'&&a.id!==undefined)a.id=remap('switch',a.id);
   if(n.name==='userData'&&['atlas.template','atlas.roundabout'].includes(a.code))a.value=prefix+a.value;
+  if(n.name==='userData'&&a.code==='atlas.traffic.countdownTarget'&&a.value){
+   let key;try{key=JSON.parse(a.value);}catch{throw Error('导入地图的倒计时绑定无法解析');}
+   if(!Array.isArray(key)||key.length!==2)throw Error('导入地图的倒计时绑定无效');
+   a.value=JSON.stringify([remap('road',key[0]),remap('signal',key[1])]);
+  }
  });
  for(const road of sourceRoads){road.children=road.children.filter(n=>!(n.name==='userData'&&[groupCode,nameCode].includes(n.attributes.code)));road.children.push(tag(groupCode,importedGroup),tag(nameCode,name));}
  if(mode!=='unchanged')sourceRoads[0].children.push(tag('atlas.map.sourceFrame',JSON.stringify({frame:incomingFrame,placement:mode,registration})));
@@ -55,8 +61,8 @@ export function mergeViewerMaps(xml,incomingXml,{baseName='原地图',name='导�
  const insertions=new Map();for(const edit of edits){const previous=insertions.get(edit.start);if(previous)previous.text+=edit.text;else insertions.set(edit.start,{...edit});}
  let result=xml;for(const edit of [...insertions.values()].sort((a,b)=>b.start-a.start))result=result.slice(0,edit.start)+edit.text+result.slice(edit.end);
  const catalog=children(document(result),'road').map(r=>({id:r.attributes.id,name:r.attributes.name??'',mapGroupId:groupTag(r),mapGroupName:children(r,'userData').find(n=>n.attributes.code===nameCode)?.attributes.value}));
- const positioning=mode==='header'?'按相同投影的 header.offset 转入当前地图坐标':mode==='nearby'?'已放到当前地图旁，请用“定位配准”拾取对应点':mode==='original'?'按手动选择保留原始坐标，请用对应点复核':'坐标保持不变';
- return {xml:result,id:sourceRoads[0].attributes.id,optimized:true,affected:sourceRoads.map(r=>r.attributes.id),catalog,mapGroupId:importedGroup,report:[`合并 ${name}：新增 ${sourceRoads.length} 条道路，前后地图分别成组；${positioning}，文件之间不自动连接。`,...(!baseFrame.projection?['主地图未声明 geoReference，配准按本地米制坐标解释；不是地理投影校正。']:[]),...(baseFrame.projection!==incomingFrame.projection?['投影定义不同；本次为人工刚性配准，不是非线性重投影或大范围测绘精度保证。']:[])]};
+ const positioning=mode==='geographic'?`经纬度换算后转入首图坐标；抽样最大水平偏差 ${registration.maxResidual.toFixed(3)} m，高程按两图 offset.z 换算`:mode==='header'?'按相同投影的 header.offset 转入当前地图坐标':mode==='nearby'?'已放到当前地图旁，请用“定位配准”拾取对应点':mode==='original'?'按手动选择保留原始坐标，请用对应点复核':'坐标保持不变';
+ return {xml:result,id:sourceRoads[0].attributes.id,optimized:true,affected:sourceRoads.map(r=>r.attributes.id),catalog,mapGroupId:importedGroup,report:[`合并 ${name}：新增 ${sourceRoads.length} 条道路，前后地图分别成组；${positioning}，文件之间不自动连接。`,...(!baseFrame.projection?['主地图未声明 geoReference，配准按本地米制坐标解释；不是地理投影校正。']:[]),...(mode!=='geographic'&&baseFrame.projection!==incomingFrame.projection?['投影定义不同；本次为人工刚性配准，不是非线性重投影或大范围测绘精度保证。']:[])]};
 }
 
 export function indexMapGroups(roads){

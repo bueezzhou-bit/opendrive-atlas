@@ -2,7 +2,10 @@ import {resolveTrafficSign} from './traffic-signs.js';
 import {isCatalogTrafficLight} from './traffic-lights.js';
 /** Semantic labels only: country-specific numeric codes require an explicit catalog. */
 export function furnitureKind(o) {
+  if(o.type==='atlasGarageColumn')return 'garageColumn';
+  if(o.type==='atlasGarageBeam')return 'garageBeam';
   if(['light','sign'].includes(o.atlasTrafficKind))return o.atlasTrafficKind;
+  if(o.kind==='signal'&&(o.atlasCountdownDevice===true||/countdown[\s_-]*(?:timer|display)|倒计时/i.test(o.name??'')))return 'light';
   const label=[o.type,o.subtype,o.subType,o.name].filter(Boolean).join(' ').toLowerCase().replace(/[_-]/g,'');
   // Support labels take precedence over the device they carry.
   if(/(?:signal|trafficlight|sign|utility|electric|power)\s*pole|立杆|电线杆|信号灯杆/.test(label))return 'pole';

@@ -3,7 +3,7 @@ import {readFile,realpath,stat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 
-export const libraryIndexes=['index.json',...['road-rules','functional-standards','functional-expansion','functional-matrix','functional-capabilities','road-rule-standard-20261123','functional-unit-standards-20261123','functional-review-20261124','runtime-remediation-20261128'].map(name=>name+'/index.json')];
+export const libraryIndexes=['index.json',...['road-rules','functional-standards','functional-expansion','functional-matrix','functional-capabilities','road-rule-standard-20261123','functional-unit-standards-20261123','functional-review-20261124','runtime-remediation-20261128','parking-review-v1','motion-quality-v1'].map(name=>name+'/index.json')];
 export async function fileHash(file){
  const hash=createHash('sha256');
  for await(const bytes of createReadStream(file))hash.update(bytes);

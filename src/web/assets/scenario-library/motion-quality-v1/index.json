@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "motion-quality-v1-fm-004",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-004",
+      "title": "拥堵启停与恢复行驶（运动复核版）",
+      "file": "FM-004.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "高速公路通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-002",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-004",
+        "contextFamilies": [
+          "高速公路通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-002",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "拥堵启停与恢复行驶（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-004/scene.xosc",
+      "map": "motion-quality-v1/FM-004/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-004/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-004/preview.json",
+      "mapPreview": "motion-quality-v1/FM-004/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-004/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Lead",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "高速公路通行"
+        ],
+        "ego": [
+          "跟车行驶功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "stop-go"
+        ]
+      },
+      "tags": [
+        "高速公路通行",
+        "跟车行驶功能",
+        "stop-go",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-004"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    },
+    {
+      "id": "motion-quality-v1-fm-012",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-012",
+      "title": "拥堵启停与恢复行驶（运动复核版）",
+      "file": "FM-012.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "城市快速路通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-002",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-012",
+        "contextFamilies": [
+          "城市快速路通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-002",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "拥堵启停与恢复行驶（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-012/scene.xosc",
+      "map": "motion-quality-v1/FM-012/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-012/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-012/preview.json",
+      "mapPreview": "motion-quality-v1/FM-012/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-012/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Lead",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "城市快速路通行"
+        ],
+        "ego": [
+          "跟车行驶功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "stop-go"
+        ]
+      },
+      "tags": [
+        "城市快速路通行",
+        "跟车行驶功能",
+        "stop-go",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-012"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    },
+    {
+      "id": "motion-quality-v1-fm-018",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-018",
+      "title": "驾驶员触发后车接近时取消换道（运动复核版）",
+      "file": "FM-018.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "换道通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-003",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-018",
+        "contextFamilies": [
+          "换道通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-003",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "驾驶员触发后车接近时取消换道（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-018/scene.xosc",
+      "map": "motion-quality-v1/FM-018/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-018/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-018/preview.json",
+      "mapPreview": "motion-quality-v1/FM-018/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-018/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "FastRear",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "换道通行"
+        ],
+        "ego": [
+          "驾驶员触发的换道控制功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "lane-reject"
+        ]
+      },
+      "tags": [
+        "换道通行",
+        "驾驶员触发的换道控制功能",
+        "lane-reject",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-018"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    },
+    {
+      "id": "motion-quality-v1-fm-020",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-020",
+      "title": "驾驶员确认后车接近时取消换道（运动复核版）",
+      "file": "FM-020.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "换道通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-004",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-020",
+        "contextFamilies": [
+          "换道通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-004",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "驾驶员确认后车接近时取消换道（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-020/scene.xosc",
+      "map": "motion-quality-v1/FM-020/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-020/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-020/preview.json",
+      "mapPreview": "motion-quality-v1/FM-020/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-020/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "FastRear",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "换道通行"
+        ],
+        "ego": [
+          "驾驶员确认的换道控制功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "lane-reject"
+        ]
+      },
+      "tags": [
+        "换道通行",
+        "驾驶员确认的换道控制功能",
+        "lane-reject",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-020"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    },
+    {
+      "id": "motion-quality-v1-fm-022",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-022",
+      "title": "系统触发后车接近时取消换道（运动复核版）",
+      "file": "FM-022.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "换道通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-005",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-022",
+        "contextFamilies": [
+          "换道通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-005",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "系统触发后车接近时取消换道（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-022/scene.xosc",
+      "map": "motion-quality-v1/FM-022/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-022/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-022/preview.json",
+      "mapPreview": "motion-quality-v1/FM-022/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-022/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction",
+        "ParameterAction"
+      ],
+      "actors": [
+        {
+          "name": "FastRear",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "换道通行"
+        ],
+        "ego": [
+          "系统触发的换道控制功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "lane-reject"
+        ]
+      },
+      "tags": [
+        "换道通行",
+        "系统触发的换道控制功能",
+        "lane-reject",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-022"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    },
+    {
+      "id": "motion-quality-v1-fm-051",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-051",
+      "title": "隧道拥堵启停（运动复核版）",
+      "file": "FM-051.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "隧道通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-015",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-051",
+        "contextFamilies": [
+          "隧道通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-015",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "隧道拥堵启停（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-051/scene.xosc",
+      "map": "motion-quality-v1/FM-051/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-051/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-051/preview.json",
+      "mapPreview": "motion-quality-v1/FM-051/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-051/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Lead",
+          "type": "car"
+        },
+        {
+          "name": "QueueLead",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "隧道通行"
+        ],
+        "ego": [
+          "隧道通行功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "tunnel-queue"
+        ]
+      },
+      "tags": [
+        "隧道通行",
+        "隧道通行功能",
+        "tunnel-queue",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-051"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    },
+    {
+      "id": "motion-quality-v1-fm-060",
+      "coverageStatus": "partial-capability-coverage",
+      "standardCaseId": "FM-060",
+      "title": "环岛入口让行环内车辆（运动复核版）",
+      "file": "FM-060.xosc",
+      "version": "1.3",
+      "librarySection": "functional",
+      "group": "环岛通行",
+      "functional": {
+        "catalogVersion": "reference-20260524-20260526",
+        "primaryUnitId": "fu-20260524-017",
+        "associatedUnitIds": [],
+        "capability": "",
+        "levelConfigurations": {}
+      },
+      "functionalRelations": {
+        "id": "FM-060",
+        "contextFamilies": [
+          "环岛通行"
+        ],
+        "relations": [
+          {
+            "unitId": "fu-20260524-017",
+            "role": "primary",
+            "capabilityIds": [],
+            "evidence": "reference-executed"
+          }
+        ]
+      },
+      "description": "环岛入口让行环内车辆（运动复核版）。工程参考输入与预编排交互，不代表被测系统已通过。",
+      "source": "参考运动复核 v1",
+      "scenario": "motion-quality-v1/FM-060/scene.xosc",
+      "map": "motion-quality-v1/FM-060/map.xodr",
+      "catalogs": [
+        "motion-quality-v1/FM-060/FunctionalActors.xosc"
+      ],
+      "preview": "motion-quality-v1/FM-060/preview.json",
+      "mapPreview": "motion-quality-v1/FM-060/map-preview.json",
+      "referenceReplay": {
+        "file": "motion-quality-v1/FM-060/replay.bin"
+      },
+      "actions": [
+        "FollowTrajectoryAction",
+        "EnvironmentAction"
+      ],
+      "actors": [
+        {
+          "name": "Circulating",
+          "type": "car"
+        },
+        {
+          "name": "Ego",
+          "type": "car"
+        }
+      ],
+      "facets": {
+        "road": [
+          "环岛通行"
+        ],
+        "ego": [
+          "环岛通行功能"
+        ],
+        "other": [
+          "工程矩阵",
+          "round-yield"
+        ]
+      },
+      "tags": [
+        "环岛通行",
+        "环岛通行功能",
+        "round-yield",
+        "工程矩阵"
+      ],
+      "issues": [
+        "预编排参考轨迹及场景输入，不是被测自动驾驶系统的闭环决策结果。",
+        "本地状态与事件不验证真实DMS、接管、远程控制、V2X或支付接口。",
+        "一个参考组合不代表整个功能单元、参数域或标准全部通过要求已验收。",
+        "轨迹采用位置跟随；尚未按目标车辆最小转弯半径、转向及动力学约束验收。"
+      ],
+      "referenceSources": [
+        {
+          "name": "功能单元清单及其能力20260524.xlsx",
+          "scope": "建议能力为设计参考，不是最低要求；实际接口未接入"
+        },
+        {
+          "name": "标准场景集、隧道征求意见稿与本轮工程矩阵",
+          "scope": "参考方向与工程参数分开；不宣称逐条正式标准符合性通过"
+        }
+      ],
+      "importable": true,
+      "libraryStatus": "reference-validated",
+      "executionValidated": true,
+      "validationScope": "reference-motion-quality",
+      "qualityReview": {
+        "originalTemplateId": "functional-matrix-fm-060"
+      },
+      "validation": "保留原道路，以 esmini 复测交通参与者的连续运动及终止。"
+    }
+  ]
+}

@@ -46,9 +46,9 @@ main{grid-template-columns:220px minmax(0,1fr)!important}.left{padding:18px 14px
 
 .cross-section-group{min-width:0;margin:10px 0;padding:10px;border:1px solid #3a5064;border-radius:8px}.cross-section-group legend{padding:0 6px;color:#bcebe5;font-size:12px}.cross-section-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.road-design .cross-section-fields label{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0}.cross-section-fields input{width:100%;min-width:0;box-sizing:border-box}.design-row h4{margin:16px 0 4px;font-size:13px;color:#bcebe5}
 
-#globalSearch{width:min(145px,calc(100% - 165px));border-radius:7px}#globalSearch .global-search-head input{font-size:11px;padding:5px 8px;height:26px;box-sizing:border-box}#globalSearch .global-search-head input::placeholder{color:#c1d5df}#globalSearch .global-search-head button{width:23px;min-height:26px;height:26px;font-size:11px;padding:2px}#globalSearch .global-search-body{position:absolute;left:0;top:calc(100% + 5px);width:min(220px,calc(100vw - 80px));box-sizing:border-box;background:#173443ed;border:1px solid #91c4cd44;border-radius:8px;box-shadow:0 5px 20px #071b2940;font-size:11px;backdrop-filter:blur(12px)}#globalSearch #openInspector{width:100%;font-size:11px;margin:0 0 8px;padding:7px}#globalSearch select,#globalSearch #results button{font-size:11px}
+#globalSearch{width:min(145px,calc(100% - 165px));border-radius:7px}#globalSearch .global-search-head input{font-size:11px;padding:5px 8px;height:26px;box-sizing:border-box}#globalSearch .global-search-head input::placeholder{color:#c1d5df}#globalSearch .global-search-head button{width:23px;min-height:26px;height:26px;font-size:11px;padding:2px}#globalSearch :is(.global-search-body,#weatherPopover){position:absolute;left:0;top:calc(100% + 5px);width:min(220px,calc(100vw - 80px));box-sizing:border-box;background:#173443ed;border:1px solid #91c4cd44;border-radius:8px;box-shadow:0 5px 20px #071b2940;font-size:11px;backdrop-filter:blur(12px)}#globalSearch #openInspector{width:100%;font-size:11px;margin:0 0 8px;padding:7px}#globalSearch select,#globalSearch #results button{font-size:11px}
 
-#globalSearch .global-search-body{background:#173443b8;max-height:calc(100dvh - 150px);overflow:auto}#globalSearch #results{max-height:155px}#globalSearch #results button{min-height:0;height:auto;margin:1px 0;padding:5px 7px;font-size:10px;line-height:1.35;background:#17344340}#globalSearch #results .note{font-size:10px;margin:7px 0}#globalSearch .inline-inspector{position:static!important;inset:auto!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;margin:10px 0 0;background:transparent;border:0;border-top:1px solid #91c4cd44;border-radius:0;box-shadow:none;resize:none;overflow:visible}#globalSearch .inline-inspector .floating-title{padding:8px 0;background:transparent;cursor:default;font-size:12px}#globalSearch .inline-inspector .floating-body{padding:0;overflow:visible}#globalSearch .inline-inspector h2{font-size:12px;margin:8px 0}#globalSearch .inline-inspector #details{font-size:11px}#globalSearch .inline-inspector .floating-title button{padding:2px 6px;min-height:24px}
+#globalSearch :is(.global-search-body,#weatherPopover){background:#173443b8;max-height:calc(100dvh - 150px);overflow:auto}#globalSearch #results{max-height:155px}#globalSearch #results button{min-height:0;height:auto;margin:1px 0;padding:5px 7px;font-size:10px;line-height:1.35;background:#17344340}#globalSearch #results .note{font-size:10px;margin:7px 0}#globalSearch .inline-inspector{position:static!important;inset:auto!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;margin:10px 0 0;background:transparent;border:0;border-top:1px solid #91c4cd44;border-radius:0;box-shadow:none;resize:none;overflow:visible}#globalSearch .inline-inspector .floating-title{padding:8px 0;background:transparent;cursor:default;font-size:12px}#globalSearch .inline-inspector .floating-body{padding:0;overflow:visible}#globalSearch .inline-inspector h2{font-size:12px;margin:8px 0}#globalSearch .inline-inspector #details{font-size:11px}#globalSearch .inline-inspector .floating-title button{padding:2px 6px;min-height:24px}
 
 /* Compact panel typography; keep viewport icon sizes independent. */
 #sidebarToggle{top:50%;transform:translateY(-50%);display:grid;place-items:center;padding:0;line-height:1;text-align:center}
@@ -190,6 +190,7 @@ body .help-anchor> .help-trigger{align-self:center}
 
 
 #structureList{width:100%;height:170px;min-width:0;font-size:11px;padding:4px}#structureList option{padding:5px}#structureSearch{width:100%;min-width:0;margin:6px 0}#structureLibrary[hidden],#structureTemplates[hidden]{display:none}#structureTemplates .road-design{padding:0;border:0}
+#connectionPanel .map-impact-button{grid-column:1/-1}
 #templatePanel{right:60px;top:100px;width:360px;height:min(680px,calc(100dvh - 120px))}#templatePanel .template-body{flex:1}#structureList{height:115px}#templatePanel .editor-commit{flex-shrink:0}
 #structureThumbnailPopup{position:fixed;z-index:1200;width:min(360px,calc(100vw - 16px));padding:8px;background:#152b3b;border:1px solid #5c8692;border-radius:8px;box-shadow:0 12px 32px #0007;color:#e0edf5}
 #structureThumbnailPopup[hidden]{display:none}
@@ -601,3 +602,62 @@ body .help-anchor> .help-trigger{align-self:center}
 #routePlannerPanel #routeSeek{width:100%;margin:0;padding:0;min-width:0;cursor:pointer}
 #routePlannerPanel #routePlaybackTime{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #routePlannerPanel #routePlaybackRate{appearance:none;width:30px;min-width:0;height:26px;min-height:26px;padding:0;text-align:center;font-size:10px;cursor:pointer}
+#mapFileCard #mapGroupsPanel{margin:.65rem 0 0;padding:.55rem 0 0;border-top:1px solid #344c5d;border-bottom:0}
+#mapFileCard #mapGroupsPanel > summary{min-height:0;padding:0;font-size:12px}
+.map-structure-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0 12px}
+.map-structure-stats>div{background:#142738;border:1px solid #2e4456;border-radius:5px;padding:5px 3px;display:flex;align-items:center;justify-content:center;gap:4px}
+.map-structure-stats dt{color:#9bb6c8;font-size:10px}.map-structure-stats dd{margin:0;font-size:11px;font-variant-numeric:tabular-nums}
+#globalSearch #weatherPopover{padding:10px;color:#e6f5ff}
+#viewport #weatherPopover>header{height:auto;display:flex;justify-content:space-between;align-items:center;padding:0 0 6px;border:0;background:none}
+#viewport #weatherPopover .weather-controls{display:grid;gap:8px;margin-top:6px;padding:0;border:0}
+#viewport #weatherPopover .weather-controls>label{margin:0}
+#viewport #weatherPopover .selectlabel{display:grid;grid-template-columns:1fr 2fr;gap:10px;align-items:center}
+#viewport #weatherPopover :is(.weather-controls select,#weatherFollow){min-height:34px;padding:5px 8px}
+#viewport #weatherPopover #weatherFollow{margin:0}
+#viewport #weatherPopover .weather-controls p{margin:0}
+#viewport #weatherPopover .weather-controls input[type=checkbox]{min-height:0}
+#globalSearch #weatherPopover .weather-parameters label{display:grid;gap:4px;margin:8px 0}
+#globalSearch #weatherPopover .weather-parameters input[type=range]{min-height:22px}
+#viewport #weatherPopover #closeWeather{width:28px;min-width:28px;height:28px;min-height:28px;padding:0;font-size:17px}
+
+#connectionPanel .surface-mark-editor{padding:8px 0;border-top:1px solid #395468}
+#connectionPanel .surface-mark-editor>summary{cursor:pointer;color:#d3edf0;padding:6px 0}
+#connectionPanel .surface-mark-editor label{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.6fr);gap:8px}
+#connectionPanel .surface-mark-editor select,#connectionPanel .surface-mark-editor input{min-width:0;width:100%}
+#connectionPanel .surface-mark-editor>button{margin-top:8px}
+
+.georeference-calibration-overlay{width:100%;height:auto;display:block;border:1px solid #355064;border-radius:6px;margin:8px 0}
+.georeference-calibration-dialog label{display:grid;grid-template-columns:minmax(128px,24%) minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
+.georeference-calibration-dialog textarea{box-sizing:border-box;width:100%;min-width:0;padding:7px;color:#e3edf6;background:#192f40;border:1px solid #3d566a;border-radius:4px;font:12px/1.45 monospace;resize:vertical}
+@media(max-width:540px){.georeference-calibration-dialog label{grid-template-columns:1fr;gap:4px}}
+.georeference-refinement{margin:10px 0;padding:8px;border:1px solid #355064;border-radius:6px}
+.georeference-refinement summary{cursor:pointer}
+.georeference-pair-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.georeference-pair-fields fieldset,.georeference-pair-fields input,.georeference-pair-fields select{min-width:0}
+.georeference-pair-fields label{grid-template-columns:minmax(65px,32%) minmax(0,1fr)}
+@media(max-width:640px){.georeference-pair-fields{grid-template-columns:1fr}}
+.calibration-plot-frame{position:relative;min-width:0;margin:8px 0}
+.calibration-plot-frame canvas{margin:0;touch-action:none;cursor:grab}
+.calibration-plot-frame canvas.is-pickable{cursor:crosshair}
+.calibration-plot-frame canvas.is-panning{cursor:grabbing}
+.calibration-zoom,.calibration-legend{position:absolute;top:8px;display:flex;gap:4px;align-items:center}
+.calibration-zoom{left:8px}
+.calibration-zoom button{min-height:26px;padding:3px 7px;font-size:11px}
+.calibration-legend{right:8px;padding:4px 7px;border:1px solid #385368;border-radius:5px;background:#122534ed;color:#e4eff4;pointer-events:none;font-size:11px;gap:8px}
+.calibration-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.calibration-legend i{display:block;width:13px;height:3px;border-radius:2px}
+.calibration-point-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calibration-point-plots header{display:flex;align-items:center;justify-content:space-between;gap:5px;height:auto;min-height:28px;padding:0;background:none;border:0}
+.calibration-point-plots header h3{margin:0;font-size:13px}
+.calibration-point-plots header select{width:auto;max-width:58%;font-size:11px;padding:3px 4px}
+.calibration-point-pairs{max-height:126px;overflow:auto;padding-inline-start:18px;font-size:11px}
+.calibration-point-pairs li{padding:3px 0;overflow-wrap:anywhere}
+.calibration-point-pairs li button{padding:2px 5px;margin-inline-start:8px;font-size:11px}
+@media(max-width:640px){
+ .calibration-point-plots{gap:6px}
+ .calibration-point-plots header{display:grid;justify-content:stretch}
+ .calibration-point-plots header select{max-width:none;width:100%}
+ .calibration-legend{gap:4px;padding-inline:4px}
+ .calibration-zoom{left:5px;gap:2px}
+ .calibration-zoom button{padding-inline:4px}
+}

@@ -31,3 +31,16 @@ export function signalSummaryTimeline(run,head,pendingTiming=null){
  if(['green','off'].includes(head.source))return {kind:'fixed',label:'固定',source:false,phases:[{state:head.source,duration:Number(run?.duration)||0,period:1}]};
  return {kind:'manual',label:'未关联',source:false,phases:[]};
 }
+
+export function sourceMapSignalBindings(run,signals,choices={}){
+ const controlled=new Set(run?.signalProgram?.signals?.filter(signal=>signal.controlled).map(signal=>String(signal.id)));
+ const heads=Map.groupBy(signals,signal=>String(signal.id));
+ return [...controlled].flatMap(id=>{
+  const candidates=heads.get(id);
+  if(candidates?.length!==1)return [];
+  const [head]=candidates;
+  if(head.atlasCountdownDevice||head.atlasTrafficFace==='countdown')return [];
+  const key=JSON.stringify([head.roadId,id]);
+  return [{...head,id,key,source:choices[key]??'signal:'+id,automatic:'exact-id'}];
+ });
+}

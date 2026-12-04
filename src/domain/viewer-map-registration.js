@@ -18,6 +18,56 @@ export function headerRegistration(base,incoming){
  return {source:[0,0,0],target:[c*(ix-bx)+s*(iy-by),-s*(ix-bx)+c*(iy-by),iz-bz],angle:Math.atan2(Math.sin(ih-bh),Math.cos(ih-bh))};
 }
 
+export const projectionRegistrationTolerance=.02;
+
+export function projectionRegistration(base,incoming,root,proj4){
+ if(!base.projection||!incoming.projection||typeof proj4!=='function')throw Error('自动配准需要两张地图的有效 geoReference');
+ if(base.projection===incoming.projection)return {...headerRegistration(base,incoming),maxResidual:0,samples:0};
+ let from,to,wgs;
+ try{
+  from=new proj4.Proj(incoming.projection);to=new proj4.Proj(base.projection);wgs=new proj4.Proj('EPSG:4326');
+ }catch{throw Error('无法解析两张地图的 geoReference，请检查投影定义');}
+ for(const crs of [from,to]){
+  if(crs.projName==='longlat'||(crs.to_meter??1)!==1)throw Error('自动配准要求两张 XODR 使用米制投影坐标');
+ }
+ if([base.projection,incoming.projection].some(p=>/\+(geoidgrids|vunits|vto_meter)=|VERT(?:_CS|CRS)\[/i.test(p)))throw Error('地图带有独立垂直基准，需先核对高程转换');
+ const toGeographic=proj4(from,wgs),toBase=proj4(wgs,to);
+ const [bx,by,bz,bh]=base.offset,[ix,iy,iz,ih]=incoming.offset;
+ const bc=Math.cos(bh),bs=Math.sin(bh),ic=Math.cos(ih),is=Math.sin(ih);
+ function project([x,y,z]){
+  const geographic=toGeographic.forward([ix+ic*x-is*y,iy+is*x+ic*y]);
+  const [east,north]=toBase.forward(geographic),dx=east-bx,dy=north-by;
+  const result=[bc*dx+bs*dy,-bs*dx+bc*dy,z+iz-bz];
+  if(!finitePoint(result))throw Error('地理投影转换产生无效坐标');
+  return result;
+ }
+ const roads=children(root,'road'),source=mapReferenceBounds(root).center,target=project(source);
+ const east=project([source[0]+10,source[1],source[2]]),north=project([source[0],source[1]+10,source[2]]);
+ const angle=Math.atan2(east[1]-target[1]-(north[0]-target[0]),east[0]-target[0]+north[1]-target[1]);
+ const registration={source,target,angle},rigid=registrationTransform(registration);
+ let maxResidual=0,samples=0;
+ function inspect(point){
+  if(++samples>750000)throw Error('待配准路网超过自动复核范围，请分区或先在 GIS 工具统一投影');
+  const expected=project(point),actual=rigid(point);
+  maxResidual=Math.max(maxResidual,Math.hypot(actual[0]-expected[0],actual[1]-expected[1]));
+  if(maxResidual>projectionRegistrationTolerance)throw Error(`投影差异无法保持道路几何（复核偏差已达 ${maxResidual.toFixed(3)} m，限值 0.020 m）。请先统一投影或选择手动配准`);
+ }
+ for(const node of roads){
+  const road=parseViewerRoad(node);
+  const count=Math.max(1,Math.ceil(road.length/5));
+  for(let i=0;i<=count;i++)for(const t of [0,-12,12]){
+   const station=road.length*i/count,p=pointOnRoad(road,station,t);
+   inspect([p.x,p.y,profileValue(road.elevation,station)]);
+  }
+  const visit=node=>{
+   if(['positionInertial','cornerGlobal'].includes(node.name))inspect(['x','y','z'].map(k=>Number(node.attributes[k]??0)));
+   for(const child of node.children)visit(child);
+  };
+  visit(node);
+ }
+ return {...registration,maxResidual,samples};
+}
+
 /** Rigid XY fit with vertical translation: no scaling, tilt or road deformation. */
 export function registrationFromPairs(source,target){
  if(!Array.isArray(source)||!Array.isArray(target)||![1,2].includes(source.length)||target.length!==source.length||![...source,...target].every(finitePoint))throw Error('请提供一对或两对有效 XYZ 对应点（米）');

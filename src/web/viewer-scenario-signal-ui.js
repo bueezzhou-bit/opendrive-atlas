@@ -1,5 +1,17 @@
+import {boundSignalStates} from '/domain/scenario-signal-binding.js';
+import {setPreviewTrafficLights,countdownDisplay} from './viewer-traffic-light-state.js';
 import {normalizeSignalTiming,signalTimingStates} from '/domain/scenario-signal-timing.js';
 import {sourceSignalTimeline,signalTimelineSpans,signalSummaryTimeline} from './viewer-scenario-signal-timeline.js';
+
+function previewSignalClock(run,time){
+ const frames=run.frames??[];
+ let lo=0,hi=frames.length;
+ while(lo<hi){const middle=(lo+hi)>>1;if(frames[middle].time<=time)lo=middle+1;else hi=middle;}
+ const frame=lo?frames[lo-1]:null;
+ const states=boundSignalStates(run,frame,run.bindings??[],time);
+ setPreviewTrafficLights(states,run,time);
+ return new Map(states.map(head=>[head.key,head]));
+}
 
 const labels={red:'红灯',yellow:'黄灯',green:'绿灯',off:'全灭','red-flash':'红灯闪烁','yellow-flash':'黄灯闪烁','green-flash':'绿灯闪烁'};
 const option=(select,value,label)=>select.add(new Option(label,value));
@@ -9,7 +21,7 @@ const initial=()=>({delay:0,phases:[{state:'red',duration:10,period:1},{state:'g
 const seconds=value=>{const n=Number(value);return Number.isFinite(n)?Number(n.toFixed(2)).toString():'—';};
 const shortLabels={red:'红',yellow:'黄',green:'绿',off:'灭',unknown:'?'};
 
-export function setupScenarioSignalUI({host,commit,changed,onSelect=()=>{},onFocus=()=>{}}){
+export function setupScenarioSignalUI({host,commit,changed,onSelect=()=>{},onFocus=()=>{},mapSignals=()=>[],stopPlayback=()=>{}}){
  let run=null,busy=false,draft=null,bindings=null,timings=null,active=false,activeKey=null,lastKey=null,selectedPhase=0;
  const pending=()=>Boolean(draft);
  function select(head){
@@ -17,7 +29,9 @@ export function setupScenarioSignalUI({host,commit,changed,onSelect=()=>{},onFoc
   for(const card of host.querySelectorAll('[data-signal-key]'))card.classList.toggle('is-active',card.dataset.signalKey===next);
   onSelect(next?head:null);
  }
- function clearSelection(){select(null);}
+ let ownPreview=false;
+ function stopSignalPreview(){if(ownPreview){ownPreview=false;setPreviewTrafficLights();}}
+ function clearSelection(){select(null);stopSignalPreview();}
  // The parent section may collapse while the timing draft remains pending.
  const outer=host.closest('details');outer?.addEventListener('toggle',()=>{if(!outer.open)clearSelection();else restoreSelection();});
  function restoreSelection(){
@@ -25,9 +39,59 @@ export function setupScenarioSignalUI({host,commit,changed,onSelect=()=>{},onFoc
   const cards=[...host.querySelectorAll('details[open][data-signal-key]')],key=cards.find(card=>card.dataset.signalKey===(draft?.key??lastKey))?.dataset.signalKey??cards.at(-1)?.dataset.signalKey;
   const head=run?.bindings?.find(item=>item.key===key);if(head)select(head);
  }
+ function combinedTimeline(){
+  const heads=run.bindings??[];
+  if(!heads.length)return;
+  const signals=mapSignals(),groups=Map.groupBy(heads,head=>head.source.startsWith('signal:')?head.source:head.key);
+  const groupNames=new Map();
+  for(const [key,items] of groups)groupNames.set(key,key.startsWith('signal:')?`源灯组 ${key.slice(7)}`:`灯组 ${items[0].id}`);
+  const panel=element('details','scenario-signal-editor');
+  panel.append(element('summary',null,'灯组联合预演'));
+  panel.addEventListener('toggle',()=>{if(!panel.open)stopSignalPreview();});
+  const label=element('label',null,'预演时间（秒）'),scrubber=element('input');
+  scrubber.type='range';scrubber.min='0';scrubber.step='.01';scrubber.max=String(Math.max(1,Number(run.duration)||0,...Object.values(run.signalTimings??{}).map(v=>v.delay+v.phases.reduce((n,p)=>n+p.duration,0))));
+  scrubber.value='0';label.append(scrubber);panel.append(label);
+  const reset=button('结束预演'),result=element('p','note');result.setAttribute('role','status');
+  result.textContent='拖动时间轴可在同一时刻查看各灯组及倒计时。';
+  const rows=[];
+  for(const [key,members] of groups){
+   const section=element('details'),summary=element('summary',null,groupNames.get(key));
+   section.append(summary);section.open=groups.size<=4;
+   for(const head of members){
+    const lamp=signals.find(s=>s.roadId===head.roadId&&s.id===head.id),laneRanges=lamp?.validity??[];
+    const laneLabel=laneRanges.map(lane=>`${lane.fromLane} 至 ${lane.toLane}`).join('、')||'未声明车道范围';
+    const screens=signals.filter(s=>s.atlasCountdownDevice||s.atlasTrafficFace==='countdown'||s.atlasCountdownTarget).filter(s=>s.atlasCountdownTarget===head.key||s.roadId===head.roadId&&s.id===head.id);
+    const row=element('p','note');
+    const name=`${head.id} · 道路 ${head.roadId} · ${laneLabel}`;
+    row.textContent=name;section.append(row);rows.push({head,roadId:head.roadId,lanes:laneRanges,screens,row,name});
+   }
+   panel.append(section);
+  }
+  const unbound=signals.filter(s=>s.atlasCountdownDevice&&!s.atlasCountdownTarget&&heads.some(h=>h.roadId===s.roadId));
+  if(unbound.length)panel.append(element('p','note',`未绑定时序的独立倒计时屏：${unbound.map(s=>s.id).join('、')}`));
+  const duplicate=heads.filter((head,index)=>heads.findIndex(item=>item.key===head.key)!==index);
+  if(duplicate.length)panel.append(element('p','note',`灯头重复绑定，请核对：${duplicate.map(head=>head.id).join('、')}`));
+  function draw(){
+   const time=scrubber.valueAsNumber;
+   if(!ownPreview){stopPlayback();ownPreview=true;}
+   const states=previewSignalClock(run,time);
+   for(const {head,screens,row,name} of rows){
+    const state=states.get(head.key),colors=state?['red','yellow','green'].filter(color=>state[color]).map(color=>labels[color]):[];
+    row.textContent=name+' · '+(state?(colors.join(' / ')||'全灭或暂无源状态'):'使用地图手动灯光')+
+     screens.map(screen=>` · 倒计时 ${screen.id} ${countdownDisplay(screen).text}`).join('');
+   }
+   const overlaps=(a,b)=>a.some(x=>b.some(y=>Math.max(+x.fromLane,+y.fromLane)<=Math.min(+x.toLane,+y.toLane)));
+   const conflict=rows.some((a,i)=>rows.slice(i+1).some(b=>a.roadId===b.roadId&&overlaps(a.lanes,b.lanes)&&
+      ((states.get(a.head.key)?.green&&states.get(b.head.key)?.red)||(states.get(b.head.key)?.green&&states.get(a.head.key)?.red))));
+   result.textContent=`${seconds(time)} s${conflict?' · 同路同车道范围同时出现红绿灯，请核对转向与相位。':''}`;
+  }
+  scrubber.oninput=draw;reset.onclick=()=>{stopSignalPreview();result.textContent='已结束信号预演。';};
+  panel.append(reset,result);host.append(panel);
+ }
  function render(){
-  const openKeys=new Set([...host.querySelectorAll('details[open][data-signal-key]')].map(el=>el.dataset.signalKey));host.replaceChildren();if(!run)return;
+  stopSignalPreview();const openKeys=new Set([...host.querySelectorAll('details[open][data-signal-key]')].map(el=>el.dataset.signalKey));host.replaceChildren();if(!run)return;
   const note=element('p','note');note.dataset.help='';note.textContent='逐灯关联源 XOSC 灯态；自动关联只接受相同 signal ID，其他灯需手动确认。展开的当前信号在地图中标记。周期横条从左到右按时长比例排列；灰色为全灭，条纹为闪烁。点击色块编辑，箭头调整顺序。延迟前全灭；闪烁周期一半亮、一半灭。源记录仅展示已执行灯态；未指定闪烁周期时按 1 秒显示。停止恢复地图灯光；导出将闪烁展开为定时亮灭动作，外部引擎状态字符串兼容性需核对。';host.append(note);
+  combinedTimeline();
   const list=element('div','scenario-signal-list');host.append(list);
   for(const head of run.bindings??[]){
    const details=element('details','scenario-signal-editor'),title=element('summary'),body=element('div','scenario-signal-editor-body');
@@ -92,7 +156,7 @@ export function setupScenarioSignalUI({host,commit,changed,onSelect=()=>{},onFoc
   apply.onclick=()=>{const saved=draft;try{const value=normalizeSignalTiming(draft.value);draft=null;commit({key:head.key,source:'timing',timing:value});render();changed();}catch(error){draft=saved;status.textContent=error.message;}};
   cancel.onclick=()=>{draft=null;render();changed();};actions.append(apply,cancel);root.append(actions,status);parent.append(root);
  }
- return {pending,setActive(value){const before=active;active=Boolean(value);if(!active)clearSelection();else if(!before)restoreSelection();},clear(){run=null;draft=null;bindings=timings=null;lastKey=null;clearSelection();host.replaceChildren();},refresh(next,disabled=false){
+ return {pending,stopSignalPreview,setActive(value){const before=active;active=Boolean(value);if(!active)clearSelection();else if(!before)restoreSelection();},clear(){run=null;draft=null;bindings=timings=null;lastKey=null;clearSelection();host.replaceChildren();},refresh(next,disabled=false){
   const busyChanged=busy!==disabled;run=next;busy=disabled;if(!run){draft=null;bindings=timings=null;lastKey=null;clearSelection();host.replaceChildren();return;}
   if(bindings!==run.bindings||timings!==run.signalTimings||busyChanged){bindings=run.bindings;timings=run.signalTimings;render();}
  },inspect:()=>({pending:pending(),bindings:run?.bindings??[],timings:run?.signalTimings??{},activeKey,selectedPhase,draft:draft?structuredClone(draft):null})};

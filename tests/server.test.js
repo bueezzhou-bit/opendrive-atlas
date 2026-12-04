@@ -9,6 +9,11 @@ test('standalone server serves app, workers, vendor and health without OpenX, an
   assert.equal((await(await fetch(base+'/api/health')).json()).status,'ok');
   const html=await(await fetch(base)).text();assert.match(html,/atlas-brand" href="\/"/);assert.ok(!html.includes('class="atlas-edition"'));assert.ok(!html.includes('返回 OpenX'));
   for(const url of ['/viewer-worker.js','/domain/osm-import.js','/vendor/proj4.js','/vendor/three.module.js','/assets/lod/tree_small_02/tree_small_02_1k-far.glb'])assert.equal((await fetch(base+url,{method:'HEAD'})).status,200,url);
+  const index=base+'/assets/scenario-library/index.json',cached=await fetch(index,{method:'HEAD'});
+  const etag=cached.headers.get('etag');
+  assert(etag);
+  assert.equal((await fetch(index,{headers:{'If-None-Match':etag}})).status,304);
+  assert.equal((await fetch(index,{method:'HEAD',headers:{'If-None-Match':'"different"'}})).status,200);
   assert.equal((await fetch(base+'/templates/source-c225716.svg')).headers.get('content-type'),'image/svg+xml');
   assert.equal((await fetch(base+'/domain/..%2Fserver.js')).status,403);
   const body=JSON.stringify({});

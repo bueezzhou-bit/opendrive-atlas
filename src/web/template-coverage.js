@@ -30,7 +30,18 @@ export function mountCoverageMatrix(api) {
   const $ = id => document.getElementById(id);
   const el = (name,text) => {const item=document.createElement(name);item.textContent=text??'';return item;};
   const panel=$('coverageMatrix'), body=$('coverageBody'), dialog=$('coverageCases');
-  let groups=[], reviewFor=()=>null;
+  const showQuality=api.showQuality,selected=new Set(),reviewButton=$('coverageReviewSelected');
+  const pageSize=60,pagination=document.createElement('nav'),pageLabel=el('span');
+  pagination.className='coverage-pagination';
+  pagination.setAttribute('aria-label','覆盖矩阵分页');
+  const previous=el('button','上一页'),next=el('button','下一页');
+  previous.type=next.type='button';
+  pagination.append(previous,pageLabel,next);panel.append(pagination);
+  let groups=[], reviewFor=()=>null,page=0;
+  previous.onclick=()=>{page--;render();};
+  next.onclick=()=>{page++;render();};
+  const syncReviewButton=()=>{reviewButton.disabled=!selected.size;reviewButton.textContent=`复核所选模板（${selected.size}）`;};
+  reviewButton.onclick=()=>showQuality(groups.filter(group=>selected.has(group.template.id)));
   function showCases(group, kind, page=0) {
     const cases=group[kind], list=dialog.querySelector('section');
     dialog.querySelector('h2').textContent=`${group.template.title} · ${labels[kind]} ${cases.length} 例`;
@@ -64,9 +75,16 @@ export function mountCoverageMatrix(api) {
   function render() {
     if(!panel.open)return;
     const fragment=document.createDocumentFragment(),query=$('coverageSearch').value.trim().toLowerCase();
-    for(const group of groups){
+    const missingOnly=$('coverageMissing').checked;
+    const filtered=groups.filter(group=>[group.template.title,group.template.id].join(' ').toLowerCase().includes(query)&&
+      (!missingOnly||group.targets?.some((goal,index)=>goal>group[kinds[index]].length)));
+    const pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+    page=Math.max(0,Math.min(page,pages-1));
+    previous.disabled=page===0;next.disabled=page+1===pages;
+    pageLabel.textContent=`第 ${page+1} / ${pages} 页 · ${filtered.length} 个模板`;
+    pagination.hidden=pages===1;
+    for(const group of filtered.slice(page*pageSize,(page+1)*pageSize)){
       const t=group.template,gap=group.targets?.map((goal,i)=>Math.max(0,goal-group[kinds[i]].length));
-      if(![t.title,t.id].join(' ').toLowerCase().includes(query)||($('coverageMissing').checked&&!gap?.some(Boolean)))continue;
       const tr=el('tr');const name=el('td',t.title);if(t.standardCaseDefinitions)name.append(el('small',' · 标准定义用例 '+t.standardCaseDefinitions+' 例'));tr.append(name);
       for(const [i,kind] of [...kinds,'excluded'].entries()){
         const count=group[kind].length,cell=el('td');const button=el('button',kind==='excluded'?count:gap?`${count} / ${group.targets[i]}（缺 ${gap[i]}）`:`${count} / 未设分类目标`);
@@ -74,10 +92,19 @@ export function mountCoverageMatrix(api) {
       }
       const action=el('td');if(gap?.some(Boolean)){
         const link=el('a','配置补生成任务');link.href='/automatic-generalization.html?'+new URLSearchParams({template:t.id,coverageGap:gap.join(',')});action.append(link);
-      } else action.textContent=gap?'已达标':'—';tr.append(action);fragment.append(tr);
+      } else action.textContent=gap?'已达标':'—';tr.append(action);
+      const quality=el('td'),select=el('input'),review=el('button','质量复核');
+      select.type='checkbox';select.checked=selected.has(t.id);select.setAttribute('aria-label','选择复核 '+t.title);
+      select.onchange=()=>{if(select.checked)selected.add(t.id);else selected.delete(t.id);syncReviewButton();};
+      review.type='button';review.onclick=()=>showQuality([group]);
+      quality.append(select,review);tr.append(quality);fragment.append(tr);
     }
     body.replaceChildren(fragment);
   }
-  panel.ontoggle=render;$('coverageSearch').oninput=render;$('coverageMissing').onchange=render;
-  return {update(templates,rows,lookup){reviewFor=lookup;if(dialog.open)dialog.close();groups=coverageGroups(templates,rows,lookup);render();}};
+  function filter(){page=0;render();}
+  panel.ontoggle=render;$('coverageSearch').oninput=filter;$('coverageMissing').onchange=filter;
+  return {update(templates,rows,lookup){reviewFor=lookup;if(dialog.open)dialog.close();groups=coverageGroups(templates,rows,lookup);
+    const ids=new Set(templates.map(template=>template.id));
+    for(const id of selected)if(!ids.has(id))selected.delete(id);
+    syncReviewButton();render();}};
 }

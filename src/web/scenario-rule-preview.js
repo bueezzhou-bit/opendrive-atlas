@@ -1,3 +1,4 @@
+import {scenarioFrameIndex} from '../domain/scenario-adapt.js';
 import {replayEnvironmentInputs,replayMotionRole} from '../domain/scenario-replay-inputs.js';
 const stateNames={RuleState_officerGesture:'交警指挥',RuleState_vehicleFault:'车辆故障',RuleState_policeReport:'本地报警',RuleState_door:'车门输入',RuleState_hornCommand:'鸣笛命令',RuleState_waterInspection:'水情查验',RuleState_ODD:'ODD 判定',RuleState_pedestrianPermission:'行人通行许可',RuleState_trafficMeasure:'通行措施',RuleState_trafficControl:'交通管制',RuleState_accidentDetected:'事故事件',RuleState_emergency:'紧急情况',RuleState_peakRestriction:'高峰禁行',RuleState_leadIntent:'前车意图',RuleState_leadRole:'前车身份',RuleState_leadEmergencyMission:'前车紧急任务',RuleState_priorityRole:'优先车辆任务',RuleState_workInProgress:'施工作业',RuleState_reverseClearance:'倒车空间确认',RuleState_restrictedRoadAhead:'前方道路属性'};
 const values={stop:'停止',go:'通行',none:'无',active:'激活',inactive:'未激活','sent-local':'已记录（本地）',open:'开启',closed:'关闭',off:'关闭',on:'开启',unchecked:'待查验','confirmed-example-safe':'示例查验完成',within:'范围内','outside-example':'示例越界',police:'警车','left-turn':'左转','emergency-mission':'紧急任务','confirmed-local':'本地确认',expressway:'高快速路'};
@@ -27,7 +28,7 @@ export function drawRuleConditions(ctx,data,project,time,unit,height){
    }else{ctx.strokeStyle=item.kind==='rail'?'#d7dee4':item.color??'#ffffff';ctx.lineWidth=(item.kind==='rail'?1.8:2)*unit;ctx.stroke();}
   }
  }
- const frame=data.run?.frames.findLast(f=>f.time<=time)??data.preview?.initialFrame;
+ const frame=(data.run?.frames.length?data.run.frames[scenarioFrameIndex(data.run.frames,time)]:null)??data.preview?.initialFrame;
  const labels=[];
  if(replayMotionRole(data.run)==='unbraked-risk-counterfactual')labels.push('运动展示：不减速风险基准，原始参考轨迹另存');
  if(environment){labels.push('环境输入：'+(environment.night===undefined?'未声明昼夜':environment.night?'夜间':'白天')+(environment.visibility<10000?' · 能见度 '+environment.visibility+' m':'')+(environment.friction!==undefined&&environment.friction!==1?' · 摩擦×'+environment.friction:''));}

@@ -8,6 +8,8 @@ import {gunzipSync} from 'node:zlib';
 import {buildScenarioPackage,scenarioZip} from '../domain/scenario-package.js';
 import {resolveScenarioDependencies} from '../domain/scenario-dependencies.js';
 import {createSceneTags} from '../domain/scenario-labels.js';
+import {archiveQualityInput,reviewQualityInput} from './scenario-quality-api.js';
+import {qualityVersions} from '../domain/scenario-quality-review.js';
 import {streamStoredZip} from './atlas-project-zip.js';
 
 const idPattern=/^[a-f0-9-]{36}$/;
@@ -32,12 +34,14 @@ export function deliveryDiff(cases,baseline=[]){
 
 export function createDeliveryService(store){
  const root=path.join(store.root,'deliveries');let closing=false,running=null;
+ const evidenceCache=new Map();
  const directory=id=>{if(!idPattern.test(id??''))throw Error('交付版本标识无效');return path.join(root,id);};
  const status=id=>json(path.join(directory(id),'status.json'));
  async function list(){await mkdir(root,{recursive:true});const jobs=[];for(const id of (await readdir(root)).filter(name=>idPattern.test(name))){const job=await status(id).catch(()=>null);if(job)jobs.push(job);}return jobs.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));}
  async function plan(input){
   if(!Array.isArray(input.templateIds)||!input.templateIds.length||input.templateIds.length>2000||input.templateIds.some(id=>typeof id!=='string'||!id||id.length>512))throw Error('请选择有效的模板范围');
-  const ids=new Set(input.templateIds),baseId=input.baselineId||null;
+  if(input.blockFailed!==undefined&&typeof input.blockFailed!=='boolean')throw Error('交付验收策略无效');
+  const blockFailed=input.blockFailed===true,ids=new Set(input.templateIds),baseId=input.baselineId||null;
   if(baseId&&(await status(baseId)).state!=='completed')throw Error('基线交付尚未完成');
   const baseline=baseId?(await json(path.join(directory(baseId),'manifest.json'))).items.filter(item=>ids.has(item.templateId)):[];
   const overview=store.database.overview({includeAssets:true}),records=overview.records??[];
@@ -53,13 +57,27 @@ export function createDeliveryService(store){
    const asset=store.database.getRecord('assets',r.id);if(asset?.version!==r.version)throw Error('归档正在更新，请重新预览');
    const {contextId}=asset.value;
    if(!contextId)continue;
-   if(!contexts.has(contextId))contexts.set(contextId,store.database.getRecord('contexts',contextId)?.version);
-   const contextVersion=contexts.get(contextId);if(!contextVersion)continue;
-   cases.push({id:r.id,version:r.version,archiveVersion:r.value.archiveVersion??null,contextId,contextVersion,templateId:r.value.templateId,templateTitle:r.value.templateTitle??r.value.templateId,title:r.value.label,kind:r.value.kind,replaces:superseded.get(r.id)??[]});
+   if(!contexts.has(contextId))contexts.set(contextId,store.database.getRecord('contexts',contextId));
+   const context=contexts.get(contextId),contextVersion=context?.version;if(!contextVersion||context.deleted)continue;
+   const evidenceKey=JSON.stringify([r.id,r.version,contextId,contextVersion,qualityVersions]);
+   let evidence=evidenceCache.get(evidenceKey);
+   if(!evidence){
+    try{
+     const [decodedAsset,decodedContext]=await Promise.all([store.decode(asset.value),store.decode(context.value)]);
+     evidence=await reviewQualityInput(await archiveQualityInput({...decodedAsset,id:r.id},decodedContext));
+     evidenceCache.set(evidenceKey,evidence);
+     if(evidenceCache.size>24000)evidenceCache.delete(evidenceCache.keys().next().value);
+    }catch{
+     evidence={id:r.id,status:'insufficient',rules:qualityVersions,checks:[{code:'review-input',status:'insufficient',message:'复核输入缺失、超出读取预算或无法解码。'}]};
+    }
+   }
+   cases.push({id:r.id,version:r.version,archiveVersion:r.value.archiveVersion??null,contextId,contextVersion,templateId:r.value.templateId,templateTitle:r.value.templateTitle??r.value.templateId,title:r.value.label,kind:r.value.kind,replaces:superseded.get(r.id)??[],evidence});
   }
   const delta=deliveryDiff(cases,baseline),counts={added:0,replaced:0,retained:0,removed:delta.removed.length};
   for(const item of delta.items)counts[item.change]++;
-  const selection={templateIds:[...ids].sort(),baselineId:baseId,...delta,counts,excluded:assets.length-cases.length};
+  const acceptance={passed:0,failed:0,insufficient:0};
+  for(const item of delta.items)acceptance[item.evidence.status]++;
+  const selection={blockFailed,acceptance,templateIds:[...ids].sort(),baselineId:baseId,...delta,counts,excluded:assets.length-cases.length};
   return {...selection,token:digest(JSON.stringify(selection))};
  }
  async function registerBaseline(input){
@@ -76,6 +94,7 @@ export function createDeliveryService(store){
  }
  async function create(input){
   const selection=await plan(input);if(selection.token!==input.token)throw Object.assign(Error('场景范围已有更新，请重新预览'),{statusCode:409});
+  if(selection.blockFailed&&selection.acceptance.failed)throw Object.assign(Error('验收存在失败项，当前策略禁止交付'),{statusCode:409});
   if(!selection.items.length)throw Error('选择范围没有可交付场景');
   const id=randomUUID(),dir=directory(id);await mkdir(path.join(dir,'inputs'),{recursive:true});
   const savedContexts=new Set();
@@ -104,21 +123,21 @@ export function createDeliveryService(store){
     if(closing){job.state='interrupted';await save();return;}
     const file=path.join(dir,i+'.zip'),checkpoint=path.join(dir,i+'.json');
     let details=await json(checkpoint).catch(()=>null);
-    if(!details||details.version!==item.version||details.contextVersion!==item.contextVersion||await fileDigest(file).catch(()=>null)!==details.packageSha256){
+    if(!details||details.version!==item.version||details.contextVersion!==item.contextVersion||details.evidenceSha256!==evidenceDigest(item)||await fileDigest(file).catch(()=>null)!==details.packageSha256){
      details=await buildCase(store,dir,i,item,file);
      await atomic(checkpoint,details);
     }
     items.push({...item,...details});job.completed=items.length;await save();
    }
    if(closing){job.state='interrupted';await save();return;}
-   const manifest={format:'atlas-delivery-v1',id:job.id,createdAt:job.createdAt,baselineId:selection.baselineId,scope:selection.templateIds,counts:selection.counts,excluded:selection.excluded,removed:selection.removed,items};
+   const manifest={format:'atlas-delivery-v1',id:job.id,createdAt:job.createdAt,baselineId:selection.baselineId,scope:selection.templateIds,counts:selection.counts,excluded:selection.excluded,removed:selection.removed,...(selection.acceptance?{acceptance:selection.acceptance,blockFailed:selection.blockFailed}:{}),items};
    await atomic(path.join(dir,'manifest.json'),manifest);
    const output=createWriteStream(path.join(dir,'delivery.zip.partial'));
    const completed=finished(output);completed.catch(()=>{});
    try{
     const interruptible=async function*(stream){for await(const chunk of stream){if(closing)throw Error('交付任务已中断');yield chunk;}};
     const csv=engineerList(items);
-    await streamStoredZip([{name:'manifest.json',stream:()=>interruptible(createReadStream(path.join(dir,'manifest.json')))},{name:'engineer-list.csv',stream:()=>Readable.from([Buffer.from(csv)])},...items.map((item,i)=>({name:item.packagePath,stream:()=>interruptible(createReadStream(path.join(dir,i+'.zip')))}))],output);
+    await streamStoredZip([{name:'manifest.json',stream:()=>interruptible(createReadStream(path.join(dir,'manifest.json')))},{name:'engineer-list.csv',stream:()=>Readable.from([Buffer.from(csv)])},...(selection.acceptance?[{name:'acceptance-evidence.json',stream:()=>Readable.from([Buffer.from(JSON.stringify(items.map(item=>({id:item.id,packagePath:item.packagePath,sha256:item.evidenceSha256,...item.evidence}))))])}]:[]),...items.map((item,i)=>({name:item.packagePath,stream:()=>interruptible(createReadStream(path.join(dir,i+'.zip')))}))],output);
     await completed;
    }catch(error){output.destroy();await completed.catch(()=>{});throw error;}
    await rename(path.join(dir,'delivery.zip.partial'),path.join(dir,'delivery.zip'));
@@ -130,6 +149,9 @@ export function createDeliveryService(store){
  return {list,plan,create,resume,status,registerBaseline,download:id=>path.join(directory(id),'delivery.zip'),async close(){closing=true;await running;}};
 }
 
+const evidenceText=item=>item.evidence?JSON.stringify(item.evidence):null;
+const evidenceDigest=item=>item.evidence?digest(evidenceText(item)):undefined;
+
 async function buildCase(store,dir,i,item,file){
  const asset=await store.decode(await json(path.join(dir,'inputs',i+'.json'))),context=await store.decode(await json(path.join(dir,'inputs',item.contextKey+'.json')));
  const source=asset.entry, map=context.targetMap??context.sourceMap;
@@ -138,7 +160,10 @@ async function buildCase(store,dir,i,item,file){
  let run=null;
  if(asset.packet?.blob instanceof Blob){
   const bytes=Buffer.from(await asset.packet.blob.arrayBuffer());
-  if(bytes[0]===0x1f&&bytes[1]===0x8b)run=JSON.parse(gunzipSync(bytes,{maxOutputLength:128*1024*1024}));
+  if(bytes[0]===0x1f&&bytes[1]===0x8b){
+   try{run=JSON.parse(gunzipSync(bytes,{maxOutputLength:128*1024*1024}));}
+   catch(error){if(!item.evidence)throw error;}
+  }
  }
  const sceneTags=await createSceneTags({id:item.id,templateId:item.templateId,title:item.title,kind:item.kind,sourceStamp:item.archiveVersion,xml:source.xml,mapXml:await map.text(),run,functional:asset.functional??source.functional,parameters:source.parameters,classificationContext:source.classificationContext});
  const files=await buildScenarioPackage({xml:source.adaptedXml,name:item.title,sourceMap:map,originalSourceMap:context.sourceMap,catalogs,originalParameters:source.parameters,sceneTags,tagContext:{id:item.id,templateId:item.templateId,title:item.title,kind:item.kind,functional:asset.functional??source.functional,sourceXml:source.xml,assessmentEntry:source},returnFiles:true});
@@ -151,14 +176,16 @@ async function buildCase(store,dir,i,item,file){
   const deps=await resolveScenarioDependencies(byName.get(name),'scenario.xosc',entries);
   if(!deps.map||deps.missing.length)throw Error(`${item.id} ${name} 依赖无效：${[deps.mapWarning,...deps.missing].join('、')}`);
  }
+ if(item.evidence)files.push({path:'scenario-acceptance.json',content:evidenceText(item)});
  const zip=await scenarioZip(files),partial=file+'.partial';await pipeline(Readable.fromWeb(zip.stream()),createWriteStream(partial));await rename(partial,file);
  const traits=assessment.evaluation.traits;
- return {version:item.version,contextVersion:item.contextVersion,packageSha256:await fileDigest(file),tagSha256:digest(byName.get('scenario-tags.json')),assessmentSha256:digest(byName.get('scenario-assessment.json')),keyTags:tags.key_tags_zh,representativeness:traits.representativeness.score,danger:traits.danger.score,edge:traits.edge.score,recommendation:assessment.allocation.recommendation};
+ return {version:item.version,contextVersion:item.contextVersion,evidenceSha256:evidenceDigest(item),packageSha256:await fileDigest(file),tagSha256:digest(byName.get('scenario-tags.json')),assessmentSha256:digest(byName.get('scenario-assessment.json')),keyTags:tags.key_tags_zh,representativeness:traits.representativeness.score,danger:traits.danger.score,edge:traits.edge.score,recommendation:assessment.allocation.recommendation};
 }
 
 function engineerList(items){
  const cell=value=>{let s=String(value??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
- const rows=[['模板','场景名称','归档 ID','类别','版本变更','关键标签','代表性','危险性','边缘性','测试建议','场景包','标签 SHA256','评估 SHA256']];
- for(const item of items)rows.push([item.templateTitle,item.title,item.id,item.kind,item.change,item.keyTags.join('；'),item.representativeness,item.danger,item.edge,item.recommendation,item.packagePath,item.tagSha256,item.assessmentSha256]);
+ const withEvidence=items.some(item=>item.evidence);
+ const rows=[['模板','场景名称','归档 ID','类别','版本变更','关键标签','代表性','危险性','边缘性','测试建议','场景包','标签 SHA256','评估 SHA256',...(withEvidence?['场景验收','验收规则版本','验收指纹','验收证据 SHA256']:[])]];
+ for(const item of items)rows.push([item.templateTitle,item.title,item.id,item.kind,item.change,item.keyTags.join('；'),item.representativeness,item.danger,item.edge,item.recommendation,item.packagePath,item.tagSha256,item.assessmentSha256,...(withEvidence?[({passed:'通过',failed:'失败',insufficient:'证据不足'})[item.evidence?.status],item.evidence?.rules.join('；'),item.evidence?.fingerprint,item.evidenceSha256]:[])]);
  return '\ufeff'+rows.map(row=>row.map(cell).join(',')).join('\r\n');
 }

@@ -1,9 +1,9 @@
 import {indexMapGroups} from '/domain/viewer-map-merge.js';
 
 export function setupMapGroups({select,move,exportGroup}){
- const section=document.createElement('details');section.id='mapGroupsPanel';section.className='sidebar-section';section.open=true;section.hidden=true;
+ const section=document.createElement('details');section.id='mapGroupsPanel';section.className='sidebar-section';section.open=false;section.hidden=true;
  section.innerHTML='<summary>地图分组 <span id="mapGroupCount" class="sidebar-count"></span></summary><div class="sidebar-body"><label>当前分组<select id="mapGroupPicker" aria-label="地图分组"></select></label><div class="map-group-actions"><button id="selectMapGroup" type="button">选择分组</button><button id="moveMapGroup" type="button">整体移动</button><button id="registerMapGroup" type="button">定位配准</button><button id="exportMapGroup" type="button">单独导出 XODR</button></div><p class="note" id="mapGroupStatus" role="status">点击道路仍可单独编辑；整体移动需预览并更新地图。</p></div>';
- document.getElementById('draftHistoryPanel').before(section);const picker=section.querySelector('select'),note=section.querySelector('[role=status]');let groups=new Map(),signature='';
+ document.getElementById('mapFileCard').append(section);const picker=section.querySelector('select'),note=section.querySelector('[role=status]');let groups=new Map(),signature='';
  function chosen(){const group=groups.get(picker.value);if(group)select(group);return group;}
  section.querySelector('#selectMapGroup').onclick=()=>{const group=chosen();if(group)note.textContent=`已选择“${group.name}”的 ${group.roads.length} 条道路；点击单条道路可退出分组选择。`;};
  section.querySelector('#moveMapGroup').onclick=()=>{const group=chosen();if(group){move();note.textContent=`整体移动“${group.name}”；完成调整后预览，再更新地图。`;}};

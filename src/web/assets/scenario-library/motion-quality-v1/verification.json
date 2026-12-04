@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "entries": [
+    {
+      "id": "motion-quality-v1-fm-004",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "1e5272702ed7f186d6d08e3dba9819f5b0b23010ea6c764e27a8a36945f27864",
+        "scene.xosc": "d90f98de424305223e1ed24a41c1f3d05f6157d5c2584f7639bdb63cf3400af4",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "d151cd5b72a0a7a1b573f15df4e241f28b137a8ed5a50b335b19ae940c9da767",
+        "map-preview.json": "aa670f3b7ed1971ec6b8398e6d6b9df0146c14d169fe4c5cf1a744840dfb9ec9",
+        "replay.bin": "49129e5499c1ca71f2f92a2445a48a9f89cc8dc648d70610dc46ad3f90731869",
+        "execution-plan.json": "0a9c00b60d49543dec6b24351184d5fbb7d555c17e2aa2f6f50c7c949574406f"
+      }
+    },
+    {
+      "id": "motion-quality-v1-fm-012",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "81f48b352ec08e57c0f0580d3a5bf48f9dd50cbe6a93784fbb3ba0dc653675d6",
+        "scene.xosc": "d90f98de424305223e1ed24a41c1f3d05f6157d5c2584f7639bdb63cf3400af4",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "89fcf354f9b82bf6576535b878e42a585b1c88b5b92623bcc9147ec74b8d939c",
+        "map-preview.json": "aa670f3b7ed1971ec6b8398e6d6b9df0146c14d169fe4c5cf1a744840dfb9ec9",
+        "replay.bin": "7c9f4a0d1f63ba21b677ee4619c75b6d9099b4a1829912abdb9c304f06e74723",
+        "execution-plan.json": "113484358acff07d5c90fb1cd076710116f16bfc23f42a3e6cb06719f3298bce"
+      }
+    },
+    {
+      "id": "motion-quality-v1-fm-018",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+        "scene.xosc": "962f6837401ce1ab67ef13a14f9bd7da98c0c6629c745550bcb7a4f8d9685e3f",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "b74106a10ccdeb9573197e6a4a0207280cbe9530f8d2ca96312be5e69561f146",
+        "map-preview.json": "c8585b074c401ca5c2e682aafa2a7eb8b9d47ab24877fd4f1c54889b4f568a91",
+        "replay.bin": "7eb06b5da01ea897fe242268be779bc82213fbaf0e8306907ea1888dfcd1aaee",
+        "execution-plan.json": "09c670f7a35459c18c1ad7bc5f5eb915e4514719eab534b5c6acd93fb35b501f"
+      }
+    },
+    {
+      "id": "motion-quality-v1-fm-020",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+        "scene.xosc": "4deaa971bce6bfb7b0dac1b57529476d572582b2365a07b1788788ae8f2752d6",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "16cff7eee64f11a887cac25c580b8fb2e3cbce18241d79e8f840ece2868553d9",
+        "map-preview.json": "c8585b074c401ca5c2e682aafa2a7eb8b9d47ab24877fd4f1c54889b4f568a91",
+        "replay.bin": "97b2b3078f25fa219491369032b67165aac78e7ab82cad22bec2ba071e67528e",
+        "execution-plan.json": "bee13cbe58e22598dc4482ab8a7230cf2cb203d46f81dd33c960748c44a2586b"
+      }
+    },
+    {
+      "id": "motion-quality-v1-fm-022",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "1e42bdd66d985929a5696f1a8641ed5e1e22d992a8240575c5e39e99ba218c3f",
+        "scene.xosc": "7008ffd19a9aa6ed5a5596e7a143d2edd3d29d9e35cb8d37bcc7f3bf93d0b18a",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "cbb2178d0484c3a7c4d115d6ecf76554da1bdc09bf02dafaa4c309b4da4ff987",
+        "map-preview.json": "c8585b074c401ca5c2e682aafa2a7eb8b9d47ab24877fd4f1c54889b4f568a91",
+        "replay.bin": "1587304d69316dbdaf5dad3d55f5a4d17a7d8d77fb6537ad4bca064a942d3b41",
+        "execution-plan.json": "1e63faf32b89dbc6b5675685f9e9bf6f1638d5f5de56370245f20bd33b8d4511"
+      }
+    },
+    {
+      "id": "motion-quality-v1-fm-051",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "2abaf54131eacb6834b7e88c2e7515a568970925f83e9e88e94a33c00062cd9b",
+        "scene.xosc": "71fe50705170bf4e18c2d7a787047ad5136de67b1db86f14b13e2d2394924d09",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "dbaa92d9cb8611063a2a64e8eacdc54bfc566f20b6269a6da445eb18412bbe8a",
+        "map-preview.json": "c8585b074c401ca5c2e682aafa2a7eb8b9d47ab24877fd4f1c54889b4f568a91",
+        "replay.bin": "95c02d670cceb258697efaf0691bacb165e39b0197395a9fc13d0f73a86156a7",
+        "execution-plan.json": "16cc2742a31be04c1a1765ffd95ee024f5b242597bcc83d5c4540b64058fb3d8"
+      }
+    },
+    {
+      "id": "motion-quality-v1-fm-060",
+      "frames": 801,
+      "checks": [
+        {
+          "code": "road-map",
+          "status": "passed",
+          "message": "场景与匹配地图可读取。"
+        },
+        {
+          "code": "catalog-links",
+          "status": "passed",
+          "message": "Catalog 引用可解析。"
+        },
+        {
+          "code": "replay",
+          "status": "passed",
+          "message": "已保留完整回放，时间戳和可见参与者位姿有效。"
+        },
+        {
+          "code": "vehicle-motion",
+          "status": "passed",
+          "message": "未发现现有规则定义的明显侧滑或异常加速度。"
+        }
+      ],
+      "sha256": {
+        "map.xodr": "070fd918eafe81a84f6dfc3fab81a4e166d9e7bb847f3e4353b86bc79f442ed6",
+        "scene.xosc": "e131b8aa044705077a07fa69333fa108c64a66128d917dd82119c8c98d2fce6c",
+        "FunctionalActors.xosc": "b7ae6103ab97da385e36c37c42939cb258071081d7438e484e2712b073f5485b",
+        "preview.json": "27a56e99b60a1e81abbd30bcea5be86743220499cf374b21f38f925ea639eb2d",
+        "map-preview.json": "68166ca76d17422b20d3d1248a2faa8bd7e0fc4d94534a352b9afc424b4a749c",
+        "replay.bin": "fbf9f7a8085e04997ff8262ef69d60fc7c9c2e3ba77f326739203dd5265d6227",
+        "execution-plan.json": "270625044346a1a1c0780ca7ed2b8d90a98b4a16cd596992f82d0676601e8760"
+      }
+    }
+  ]
+}

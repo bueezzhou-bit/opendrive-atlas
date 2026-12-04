@@ -31,3 +31,15 @@ export function signalReplayTimes(run,bindings){
  }
  return [...times].sort((a,b)=>a-b);
 }
+export function signalPhaseRemaining(timing,time){
+ const elapsed=time-timing.delay;
+ if(!Number.isFinite(elapsed)||elapsed<0)return null;
+ const cycle=timing.phases.reduce((sum,phase)=>sum+phase.duration,0);
+ if(!(cycle>0))return null;
+ let local=elapsed%cycle;
+ for(const phase of timing.phases){
+  if(local<phase.duration-1e-8)return phase.state==='off'?null:phase.duration-local;
+  local-=phase.duration;
+ }
+ return timing.phases[0].state==='off'?null:timing.phases[0].duration;
+}
