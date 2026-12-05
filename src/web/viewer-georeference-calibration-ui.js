@@ -1,5 +1,6 @@
 import {mountCalibrationPointPicker} from './viewer-georeference-point-picker.js';
-import {calibrationBounds,calibrationColors,createCalibrationPlot,mountCalibrationZoom,drawCalibrationMarker} from './viewer-calibration-plot.js';
+import {calibrationBounds,calibrationColors,calibrationDashes,createCalibrationPlot,mountCalibrationZoom,drawCalibrationMarker} from './viewer-calibration-plot.js';
+import {drawCalibrationMap} from './viewer-calibration-map-render.js';
 import {mountGeoreferenceRefinement} from './viewer-georeference-refinement-ui.js';
 const meters=value=>Number(value).toFixed(2)+' m';
 const percent=value=>(value*100).toFixed(1)+'%';
@@ -16,20 +17,26 @@ export function mountGeoreferenceCalibration({after,current}){
  <div class="project-actions"><button type="button" class="primary" data-run>匹配并预览</button></div>
  <p role="status" data-status></p>
  <section data-result hidden>
- <div data-point-picker></div>
+ <div class="calibration-view-controls">
+ <label>叠图模式<select data-view><option value="pick">选点配对</option><option value="after" selected>校准后</option><option value="before">校准前</option><option value="both">校准前后</option></select></label>
+ <label>显示模式<select data-display><option value="network">完整路网</option><option value="reference">道路中心线</option><option value="centers">车道中心线</option></select></label>
+ <button type="button" data-focus hidden>定位配准区域</button>
+ <div data-point-picker hidden></div></div>
+ <div class="calibration-plot-frame" data-result-plot><div class="calibration-legend" data-legend aria-label="叠图图例"></div>
+ <canvas class="georeference-calibration-overlay" data-canvas width="1050" height="420" aria-label="GT 与待校准 OpenDRIVE 地图俯视叠图"></canvas></div>
+ <div data-point-details hidden></div>
  <div data-refinement></div>
  <p data-metrics></p>
  <div data-pair-errors></div>
  <label>校准后的 geoReference<textarea rows="3" readonly data-projection></textarea></label>
  <div class="project-actions"><button type="button" class="primary" data-download>下载校准后 XODR</button></div>
- <label>对比范围<select data-view><option value="after">校准后</option><option value="before">校准前</option><option value="both">同时显示</option></select></label>
- <div class="calibration-plot-frame" data-result-plot><div class="calibration-legend" data-legend aria-label="叠图图例"></div>
- <canvas class="georeference-calibration-overlay" data-canvas width="850" height="340" aria-label="GT 与待校准地图车道中心采样点叠图"></canvas></div>
  </section>`;
  document.body.append(dialog);after.after(button);
  const $=key=>dialog.querySelector(`[data-${key}]`),canvas=$('canvas');
- let task=null,initial=null,result=null,output=null,initialResult=null;
+ let task=null,initial=null,result=null,output=null,plan=null,initialResult=null;
  const active=()=>Boolean(task);
+ const picking=()=>$('view').value==='pick';
+ const layerStyle=key=>picking()&&key==='after'?'before':key;
  const selected=()=>({reference:$('reference').files[0]??initial,edited:$('edited').files[0]});
  function reset(){
   task?.terminate();task=null;result=null;output=null;initialResult=null;refinement.reset();pointPicker.reset();$('result').hidden=true;
@@ -41,15 +48,15 @@ export function mountGeoreferenceCalibration({after,current}){
  $('close').onclick=()=>dialog.close();
  dialog.addEventListener('close',reset);
  for(const control of ['reference','edited','radius'])$(control).onchange=reset;
- const plot=createCalibrationPlot(canvas,{draw({ctx,pixel}){
+ const plot=createCalibrationPlot(canvas,{pick:(point,radius)=>{if(picking())pointPicker.pick(point,radius);},draw(frame){
   if(!result)return;
-  for(const key of visibleLayers()){
-   ctx.fillStyle=calibrationColors[key];ctx.globalAlpha=key==='reference'?.8:.7;
-   for(const point of result.overlay[key]){
-    const [x,y]=pixel(point);ctx.fillRect(x,y,2,2);
-   }
-  }
-  ctx.globalAlpha=1;
+  const map=picking()?initialResult.plan:plan;
+  drawCalibrationMap(frame,visibleLayers().map(key=>{
+   const style=layerStyle(key);
+   return {roads:map[key],color:calibrationColors[style],dash:calibrationDashes[style],dashOffset:style==='before'&&$('view').value==='both'?-9:0};
+  }),$('display').value);
+  if(picking()){pointPicker.draw(frame);return;}
+  const {ctx,pixel}=frame;
   for(const key of visibleLayers())result.anchors?.[key]?.forEach((point,index)=>{
    drawCalibrationMarker(ctx,pixel(point),index,calibrationColors[key]);
   });
@@ -57,21 +64,25 @@ export function mountGeoreferenceCalibration({after,current}){
  mountCalibrationZoom($('result-plot'),plot);
  function visibleLayers(){
   const view=$('view').value;
-  return ['reference',...(view==='both'?['before','after']:[view])];
+  return ['reference',...(view==='both'?['before','after']:[view==='pick'?'after':view])];
  }
  function draw(){
   if(!result)return;
   const local=Boolean(result.pairs||result.pointPairs),labels={reference:'GT',before:local?'精配准前':'校准前',after:local?'精配准后':'校准后'};
+  $('point-picker').hidden=$('point-details').hidden=!picking();
+  canvas.classList.toggle('is-pickable',picking());
+  if(picking())pointPicker.load();
   $('legend').replaceChildren(...visibleLayers().map(key=>{
    const label=document.createElement('span'),swatch=document.createElement('i');
-   swatch.style.backgroundColor=calibrationColors[key];swatch.setAttribute('aria-hidden','true');
-   label.append(swatch,labels[key]);return label;
+   const style=layerStyle(key);
+   swatch.style.color=calibrationColors[style];swatch.dataset.line=style;swatch.setAttribute('aria-hidden','true');
+   label.append(swatch,picking()&&key==='after'?'待校准图（初配准）':labels[key]);return label;
   }));
   plot.redraw();
  }
  const errors=stats=>`RMSE ${meters(stats.rmse)}，P95 ${meters(stats.p95)}，1 m 内 ${percent(stats.within1m)}`;
- function render({result:review,file},local=false){
-  result=review;output=file;
+ function render({result:review,file,plan:geometry},local=false,{keepView=false}={}){
+  result=review;output=file;plan=geometry;
   $('projection').value=review.georeference;$('pair-errors').replaceChildren();
   const compare=(before,after)=>`${percent(before.within10m)} → ${percent(after.within10m)}（10 m 内）`;
   $('metrics').textContent=local?`局部 · ${review.after.samples} 个同批采样点。原始 ${errors(review.before)}；初配准 ${errors(review.coarse)}；精配准 ${errors(review.after)}。第二轮修正 东 ${meters(review.x)}、北 ${meters(review.y)}。`:
@@ -87,17 +98,24 @@ export function mountGeoreferenceCalibration({after,current}){
    $('pair-errors').append(row);
   }
   $('status').textContent=local?(review.reliable?'已完成局部复投影，请核对局部叠图后下载。':'局部结果未达到改善条件，请调整对应范围。'):
-   review.reliable?'复投影已完成。可手选重叠路段继续精配准，或下载初配准副本。':'全图改善证据不足。可手选实际重叠路段继续精配准。';
+   review.reliable?'复投影已完成。可在叠图上选点或指定重叠路段继续精配准。':'全图改善证据不足。可在叠图上选点或指定重叠路段继续精配准。';
   $('view').querySelector('[value=before]').textContent=local?'精配准前（初配准）':'校准前';
   $('view').querySelector('[value=after]').textContent=local?'精配准后':'校准后';
-  $('download').disabled=!review.reliable;$('result').hidden=false;plot.fit(calibrationBounds(Object.values(review.overlay)));draw();
-  if(local)$('metrics').scrollIntoView({block:'nearest'});
+  $('download').disabled=!review.reliable;$('focus').hidden=!local;$('result').hidden=false;
+  if(!keepView){
+   const extents=Object.values(plan).flatMap(roads=>roads.filter(road=>Number.isFinite(road.bounds[0])).map(({bounds:[x0,y0,x1,y1]})=>[[x0,y0],[x1,y1]]));
+   $('view').value='after';plot.fit(calibrationBounds(extents));
+   $('result-plot').scrollIntoView({block:'start'});
+  }
+  draw();
  }
  const options={files:selected,coarse:()=>initialResult?.result,show:data=>render(data,true),
-  restore:()=>{if((result?.pairs||result?.pointPairs)&&initialResult)render(initialResult);}};
+  restore:()=>{if((result?.pairs||result?.pointPairs)&&initialResult)render(initialResult,false,{keepView:picking()});}};
  const refinement=mountGeoreferenceRefinement($('refinement'),options);
- const pointPicker=mountCalibrationPointPicker($('point-picker'),options);
+ const pointPicker=mountCalibrationPointPicker($('point-picker'),$('point-details'),{...options,redraw:plot.redraw});
  $('view').onchange=draw;
+ $('display').onchange=plot.redraw;
+ $('focus').onclick=()=>{if(result)plot.focus(calibrationBounds(Object.values(result.overlay)));};
  $('run').onclick=()=>{
   if(active())return;
   const {reference,edited}=selected(),radius=$('radius').valueAsNumber;
@@ -108,11 +126,11 @@ export function mountGeoreferenceCalibration({after,current}){
   refinement.reset();pointPicker.reset();initialResult=null;
   const worker=new Worker('/viewer-georeference-calibration-worker.js',{type:'module'});task=worker;
   $('result').hidden=true;$('run').disabled=true;$('status').textContent='正在提取车道中心线、求配准平移并复投影…';
-  function done({result:review,file,error}){
+  function done({result:review,file,plan,error}){
    if(worker!==task)return;
    task=null;worker.terminate();$('run').disabled=false;
    if(error){$('status').textContent='校准失败：'+error;return;}
-   initialResult={result:review,file};render(initialResult);
+   initialResult={result:review,file,plan};render(initialResult);
   }
   worker.onmessage=({data})=>done(data);
   worker.onerror=()=>done({error:'地图校准工作线程异常'});

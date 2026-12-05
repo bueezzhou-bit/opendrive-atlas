@@ -2,6 +2,21 @@ const hasMissingRouteStation=risk=>Array.isArray(risk?.baseline?.diagnostics)&&r
 import {evaluateGeneralizationAdmission} from './scenario-generalization-admission.js';
 import {projectGeneralizationResults} from './scenario-generalization-snapshot.js';
 import {referenceBaselineAdmission} from './scenario-reference-classification.js';
+import {automationLevel} from './driving-automation.js';
+export function normalizeArchiveRecoveryFilter(filter={}){
+ if(!filter||typeof filter!=='object'||Array.isArray(filter))throw Error('归档补算筛选无效');
+ const {kind='',query='',level='',unitId=''}=filter;
+ if(!['','nominal','danger','edge'].includes(kind)||typeof query!=='string'||query.length>512||typeof unitId!=='string'||unitId.length>512||(level!==''&&level!=='unspecified'&&!automationLevel(level)))throw Error('归档补算筛选无效');
+ return {kind,query:query.trim(),level,unitId};
+}
+export function archiveMatchesFilter(row,{kind='',query='',level='',unitId=''}={}){
+ const functional=row.functional??row.entry?.functional,recordLevel=automationLevel(functional?.automationLevel);
+ if(kind&&row.kind!==kind)return false;
+ if(level&&(level==='unspecified'?Boolean(recordLevel):recordLevel!==level))return false;
+ if(unitId&&(unitId==='unassigned'?functional?.primaryUnitId:!(functional?.primaryUnitId===unitId||functional?.associatedUnitIds?.includes(unitId))))return false;
+ const term=query.trim().toLowerCase();
+ return !term||[row.label,row.analysisRow?.batchId].join(' ').toLowerCase().includes(term);
+}
 export const DEFAULT_ARCHIVE_RISK=Object.freeze({deceleration:8,reactionTime:0,comparisonDeceleration:3,comparisonModel:'dual-braking-v1',baselineModel:'unbraked-route-v1'});
 export function archiveNeedsWork(record){
  if(record.kind==='quarantined'||record.entry?.motionReview?.passed===false)return false;

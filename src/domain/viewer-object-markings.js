@@ -14,7 +14,7 @@ export function readObjectMarkings(node){
     color:child(node,'material')?.attributes.roadMarkColor,
     markings:readMarks(node),
     outlines:[...children(node,'outline'),...children(child(node,'outlines'),'outline')].map(outline=>({
-      ...outline.attributes,local:attrs(outline,'cornerLocal'),road:attrs(outline,'cornerRoad'),markings:readMarks(outline)
+      ...outline.attributes,local:attrs(outline,'cornerLocal'),road:attrs(outline,'cornerRoad'),global:attrs(outline,'cornerGlobal'),markings:readMarks(outline)
     }))
   };
 }

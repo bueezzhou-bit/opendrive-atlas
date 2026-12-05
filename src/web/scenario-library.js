@@ -128,7 +128,19 @@ window.addEventListener('message',event=>{if(event.origin!==location.origin||eve
 for(const id of ['search','tagSearch','status'])$(id).addEventListener(id==='status'?'change':'input',()=>{page=1;render();});
 function redrawCards(){for(const canvas of $('cards').querySelectorAll('canvas')){const rect=canvas.getBoundingClientRect();if(rect.bottom>0&&rect.top<innerHeight)draw(canvas,entries.find(e=>e.id===canvas.dataset.id));}}
 $('size').onchange=()=>{document.body.dataset.size=$('size').value;requestAnimationFrame(redrawCards);};let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(redrawCards,120);});document.body.dataset.size=$('size').value;
-$('previous').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};$('import').onclick=sendImport;$('detailImport').onclick=sendImport;$('detailDelete').onclick=()=>{if(detailEntry)manager.deleteTemplate(detailEntry);};$('close').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{stopDetail();redrawCards();});$('back').onclick=()=>{if(window.opener&&!window.opener.closed)window.opener.focus();else location.href='/';};
+$('previous').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};$('import').onclick=sendImport;$('detailImport').onclick=sendImport;$('detailDelete').onclick=()=>{if(detailEntry)manager.deleteTemplate(detailEntry);};$('close').onclick=()=>$('details').close();$('details').addEventListener('close',()=>{stopDetail();redrawCards();});
+$('back').onclick=()=>{
+ let editor;
+ try{
+  const opener=window.opener;
+  if(opener&&!opener.closed&&opener.location.origin===location.origin&&['/','/viewer.html'].includes(opener.location.pathname))editor=opener;
+ }catch{/* The opening tab may have navigated to another origin. */}
+ if(!editor){location.assign('/');return;}
+ editor.focus();
+ // Browsers can ignore focus requests. Closing the library reveals the existing editor.
+ window.close();
+ setTimeout(()=>{if(!window.closed)location.assign('/');},150);
+};
 $('addCategory').onclick=()=>{$('categoryForm').hidden=!$('categoryForm').hidden;if(!$('categoryForm').hidden)$('categoryName').focus();};$('categoryForm').onsubmit=async event=>{event.preventDefault();try{const name=await addLibraryCategory($('categoryName').value,allEntries);group=name;$('categoryForm').hidden=true;$('categoryName').value='';await reload();}catch(error){$('message').textContent=error.message;}};
 function updateCountLabel(){
  $('count').textContent=`${filteredCount} 个筛选结果 / 共 ${entries.length} 个模板${countsError?' · 数量暂不可用':countsPending?' · 历史归档后台同步中':''}`;

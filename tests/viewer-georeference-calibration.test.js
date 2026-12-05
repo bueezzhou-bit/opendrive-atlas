@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import proj4 from '../vendor/proj4.cjs';
 import {calibrationPointNetworks,refineMapFromPoints} from '../src/domain/viewer-georeference-point-fit.js';
+import {calibrationMapPlan} from '../src/domain/viewer-calibration-map.js';
 import {nearestCalibrationPoint} from '../src/web/viewer-calibration-plot.js';
 import {refineMapGeoreference} from '../src/domain/viewer-georeference-refinement.js';
 import {calibrateMapGeoreference} from '../src/domain/viewer-georeference-calibration.js';
@@ -12,6 +13,28 @@ const base='+proj=tmerc +lon_0=121 +lat_0=31 +k_0=1 +x_0=0 +y_0=0 +datum=WGS84 +
 const road=(id,x,y,h,length)=>`<road id="${id}" length="${length}" junction="-1"><planView><geometry s="0" x="${x}" y="${y}" hdg="${h}" length="${length}"><line/></geometry></planView><lanes><laneSection s="0"><center><lane id="0" type="none"/></center><right><lane id="-1" type="driving"><width sOffset="0" a="3.5" b="0" c="0" d="0"/></lane></right></laneSection></lanes></road>`;
 const network=road('1',0,0,0,160)+road('2',125,-33,Math.PI/2,110)+road('3',22,47,.73,90);
 const map=(projection,body=network)=>`<OpenDRIVE><header><geoReference><![CDATA[${projection}]]></geoReference><offset x="12" y="-7" z="5" hdg="0.01"/></header>${body}</OpenDRIVE>`;
+
+test('full comparison projects road surfaces, markings, object outlines and signals, including unmatched roads',()=>{
+ const shifted=base.replace('lon_0=121','lon_0=121.000035');
+ const detail=road('detail',0,0,0,160).replace('</lane></right>','<roadMark sOffset="0" type="broken" color="white" width="0.15"/></lane><lane id="-2" type="shoulder"><width sOffset="0" a="2" b="0" c="0" d="0"/></lane></right>')
+  .replace('</road>','<objects><object id="1" type="building" s="20" t="6"><outline><cornerLocal u="0" v="0"/><cornerLocal u="4" v="0"/><cornerLocal u="0" v="3"/></outline></object></objects><signals><signal id="1" s="50" t="8"/></signals></road>');
+ const curve=road('curve',500,100,0,80).replace('<line/>','<arc curvature="0.02"/>');
+ const plan=calibrationMapPlan(map(base,detail+curve),map(shifted,detail),{proj4,after:base});
+ assert.deepEqual(Object.values(plan).map(layer=>layer.length),[2,1,1]);
+ const [matched,curved]=plan.reference;
+ assert(matched.positions.length&&matched.white.length&&matched.edges.length&&matched.laneBoundaries.length);
+ assert.equal(matched.reference.length,1);
+ const lineSize=(matched.reference[0].length-1)*4;
+ assert.equal(matched.centers.length,lineSize*2);
+ const [x,y]=matched.reference[0][0];
+ assert(Math.abs(Math.hypot(matched.centers[0]-x,matched.centers[1]-y)-1.75)<1e-6);
+ assert(Math.abs(Math.hypot(matched.centers[lineSize]-x,matched.centers[lineSize+1]-y)-4.5)<1e-6);
+ assert.equal(matched.footprints[0].points.length,3);
+ assert.equal(matched.signals.length,1);
+ assert(curved.bounds[3]-curved.bounds[1]>45);
+ assert(plan.after[0].positions.every((value,i)=>Math.abs(value-matched.positions[i])<1e-5));
+ assert(Math.abs(plan.before[0].positions[0]-plan.after[0].positions[0])>3);
+});
 
 test('lane matching derives a corrected projection and preserves native road bytes and offset',async()=>{
  const edited=map(base.replace('lon_0=121','lon_0=121.0011').replace('lat_0=31','lat_0=30.99915'));

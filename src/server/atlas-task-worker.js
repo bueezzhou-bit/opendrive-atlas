@@ -25,14 +25,14 @@ import {retainScenarioReplayInputs} from '../domain/scenario-replay-inputs.js';
 import {prepareGeneralizationRunPacket,createGeneralizationRunCache} from '../domain/scenario-run-cache.js';
 import {recoveredScenarioAsset} from '../domain/scenario-archive-recovery.js';
 import {inspectScenario} from '../domain/scenario-import.js';
-import {archiveNeedsWork,archiveBatchKey,archiveRisk,resolveArchiveRisk} from '../domain/scenario-archive-recovery.js';
+import {archiveMatchesFilter,archiveNeedsWork,archiveBatchKey,archiveRisk,resolveArchiveRisk} from '../domain/scenario-archive-recovery.js';
 const store=createProjectStore(workerData.directory);
 try{const {action,data}=workerData;let result;
  if(action==='plan-recovery'){
   const version=await store.getVersion(data.projectId,data.versionId),library=await store.decode(version.state.library),models=new Map(),ambiguous=new Set(),items=[];
   for(const row of library.assets??[]){const key=archiveBatchKey(row),model=archiveRisk(row.entry);if(model){const stamp=JSON.stringify(Object.fromEntries(Object.entries(model).sort(([a],[b])=>a.localeCompare(b))));if(models.has(key)&&models.get(key).stamp!==stamp)ambiguous.add(key);else models.set(key,{stamp,model});}}
   const contexts=new Map((library.contexts??[]).map(c=>[c.id,c])),contextRefs=new Map();
-  for(const row of library.assets??[]){if(row.templateId!==data.templateId||data.filter?.kind&&row.kind!==data.filter.kind||data.filter?.query&&![row.label,row.analysisRow?.batchId].join(' ').toLowerCase().includes(data.filter.query.toLowerCase())||!archiveNeedsWork(row))continue;
+  for(const row of library.assets??[]){if(row.templateId!==data.templateId||row.deletedAt||!archiveMatchesFilter(row,data.filter)||!archiveNeedsWork(row))continue;
    const context=contexts.get(row.contextId);if(!context)throw Error('项目归档上下文缺失');const legacy=!context.executionSettings,base={...context,executionSettings:context.executionSettings??data.fallback.executionSettings},selected=resolveArchiveRisk(row.entry,ambiguous.has(archiveBatchKey(row))?null:models.get(archiveBatchKey(row))?.model,data.fallback.risk);
    if(!contextRefs.has(row.contextId))contextRefs.set(row.contextId,await store.artifact(base));items.push({id:row.id,label:row.label,kind:row.kind,asset:await store.artifact(row),context:contextRefs.get(row.contextId),riskOptions:selected.risk,configuration:{riskOrigin:selected.origin,executionOrigin:legacy?'fallback':'record',riskOptions:selected.risk,executionSettings:base.executionSettings},reuse:Boolean(row.entry.status==='adapted'&&row.entry.adaptationStatus!=='stale'&&!row.entry.sourceStale&&row.packet&&row.entry.adaptedXml)});
   }result={items};

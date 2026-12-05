@@ -118,7 +118,7 @@ main{grid-template-columns:220px minmax(0,1fr)!important}.left{padding:18px 14px
 /* Map controls share a compact 32px height; panels dock without covering the map. */
 main{box-sizing:border-box}.viewbar{left:187px;right:auto;top:18px;width:auto}.viewbar>div{gap:6px}.viewbar button,.tool-dock button{width:32px!important;height:32px!important;min-height:32px!important;padding:4px!important}.viewbar svg,.tool-dock svg{width:18px;height:18px}.tool-dock{top:18px!important;gap:6px}
 #globalSearch{width:145px;height:32px;box-sizing:border-box}#globalSearch .global-search-head{height:30px}#globalSearch .global-search-head input,#globalSearch .global-search-head button{height:30px;min-height:30px}
-#connectionPanel.road-editor,#roadToolsPanel,#gisPanel{width:430px;box-sizing:border-box}.floating-title strong{margin-right:auto}.floating-title .panel-dock-toggle{margin-left:auto!important;margin-right:6px!important}.panel-dock-toggle[aria-pressed=true]{color:#63dfcb;border-color:#63dfcb}
+#connectionPanel.road-editor,#roadToolsPanel,#gisPanel{width:430px;box-sizing:border-box}.floating-title strong{margin-right:auto}.floating-title:has(>.panel-dock-toggle){column-gap:6px}.floating-title>.panel-dock-toggle{flex:none}.floating-title>.panel-dock-toggle+[data-close-panel]{margin-inline-start:0}.panel-dock-toggle[aria-pressed=true]{color:#63dfcb;border-color:#63dfcb}
 .floating-panel.panel-docked,#connectionPanel.panel-docked{border-radius:0;border-right:0;box-shadow:-5px 0 16px #0003;max-width:calc(100vw - 32px)}.panel-docked>.panel-resize{display:none}
 #connectionPanel.road-editor,#roadToolsPanel,#gisPanel{width:360px}
 .panel-dock-tabs{position:fixed;height:34px;display:flex;gap:3px;padding:3px 5px;box-sizing:border-box;background:#122c3b;border-bottom:1px solid #3a5064}.panel-dock-tabs[hidden],.dock-width-handle[hidden]{display:none}.panel-dock-tabs button{flex:1;min-width:0;padding:3px;font-size:11px;min-height:26px;white-space:nowrap}.panel-dock-tabs button[aria-pressed=true]{border-color:#63dfcb;color:#80efdb;background:#244b50}.dock-inactive{visibility:hidden;pointer-events:none}.dock-width-handle{position:fixed;width:7px;cursor:ew-resize;touch-action:none}.dock-width-handle:hover,.dock-width-handle:focus-visible{background:#63dfcb88;outline:0}
@@ -626,7 +626,9 @@ body .help-anchor> .help-trigger{align-self:center}
 #connectionPanel .surface-mark-editor select,#connectionPanel .surface-mark-editor input{min-width:0;width:100%}
 #connectionPanel .surface-mark-editor>button{margin-top:8px}
 
-.georeference-calibration-overlay{width:100%;height:auto;display:block;border:1px solid #355064;border-radius:6px;margin:8px 0}
+.project-dialog.georeference-calibration-dialog{box-sizing:border-box;width:calc(100vw - 24px);max-width:none;height:calc(100dvh - 24px);max-height:none;padding:0 18px 18px}
+.georeference-calibration-dialog>.atlas-close-heading{position:sticky;top:0;z-index:3;background:#142b38;padding:12px 0;border-bottom:1px solid #355064}
+.georeference-calibration-overlay{box-sizing:border-box;width:100%;height:clamp(240px,58dvh,840px);display:block;border:1px solid #355064;border-radius:6px}
 .georeference-calibration-dialog label{display:grid;grid-template-columns:minmax(128px,24%) minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
 .georeference-calibration-dialog textarea{box-sizing:border-box;width:100%;min-width:0;padding:7px;color:#e3edf6;background:#192f40;border:1px solid #3d566a;border-radius:4px;font:12px/1.45 monospace;resize:vertical}
 @media(max-width:540px){.georeference-calibration-dialog label{grid-template-columns:1fr;gap:4px}}
@@ -636,7 +638,7 @@ body .help-anchor> .help-trigger{align-self:center}
 .georeference-pair-fields fieldset,.georeference-pair-fields input,.georeference-pair-fields select{min-width:0}
 .georeference-pair-fields label{grid-template-columns:minmax(65px,32%) minmax(0,1fr)}
 @media(max-width:640px){.georeference-pair-fields{grid-template-columns:1fr}}
-.calibration-plot-frame{position:relative;min-width:0;margin:8px 0}
+.calibration-plot-frame{position:relative;min-width:0;margin:8px 0;scroll-margin-top:115px}
 .calibration-plot-frame canvas{margin:0;touch-action:none;cursor:grab}
 .calibration-plot-frame canvas.is-pickable{cursor:crosshair}
 .calibration-plot-frame canvas.is-panning{cursor:grabbing}
@@ -645,18 +647,20 @@ body .help-anchor> .help-trigger{align-self:center}
 .calibration-zoom button{min-height:26px;padding:3px 7px;font-size:11px}
 .calibration-legend{right:8px;padding:4px 7px;border:1px solid #385368;border-radius:5px;background:#122534ed;color:#e4eff4;pointer-events:none;font-size:11px;gap:8px}
 .calibration-legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}
-.calibration-legend i{display:block;width:13px;height:3px;border-radius:2px}
-.calibration-point-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.calibration-point-plots header{display:flex;align-items:center;justify-content:space-between;gap:5px;height:auto;min-height:28px;padding:0;background:none;border:0}
-.calibration-point-plots header h3{margin:0;font-size:13px}
-.calibration-point-plots header select{width:auto;max-width:58%;font-size:11px;padding:3px 4px}
+.calibration-legend i{display:block;width:21px;border-top:3px solid currentColor;border-radius:2px}
+.calibration-legend i[data-line=before]{border-top-style:dotted}
+.calibration-legend i[data-line=after]{border-top-style:dashed}
+.calibration-view-controls,.calibration-point-controls,.calibration-point-controls>div{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.calibration-view-controls{position:sticky;top:52px;z-index:2;padding:6px 0;background:#142b38}
+.georeference-calibration-dialog .calibration-view-controls>label{display:flex;margin:0}
+.calibration-point-controls select{width:auto}
+.calibration-point-controls button[aria-pressed=true]{color:#86ebf5;border-color:#5ed8ec}
+.calibration-point-controls>div:nth-child(2) button[aria-pressed=true]{color:#ffbe7f;border-color:#f4a456}
 .calibration-point-pairs{max-height:126px;overflow:auto;padding-inline-start:18px;font-size:11px}
 .calibration-point-pairs li{padding:3px 0;overflow-wrap:anywhere}
 .calibration-point-pairs li button{padding:2px 5px;margin-inline-start:8px;font-size:11px}
 @media(max-width:640px){
- .calibration-point-plots{gap:6px}
- .calibration-point-plots header{display:grid;justify-content:stretch}
- .calibration-point-plots header select{max-width:none;width:100%}
+ .project-dialog.georeference-calibration-dialog{width:calc(100vw - 10px);height:calc(100dvh - 10px);padding-inline:10px}
  .calibration-legend{gap:4px;padding-inline:4px}
  .calibration-zoom{left:5px;gap:2px}
  .calibration-zoom button{padding-inline:4px}

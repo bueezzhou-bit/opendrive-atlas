@@ -1,4 +1,5 @@
-export const calibrationColors={reference:'#5ed8ec',before:'#f4a456',after:'#6ee69e'};
+export const calibrationColors={reference:'#5ed8ec',before:'#f4a456',after:'#ff83d8'};
+export const calibrationDashes={reference:[],before:[2,13],after:[8,7]};
 
 export function calibrationBounds(series){
  const result=[Infinity,Infinity,-Infinity,-Infinity];
@@ -10,7 +11,8 @@ export function calibrationBounds(series){
 }
 
 export function createCalibrationPlot(canvas,{draw,pick}={}){
- const ctx=canvas.getContext('2d'),width=canvas.width,height=canvas.height;
+ const ctx=canvas.getContext('2d');
+ let width=canvas.width,height=canvas.height;
  let cx=0,cy=0,scale=1,fittedScale=1,bounds=[0,0,1,1],drag=null,frame=null;
  const pixel=([x,y])=>[(x-cx)*scale+width/2,height/2-(y-cy)*scale];
  const world=([x,y])=>[cx+(x-width/2)/scale,cy+(height/2-y)/scale];
@@ -21,16 +23,25 @@ export function createCalibrationPlot(canvas,{draw,pick}={}){
  function paint(){
   frame=null;
   ctx.fillStyle='#0c1721';ctx.fillRect(0,0,width,height);
-  draw?.({ctx,pixel,width,height});
+  draw?.({ctx,pixel,width,height,scale});
  }
  function redraw(){if(frame===null)frame=requestAnimationFrame(paint);}
- function reset(){
-  const [x0,y0,x1,y1]=bounds;
+ const fitScale=([x0,y0,x1,y1])=>Math.min(Math.max(1,width-36)/Math.max(1,x1-x0),Math.max(1,height-36)/Math.max(1,y1-y0));
+ function focus(area){
+  const [x0,y0,x1,y1]=area;
   cx=(x0+x1)/2;cy=(y0+y1)/2;
-  fittedScale=Math.min((width-36)/Math.max(1,x1-x0),(height-36)/Math.max(1,y1-y0));
-  scale=fittedScale;
+  scale=Math.min(fittedScale*180,fitScale(area));
   redraw();
  }
+ function reset(){fittedScale=fitScale(bounds);focus(bounds);}
+ new ResizeObserver(([{contentRect}])=>{
+  const nextWidth=Math.round(contentRect.width),nextHeight=Math.round(contentRect.height);
+  if(!nextWidth||!nextHeight||(width===nextWidth&&height===nextHeight))return;
+  const zoomLevel=scale/fittedScale;
+  width=canvas.width=nextWidth;height=canvas.height=nextHeight;
+  fittedScale=fitScale(bounds);scale=fittedScale*zoomLevel;
+  redraw();
+ }).observe(canvas);
  function zoom(factor,at=[width/2,height/2]){
   const [x,y]=world(at);
   scale=Math.max(fittedScale*.5,Math.min(fittedScale*180,scale*factor));
@@ -59,7 +70,17 @@ export function createCalibrationPlot(canvas,{draw,pick}={}){
   if(!moved)pick?.(world(eventPixel(event)),9*width/canvas.getBoundingClientRect().width/scale);
  });
  canvas.addEventListener('lostpointercapture',()=>{drag=null;canvas.classList.remove('is-panning');});
- return {redraw,reset,zoom,fit(next){bounds=next;reset();}};
+ return {redraw,reset,zoom,focus,fit(next){bounds=next;reset();}};
+}
+
+export function drawCalibrationLines(ctx,pixel,lines,color,dash=[]){
+ ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash(dash);ctx.beginPath();
+ for(const points of lines){
+  if(!points.length)continue;
+  ctx.moveTo(...pixel(points[0]));
+  for(let i=1;i<points.length;i++)ctx.lineTo(...pixel(points[i]));
+ }
+ ctx.stroke();ctx.setLineDash([]);
 }
 
 export function mountCalibrationZoom(host,plot){

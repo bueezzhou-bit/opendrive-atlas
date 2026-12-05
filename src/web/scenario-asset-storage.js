@@ -3,7 +3,7 @@ import {buildSceneAssessment} from '../domain/scenario-assessment.js';
 import {archiveRecordStamp} from '../domain/archive-record-stamp.js';
 import {ensureLocalDatabase,flushLocalDatabase,deleteLocalDatabaseAsset} from './local-database.js';
 import {MAX_GENERALIZATION_ENTRIES} from '../domain/scenario-generalization-budget.js';
-import {archiveNeedsWork,archiveRisk,archiveBatchKey} from '../domain/scenario-archive-recovery.js';
+import {archiveMatchesFilter,archiveNeedsWork,archiveRisk,archiveBatchKey} from '../domain/scenario-archive-recovery.js';
 let opening;
 export async function writeProjectAssets(contexts,assets,prefix,{remove=false}={}){if(!/^project-[a-f0-9-]+-$/.test(prefix)||[...contexts,...assets].some(row=>typeof row.id!=='string'||!row.id.startsWith(prefix)))throw Error('项目归档命名空间无效');const known=new Set(contexts.map(c=>c.id));if(!remove&&assets.some(r=>!known.has(r.contextId)||!r.entry?.xml||r.isSource))throw Error('项目归档引用无效');const db=await database();await new Promise((resolve,reject)=>{const tx=db.transaction(['contexts','summaries','assets'],'readwrite');for(const context of contexts)remove?tx.objectStore('contexts').delete(context.id):tx.objectStore('contexts').put(context);for(const input of assets){if(remove){tx.objectStore('assets').delete(input.id);tx.objectStore('summaries').delete(input.id);}else{const row={...input,archiveVersion:crypto.randomUUID()},{entry,packet,...summary}=row;tx.objectStore('assets').put(row);tx.objectStore('summaries').put(summary);}}tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(tx.error??Error('项目归档恢复失败'));});}
 function database(){return typeof location==='undefined'?openDatabase():ensureLocalDatabase().then(openDatabase);}
@@ -41,10 +41,10 @@ export async function commitRecoveredAsset(expected,record){
   };tx.oncomplete=resolve;tx.onerror=tx.onabort=()=>reject(reason??tx.error??Error('补算保存失败，原归档保留'));
  });await flushLocalDatabase();const channel=new BroadcastChannel('atlas-scenario-assets');channel.postMessage({type:'changed',templateId:record.templateId});channel.close();
 }
-export async function planArchiveRecovery(templateId,{kind='',query=''}={}){
- const items=[],models=new Map(),ambiguous=new Set(),term=query.trim().toLowerCase();
+export async function planArchiveRecovery(templateId,filter={}){
+ const items=[],models=new Map(),ambiguous=new Set();
  await scanSummaries(templateId,row=>{if(!validRow(row))return;const key=archiveBatchKey(row),model=archiveRisk(row.analysisRow);if(model){const stamp=JSON.stringify(Object.fromEntries(Object.entries(model).sort(([a],[b])=>a.localeCompare(b))));const previous=models.get(key);if(previous&&previous.stamp!==stamp)ambiguous.add(key);else models.set(key,{stamp,model});}
-  if((!kind||row.kind===kind)&&(!term||[row.label,row.analysisRow?.batchId].join(' ').toLowerCase().includes(term))&&archiveNeedsWork(row))items.push({id:row.id,batchKey:key});
+  if(archiveMatchesFilter(row,filter)&&archiveNeedsWork(row))items.push({id:row.id,batchKey:key});
  });return {items,models:Object.fromEntries([...models].filter(([key])=>!ambiguous.has(key)).map(([key,value])=>[key,value.model]))};
 }
 const knownKinds=new Set(['nominal','danger','edge']);

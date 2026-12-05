@@ -1,4 +1,5 @@
 import {calibrationPointNetworks,refineMapFromPoints} from '/domain/viewer-georeference-point-fit.js';
+import {calibrationMapPlan} from '/domain/viewer-calibration-map.js';
 import '/vendor/proj4.js';
 import {calibrateMapGeoreference} from '/domain/viewer-georeference-calibration.js';
 import {calibrationRoadInventory,refineMapGeoreference} from '/domain/viewer-georeference-refinement.js';
@@ -18,6 +19,9 @@ self.onmessage=async({data:{reference,edited,radius,mode,coarse,pairs}})=>{
    mode==='refine'?refineMapGeoreference(gt,source,{proj4,coarse,pairs,radius}):
    calibrateMapGeoreference(gt,source,{proj4,radius});
   const file=await relocateMap(edited,null,{georeference:result.georeference});
-  self.postMessage({result,file});
+  const plan=calibrationMapPlan(gt,source,{proj4,before:coarse,after:result.georeference});
+  const buffers=Object.values(plan).flatMap(roads=>roads.flatMap(road=>
+   [road.positions,road.white,road.yellow,road.edges,road.laneBoundaries,road.centers].map(values=>values.buffer)));
+  self.postMessage({result,file,plan},buffers);
  }catch(error){self.postMessage({error:error.message});}
 };

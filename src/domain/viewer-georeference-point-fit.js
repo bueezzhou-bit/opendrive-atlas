@@ -1,5 +1,5 @@
 import {children,parseXml} from './xml-lite.js';
-import {pointOnRoad} from './geometry.js';
+import {evaluateSegment,pointOnRoad} from './geometry.js';
 import {parseViewerRoad} from './viewer-map.js';
 import {laneCenter} from './viewer-route.js';
 import {calibrationFrame,shiftCalibrationOrigin} from './viewer-georeference-calibration.js';
@@ -34,12 +34,24 @@ function sample(map,road,laneId,index,start,end,project,step){
  }
  return {roadId:road.id,laneId,points};
 }
+function roadLines(map,project){
+ const roads=[...map.roads.values()],step=Math.max(2,roads.reduce((sum,road)=>sum+road.length,0)/42000);
+ return roads.flatMap(road=>road.geometrySegments.map(segment=>{
+  const count=Math.max(1,Math.ceil(segment.length/step)),points=[];
+  for(let i=0;i<=count;i++){
+   const distance=segment.length*i/count,{x,y}=evaluateSegment(segment,distance),p=project(map.absolute(x,y));
+   if(!p.every(Number.isFinite))throw Error('地图点超出投影适用范围');
+   points.push([p[0],p[1],segment.s+distance]);
+  }
+  return {roadId:road.id,laneId:null,points};
+ }));
+}
+
 function extract(map,project){
- const reference=[],lanes=[],records=[];
- let length=0,laneLength=0;
+ const lanes=[],records=[];
+ let laneLength=0;
  for(const road of map.roads.values()){
   if(!Number.isFinite(road.length)||road.length<=0)continue;
-  length+=road.length;
   road.sections.forEach((section,index)=>{
    const end=road.sections[index+1]?.s??road.length;
    if(end<=section.s)return;
@@ -50,12 +62,9 @@ function extract(map,project){
    }
   });
  }
- const roadStep=Math.max(2,length/42000),laneStep=Math.max(2,laneLength/65000);
- for(const road of map.roads.values()){
-  if(Number.isFinite(road.length)&&road.length>0)reference.push(sample(map,road,null,null,0,road.length,project,roadStep));
- }
+ const laneStep=Math.max(2,laneLength/65000);
  for(const {road,index,laneId,start,end} of records)lanes.push(sample(map,road,laneId,index,start,end,project,laneStep));
- return {reference,lanes};
+ return {reference:roadLines(map,project),lanes};
 }
 
 export function calibrationPointNetworks(gtXml,editedXml,{proj4,coarse}){

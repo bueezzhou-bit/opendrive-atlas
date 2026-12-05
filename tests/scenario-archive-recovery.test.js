@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {archiveNeedsWork,resolveArchiveRisk,recoveredScenarioAsset,DEFAULT_ARCHIVE_RISK} from '../src/domain/scenario-archive-recovery.js';
+import {archiveMatchesFilter,normalizeArchiveRecoveryFilter,archiveNeedsWork,resolveArchiveRisk,recoveredScenarioAsset,DEFAULT_ARCHIVE_RISK} from '../src/domain/scenario-archive-recovery.js';
 import {createArchiveRecovery} from '../src/web/scenario-archive-recovery.js';
 import {prepareUnbrakedRiskRun} from '../src/domain/scenario-risk-baseline.js';
 import {evaluateScenarioRisk} from '../src/domain/scenario-risk.js';
@@ -41,4 +41,17 @@ test('cancellation retains unfinished input and cross-tab lock refuses duplicate
  const f=fixture(1);let started;const ready=new Promise(resolve=>started=resolve),compiler={compile(entry,context,{signal}){started();return new Promise((resolve,reject)=>signal.addEventListener('abort',()=>reject(new DOMException('cancel','AbortError')),{once:true}));}};
  const recovery=createArchiveRecovery({repository:f.repository,compiler,capacity:async()=>({maxConcurrency:1}),locks:null}),pending=recovery.run({templateId:'template',fallback:{risk:riskOptions}});await ready;recovery.cancel();const summary=await pending;assert.equal(summary.cancelled,true);assert.equal(summary.completed,0);assert.equal(f.saved.length,0);assert.equal(f.values.get('0').entry.status,'generated');
  const locked=createArchiveRecovery({repository:f.repository,compiler,locks:{request:(name,options,action)=>action(null)}});await assert.rejects(locked.run({templateId:'template'}),/其他场景库页面/);assert.equal(locked.busy,false);
+});
+
+test('archive recovery scopes use all list filters without treating missing levels as L2–L5',()=>{
+ const filter=normalizeArchiveRecoveryFilter({kind:'nominal',query:' BATCH-1 ',level:'L2',unitId:'target-unit'});
+ const row={kind:'nominal',label:'Example',analysisRow:{batchId:'batch-1'},entry:{functional:{automationLevel:'L2',primaryUnitId:'other',associatedUnitIds:['target-unit']}}};
+ assert.equal(archiveMatchesFilter(row,filter),true);
+ assert.equal(archiveMatchesFilter({...row,kind:'edge'},filter),false);
+ assert.equal(archiveMatchesFilter({...row,functional:{automationLevel:'L3',primaryUnitId:'target-unit'}},filter),false);
+ assert.equal(archiveMatchesFilter({...row,functional:{automationLevel:'L2',primaryUnitId:'other'}},filter),false);
+ assert.equal(archiveMatchesFilter({...row,analysisRow:{batchId:'batch-2'}},filter),false);
+ assert.equal(archiveMatchesFilter({...row,entry:{}},{level:'unspecified',unitId:'unassigned'}),true);
+ assert.equal(archiveMatchesFilter(row,{query:'example'}),true);
+ for(const bad of [{level:'L9'},{kind:'candidate'},{unitId:[]},{query:14}])assert.throws(()=>normalizeArchiveRecoveryFilter(bad),/筛选无效/);
 });
