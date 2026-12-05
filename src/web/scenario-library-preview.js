@@ -73,8 +73,9 @@ export function renderLibraryPreview(canvas,data,time=0,{horizontal=false}={}){
  if(!hasTrack)for(const {point} of focus)include(point[0],point[2]);
  if(hasTrack||focus.length)for(const p of facilities)include(p[0],p[2]);
  else for(const {positions} of preview.shapes??[])for(let i=0;i<positions.length;i+=3)include(positions[i],positions[i+2]);
+ if(data.viewportPoints?.length){xmin=ymin=Infinity;xmax=ymax=-Infinity;for(const point of data.viewportPoints)include(point[0],point[2]);}
  if(!Number.isFinite(xmin)){ctx.fillStyle='#a9bfcc';ctx.font='18px sans-serif';ctx.textAlign='center';ctx.fillText('暂无可解析的地图或轨迹',400,height/2);canvas.dataset.ready='true';return;}
- const margin=hasTrack?12:focus.length?30:4;xmin-=margin;xmax+=margin;ymin-=margin;ymax+=margin;
+ const margin=hasTrack||data.viewportPoints?.length?12:focus.length?30:4;xmin-=margin;xmax+=margin;ymin-=margin;ymax+=margin;
  const scale=Math.min(748/Math.max(30,xmax-xmin),(height-40)/Math.max(30,ymax-ymin)),
   centerX=(xmin+xmax)/2,centerY=(ymin+ymax)/2,
   project=p=>[400+(p[0]*c-p[2]*s-centerX)*scale,height/2-(-p[0]*s-p[2]*c-centerY)*scale];
@@ -97,7 +98,7 @@ export function renderLibraryPreview(canvas,data,time=0,{horizontal=false}={}){
  for(const head of heads){const p=head.position??head.p;if(!p)continue;const [x,y]=project(p);if(drawRuleSignal(ctx,data,head,x,y,unit))continue;ctx.fillStyle='#07131b';ctx.fillRect(x-5*unit,y-14*unit,10*unit,28*unit);for(const [i,color]of ['red','yellow','green'].entries()){ctx.beginPath();ctx.arc(x,y+(-9+i*9)*unit,3*unit,0,Math.PI*2);ctx.fillStyle=head[color]?({red:'#ff646c',yellow:'#ffd768',green:'#56e4ae'})[color]:'#46515a';ctx.fill();}}
  if(!canvas.closest('.thumbnail')){ctx.fillStyle='#a7beca';ctx.font='14px sans-serif';ctx.fillText(run?(data.recording?'原控制器实录 · ':'本地执行回放 · ')+time.toFixed(1)+' s':preview.label??'来源地图 · 初始位置 / 朝向示意',14,height-12);if(preview.unresolved?.length)ctx.fillText('部分初始位置待执行解析',535,height-12);}canvas.dataset.ready='true';canvas.dataset.time=String(time);canvas.dataset.heading=String(prepared.heading);
 }
-export function buildLibraryMapPreview(file,{signal}={}){
+export function buildLibraryMapPreview(file,{signal,xml}={}){
  signal?.throwIfAborted();
  const worker=new Worker('/scenario-library-preview-worker.js',{type:'module'});
  return new Promise((resolve,reject)=>{
@@ -107,7 +108,7 @@ export function buildLibraryMapPreview(file,{signal}={}){
   worker.onmessage=({data})=>finish(data.error?Error(data.error):null,data.preview);
   worker.onerror=()=>finish(Error('地图示意生成失败'));
   worker.onmessageerror=()=>finish(Error('地图示意读取失败'));
-  try{worker.postMessage({file});}catch(error){finish(error);}
+  try{worker.postMessage({file,xml});}catch(error){finish(error);}
  });
 }
 export async function loadLibraryReplay(entry,{signal,onStatus}={}){

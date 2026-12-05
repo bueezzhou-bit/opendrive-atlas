@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {gzipSync,inflateRawSync} from 'node:zlib';
-import {readFile,mkdtemp,stat} from 'node:fs/promises';
+import {readFile,mkdtemp,stat,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
 import {createProjectStore} from '../src/server/atlas-project-store.js';
@@ -34,10 +34,20 @@ test('delivery pins records, reuses a verified checkpoint on resume, and leaves 
  let service=createDeliveryService(store);
  try{
   const range={templateIds:[templateId]},preview=await service.plan(range);assert.deepEqual(preview.counts,{added:2,replaced:0,retained:0,removed:0});
-  fail=true;const job=await service.create({...range,token:preview.token});assert.equal((await waitFor(service,job.id,'failed')).completed,1);
+  fail=true;const job=await service.create({...range,token:preview.token});const failed=await waitFor(service,job.id,'failed');assert.equal(failed.completed,1);
+  assert.equal(failed.phase,'package');assert.equal(failed.inputToken,preview.token);
+  assert.deepEqual(failed.templateIds,[templateId]);
   const firstFile=path.join(root,'deliveries',job.id,'0.zip'),firstMtime=(await stat(firstFile)).mtimeMs;
-  await service.close();service=createDeliveryService(store);await service.resume(job.id);
-  const done=await waitFor(service,job.id,'completed');assert.equal(done.completed,2);assert.equal((await stat(firstFile)).mtimeMs,firstMtime);
+  await service.close();
+  // Simulate an older process ending before it could persist the interruption.
+  const {inputToken,templateIds,...legacy}=failed;
+  await writeFile(path.join(path.dirname(firstFile),'status.json'),JSON.stringify({...legacy,state:'running'}));
+  service=createDeliveryService(store);
+  const detail=await service.details(job.id);
+  assert.equal(detail.state,'interrupted');assert.equal(detail.canResume,true);
+  assert.equal(detail.inputToken,preview.token);assert.deepEqual(detail.templateIds,[templateId]);
+  await service.resume(job.id);
+  const done=await waitFor(service,job.id,'completed');assert.equal(done.completed,2);assert.equal(done.phase,'completed');assert.equal((await stat(firstFile)).mtimeMs,firstMtime);
   const base=await service.plan({...range,baselineId:job.id});assert.equal(base.counts.retained,2);
   await assert.rejects(service.resume(job.id),/不可覆盖/);
   assert.equal((await readFile(service.download(job.id))).readUInt32LE(0),0x04034b50);

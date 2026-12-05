@@ -2,6 +2,7 @@ import {mountCalibrationPointPicker} from './viewer-georeference-point-picker.js
 import {calibrationBounds,calibrationColors,calibrationDashes,createCalibrationPlot,mountCalibrationZoom,drawCalibrationMarker} from './viewer-calibration-plot.js';
 import {drawCalibrationMap} from './viewer-calibration-map-render.js';
 import {mountGeoreferenceRefinement} from './viewer-georeference-refinement-ui.js';
+import {createCalibrationSession} from './viewer-calibration-session.js';
 const meters=value=>Number(value).toFixed(2)+' m';
 const percent=value=>(value*100).toFixed(1)+'%';
 
@@ -24,6 +25,7 @@ export function mountGeoreferenceCalibration({after,current}){
  <div data-point-picker hidden></div></div>
  <div class="calibration-plot-frame" data-result-plot><div class="calibration-legend" data-legend aria-label="叠图图例"></div>
  <canvas class="georeference-calibration-overlay" data-canvas width="1050" height="420" aria-label="GT 与待校准 OpenDRIVE 地图俯视叠图"></canvas></div>
+ <p class="note" data-detail-note hidden>远景使用简化线型。放大可查看路面、车道、标线和物体。</p>
  <div data-point-details hidden></div>
  <div data-refinement></div>
  <p data-metrics></p>
@@ -38,8 +40,9 @@ export function mountGeoreferenceCalibration({after,current}){
  const picking=()=>$('view').value==='pick';
  const layerStyle=key=>picking()&&key==='after'?'before':key;
  const selected=()=>({reference:$('reference').files[0]??initial,edited:$('edited').files[0]});
+ const session=createCalibrationSession(selected);
  function reset(){
-  task?.terminate();task=null;result=null;output=null;initialResult=null;refinement.reset();pointPicker.reset();$('result').hidden=true;
+  task=null;result=null;output=null;plan=null;initialResult=null;refinement.reset();pointPicker.reset();session.reset();$('result').hidden=true;
   $('status').textContent='';
   $('run').disabled=!selected().reference||!selected().edited;
   $('source').textContent=selected().reference?.name??'请选择作为真值的参考地图。';
@@ -48,13 +51,14 @@ export function mountGeoreferenceCalibration({after,current}){
  $('close').onclick=()=>dialog.close();
  dialog.addEventListener('close',reset);
  for(const control of ['reference','edited','radius'])$(control).onchange=reset;
- const plot=createCalibrationPlot(canvas,{pick:(point,radius)=>{if(picking())pointPicker.pick(point,radius);},draw(frame){
+ const plot=createCalibrationPlot(canvas,{pick:(point,radius)=>picking()&&pointPicker.pick(point,radius),draw(frame){
   if(!result)return;
   const map=picking()?initialResult.plan:plan;
-  drawCalibrationMap(frame,visibleLayers().map(key=>{
+  const simplified=drawCalibrationMap(frame,visibleLayers().map(key=>{
    const style=layerStyle(key);
    return {roads:map[key],color:calibrationColors[style],dash:calibrationDashes[style],dashOffset:style==='before'&&$('view').value==='both'?-9:0};
   }),$('display').value);
+  if($('detail-note').hidden===simplified)$('detail-note').hidden=!simplified;
   if(picking()){pointPicker.draw(frame);return;}
   const {ctx,pixel}=frame;
   for(const key of visibleLayers())result.anchors?.[key]?.forEach((point,index)=>{
@@ -82,7 +86,7 @@ export function mountGeoreferenceCalibration({after,current}){
  }
  const errors=stats=>`RMSE ${meters(stats.rmse)}，P95 ${meters(stats.p95)}，1 m 内 ${percent(stats.within1m)}`;
  function render({result:review,file,plan:geometry},local=false,{keepView=false}={}){
-  result=review;output=file;plan=geometry;
+  result=review;output=file;plan=local?{reference:initialResult.plan.reference,before:initialResult.plan.after,after:geometry.after}:geometry;
   $('projection').value=review.georeference;$('pair-errors').replaceChildren();
   const compare=(before,after)=>`${percent(before.within10m)} → ${percent(after.within10m)}（10 m 内）`;
   $('metrics').textContent=local?`局部 · ${review.after.samples} 个同批采样点。原始 ${errors(review.before)}；初配准 ${errors(review.coarse)}；精配准 ${errors(review.after)}。第二轮修正 东 ${meters(review.x)}、北 ${meters(review.y)}。`:
@@ -109,7 +113,7 @@ export function mountGeoreferenceCalibration({after,current}){
   }
   draw();
  }
- const options={files:selected,coarse:()=>initialResult?.result,show:data=>render(data,true),
+ const options={request:session.request,coarse:()=>initialResult?.result,show:data=>render(data,true),
   restore:()=>{if((result?.pairs||result?.pointPairs)&&initialResult)render(initialResult,false,{keepView:picking()});}};
  const refinement=mountGeoreferenceRefinement($('refinement'),options);
  const pointPicker=mountCalibrationPointPicker($('point-picker'),$('point-details'),{...options,redraw:plot.redraw});
@@ -124,17 +128,15 @@ export function mountGeoreferenceCalibration({after,current}){
    $('status').textContent='单张校准地图超过 128 MiB，请先截取两图重叠区域。';return;
   }
   refinement.reset();pointPicker.reset();initialResult=null;
-  const worker=new Worker('/viewer-georeference-calibration-worker.js',{type:'module'});task=worker;
+  const request=Symbol();task=request;
   $('result').hidden=true;$('run').disabled=true;$('status').textContent='正在提取车道中心线、求配准平移并复投影…';
   function done({result:review,file,plan,error}){
-   if(worker!==task)return;
-   task=null;worker.terminate();$('run').disabled=false;
+   if(request!==task)return;
+   task=null;$('run').disabled=false;
    if(error){$('status').textContent='校准失败：'+error;return;}
    initialResult={result:review,file,plan};render(initialResult);
   }
-  worker.onmessage=({data})=>done(data);
-  worker.onerror=()=>done({error:'地图校准工作线程异常'});
-  worker.postMessage({reference,edited,radius});
+  session.request({radius},done,text=>{if(task===request)$('status').textContent=text;});
  };
  $('download').onclick=()=>{
   if(!output||!result?.reliable)return;

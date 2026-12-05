@@ -5,7 +5,7 @@ const descriptions={reference:'GT 参考图',edited:'待校准图'};
 const colors={reference:calibrationColors.reference,edited:calibrationColors.before};
 const other=side=>side==='reference'?'edited':'reference';
 
-export function mountCalibrationPointPicker(host,details,{files,coarse,show,restore,redraw}){
+export function mountCalibrationPointPicker(host,details,{request:submit,coarse,show,restore,redraw}){
  const controls=node('div');controls.className='calibration-point-controls';
  const buttons={},modes={};
  for(const side of sides){
@@ -57,12 +57,14 @@ export function mountCalibrationPointPicker(host,details,{files,coarse,show,rest
   else{pending={side,point:match};activeSide=other(side);}
   status.textContent=pending?`已选${descriptions[side]}的第 ${pairs.length+1} 个点。请选${descriptions[activeSide]}的对应点。`:`已形成 ${pairs.length} 对参考点。可继续点选 GT。`;
   sync();
+  return true;
  }
- function draw({ctx,pixel}){
+ function draw(frame){
   if(!networks)return false;
+  const {ctx,pixel}=frame;
   for(const side of sides){
    ctx.globalAlpha=side===activeSide?1:.72;
-   drawCalibrationLines(ctx,pixel,networks[side][modes[side].value].map(line=>line.points),colors[side],side==='edited'?[5,3]:[]);
+   drawCalibrationLines(frame,networks[side][modes[side].value],colors[side],side==='edited'?[5,3]:[]);
   }
   ctx.globalAlpha=1;
   for(const side of sides)pairs.forEach((pair,index)=>drawCalibrationMarker(ctx,pixel(pair[side].point),index,colors[side]));
@@ -70,16 +72,14 @@ export function mountCalibrationPointPicker(host,details,{files,coarse,show,rest
   return true;
  }
  function request(payload,done){
-  const task=new Worker('/viewer-georeference-calibration-worker.js',{type:'module'});worker=task;sync();
+  const task=Symbol();worker=task;sync();
   const finish=data=>{
    if(task!==worker)return;
-   task.terminate();worker=null;sync();
+   worker=null;sync();
    if(data.error){status.textContent=data.error;return;}
    done(data);
   };
-  task.onmessage=({data})=>finish(data);
-  task.onerror=()=>finish({error:'配准工作线程异常'});
-  task.postMessage({...files(),coarse:coarse().georeference,...payload});
+  submit({coarse:coarse().georeference,...payload},finish);
  }
  function load(){
   if(networks||worker||!coarse())return;
@@ -99,7 +99,7 @@ export function mountCalibrationPointPicker(host,details,{files,coarse,show,rest
  clear.onclick=()=>{pairs=[];pending=null;activeSide='reference';restore();sync();status.textContent='已清空选点。';};
  sync();
  return {load,draw,pick:choose,reset(){
-  worker?.terminate();worker=null;networks=null;pending=null;pairs=[];activeSide='reference';
+  worker=null;networks=null;pending=null;pairs=[];activeSide='reference';
   for(const mode of Object.values(modes))mode.value='reference';
   status.textContent='';sync();
  }};

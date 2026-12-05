@@ -6,6 +6,13 @@ import {mapCoordinateFrame} from './viewer-map-registration.js';
 const laneTypes=new Set(['driving','entry','exit','onRamp','offRamp','connectingRamp']);
 const WGS84='EPSG:4326';
 const planar=p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]);
+const parsedRoads=new WeakMap();
+
+export function calibrationRoad(node){
+ let road=parsedRoads.get(node);
+ if(!road){road=parseViewerRoad(node);parsedRoads.set(node,road);}
+ return road;
+}
 export function calibrationFrame(root,proj4,editable){
  const header=child(root,'header');
  if(root.name!=='OpenDRIVE'||children(header,'geoReference').length!==1||children(header,'offset').length>1)throw Error('请提供包含唯一 geoReference 的 OpenDRIVE 地图');
@@ -16,11 +23,11 @@ export function calibrationFrame(root,proj4,editable){
  return {frame,crs};
 }
 function readNetwork(xml,proj4,editable){
- const root=parseXml(xml),{frame,crs}=calibrationFrame(root,proj4,editable);
+ const root=typeof xml==='string'?parseXml(xml):xml,{frame,crs}=calibrationFrame(root,proj4,editable);
  const sections=[];
  let laneLength=0;
  for(const node of children(root,'road')){
-  const road=parseViewerRoad(node);
+  const road=calibrationRoad(node);
   road.sections.forEach((section,index)=>{
    const end=road.sections[index+1]?.s??road.length;
    for(const lane of section.lanes){
@@ -48,18 +55,25 @@ function spread(points,maximum){
  return Array.from({length:maximum},(_,i)=>points[Math.floor((i+.5)*points.length/maximum)]);
 }
 function indexPoints(points,cell=16){
- const cells=new Map(),key=(x,y)=>x+','+y;
+ const columns=new Map();
  for(const p of points){
-  const id=key(Math.floor(p[0]/cell),Math.floor(p[1]/cell)),list=cells.get(id);
-  if(list)list.push(p);else cells.set(id,[p]);
+  const x=Math.floor(p[0]/cell),y=Math.floor(p[1]/cell);
+  let column=columns.get(x);
+  if(!column)columns.set(x,column=new Map());
+  const list=column.get(y);
+  if(list)list.push(p);else column.set(y,[p]);
  }
  function distanceSquared(x,y,threshold){
   let best=threshold*threshold;
   const x0=Math.floor((x-threshold)/cell),x1=Math.floor((x+threshold)/cell);
   const y0=Math.floor((y-threshold)/cell),y1=Math.floor((y+threshold)/cell);
-  for(let ix=x0;ix<=x1;ix++)for(let iy=y0;iy<=y1;iy++){
-   const list=cells.get(key(ix,iy));
-   if(list)for(const p of list){const dx=p[0]-x,dy=p[1]-y;best=Math.min(best,dx*dx+dy*dy);}
+  for(let ix=x0;ix<=x1;ix++){
+   const column=columns.get(ix);
+   if(!column)continue;
+   for(let iy=y0;iy<=y1;iy++){
+    const list=column.get(iy);
+    if(list)for(const p of list){const dx=p[0]-x,dy=p[1]-y;best=Math.min(best,dx*dx+dy*dy);}
+   }
   }
   return best;
  }

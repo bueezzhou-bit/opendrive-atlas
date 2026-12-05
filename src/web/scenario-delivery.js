@@ -14,6 +14,8 @@ dialog.innerHTML=`<header class="atlas-close-heading"><h2>版本化交付</h2><b
 <div data-delta></div><h3>后台交付任务</h3><button type="button" data-refresh>刷新进度</button><div data-jobs></div>`;
 document.body.append(dialog);
 const $=name=>dialog.querySelector(`[data-${name}]`),selected=new Set();let templates=[],preview=null,timer=null,busy=false;
+const initialDelivery=new URLSearchParams(location.hash.slice(1)).get('delivery');let pendingFocus=initialDelivery;
+const taskLink=job=>Object.assign(node('a','在任务中心查看 ↗'),{href:'/task-center.html?delivery='+encodeURIComponent(job.id),target:'_blank',rel:'noopener'});
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n;};
 const acceptanceNames={passed:"通过",failed:"失败",insufficient:"证据不足"};
 const names={added:'新增',replaced:'替换',retained:'保留',removed:'移出范围'},states={queued:'排队中',running:'导出中',completed:'已完成',failed:'失败',interrupted:'已中断'};
@@ -32,10 +34,12 @@ async function jobs(){
  $('baseline').replaceChildren(new Option('无基线',''),...jobs.filter(j=>j.state==='completed').map(j=>new Option(new Date(j.createdAt).toLocaleString()+' · '+j.total+' 例',j.id)));$('baseline').value=old;
  $('jobs').replaceChildren(...jobs.map(j=>{
   const row=node('p',`${new Date(j.createdAt).toLocaleString()} · ${states[j.state]} · ${j.completed}/${j.total} ${j.error??''} `);
+  row.id='delivery-'+j.id;if(j.id===initialDelivery)row.className='scenario-delivery-selected';if(!j.baselineOnly)row.append(taskLink(j),document.createTextNode(' '));
   if(j.state==='completed'&&!j.baselineOnly){const link=node('a','下载交付包');link.href=base+'/'+j.id+'/download';row.append(link);}
-  if(['failed','interrupted','running','queued'].includes(j.state)){const resume=node('button','断点续作');resume.onclick=()=>act(async()=>{await request('/'+j.id+'/resume',{});await jobs();});row.append(resume);}
+  if(j.canResume??['failed','interrupted','running','queued'].includes(j.state)){const resume=node('button','断点续作');resume.onclick=()=>act(async()=>{await request('/'+j.id+'/resume',{});await jobs();});row.append(resume);}
   return row;
  }));
+ if(pendingFocus){const row=document.getElementById('delivery-'+pendingFocus);row?.scrollIntoView({block:'nearest'});pendingFocus=null;}
 }
 async function act(work){if(busy)return;busy=true;$('status').textContent='正在处理…';try{await work();$('status').textContent='';}catch(error){$('status').textContent=error.message;}finally{busy=false;}}
 button.onclick=()=>act(async()=>{
@@ -90,4 +94,5 @@ $('preview').onclick=()=>act(async()=>{
  $('submit').disabled=!data.items.length||Boolean(input.blockFailed&&data.acceptance?.failed);
  if(input.blockFailed&&data.acceptance?.failed)delta.append(node('p','当前验收策略禁止交付，请处理失败项后重新预览。'));
 });
-$('submit').onclick=()=>act(async()=>{if(!preview)return;const job=await request('',preview);invalidate();await jobs();$('delta').append(node('p',`交付任务已提交 · ${job.total} 例。关闭页面后可从本处继续查看。`));});
+$('submit').onclick=()=>act(async()=>{if(!preview)return;const job=await request('',preview);invalidate();await jobs();$('delta').append(node('p',`交付任务已提交 · ${job.total} 例。关闭页面后仍会继续执行。 `),taskLink(job));});
+if(initialDelivery)button.click();

@@ -223,7 +223,7 @@ export function sampleViewerRoad(road,step=3,origin=[0,0,0],{planView=false}={})
     const p=pointOnRoad(road,s,t);
     return [p.x-origin[0],profileValue(road.elevation,s)+dz-origin[1],-p.y-origin[2]];
   };
-  const surface=objects.length||signals.length?createSurfaceSampler(positions):null;
+  const surface=!planView&&(objects.length||signals.length)?createSurfaceSampler(positions):null;
   let repeatBudget=4000;
   for(const [index,o] of objects.entries()){
     const marks=markingSources[index];

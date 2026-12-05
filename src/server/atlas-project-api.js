@@ -40,6 +40,7 @@ export function createProjectAPI(directory,scenarios,{publicOrigin='',locationFi
      res.writeHead(200,{'content-type':'application/zip','content-disposition':`attachment; filename="atlas-delivery-${id}.zip"`});
      await pipeline(createReadStream(deliveries.download(id)),res);return true;
     }
+    if(method==='GET'&&!action){json(res,await deliveries.details(id));return true;}
     return false;
    }
 

@@ -67,20 +67,28 @@ export function createCalibrationPlot(canvas,{draw,pick}={}){
  canvas.addEventListener('pointerup',event=>{
   if(drag?.id!==event.pointerId)return;
   const moved=drag.moved;drag=null;canvas.classList.remove('is-panning');
-  if(!moved)pick?.(world(eventPixel(event)),9*width/canvas.getBoundingClientRect().width/scale);
+  if(!moved&&pick?.(world(eventPixel(event)),9*width/canvas.getBoundingClientRect().width/scale)){
+   if(frame!==null)cancelAnimationFrame(frame);
+   paint();
+  }
  });
  canvas.addEventListener('lostpointercapture',()=>{drag=null;canvas.classList.remove('is-panning');});
  return {redraw,reset,zoom,focus,fit(next){bounds=next;reset();}};
 }
 
-export function drawCalibrationLines(ctx,pixel,lines,color,dash=[]){
- ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash(dash);ctx.beginPath();
- for(const points of lines){
-  if(!points.length)continue;
-  ctx.moveTo(...pixel(points[0]));
-  for(let i=1;i<points.length;i++)ctx.lineTo(...pixel(points[i]));
+const pickPaths=new WeakMap();
+export function drawCalibrationLines({ctx,pixel,scale},lines,color,dash=[]){
+ let entry=pickPaths.get(lines);
+ if(!entry){
+  const origin=lines.find(line=>line.points.length)?.points[0]??[0,0],path=new Path2D();
+  for(const {points} of lines)for(const [i,[x,y]] of points.entries()){
+   if(i)path.lineTo(x-origin[0],y-origin[1]);else path.moveTo(x-origin[0],y-origin[1]);
+  }
+  entry={path,origin};pickPaths.set(lines,entry);
  }
- ctx.stroke();ctx.setLineDash([]);
+ ctx.save();ctx.translate(...pixel(entry.origin));ctx.scale(scale,-scale);
+ ctx.strokeStyle=color;ctx.lineWidth=1.5/scale;ctx.setLineDash(dash.map(length=>length/scale));
+ ctx.stroke(entry.path);ctx.restore();
 }
 
 export function mountCalibrationZoom(host,plot){
@@ -100,9 +108,15 @@ export function drawCalibrationMarker(ctx,[x,y],index,color){
  ctx.fillText(String(index+1),x,y);
 }
 
+const pickBounds=new WeakMap();
 export function nearestCalibrationPoint(lines,[x,y],radius){
  let best=null,distance=radius*radius;
- for(const line of lines)for(let i=1;i<line.points.length;i++){
+ for(const line of lines){
+  let bounds=pickBounds.get(line);
+  if(!bounds){bounds=calibrationBounds([line.points]);pickBounds.set(line,bounds);}
+  const [x0,y0,x1,y1]=bounds;
+  if(x<x0-radius||x>x1+radius||y<y0-radius||y>y1+radius)continue;
+  for(let i=1;i<line.points.length;i++){
   const [ax,ay,as]=line.points[i-1],[bx,by,bs]=line.points[i];
   const dx=bx-ax,dy=by-ay,len=dx*dx+dy*dy;
   if(len<=1e-12)continue;
@@ -110,6 +124,7 @@ export function nearestCalibrationPoint(lines,[x,y],radius){
   const point=[ax+t*dx,ay+t*dy],d=(point[0]-x)**2+(point[1]-y)**2;
   if(d<distance){
    distance=d;best={point,roadId:line.roadId,laneId:line.laneId,station:as+t*(bs-as)};
+  }
   }
  }
  return best;

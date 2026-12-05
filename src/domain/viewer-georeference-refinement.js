@@ -1,15 +1,14 @@
 import {children,parseXml} from './xml-lite.js';
 import {pointOnRoad} from './geometry.js';
-import {parseViewerRoad} from './viewer-map.js';
 import {laneCenter} from './viewer-route.js';
-import {calibrationFrame,shiftCalibrationOrigin} from './viewer-georeference-calibration.js';
+import {calibrationFrame,calibrationRoad,shiftCalibrationOrigin} from './viewer-georeference-calibration.js';
 
 const laneTypes=new Set(['driving','entry','exit','onRamp','offRamp','connectingRamp']);
 function network(roads){
- return roads.map(parseViewerRoad);
+ return roads.map(calibrationRoad);
 }
 export function calibrationRoadInventory(xml){
- return network(children(parseXml(xml),'road')).map(road=>({
+ return network(children(typeof xml==='string'?parseXml(xml):xml,'road')).map(road=>({
   id:road.id,name:road.name,length:road.length,
   lanes:[...new Set(road.sections.flatMap(s=>s.lanes.filter(l=>l.id&&laneTypes.has(l.type)).map(l=>l.id)))].sort((a,b)=>a-b)
  }));
@@ -100,7 +99,7 @@ function selectRoads(root,ids){
 
 export function refineMapGeoreference(gtXml,editedXml,{proj4,coarse,pairs,radius=12}={}){
  if(typeof coarse!=='string'||!Array.isArray(pairs)||pairs.length<1||pairs.length>8||!Number.isFinite(radius)||radius<1||radius>30)throw Error('请提供初次校准结果及 1–8 对有效的重叠线路');
- const gtRoot=parseXml(gtXml),editedRoot=parseXml(editedXml);
+ const gtRoot=typeof gtXml==='string'?parseXml(gtXml):gtXml,editedRoot=typeof editedXml==='string'?parseXml(editedXml):editedXml;
  const gt=calibrationFrame(gtRoot,proj4,false),edited=calibrationFrame(editedRoot,proj4,true);
  const coarseCrs=new proj4.Proj(coarse),initialTransform=proj4(edited.crs,gt.crs),coarseTransform=proj4(coarseCrs,gt.crs);
  const gtRoads=selectRoads(gtRoot,new Set(pairs.map(p=>p.reference.roadId))),editedRoads=selectRoads(editedRoot,new Set(pairs.map(p=>p.edited.roadId)));

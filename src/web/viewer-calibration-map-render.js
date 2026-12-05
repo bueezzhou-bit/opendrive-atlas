@@ -1,4 +1,15 @@
 const pathCache=new WeakMap();
+const overviewCache=new WeakMap();
+
+function overview(roads){
+ const cached=overviewCache.get(roads);if(cached)return cached;
+ const first=roads.find(road=>Number.isFinite(road.bounds[0]));
+ const origin=first?first.bounds.slice(0,2):[0,0],path=new Path2D();
+ for(const road of roads)for(const points of road.reference)for(const [index,[x,y]] of points.entries()){
+  if(index)path.lineTo(x-origin[0],y-origin[1]);else path.moveTo(x-origin[0],y-origin[1]);
+ }
+ const value={origin,path};overviewCache.set(roads,value);return value;
+}
 
 function roadPaths(road){
  if(pathCache.has(road))return pathCache.get(road);
@@ -36,6 +47,20 @@ function roadPaths(road){
 }
 
 export function drawCalibrationMap({ctx,pixel,width,height,scale},layers,display){
+ function strokeLayer(item,path){
+  ctx.strokeStyle=item.color;ctx.globalAlpha=1;
+  ctx.lineWidth=(item.dash.length?1.8:2.6)/scale;
+  ctx.setLineDash(item.dash.map(value=>value/scale));ctx.lineDashOffset=item.dashOffset/scale;
+  ctx.stroke(path);
+ }
+ // At this scale multi-lane paint is below legible screen widths on large networks.
+ if(display!=='centers'&&scale<.35&&layers.some(layer=>layer.roads.length>700)){
+  for(const layer of layers){
+   const {origin,path}=overview(layer.roads);
+   ctx.save();ctx.translate(...pixel(origin));ctx.scale(scale,-scale);strokeLayer(layer,path);ctx.restore();
+  }
+  return display==='network';
+ }
  const visible=[];
  for(const {roads,color,dash,dashOffset} of layers)for(const road of roads){
   const [x0,y0,x1,y1]=road.bounds;
@@ -47,15 +72,9 @@ export function drawCalibrationMap({ctx,pixel,width,height,scale},layers,display
  function paint({left,bottom},draw){
   ctx.save();ctx.translate(left,bottom);ctx.scale(scale,-scale);draw();ctx.restore();
  }
- function strokeLayer(item,path){
-  ctx.strokeStyle=item.color;ctx.globalAlpha=1;
-  ctx.lineWidth=(item.dash.length?1.8:2.6)/scale;
-  ctx.setLineDash(item.dash.map(value=>value/scale));ctx.lineDashOffset=item.dashOffset/scale;
-  ctx.stroke(path);
- }
  if(display!=='network'){
   for(const item of visible)paint(item,()=>strokeLayer(item,item.paths[display]));
-  return;
+  return false;
  }
  for(const item of visible)paint(item,()=>{ctx.fillStyle=item.color;ctx.globalAlpha=.24;ctx.fill(item.paths.surface);});
  for(const item of visible){
@@ -70,4 +89,5 @@ export function drawCalibrationMap({ctx,pixel,width,height,scale},layers,display
   for(const point of road.points){const [x,y]=pixel(point);ctx.fillRect(x-1,y-1,2,2);}
   for(const point of road.signals){const [x,y]=pixel(point);ctx.fillRect(x-2,y-2,4,4);ctx.strokeStyle='#0c1721';ctx.strokeRect(x-2,y-2,4,4);}
  }
+ return false;
 }

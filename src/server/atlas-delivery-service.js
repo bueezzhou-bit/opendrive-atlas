@@ -33,11 +33,19 @@ export function deliveryDiff(cases,baseline=[]){
 }
 
 export function createDeliveryService(store){
- const root=path.join(store.root,'deliveries');let closing=false,running=null;
+ const root=path.join(store.root,'deliveries'),resuming=new Set();let closing=false,running=null,activeId=null;
  const evidenceCache=new Map();
  const directory=id=>{if(!idPattern.test(id??''))throw Error('交付版本标识无效');return path.join(root,id);};
  const status=id=>json(path.join(directory(id),'status.json'));
+ const resumable=job=>['failed','interrupted'].includes(job.state)||job.state==='running'&&job.id!==activeId;
  async function list(){await mkdir(root,{recursive:true});const jobs=[];for(const id of (await readdir(root)).filter(name=>idPattern.test(name))){const job=await status(id).catch(()=>null);if(job)jobs.push(job);}return jobs.sort((a,b)=>b.createdAt.localeCompare(a.createdAt));}
+ const publicJob=job=>({...job,state:job.state==='running'&&job.id!==activeId?'interrupted':job.state,canResume:resumable(job)});
+ async function details(id){
+  const job=publicJob(await status(id));
+  if(job.baselineOnly||job.templateIds)return job;
+  const selection=await json(path.join(directory(id),'selection.json')).catch(()=>null);
+  return selection?{...job,inputToken:selection.token,templateIds:selection.templateIds,acceptance:selection.acceptance}:job;
+ }
  async function plan(input){
   if(!Array.isArray(input.templateIds)||!input.templateIds.length||input.templateIds.length>2000||input.templateIds.some(id=>typeof id!=='string'||!id||id.length>512))throw Error('请选择有效的模板范围');
   if(input.blockFailed!==undefined&&typeof input.blockFailed!=='boolean')throw Error('交付验收策略无效');
@@ -111,14 +119,16 @@ export function createDeliveryService(store){
    await atomic(path.join(dir,'inputs',i+'.json'),asset.value);
   }
   await atomic(path.join(dir,'selection.json'),selection);
-  const job={id,createdAt:new Date().toISOString(),state:'queued',completed:0,total:selection.items.length,counts:selection.counts,baselineId:selection.baselineId};
+  const job={id,createdAt:new Date().toISOString(),state:'queued',phase:'prepare',completed:0,total:selection.items.length,counts:selection.counts,baselineId:selection.baselineId,inputToken:selection.token,templateIds:selection.templateIds,acceptance:selection.acceptance};
   await atomic(path.join(dir,'status.json'),job);pump();return job;
  }
  async function execute(job){
-  const dir=directory(job.id),selection=await json(path.join(dir,'selection.json')),items=[];
-  const save=()=>atomic(path.join(dir,'status.json'),job);
+  const dir=directory(job.id),items=[];
+  const save=()=>{job.updatedAt=new Date().toISOString();return atomic(path.join(dir,'status.json'),job);};
   try{
-   job.state='running';delete job.error;await save();
+   job.state='running';job.phase='prepare';delete job.error;await save();
+   const selection=await json(path.join(dir,'selection.json'));
+   job.phase='package';
    for(const [i,item] of selection.items.entries()){
     if(closing){job.state='interrupted';await save();return;}
     const file=path.join(dir,i+'.zip'),checkpoint=path.join(dir,i+'.json');
@@ -130,6 +140,7 @@ export function createDeliveryService(store){
     items.push({...item,...details});job.completed=items.length;await save();
    }
    if(closing){job.state='interrupted';await save();return;}
+   job.phase='assemble';await save();
    const manifest={format:'atlas-delivery-v1',id:job.id,createdAt:job.createdAt,baselineId:selection.baselineId,scope:selection.templateIds,counts:selection.counts,excluded:selection.excluded,removed:selection.removed,...(selection.acceptance?{acceptance:selection.acceptance,blockFailed:selection.blockFailed}:{}),items};
    await atomic(path.join(dir,'manifest.json'),manifest);
    const output=createWriteStream(path.join(dir,'delivery.zip.partial'));
@@ -141,12 +152,22 @@ export function createDeliveryService(store){
     await completed;
    }catch(error){output.destroy();await completed.catch(()=>{});throw error;}
    await rename(path.join(dir,'delivery.zip.partial'),path.join(dir,'delivery.zip'));
-   job.sha256=await fileDigest(path.join(dir,'delivery.zip'));job.state='completed';await save();
+   job.sha256=await fileDigest(path.join(dir,'delivery.zip'));job.state='completed';job.phase='completed';await save();
   }catch(error){job.state=closing?'interrupted':'failed';if(!closing)job.error=error.message;await save();}
  }
- function pump(){if(closing||running)return;running=(async()=>{const jobs=await list();for(const job of jobs.reverse())if(!closing&&job.state==='queued')await execute(job);})().catch(console.error).finally(()=>{running=null;if(!closing)list().then(jobs=>{if(jobs.some(j=>j.state==='queued'))pump();}).catch(console.error);});}
- async function resume(id){const job=await status(id);if(!['failed','interrupted','running','queued'].includes(job.state))throw Error('已完成交付版本不可覆盖');if(running&&job.state==='running')throw Error('交付任务正在运行');job.state='queued';await atomic(path.join(directory(id),'status.json'),job);pump();return job;}
- return {list,plan,create,resume,status,registerBaseline,download:id=>path.join(directory(id),'delivery.zip'),async close(){closing=true;await running;}};
+ function pump(){if(closing||running)return;running=(async()=>{const jobs=await list();for(const job of jobs.reverse())if(!closing&&job.state==='queued'){activeId=job.id;try{await execute(job);}finally{activeId=null;}}})().catch(console.error).finally(()=>{running=null;if(!closing)list().then(jobs=>{if(jobs.some(j=>j.state==='queued'))pump();}).catch(console.error);});}
+ async function resume(id){
+  if(resuming.has(id))throw Error('正在提交交付续作');
+  resuming.add(id);
+  try{
+   const job=await status(id);
+   if(job.id===activeId)throw Error('交付任务正在运行');
+   if(job.state!=='queued'&&!resumable(job))throw Error('已完成交付版本不可覆盖');
+   if(job.state!=='queued'){job.state='queued';job.updatedAt=new Date().toISOString();await atomic(path.join(directory(id),'status.json'),job);}
+   pump();return publicJob(job);
+  }finally{resuming.delete(id);}
+ }
+ return {list:async()=>{const jobs=(await list()).map(publicJob);if(jobs.some(job=>job.state==='queued'))pump();return jobs;},plan,create,resume,status,details,registerBaseline,download:id=>path.join(directory(id),'delivery.zip'),async close(){closing=true;await running;}};
 }
 
 const evidenceText=item=>item.evidence?JSON.stringify(item.evidence):null;

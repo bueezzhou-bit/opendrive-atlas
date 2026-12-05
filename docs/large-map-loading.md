@@ -18,3 +18,9 @@ Isolated Edge/SwiftShader browser, same 1242 × 760 viewport:
 | Uncaught page errors | 0 | 0 |
 
 Evidence: `output/playwright/large-map-{baseline,optimized}.json` and screenshots; runner `large-map-check.mjs`. This is a single software-rendered comparison, not hardware FPS certification or a guarantee for all larger files. Original intermittent load failure was not independently reproduced; the completion freeze was reproduced. Safety limits remain, and single unusually complex roads can still cause a long task.
+
+## Georeference calibration
+
+Each dialog session retains one worker, the parsed input roads and native plan geometry. Opening the point picker and running refinement reuse that data. After refinement, the worker projects and transfers the changed layer. The overview batches road outlines when detail falls below screen resolution. Zooming in restores road surfaces, lane lines and objects. Pickable lines reuse their canvas paths and retain their original snapping coordinates. All fitting and export operations use the original input geometry.
+
+A controlled run with two real OpenDRIVE inputs of 24.23 MiB each, 1,200 roads per input, used the default 1,000 m search range. The editable copy's projection origin was deliberately shifted. Node timings from one run per version were 56.82 → 29.98 s for parse, fit and plan generation, 15.68 → 1.51 s to prepare pickable lines and 46.62 → 4.12 s for point refinement and its overlay. Both versions produced identical fits, residuals and exported bytes. Project import read back 1,200 roads, 122 junctions and 244 junction connections. The experiment verifies numerical parity for the tested geometry and controlled shift.

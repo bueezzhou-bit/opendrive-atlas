@@ -26,9 +26,9 @@ const observer=new IntersectionObserver(items=>{for(const item of items)if(item.
 function render(){
  $('cardScroll').scrollTop=0;
  const filtered=filterLibrary(entries.filter(tree.match),{query:$('search').value,tag:$('tagSearch').value,status:$('status').value}),view=libraryPage(filtered,page,48);page=view.page;observer.disconnect();$('cards').replaceChildren();
- filteredCount=filtered.length;updateCountLabel();$('page').textContent=`${view.page} / ${view.pages}`;$('previous').disabled=page===1;$('next').disabled=page===view.pages;$('pagination').hidden=view.pages===1;
+ filteredCount=filtered.length;delete $('count').dataset.listState;updateCountLabel();$('page').textContent=`${view.page} / ${view.pages}`;$('previous').disabled=page===1;$('next').disabled=page===view.pages;$('pagination').hidden=view.pages===1;
  const pendingRules=tree.ruleItems($('search').value);
- if(!view.rows.length&&!pendingRules.length)$('cards').append(node('p','没有匹配的模板，请调整搜索或标签。','empty'));
+ if(!view.rows.length&&!pendingRules.length)$('cards').append(node('p','没有匹配的模板，请调整搜索或标签。','empty atlas-list-empty'));
  if(pendingRules.length){
   const panel=node('section',undefined,'rule-outline'),list=node('ol');
   panel.append(node('h2','大纲测试项 · '+pendingRules.length+' 项待校验'),node('p','条目来自用户提供的测试大纲。完成场景文件和可视化校验后才计入模板。'));
@@ -150,7 +150,7 @@ async function reload(){const version=++reloadVersion;try{countsPending=true;cou
  const counts=readTemplateCounts().catch(error=>({groups:[],pending:true,error:error.message}));
  const inventory=await readLibraryInventory();if(version!==reloadVersion)return;const {entries:list,management:state}=inventory;allEntries=list;management=state;entries=list.filter(e=>!Object.hasOwn(state.deletedTemplates,e.id));const hidden=new Set(state.hiddenCategories);groups=[...new Set([...builtInGroups,...state.categories,...entries.map(e=>e.group)])].filter(name=>!hidden.has(name));if(group&&!groups.includes(group))group='';selected=selected?entries.find(e=>e.id===selected.id)??null:null;if(detailEntry&&!entries.some(e=>e.id===detailEntry.id)){$('details').close();detailEntry=null;$('detailImport').disabled=$('detailDelete').disabled=true;}else if(detailEntry){detailEntry=entries.find(e=>e.id===detailEntry.id);const category=$('details').querySelector('.metadata-form select[name=group]');if(category){const previous=category.value;category.replaceChildren(...groups.map(name=>new Option(name,name)));category.value=groups.includes(previous)?previous:detailEntry.group;}}$('total').textContent=`本地模板 · ${entries.length} 个`;tree.update(entries,groups,group);const tags=[...new Set(entries.flatMap(e=>e.tags??[]))].sort();$('tagOptions').replaceChildren(...tags.map(t=>new Option(t,t)));if(selected)choose(selected);else{$('selection').textContent='尚未选择模板';$('import').disabled=true;}render();manager.update();
  void counts.then(assets=>applyTemplateCounts(assets,version));
- }catch(error){$('count').textContent='场景库加载失败：'+error.message;throw error;}}
+ }catch(error){$('count').dataset.listState='error';$('count').textContent='场景库加载失败：'+error.message;$('cards').replaceChildren(node('p','场景库暂时无法读取。','empty atlas-list-empty'));throw error;}}
 
 function applyTemplateCounts(assets,version){
  if(version!==reloadVersion)return;
@@ -164,7 +164,7 @@ function applyTemplateCounts(assets,version){
  manager.update();
  if(countsPending&&!countsError&&!countsMigration){countsMigration=migrateCachedScenarioCounts().then(()=>reload()).catch(error=>{countsError='历史归档同步未完成：'+error.message;render();}).finally(()=>{countsMigration=null;});}}
 
-const updates=new BroadcastChannel('atlas-scenario-library');updates.onmessage=()=>reload().catch(()=>{});const assetUpdates=new BroadcastChannel('atlas-scenario-assets');assetUpdates.onmessage=()=>reload().catch(()=>{});window.addEventListener('pagehide',()=>{stopDetail();updates.close();assetUpdates.close();});$('count').textContent='正在读取模板目录…';$('cards').replaceChildren(node('p','正在读取模板目录…','empty'));await reload().then(()=>{const id=new URLSearchParams(location.search).get('template');const entry=entries.find(item=>item.id===id);if(entry)showDetails(entry);}).catch(()=>{});
+const updates=new BroadcastChannel('atlas-scenario-library');updates.onmessage=()=>reload().catch(()=>{});const assetUpdates=new BroadcastChannel('atlas-scenario-assets');assetUpdates.onmessage=()=>reload().catch(()=>{});window.addEventListener('pagehide',()=>{stopDetail();updates.close();assetUpdates.close();});$('count').dataset.listState='loading';$('count').textContent='正在读取模板目录…';$('cards').replaceChildren();await reload().then(()=>{const id=new URLSearchParams(location.search).get('template');const entry=entries.find(item=>item.id===id);if(entry)showDetails(entry);}).catch(()=>{});
 setupLibraryAdd({button:$('addTemplate'),getGroups:()=>groups,onSaved:async entry=>{group='';page=1;$('search').value=$('tagSearch').value=$('status').value='';await reload();choose(entries.find(e=>e.id===entry.id)??entry);$('message').textContent='已添加到场景库：'+entry.title;}});
 
 const automaticWindows=new Map(),environmentRequests=new Map();

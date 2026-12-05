@@ -2,7 +2,7 @@ const node=(tag,text)=>{const el=document.createElement(tag);if(text!==undefined
 const label=(text,input)=>{const el=node('label',text);el.append(input);return el;};
 const button=text=>{const b=node('button',text);b.type='button';return b;};
 
-export function mountGeoreferenceRefinement(host,{files,coarse,show,restore}){
+export function mountGeoreferenceRefinement(host,{request:submit,coarse,show,restore}){
  const panel=node('details');panel.className='georeference-refinement';
  panel.append(node('summary','按道路和里程配对'));
  const content=node('div'),status=node('p');status.className='note';status.setAttribute('role','status');
@@ -20,17 +20,14 @@ export function mountGeoreferenceRefinement(host,{files,coarse,show,restore}){
   back.disabled=busy;
  }
  function request(input,callback){
-  task?.terminate();
-  const worker=new Worker('/viewer-georeference-calibration-worker.js',{type:'module'});task=worker;sync();
+  const worker=Symbol();task=worker;sync();
   const done=data=>{
    if(task!==worker)return;
-   task=null;worker.terminate();content.inert=false;sync();
+   task=null;content.inert=false;sync();
    if(data.error){status.textContent=data.error;return;}
    callback(data);
   };
-  worker.onmessage=({data})=>done(data);
-  worker.onerror=()=>done({error:'校准工作线程异常'});
-  worker.postMessage({...files(),...input});
+  submit(input,done);
  }
  function selector(roads,title){
   const root=node('fieldset');root.append(node('legend',title));
@@ -72,7 +69,7 @@ export function mountGeoreferenceRefinement(host,{files,coarse,show,restore}){
   rows.push({root,title,reference,edited});sync();
  }
  function reset(){
-  task?.terminate();task=null;content.inert=false;selections=null;rows=[];list.replaceChildren();panel.open=false;status.textContent='';sync();
+  task=null;content.inert=false;selections=null;rows=[];list.replaceChildren();panel.open=false;status.textContent='';sync();
  }
  panel.ontoggle=()=>{
   if(!panel.open||selections||task||!coarse())return;

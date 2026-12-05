@@ -1,8 +1,7 @@
 import {children,parseXml} from './xml-lite.js';
 import {evaluateSegment,pointOnRoad} from './geometry.js';
-import {parseViewerRoad} from './viewer-map.js';
 import {laneCenter} from './viewer-route.js';
-import {calibrationFrame,shiftCalibrationOrigin} from './viewer-georeference-calibration.js';
+import {calibrationFrame,calibrationRoad,shiftCalibrationOrigin} from './viewer-georeference-calibration.js';
 
 const laneTypes=new Set(['driving','entry','exit','onRamp','offRamp','connectingRamp']);
 const subtract=(a,b)=>[a[0]-b[0],a[1]-b[1]];
@@ -11,11 +10,11 @@ const add=(a,b)=>[a[0]+b[0],a[1]+b[1]];
 const median=values=>[...values].sort((a,b)=>a-b)[Math.floor(values.length/2)];
 
 function context(xml,proj4,editable){
- const root=parseXml(xml),{frame,crs}=calibrationFrame(root,proj4,editable);
+ const root=typeof xml==='string'?parseXml(xml):xml,{frame,crs}=calibrationFrame(root,proj4,editable);
  const [x,y,,heading]=frame.offset,c=Math.cos(heading),s=Math.sin(heading);
  const absolute=(a,b)=>[x+c*a-s*b,y+s*a+c*b];
  return {crs,frame,absolute,roads:new Map(children(root,'road').map(node=>{
-  const road=parseViewerRoad(node);return [road.id,road];
+  const road=calibrationRoad(node);return [road.id,road];
  }))};
 }
 function coordinate(map,road,laneId,station,index){

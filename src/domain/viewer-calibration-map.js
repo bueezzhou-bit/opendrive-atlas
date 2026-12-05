@@ -1,13 +1,13 @@
 import {evaluateSegment,pointOnRoad} from './geometry.js';
-import {calibrationFrame} from './viewer-georeference-calibration.js';
-import {parseViewerRoad,sampleViewerRoad} from './viewer-map.js';
+import {calibrationFrame,calibrationRoad} from './viewer-georeference-calibration.js';
+import {sampleViewerRoad} from './viewer-map.js';
 import {children,parseXml} from './xml-lite.js';
 
 function mapContext(xml,proj4,editable){
- const root=parseXml(xml),{frame,crs}=calibrationFrame(root,proj4,editable);
+ const root=typeof xml==='string'?parseXml(xml):xml,{frame,crs}=calibrationFrame(root,proj4,editable);
  const [x,y,,heading]=frame.offset,c=Math.cos(heading),s=Math.sin(heading);
  const absolute=(a,b)=>[x+c*a-s*b,y+s*a+c*b];
- return {crs,absolute,roads:children(root,'road').map(parseViewerRoad)};
+ return {crs,absolute,roads:children(root,'road').map(calibrationRoad)};
 }
 
 function planGeometry(map){
@@ -52,14 +52,17 @@ function planGeometry(map){
  });
 }
 
-function projectPlan(roads,map,transform=p=>p){
+function projectPlan(roads,map,transform){
  return roads.map(({local,mesh,footprints,points,repeats,reference,signals})=>{
-  const bounds=[Infinity,Infinity,-Infinity,-Infinity];
+  const bounds=[Infinity,Infinity,-Infinity,-Infinity],projected=transform?new Map():null;
   const project=([x,y])=>{
-   const [a,b]=transform(map.absolute(x,y));
+   let row=projected?.get(x),cached=row?.get(y);
+   if(cached)return cached;
+   const absolute=map.absolute(x,y),[a,b]=transform?transform.forward(absolute):absolute;
    if(!Number.isFinite(a)||!Number.isFinite(b))throw Error('地图点超出投影适用范围');
    bounds[0]=Math.min(bounds[0],a);bounds[1]=Math.min(bounds[1],b);
    bounds[2]=Math.max(bounds[2],a);bounds[3]=Math.max(bounds[3],b);
+   if(projected){if(!row)projected.set(x,row=new Map());row.set(y,[a,b]);}
    return [a,b];
   };
   const vertices=values=>{
@@ -75,8 +78,16 @@ function projectPlan(roads,map,transform=p=>p){
 }
 
 export function calibrationMapPlan(gtXml,editedXml,{proj4,before,after}){
- const gt=mapContext(gtXml,proj4,false),edited=mapContext(editedXml,proj4,true),source=planGeometry(edited);
- const first=proj4(before?new proj4.Proj(before):edited.crs,gt.crs),final=proj4(new proj4.Proj(after),gt.crs);
- return {reference:projectPlan(planGeometry(gt),gt),before:projectPlan(source,edited,p=>first.forward(p)),
-  after:projectPlan(source,edited,p=>final.forward(p))};
+ return createCalibrationMapPlanner(gtXml,editedXml,proj4)({before,after});
+}
+
+export function createCalibrationMapPlanner(gtXml,editedXml,proj4){
+ const gt=mapContext(gtXml,proj4,false),edited=mapContext(editedXml,proj4,true);
+ const reference=planGeometry(gt),source=planGeometry(edited);
+ return ({before,after,afterOnly=false})=>{
+  const final=proj4(new proj4.Proj(after),gt.crs);
+  if(afterOnly)return {after:projectPlan(source,edited,final)};
+  const first=proj4(before?new proj4.Proj(before):edited.crs,gt.crs);
+  return {reference:projectPlan(reference,gt),before:projectPlan(source,edited,first),after:projectPlan(source,edited,final)};
+ };
 }
